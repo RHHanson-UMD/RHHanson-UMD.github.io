@@ -28,4 +28,4 @@ jobs:
       - name: Run offline live-deployment verification tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Ensure committed homepage matches generator output
-        run: git diff --exit-code -- site/index.html
+        run: git diff --exit-code -- site/

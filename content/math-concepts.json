@@ -1,0 +1,1304 @@
+{
+  "categories": [
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "description": "Numbers, equations, and algebraic structures."
+    },
+    {
+      "id": "trigonometry-geometry",
+      "name": "Trigonometry and Geometry",
+      "description": "Angles, coordinates, shapes, and rotations."
+    },
+    {
+      "id": "calculus",
+      "name": "Calculus",
+      "description": "Limits, derivatives, integrals, and local approximation."
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Linear Algebra",
+      "description": "Vectors, matrices, subspaces, and linear maps."
+    },
+    {
+      "id": "differential-difference-equations",
+      "name": "Differential and Difference Equations",
+      "description": "Continuous and discrete evolution equations."
+    },
+    {
+      "id": "probability",
+      "name": "Probability",
+      "description": "Random quantities, events, and conditioning."
+    },
+    {
+      "id": "statistics-estimation",
+      "name": "Statistics and Estimation",
+      "description": "Learning from observations and measuring uncertainty."
+    },
+    {
+      "id": "stochastic-processes",
+      "name": "Stochastic Processes",
+      "description": "Random quantities evolving over time."
+    },
+    {
+      "id": "transforms-harmonic-analysis",
+      "name": "Transforms and Harmonic Analysis",
+      "description": "Frequency representations and transform methods."
+    },
+    {
+      "id": "discrete-mathematics",
+      "name": "Discrete Mathematics and Logic",
+      "description": "Logic, sets, counting, and finite constructions."
+    },
+    {
+      "id": "graph-theory-algorithms",
+      "name": "Graph Theory and Algorithms",
+      "description": "Networks, certificates, algorithms, and complexity."
+    },
+    {
+      "id": "optimization",
+      "name": "Optimization",
+      "description": "Objectives, constraints, and iterative methods."
+    },
+    {
+      "id": "numerical-analysis",
+      "name": "Numerical Analysis",
+      "description": "Approximation, stability, and computation errors."
+    },
+    {
+      "id": "information-theory",
+      "name": "Information Theory",
+      "description": "Entropy, information, and coding."
+    },
+    {
+      "id": "abstract-advanced",
+      "name": "Abstract and Advanced Mathematics",
+      "description": "Broader mathematical structures and generalizations."
+    },
+    {
+      "id": "signals-systems",
+      "name": "Signal and Systems Mathematics",
+      "description": "Convolution, systems, sampling, and signal models."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "orthogonal-projection",
+      "title": "Orthogonal projection",
+      "category": "linear-algebra",
+      "summary": "Split a vector into a component along a direction and an orthogonal residual.",
+      "tags": [
+        "dot product",
+        "least squares",
+        "orthogonality"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": "projection",
+      "definition": "For real vectors u and a nonzero v of the same dimension, the projection of u onto span(v) is the unique multiple of v whose residual is perpendicular to v.",
+      "formula": "proj_v(u) = ((u · v) / (v · v)) v;    r = u − proj_v(u)",
+      "assumptions": [
+        "This page uses the real Euclidean dot product.",
+        "The direction v must be nonzero. Complex inner products require conjugation."
+      ],
+      "derivation": [
+        "Write the candidate projection as a v, with scalar a.",
+        "Orthogonality requires (u − a v) · v = 0.",
+        "Solve for a = (u · v)/(v · v). The denominator is positive for nonzero v.",
+        "For any scalar b, ||u − b v||² = ||r||² + (a − b)² ||v||², so the same a minimizes squared error."
+      ],
+      "example": "For u = (5, 0), v = (3, 4), a = 15/25 = 0.6. The projection is (1.8, 2.4), and the residual is (3.2, −2.4). Its dot product with v is 9.6 − 9.6 = 0.",
+      "pitfall": "Dividing by ||v|| instead of ||v||² gives the wrong scaling unless v is a unit vector.",
+      "question": "What happens when u is perpendicular to v?",
+      "answer": "u · v = 0, so the projection is the zero vector and the residual is u.",
+      "verification": "An exact 3–4–5 fixture and residual orthogonality are checked independently in the shared-engine tests.",
+      "secondary_categories": [
+        "optimization"
+      ],
+      "alternative_names": [
+        "vector projection",
+        "least-squares projection"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "proj",
+        "u·v",
+        "⟨u,v⟩"
+      ],
+      "difficulty": "intermediate",
+      "engine": "project",
+      "url": "/math/orthogonal-projection/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "projection"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra, projections and least squares",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "gradient",
+      "title": "Gradient and directional derivative",
+      "category": "calculus",
+      "summary": "Read the first-order change of a scalar function from its partial derivatives.",
+      "tags": [
+        "derivative",
+        "directional derivative",
+        "steepest ascent"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a differentiable real scalar function f on Euclidean space, the gradient collects its partial derivatives. Its dot product with a direction gives the directional derivative.",
+      "formula": "D_d f(x) = ∇f(x) · d;    f(x + h) = f(x) + ∇f(x) · h + o(||h||)",
+      "assumptions": [
+        "f is differentiable at x; existence of partial derivatives alone is insufficient.",
+        "Use a unit vector d when comparing change per unit distance."
+      ],
+      "derivation": [
+        "Differentiability gives a linear first-order approximation plus an error smaller than ||h||.",
+        "Set h = t d and divide the change by t.",
+        "As t tends to zero, the error vanishes and the limit is ∇f(x) · d.",
+        "Cauchy–Schwarz bounds this dot product by ||∇f(x)|| for unit d; equality holds in the gradient direction when the gradient is nonzero."
+      ],
+      "example": "For f(x,y) = x² + 2y², ∇f(1,1) = (2,4). In the unit direction d = (1,0), the derivative is 2; in d = (0,1), it is 4.",
+      "pitfall": "A zero gradient need not be a minimum: f(x) = −x² has derivative zero at its maximum x = 0.",
+      "question": "What is the directional derivative perpendicular to a nonzero gradient?",
+      "answer": "Zero. This describes first-order change only; the function can still change at higher order.",
+      "verification": "Differentiate the original polynomial term by term; coordinate difference quotients give 2 and 4 at (1,1).",
+      "secondary_categories": [
+        "optimization"
+      ],
+      "alternative_names": [
+        "directional derivative",
+        "nabla"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "∇f",
+        "df"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gradient/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax Calculus Volume 3, directional derivatives and the gradient",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "bayes-rule",
+      "title": "Bayes’ rule",
+      "category": "probability",
+      "summary": "Update a prior probability after observing evidence.",
+      "tags": [
+        "conditional probability",
+        "prior",
+        "posterior",
+        "base rate"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": "bayes",
+      "definition": "Bayes’ rule expresses the probability of an event A given evidence B using the likelihood of B under A and the prior probability of A.",
+      "formula": "P(A|B) = P(B|A) P(A) / P(B)",
+      "assumptions": [
+        "P(B) must be positive.",
+        "The demo partitions the population into A and its complement; P(B) = P(B|A)P(A) + P(B|not A)P(not A)."
+      ],
+      "derivation": [
+        "By conditional probability, P(A|B)P(B) = P(A ∩ B).",
+        "The same intersection is P(B|A)P(A).",
+        "Equate the two expressions and divide by positive P(B)."
+      ],
+      "example": "In a population of 1000, suppose 100 have A. Evidence occurs for 90 of these and for 180 of the other 900. Among the 270 with evidence, 90 have A: P(A|B) = 1/3.",
+      "pitfall": "P(A|B) and P(B|A) are generally different. A strong likelihood can still yield a modest posterior when A is rare.",
+      "question": "If B is equally likely under A and its complement, does observing B change the prior?",
+      "answer": "No, provided P(B) > 0. The common likelihood cancels and the posterior equals the prior.",
+      "verification": "The shared-engine result is compared with independent population counts, boundary priors, and zero-probability evidence.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "Bayes theorem",
+        "Bayesian update"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "P(A|B)",
+        "P(B|A)"
+      ],
+      "difficulty": "introductory",
+      "engine": "bayes",
+      "url": "/math/bayes-rule/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "bayes"
+      ],
+      "relationships": [],
+      "references": [
+        {
+          "title": "Hossein Pishro-Nik: Introduction to Probability, Bayes rule",
+          "url": "https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "discrete-convolution",
+      "title": "Discrete convolution",
+      "category": "signals-systems",
+      "summary": "Combine shifted, weighted copies of a finite sequence.",
+      "tags": [
+        "LTI",
+        "filter",
+        "impulse response",
+        "sequence"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "demo": "convolution",
+      "definition": "The discrete convolution of x and h sums products whose indices add to the output index. For an LTI system, convolving an input with the impulse response gives the output under suitable convergence conditions.",
+      "formula": "y[n] = Σ_k x[k] h[n − k]",
+      "assumptions": [
+        "The demonstration uses finite real sequences indexed from zero and zero elsewhere.",
+        "For lengths M and N, the full output has length M + N − 1. Infinite sequences require separate convergence assumptions."
+      ],
+      "derivation": [
+        "Decompose a finite input into weighted shifted impulses: x[n] = Σ_k x[k] δ[n−k].",
+        "Time invariance maps δ[n−k] to h[n−k].",
+        "Linearity allows the weights and sum to pass through the system, producing the convolution formula."
+      ],
+      "example": "For x = [1,2,3] and h = [1,−1], y = [1,1,1,−3]. In particular y[2] = 2(−1) + 3(1) = 1.",
+      "pitfall": "Convolution uses h[n−k]. Replacing it with h[n+k] changes the operation and may resemble a correlation convention.",
+      "question": "What does convolution with [1] do?",
+      "answer": "It returns the original sequence; [1] is the impulse at index zero.",
+      "verification": "Output fixtures are independently obtained by multiplying the coefficient polynomials, including signed cancellation and an impulse shift.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "convolution sum",
+        "linear convolution"
+      ],
+      "abbreviations": [
+        "LTI"
+      ],
+      "notation": [
+        "x*h",
+        "Σ",
+        "y[n]"
+      ],
+      "difficulty": "intermediate",
+      "engine": "convolve",
+      "url": "/math/discrete-convolution/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "convolution"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Signals and Systems, Lecture 4 Convolution",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "clique",
+      "title": "Cliques and verification",
+      "category": "graph-theory-algorithms",
+      "summary": "Check whether every pair in a selected vertex set is connected.",
+      "tags": [
+        "graph",
+        "certificate",
+        "complete subgraph",
+        "complexity"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "demo": "clique",
+      "definition": "A clique in a simple undirected graph is a vertex subset in which every pair of distinct vertices has an edge. Verifying a proposed clique is different from finding a largest clique.",
+      "formula": "S is a clique ⇔ for all distinct u,v in S, {u,v} ∈ E",
+      "assumptions": [
+        "Use a finite simple undirected graph with distinct labels and no self-loops.",
+        "The empty set and a singleton satisfy the pairwise condition vacuously."
+      ],
+      "derivation": [
+        "A set of k vertices has k(k−1)/2 unordered pairs.",
+        "A verifier checks each pair against the edge set.",
+        "One missing edge is a counterexample; if none is missing, the set is a clique.",
+        "The pair checks take O(k²) with constant-time edge lookup, after constructing the lookup table."
+      ],
+      "example": "With edges AB, AC, BC, CD, the set {A,B,C} is a clique. {A,C,D} is not: AD is absent.",
+      "pitfall": "A connected set need not be a clique. The path A–C–D is connected even when AD is absent.",
+      "question": "Does checking one proposed set solve the maximum-clique problem?",
+      "answer": "No. A valid certificate establishes that set’s property, not that no larger clique exists.",
+      "verification": "All subsets of the demo graph are checked against a separate pairwise adjacency oracle.",
+      "secondary_categories": [
+        "discrete-mathematics"
+      ],
+      "alternative_names": [
+        "complete subgraph",
+        "clique verification"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "K_n",
+        "G=(V,E)"
+      ],
+      "difficulty": "introductory",
+      "engine": "isClique",
+      "url": "/math/clique/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "clique"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "sat-subset-sum"
+        }
+      ],
+      "references": [
+        {
+          "title": "learning-core graph verifier and independent adjacency-oracle tests",
+          "url": "https://github.com/RHHanson-UMD/learning-core/tree/b075bda73ae0e169cfba32c7220ba71bb4bf5a7e",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "sat-subset-sum",
+      "title": "From 3-CNF-SAT to subset sum",
+      "category": "discrete-mathematics",
+      "summary": "Explore a fixed place-value construction that encodes clauses without carries.",
+      "tags": [
+        "reduction",
+        "SAT",
+        "NP-completeness",
+        "subset sum",
+        "logic"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "demo": "subset-sum",
+      "definition": "A reduction encodes instances of one decision problem as instances of another while preserving yes/no answers. This fixed example encodes a three-variable CNF formula as a subset-sum instance.",
+      "formula": "Target digits: 1 1 1 4 4 4 4 (columns x1, x2, x3, C1, C2, C3, C4)",
+      "assumptions": [
+        "This demo is one fixed construction, not a converter for arbitrary formulas.",
+        "There are two choice rows per variable and two slack rows, with clause weights 1 and 2, for each clause.",
+        "Decimal place values are used; a clause column sums to at most 6 over all available rows, so there are no carries."
+      ],
+      "derivation": [
+        "Each variable column targets 1, forcing exactly one of its true/false rows in any solution.",
+        "The chosen variable rows contribute the number of satisfied literals to each clause column.",
+        "The slack rows can add 0, 1, 2, or 3. A clause with 1, 2, or 3 true literals can therefore reach 4.",
+        "A false clause contributes zero and cannot reach 4. Thus a target subset exists exactly when a satisfying assignment exists for this formula."
+      ],
+      "example": "For (x1,x2,x3) = (0,0,1), clause counts are (1,2,3,1). Slack contributions (3,2,1,3) make every clause column equal to 4 and reach target 1114444.",
+      "pitfall": "A failed assignment does not show the whole subset-sum instance is impossible; another assignment may satisfy the formula.",
+      "question": "Why must a clause target exceed the maximum slack contribution?",
+      "answer": "Otherwise slack alone could fill a false clause, destroying the equivalence between satisfaction and reaching the target.",
+      "verification": "All eight assignments are checked using an independently written truth table; tests also verify the exact target and no-carry bound.",
+      "secondary_categories": [
+        "graph-theory-algorithms"
+      ],
+      "alternative_names": [
+        "satisfiability reduction",
+        "subset sum reduction"
+      ],
+      "abbreviations": [
+        "SAT",
+        "3-CNF",
+        "NP"
+      ],
+      "notation": [
+        "∧",
+        "∨",
+        "¬"
+      ],
+      "difficulty": "advanced",
+      "engine": "evaluateSubsetSum",
+      "url": "/math/sat-subset-sum/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "subset-sum"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "clique"
+        }
+      ],
+      "references": [
+        {
+          "title": "learning-core fixed construction and independent truth-table tests",
+          "url": "https://github.com/RHHanson-UMD/learning-core/tree/b075bda73ae0e169cfba32c7220ba71bb4bf5a7e",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "gradient-descent",
+      "title": "Gradient descent and step size",
+      "category": "optimization",
+      "summary": "See why an update direction and a suitable step size must work together.",
+      "tags": [
+        "convergence",
+        "learning rate",
+        "quadratic",
+        "iteration"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": "descent",
+      "definition": "Gradient descent updates a point by subtracting a step size times the gradient. Its behavior depends on the function and the step size.",
+      "formula": "x_(k+1) = x_k − α ∇f(x_k). For f(x) = x²/2: x_k = (1−α)^k x_0.",
+      "assumptions": [
+        "The demonstration is the scalar quadratic f(x) = x²/2 with fixed nonnegative α.",
+        "Convergence from a nonzero initial point occurs exactly when 0 < α < 2 for this quadratic; this bound is not universal."
+      ],
+      "derivation": [
+        "The derivative of x²/2 is x.",
+        "Substitution in the update gives x_(k+1) = (1−α)x_k.",
+        "Repeated substitution yields a geometric sequence.",
+        "The sequence tends to zero when |1−α| < 1. At α = 2 it alternates without shrinking; above 2 its magnitude grows for nonzero x_0."
+      ],
+      "example": "Starting at 8 with α = 0.5 gives 8, 4, 2, 1. With α = 3, starting at 2 gives 2, −4, 8, −16.",
+      "pitfall": "A negative gradient gives a local descent direction at a nonstationary point; it does not guarantee every finite step reduces the objective.",
+      "question": "What happens at α = 1 in this example?",
+      "answer": "The next iterate is zero for every starting point. This one-step behavior is special to this normalized quadratic.",
+      "verification": "The geometric closed form and independently calculated contracting, oscillating, and diverging fixtures verify the recurrence.",
+      "secondary_categories": [
+        "calculus",
+        "numerical-analysis"
+      ],
+      "alternative_names": [
+        "steepest descent"
+      ],
+      "abbreviations": [
+        "GD"
+      ],
+      "notation": [
+        "∇f",
+        "α",
+        "x_k"
+      ],
+      "difficulty": "intermediate",
+      "engine": "quadraticDescent",
+      "url": "/math/gradient-descent/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "descent"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "Boyd and Vandenberghe: Convex Optimization, Chapter 9",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "complex-exponential",
+      "title": "Complex exponentials",
+      "category": "algebra",
+      "summary": "Connect trigonometric coordinates with phase and rotation.",
+      "tags": [
+        "Euler formula",
+        "phasor",
+        "frequency",
+        "unit circle"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A complex exponential with imaginary argument lies on the unit circle. Multiplying by it rotates a complex number by its phase.",
+      "formula": "exp(iθ) = cos θ + i sin θ;    |exp(iθ)| = 1",
+      "assumptions": [
+        "θ is real and measured in radians; i² = −1.",
+        "For a discrete sequence exp(iωn), frequencies differing by 2π produce the same samples at integer n."
+      ],
+      "derivation": [
+        "Expand exp(iθ) in its convergent power series.",
+        "Even powers give the cosine series; odd powers give i times the sine series.",
+        "The magnitude squared is cos²θ + sin²θ = 1.",
+        "Multiplication adds phases, giving the rotation interpretation."
+      ],
+      "example": "exp(iπ/2) = i. Multiplying 2+i by i gives −1+2i, a counterclockwise quarter turn.",
+      "pitfall": "A continuous frequency and its discrete sampled counterpart have different aliasing behavior; exp(i(ω+2π)n) = exp(iωn) only for integer n.",
+      "question": "What is exp(iπ) + 1?",
+      "answer": "Zero, since cos π = −1 and sin π = 0.",
+      "verification": "Substitution at phases 0, π/2, and π gives 1, i, and −1, consistent with the rotation and unit-magnitude identities.",
+      "secondary_categories": [
+        "trigonometry-geometry",
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "Euler formula",
+        "complex sinusoid",
+        "phasor"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "e^(iθ)",
+        "exp(iθ)",
+        "jω"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/complex-exponential/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        }
+      ],
+      "references": [
+        {
+          "title": "NIST Digital Library of Mathematical Functions: complex exponential, equation 4.2.24",
+          "url": "https://dlmf.nist.gov/4.2#E24",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "complex-arithmetic",
+      "title": "Complex-number operations",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/complex-arithmetic/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "vectors-matrices",
+      "title": "Vectors and matrices",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/vectors-matrices/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "matrix-transformations",
+      "title": "Matrix transformations",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/matrix-transformations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "eigenvalues-eigenvectors",
+      "title": "Eigenvalues and eigenvectors",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/eigenvalues-eigenvectors/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "expectation",
+      "title": "Expectation",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/expectation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "variance",
+      "title": "Variance",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/variance/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "covariance",
+      "title": "Covariance",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/covariance/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "conditional-probability",
+      "title": "Conditional probability",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
+      "url": "/math/conditional-probability/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "B"
+    },
+    {
+      "id": "correlation",
+      "title": "Correlation",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/correlation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "fourier-transform",
+      "title": "Fourier transforms",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/fourier-transform/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "z-transform",
+      "title": "Z-transform",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/z-transform/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "sampling-aliasing",
+      "title": "Sampling and aliasing",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/sampling-aliasing/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "random-processes",
+      "title": "Random processes",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/random-processes/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "autocorrelation",
+      "title": "Autocorrelation",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/autocorrelation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "power-spectral-density",
+      "title": "Power spectral density",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/power-spectral-density/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "least-squares",
+      "title": "Least-squares estimation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/least-squares/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "matrix-decompositions",
+      "title": "Matrix decompositions",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/matrix-decompositions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "singular-value-decomposition",
+      "title": "Singular value decomposition",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/singular-value-decomposition/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "hessian",
+      "title": "Hessian",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/hessian/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "convexity",
+      "title": "Convexity",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/convexity/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "maximum-likelihood",
+      "title": "Maximum likelihood estimation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/maximum-likelihood/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "bayesian-estimation",
+      "title": "Bayesian estimation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/bayesian-estimation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "entropy-mutual-information",
+      "title": "Entropy and mutual information",
+      "category": "information-theory",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/entropy-mutual-information/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "boolean-logic",
+      "title": "Boolean logic",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/boolean-logic/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "set-theory",
+      "title": "Set theory",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/set-theory/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "combinatorics",
+      "title": "Combinatorics",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/combinatorics/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "recurrence-relations",
+      "title": "Recurrence relations",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/recurrence-relations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "complexity-analysis",
+      "title": "Complexity analysis",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/complexity-analysis/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "numerical-errors",
+      "title": "Numerical approximation errors",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/numerical-errors/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    }
+  ]
+}

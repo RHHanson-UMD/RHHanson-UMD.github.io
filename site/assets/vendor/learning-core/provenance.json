@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/RHHanson-UMD/learning-core",
+  "commit": "31bf2228c1558768443c9a5701e6808d31ca4f0d",
+  "release": null,
+  "status": "evaluation pending shared-infrastructure review; no stable release claimed",
+  "files": {
+    "foundations.js": "3819afd5928d434c91b8711ec911555da2cdffe65f40e22310d68d1a510b68a0",
+    "graph.js": "0cdc7dededa2d8233bb659cef117f9d658ccb80fb001757f5de57b50d0f2a976",
+    "subset-sum.js": "eadee325b867aba1f93b629f0acdb78e97db85ac4c59c52c646617ddb64e5440"
+  }
+}

@@ -25,6 +25,11 @@ def expected_pages():
         ),
         "assets/styles.css": ':root {color-scheme:dark;--bg:#0d141f}',
         "assets/app.js": "const key='learning-lab-theme';",
+        "math/index.html": '<input id="concept-search">',
+        "math/orthogonal-projection/index.html": '<section data-demo="projection">',
+        "assets/math.js": "import {} from './vendor/learning-core/foundations.js';",
+        "assets/math.css": '.concept-grid { display: grid }',
+        "assets/vendor/learning-core/foundations.js": 'export function project() {}',
     }
 
 
@@ -59,6 +64,12 @@ class LivePagesGateTests(unittest.TestCase):
 
     def test_all_expected_paths(self):
         self.assertEqual(set(expected_pages()), set(FILES))
+
+    def test_missing_math_directory_or_engine_fails(self):
+        for path in ('math/index.html', 'assets/vendor/learning-core/foundations.js'):
+            pages = expected_pages()
+            pages[path] = '<html>Not found</html>'
+            self.assertTrue(any('Math Concepts' in error for error in inspect_payloads(pages, SHA)))
 
 
 if __name__ == "__main__":

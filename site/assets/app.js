@@ -41,4 +41,4 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   chips.forEach(c => { const active = c === chip; c.classList.toggle('is-active', active); c.setAttribute('aria-pressed', String(active)); });
   updateResources();
 }));
-input.addEventListener('input', updateResources);
+input?.addEventListener('input', updateResources);
