@@ -6,7 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
-DEMOS = {'projection', 'bayes', 'convolution', 'clique', 'subset-sum', 'descent'}
+DEMOS = {'projection', 'bayes', 'convolution', 'clique', 'subset-sum', 'descent', 'complex-euler'}
 RELATIONS = {'strict_prerequisite', 'recommended_prerequisite', 'related', 'generalization',
              'special_case', 'equivalent', 'application', 'computational_method'}
 
@@ -43,7 +43,7 @@ def load_catalog():
                 raise ValueError('Invalid typed relationship')
         if not set(c['courses']) <= courses or c['demonstrations'] != ([c['demo']] if c['demo'] else []):
             raise ValueError('Invalid course or demonstration metadata')
-        if c['engine'] is not None and c['engine'] not in {'project','bayes','convolve','quadraticDescent','isClique','evaluateSubsetSum'}:
+        if c['engine'] is not None and c['engine'] not in {'project','bayes','convolve','quadraticDescent','isClique','evaluateSubsetSum','unitPhasor'}:
             raise ValueError('Unknown engine')
         for ref in c['references']:
             if not ref['title'] or not ref['url'].startswith('https://') or not ref['role']:

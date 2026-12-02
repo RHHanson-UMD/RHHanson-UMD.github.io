@@ -1,4 +1,4 @@
-import {project, bayes, convolve, quadraticDescent} from './vendor/learning-core/foundations.js';
+import {project, bayes, convolve, quadraticDescent, complexOperation, unitPhasor} from './vendor/learning-core/foundations.js';
 import {isClique} from './vendor/learning-core/graph.js';
 import {evaluateSubsetSum, FORMULAS, NUMBERS, TARGET} from './vendor/learning-core/subset-sum.js';
 
@@ -78,7 +78,52 @@ if (demo) {
     return `<svg viewBox="0 0 500 310" role="img" aria-label="${label}"><path d="M20 155H480M250 15V295" stroke="var(--line)"/><polyline points="${points.map(xy).join(' ')}" stroke="var(--mint)" fill="none" stroke-width="3"/>${points.map((p, i) => { const [x,y] = xy(p).split(','); return `<circle cx="${x}" cy="${y}" r="5" fill="var(--mint)"/><text x="${Number(x)+9}" y="${Number(y)-9}">${i}</text>`; }).join('')}</svg>`;
   };
   const table = (head, rows) => `<div class="demo-table"><table><thead><tr>${head.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const complex = ([re, im]) => `${fmt(re)} ${im < 0 && Number(fmt(im)) ? '−' : '+'} ${fmt(Math.abs(im))}i`;
+  const complexControls = () => `<fieldset><legend>Euler’s formula</legend>
+    ${number('angle', 'Angle (degrees)', 90, -360, 360, 1)}
+    </fieldset><fieldset><legend>Rectangular arithmetic (component values −10 to 10)</legend>
+    ${number('z-real', 'z real', 2, -10, 10, 0.1)}
+    ${number('z-imaginary', 'z imaginary', 3, -10, 10, 0.1)}
+    ${number('w-real', 'w real', 1, -10, 10, 0.1)}
+    ${number('w-imaginary', 'w imaginary', -2, -10, 10, 0.1)}
+    <label>Operation<select id="complex-operation">
+      <option value="add">z + w</option><option value="subtract">z − w</option>
+      <option value="multiply" selected>z × w</option><option value="divide">z ÷ w</option>
+    </select></label></fieldset>`;
+
+  function renderComplex() {
+    const degrees = read('angle');
+    const radians = degrees * Math.PI / 180;
+    const [real, imaginary] = unitPhasor(radians);
+    const x = 160 + 100 * real;
+    const y = 145 - 100 * imaginary;
+    visual.innerHTML = `<svg viewBox="0 0 320 290" role="img" aria-label="Unit circle, with the radius and its projections onto the real and imaginary axes">
+      <circle cx="160" cy="145" r="100" fill="none" stroke="var(--muted)"/>
+      <path d="M40 145H280M160 265V25" stroke="var(--muted)"/>
+      <path d="M${x} 145V${y}H160" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/>
+      <line x1="160" y1="145" x2="${x}" y2="${y}" stroke="var(--mint)" stroke-width="3"/>
+      <circle cx="${x}" cy="${y}" r="5" fill="var(--mint)"/>
+      <text x="249" y="173">Real</text><text x="171" y="24">Imaginary</text>
+    </svg>`;
+    const euler = `${degrees}° × π/180 ≈ ${fmt(radians)} rad. cos θ = ${fmt(real)}, sin θ = ${fmt(imaginary)}. exp(iθ) ≈ ${complex([real, imaginary])}, magnitude ≈ ${fmt(Math.hypot(real, imaginary))}.`;
+    result.textContent = euler;
+    const z = [read('z-real'), read('z-imaginary')];
+    const w = [read('w-real'), read('w-imaginary')];
+    const operation = document.getElementById('complex-operation');
+    const value = complexOperation(operation.value, z, w);
+    const [a, b] = z;
+    const [c, d] = w;
+    const steps = {
+      add: `Real: ${fmt(a)} + (${fmt(c)}). Imaginary: ${fmt(b)} + (${fmt(d)}).`,
+      subtract: `Real: ${fmt(a)} − (${fmt(c)}). Imaginary: ${fmt(b)} − (${fmt(d)}).`,
+      multiply: `ac = ${fmt(a*c)}, bd = ${fmt(b*d)}, ad = ${fmt(a*d)}, bc = ${fmt(b*c)}. Combine as (ac − bd) + (ad + bc)i.`,
+      divide: `Multiply by the conjugate ${complex([c, -d])}. Real numerator: ${fmt(a*c+b*d)}. Imaginary numerator: ${fmt(b*c-a*d)}. Denominator: ${fmt(c*c+d*d)}.`,
+    };
+    result.textContent = `${euler} ${operation.selectedOptions[0].text} ≈ ${complex(value)}. ${steps[operation.value]}`;
+  }
+
   const initial = {
+    'complex-euler': complexControls,
     projection: () => `<fieldset><legend>Real vectors in two dimensions (−10 to 10)</legend>${number('ux','u x',5,-10,10,0.1)}${number('uy','u y',0,-10,10,0.1)}${number('vx','v x',3,-10,10,0.1)}${number('vy','v y',4,-10,10,0.1)}</fieldset>`,
     bayes: () => `<fieldset><legend>Probabilities (0 to 1)</legend>${number('prior','Prior P(A)',0.1,0,1,0.01)}${number('likelihood','P(B | A)',0.9,0,1,0.01)}${number('false-positive','P(B | not A)',0.2,0,1,0.01)}</fieldset>`,
     convolution: () => '<p>Enter 1–12 comma-separated real samples per sequence, each between −100 and 100. Indices begin at zero.</p><label>x<input type="text" id="sequence-x" value="1,2,3"></label><label>h<input type="text" id="sequence-h" value="1,-1"></label>',
@@ -89,8 +134,11 @@ if (demo) {
   function render() {
     visual.replaceChildren();
     result.classList.remove('error');
+    result.textContent = '';
     try {
-      if (kind === 'projection') {
+      if (kind === 'complex-euler') {
+        renderComplex();
+      } else if (kind === 'projection') {
         const u = [read('ux'), read('uy')], v = [read('vx'), read('vy')];
         const r = project(u,v);
         visual.innerHTML = plot([[0,0], u, r.projection, [0,0], v], 'Vector construction: 0 origin, 1 input u, 2 projection, 3 origin, 4 direction v');
@@ -127,7 +175,7 @@ if (demo) {
       }
     } catch (error) {
       result.classList.add('error');
-      result.textContent = error.message;
+      result.append(result.textContent ? ` ${error.message}` : error.message);
     }
   }
   function reset() { controls.innerHTML = initial[kind](); render(); }

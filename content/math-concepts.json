@@ -569,34 +569,40 @@
       "id": "complex-exponential",
       "title": "Complex exponentials",
       "category": "algebra",
-      "summary": "Connect trigonometric coordinates with phase and rotation.",
+      "summary": "Compute with complex numbers and connect Euler’s formula with unit-circle rotation.",
       "tags": [
         "Euler formula",
         "phasor",
         "frequency",
-        "unit circle"
+        "unit circle",
+        "complex arithmetic",
+        "conjugate",
+        "complex division"
       ],
       "courses": [
         "ENEE-630"
       ],
-      "demo": null,
-      "definition": "A complex exponential with imaginary argument lies on the unit circle. Multiplying by it rotates a complex number by its phase.",
-      "formula": "exp(iθ) = cos θ + i sin θ;    |exp(iθ)| = 1",
+      "demo": "complex-euler",
+      "definition": "A complex number a + bi has real coordinate a and imaginary coordinate b. A purely imaginary exponent iθ produces a point on the unit circle. Multiplication by that point rotates a complex number through angle θ.",
+      "formula": "exp(iθ) = cos θ + i sin θ;    |exp(iθ)| = 1\n(a + bi) ± (c + di) = (a ± c) + (b ± d)i\n(a + bi)(c + di) = (ac − bd) + (ad + bc)i\n(a + bi)/(c + di) = [(ac + bd) + (bc − ad)i]/(c² + d²)",
       "assumptions": [
         "θ is real and measured in radians; i² = −1.",
-        "For a discrete sequence exp(iωn), frequencies differing by 2π produce the same samples at integer n."
+        "For a discrete sequence exp(iωn), frequencies differing by 2π produce the same samples at integer n.",
+        "The quotient requires a nonzero denominator. Engineers may write j for the same imaginary unit i."
       ],
       "derivation": [
+        "Addition and subtraction act coordinate by coordinate. For multiplication, distribute the factors and replace i² with −1.",
+        "For division, multiply both numerator and denominator by c − di. The denominator becomes c² + d² because the imaginary terms cancel.",
         "Expand exp(iθ) in its convergent power series.",
         "Even powers give the cosine series; odd powers give i times the sine series.",
         "The magnitude squared is cos²θ + sin²θ = 1.",
         "Multiplication adds phases, giving the rotation interpretation."
       ],
-      "example": "exp(iπ/2) = i. Multiplying 2+i by i gives −1+2i, a counterclockwise quarter turn.",
-      "pitfall": "A continuous frequency and its discrete sampled counterpart have different aliasing behavior; exp(i(ω+2π)n) = exp(iωn) only for integer n.",
+      "example": "exp(iπ/2) = i. Multiplying 2+i by i gives −1+2i, a counterclockwise quarter turn. For z = 2 + 3i and w = 1 − 2i, their product has real part 2 − (−6) = 8 and imaginary part −4 + 3 = −1. Dividing z by w gives (−4 + 7i)/5.",
+      "pitfall": "A continuous frequency and its discrete sampled counterpart have different aliasing behavior; exp(i(ω+2π)n) = exp(iωn) only for integer n. For division, dividing real and imaginary parts separately would give 2 − 1.5i for z/w, which does not multiply back to z. Division by 0 + 0i has no defined result.",
       "question": "What is exp(iπ) + 1?",
       "answer": "Zero, since cos π = −1 and sin π = 0.",
-      "verification": "Substitution at phases 0, π/2, and π gives 1, i, and −1, consistent with the rotation and unit-magnitude identities.",
+      "verification": "Substitution at phases 0, π/2, and π gives 1, i, and −1, consistent with the rotation and unit-magnitude identities. Arithmetic fixtures use independent integer expansions and conjugate division. Unit-circle fixtures include the negative diagonal and one full period, with tolerance for floating-point roundoff.",
       "secondary_categories": [
         "trigonometry-geometry",
         "transforms-harmonic-analysis"
@@ -604,7 +610,8 @@
       "alternative_names": [
         "Euler formula",
         "complex sinusoid",
-        "phasor"
+        "phasor",
+        "complex numbers"
       ],
       "abbreviations": [],
       "notation": [
@@ -613,12 +620,14 @@
         "jω"
       ],
       "difficulty": "introductory",
-      "engine": null,
+      "engine": "unitPhasor",
       "url": "/math/complex-exponential/",
       "publication_status": "draft",
       "verification_status": "cross_checked",
       "last_verified": "2026-12-02",
-      "demonstrations": [],
+      "demonstrations": [
+        "complex-euler"
+      ],
       "relationships": [
         {
           "type": "related",
@@ -630,6 +639,11 @@
           "title": "NIST Digital Library of Mathematical Functions: complex exponential, equation 4.2.24",
           "url": "https://dlmf.nist.gov/4.2#E24",
           "role": "Further reading / independent check; no material reproduced"
+        },
+        {
+          "title": "OpenStax Precalculus 2e, §3.1 Complex Numbers",
+          "url": "https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers",
+          "role": "Rectangular arithmetic and conjugate division"
         }
       ]
     },

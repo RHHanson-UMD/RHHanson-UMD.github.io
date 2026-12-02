@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {project,bayes,convolve,quadraticDescent} from '../site/assets/vendor/learning-core/foundations.js';
+import {project,bayes,convolve,quadraticDescent,complexOperation,unitPhasor} from '../site/assets/vendor/learning-core/foundations.js';
 import {isClique} from '../site/assets/vendor/learning-core/graph.js';
 import {evaluateSubsetSum,NUMBERS} from '../site/assets/vendor/learning-core/subset-sum.js';
 
@@ -45,4 +45,14 @@ test('SAT model agrees with a separate truth table and actual decimal sums', () 
     assert.equal(r.selected.reduce((s,row)=>s+Number(row.digits),0),Number(r.digits.join('')));
   }
   for(let i=0;i<7;i++) assert.ok(NUMBERS.reduce((s,row)=>s+Number(row.digits[i]),0)<10);
+});
+
+test('Euler and rectangular arithmetic match the portal examples', () => {
+  const diagonal = unitPhasor(-Math.PI / 4);
+  assert.ok(Math.abs(diagonal[0] - 1 / Math.sqrt(2)) < 1e-12);
+  assert.ok(Math.abs(diagonal[1] + 1 / Math.sqrt(2)) < 1e-12);
+  assert.ok(Math.abs(Math.hypot(...diagonal) - 1) < 1e-12);
+  assert.deepEqual(complexOperation('multiply', [2, 3], [1, -2]), [8, -1]);
+  assert.deepEqual(complexOperation('divide', [2, 3], [1, -2]), [-4/5, 7/5]);
+  assert.throws(() => complexOperation('divide', [2, 3], [0, 0]), RangeError);
 });
