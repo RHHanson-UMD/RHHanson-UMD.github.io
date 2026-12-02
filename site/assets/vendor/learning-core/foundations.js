@@ -44,3 +44,43 @@ export function quadraticDescent(initial, rate, steps) {
   for (let i = 0; i < steps; i++) values.push(finite((1 - rate) * values.at(-1)));
   return values;
 }
+
+/** Rectangular complex numbers use [real, imaginary] pairs. */
+export function complexOperation(operation, left, right) {
+  vector(left);
+  vector(right);
+  if (left.length !== 2 || right.length !== 2) {
+    throw new RangeError('Complex numbers must have two components.');
+  }
+  const [a, b] = left;
+  const [c, d] = right;
+  switch (operation) {
+    case 'add':
+      return [finite(a + c), finite(b + d)];
+    case 'subtract':
+      return [finite(a - c), finite(b - d)];
+    case 'multiply':
+      return [finite(a * c - b * d), finite(a * d + b * c)];
+    case 'divide': {
+      const scale = Math.max(Math.abs(c), Math.abs(d));
+      if (scale === 0) throw new RangeError('Division by zero is undefined.');
+      const real = c / scale;
+      const imaginary = d / scale;
+      const normSquared = real ** 2 + imaginary ** 2;
+      const x = a / scale;
+      const y = b / scale;
+      return [
+        finite((x * real + y * imaginary) / normSquared),
+        finite((y * real - x * imaginary) / normSquared),
+      ];
+    }
+    default:
+      throw new RangeError('Choose add, subtract, multiply, or divide.');
+  }
+}
+
+/** Unit complex exponential for a real angle in radians. */
+export function unitPhasor(angle) {
+  finite(angle);
+  return [Math.cos(angle), Math.sin(angle)];
+}
