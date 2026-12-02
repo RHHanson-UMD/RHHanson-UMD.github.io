@@ -143,6 +143,11 @@ def build_math(home):
         assumptions = ''.join(f'<li>{e(x)}</li>' for x in c['assumptions'])
         steps = ''.join(f'<li>{e(x)}</li>' for x in c['derivation'])
         course_links = ', '.join(f'<a href="https://rhhanson-umd.github.io/{course}/">{course.replace("-", " ")}</a>' for course in c['courses'])
+        course_section = (
+            f'<h3>Course relevance</h3><p>{course_links}</p>'
+            '<p>These are general mathematical connections. Consult each independent course site for its actual syllabus and covered material.</p>'
+            f'<p><a href="../?course={c["courses"][0]}">Browse concepts relevant to {c["courses"][0].replace("-", " ")}</a></p>'
+        ) if course_links else ''
         relationships = ''.join(f'<li>{e(r["type"].replace("_", " ").title())}: {links([r["target"]])}</li>' for r in c['relationships'] if r['type'] != 'strict_prerequisite')
         references = ''.join(f'<li><a href="{e(r["url"], quote=True)}">{e(r["title"])}</a>. {e(r["role"])}</li>' for r in c['references'])
         demo = f'''<section id="explore" class="math-demo" data-demo="{c['demo']}"><h2>Explore the idea</h2><div id="demo-controls"></div><div id="demo-visual"></div><div id="demo-result" role="status"></div><button type="button" id="demo-reset">Reset experiment</button><noscript><p>Enable JavaScript to use this experiment. The worked example above is available without it.</p></noscript></section>''' if c['demo'] else ''
@@ -156,11 +161,11 @@ def build_math(home):
 <section id="example"><h2>Worked example</h2><p>{e(c['example'])}</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>{e(c['pitfall'])}</p></aside></section>{demo}
 <section id="check"><h2>Check your understanding</h2><p>{e(c['question'])}</p><details><summary>Show reasoning</summary><p>{e(c['answer'])}</p></details></section>
 <section id="verification"><h2>Mathematical verification</h2><p>{e(c['verification'])}</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
-<section id="connections"><h2>Connections</h2>{f'<ul>{relationships}</ul>' if relationships else '<p>Explore more ideas in the category directory.</p>'}<h3>Course relevance</h3><p>{course_links}</p><p>These are general mathematical connections. Consult each independent course site for its actual syllabus and covered material.</p><p><a href="../?course={c['courses'][0]}">Browse concepts relevant to {c['courses'][0].replace('-', ' ')}</a></p></section>
+<section id="connections"><h2>Connections</h2>{f'<ul>{relationships}</ul>' if relationships else '<p>Explore more ideas in the category directory.</p>'}{course_section}</section>
 <section id="references"><h2>References</h2><ul>{references}</ul></section></article>'''
         page(f'math/{c["id"]}/index.html', c['title'], c['summary'], body)
     conventions = (ROOT / 'content/math-conventions.html').read_text(encoding='utf-8')
     page('math/conventions/index.html', 'Mathematical conventions', 'Notation, indexing, transforms, probability, and numerical conventions.', conventions)
-    relation_rows = ''.join(f'<li data-relationship data-search="{e((c["title"] + " " + r["type"] + " " + all_concepts[r["target"]]["title"]).lower(),quote=True)}"><a href="../{c["id"]}/">{e(c["title"])}</a> — {e(r["type"].replace("_", " "))}: ' + (f'<a href="../{r["target"]}/">{e(concepts[r["target"]]["title"])}</a>' if r['target'] in concepts else f'{e(all_concepts[r["target"]]["title"])} (planned)') + '</li>' for c in concepts.values() for r in c['relationships'])
+    relation_rows = ''.join(f'<li data-relationship data-search="{e((c["title"] + " " + r["type"].replace("_", " ") + " " + all_concepts[r["target"]]["title"]).lower(),quote=True)}"><a href="../{c["id"]}/">{e(c["title"])}</a> — {e(r["type"].replace("_", " "))}: ' + (f'<a href="../{r["target"]}/">{e(concepts[r["target"]]["title"])}</a>' if r['target'] in concepts else f'{e(all_concepts[r["target"]]["title"])} (planned)') + '</li>' for c in concepts.values() for r in c['relationships'])
     page('math/relationships/index.html', 'Concept relationships', 'Explore typed mathematical connections.', f'<div class="math-intro"><h1>Concept relationships</h1><p>A strict prerequisite is required background. Recommended prerequisites are helpful background. Related ideas are connections, not requirements. Generalization, special case, equivalent, application, and computational method describe distinct mathematical relationships.</p></div><p><a href="../">Math Concepts directory</a></p><label>Find a connection <input type="search" id="relationship-search"></label><ul id="relationship-list">{relation_rows}</ul><p id="relationship-empty" hidden>No matching connections.</p>')
     print(f'Built Math Concepts: {len(categories)} categories, {len(concepts)} implemented concepts, {len(all_concepts)-len(concepts)} planned.')

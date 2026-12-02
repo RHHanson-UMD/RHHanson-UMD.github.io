@@ -50,7 +50,7 @@ if (filters) {
 const relationshipSearch = document.getElementById('relationship-search');
 relationshipSearch?.addEventListener('input', () => {
   let count = 0;
-  const terms = relationshipSearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = relationshipSearch.value.toLowerCase().replaceAll('_', ' ').trim().split(/\s+/).filter(Boolean);
   document.querySelectorAll('[data-relationship]').forEach(row => {
     row.hidden = !terms.every(term => row.dataset.search.includes(term));
     count += Number(!row.hidden);
