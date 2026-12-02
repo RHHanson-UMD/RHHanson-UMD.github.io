@@ -1,5 +1,31 @@
 # Learning Lab shared-infrastructure launch status
 
+## 2026-12-02 Math Concepts implementation awaiting review
+
+- Coordination: portal #29; learning-core #11 and PR #12.
+- Main site baseline `59e437fddb2c78d70d25014edd071d499ce51051`; initial
+  learning-core baseline `b075bda73ae0e169cfba32c7220ba71bb4bf5a7e` inspected.
+- Adds `/math/` through the same Python build and existing Pages artifact:
+  16 categories, 37 registry entries (8 implemented drafts, 29 planned),
+  conventions, typed relationship navigation, and six interactive examples.
+- Shared models proposed in learning-core PR #12. Portal vendor manifest pins
+  `31bf2228c1558768443c9a5701e6808d31ca4f0d` with per-file hashes.
+  Existing core APIs and course repositories are unchanged. No release tag.
+- Browser checks: notation search, combined/secondary-category filtering,
+  empty state and reset; all six default demo outputs; projection zero-direction
+  rejection/reset; SAT false case; persistent light theme; keyboard tab into
+  category select and from demo reset to self-check; 390px and 1280px layouts.
+  Found and fixed root navigation overflow introduced by the additional nav item.
+- Local checks and CI results are recorded in the linked PR. No merge or new
+  deployment authorized by this directive. Do not equate the local preview or
+  draft concept status with verified public availability.
+- Next priorities: review shared-file overlap with Main Site and Shared
+  Infrastructure; finish Phase B foundations (complex arithmetic/Euler demo,
+  vectors/matrices, transformations, eigenpairs, expectation/variance/covariance,
+  conditional probability). Later phases are explicit planned registry entries.
+- Course adoption requests must reference the eventual merged Pages URLs;
+  course owners choose their own links after main-site review/deployment.
+
 ## 2026-11-18 shared launch cycle
 
 - Reviewed current open shared issues and PRs in the portal, `learning-core`, and `course-template`. Course repos remain separately owned and were not edited.

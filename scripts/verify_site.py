@@ -73,6 +73,15 @@ def main():
     courses = json.loads((ROOT / "content/courses.json").read_text())
     home = check_page("index.html")
     quick = check_page("quick-reference.html")
+    require('href="./math/"' in home, 'Homepage must link to Math Concepts')
+    require('href="./math/"' in quick, 'Quick Reference must link to Math Concepts')
+    math_pages = list((SITE / 'math').rglob('*.html'))
+    require(math_pages, 'Math Concepts has not been generated')
+    for page in math_pages:
+        html = page.read_text(encoding='utf-8')
+        check_local_links(page, html)
+        require('id="theme-toggle"' in html and 'data-theme="dark"' in html,
+                f'{page}: shared theme missing')
 
     require((SITE / ".nojekyll").is_file(), "Missing .nojekyll for Pages")
     for marker in ("COURSES", "FILTERS", "RESOURCES"):

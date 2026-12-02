@@ -18,6 +18,11 @@ FILES = (
     "quick-reference.html",
     "assets/styles.css",
     "assets/app.js",
+    "math/index.html",
+    "math/orthogonal-projection/index.html",
+    "assets/math.js",
+    "assets/math.css",
+    "assets/vendor/learning-core/foundations.js",
 )
 MAX_RESPONSE_BYTES = 2_000_000
 
@@ -57,6 +62,16 @@ def inspect_payloads(pages, expected_sha):
         problems.append("Stylesheet: expected dark palette variables")
     if "learning-lab-theme" not in js:
         problems.append("JavaScript: theme persistence missing")
+    if 'id="concept-search"' not in pages['math/index.html']:
+        problems.append('Math Concepts: directory missing')
+    if 'data-demo="projection"' not in pages['math/orthogonal-projection/index.html']:
+        problems.append('Math Concepts: projection experiment missing')
+    if 'vendor/learning-core/foundations.js' not in pages['assets/math.js']:
+        problems.append('Math Concepts: shared engine import missing')
+    if '.concept-grid' not in pages['assets/math.css']:
+        problems.append('Math Concepts: stylesheet missing')
+    if 'export function project' not in pages['assets/vendor/learning-core/foundations.js']:
+        problems.append('Math Concepts: foundation engine missing')
     return problems
 
 

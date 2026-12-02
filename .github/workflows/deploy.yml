@@ -24,7 +24,7 @@ jobs:
         run: |
           python3 scripts/verify_site.py
           python3 -m unittest discover -s tests -p 'test_*.py' -v
-          git diff --exit-code -- site/index.html
+          git diff --exit-code -- site/
       - name: Stamp deployment source commit
         run: printf '%s\n' "$GITHUB_SHA" > site/deployment-sha.txt
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6 (Node 24)

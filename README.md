@@ -11,6 +11,12 @@ reorganize references, and `content/courses.json` to add courses. Run
 `python scripts/build.py` to refresh the generated homepage. The GitHub Actions
 workflow also runs this build automatically before publishing.
 
+Math Concepts lives at `/math/` within this same site and Pages deployment.
+Edit `content/math-concepts.json` and run the same build to regenerate its directory,
+category pages, and concept pages. See [Math Concepts authoring and course
+integration](docs/math-concepts.md). Tests require Python 3 and Node 20+;
+run `python -m unittest discover -s tests -v`.
+
 ### Local preview
 
 ```sh

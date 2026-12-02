@@ -16,6 +16,9 @@
 .theme-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:92px;height:39px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}.theme-symbol{font-size:20px;line-height:1}.theme-label{font-size:12px;letter-spacing:.01em}
 
 /* Shared visible copyright and attribution notice. */
+/* Accommodate Math Concepts in the existing primary navigation. */
+.nav-row{height:auto;min-height:88px;flex-wrap:wrap;padding-block:14px;gap:16px}.site-nav{flex-wrap:wrap;gap:14px 18px}.site-nav a{white-space:nowrap}
+@media(max-width:700px){.site-nav{order:3;width:100%;margin:0}.nav-actions{margin-left:auto}.nav-row{min-height:72px}.section,.concept-article section{scroll-margin-top:190px}}
 .rights-notice{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
 .rights-notice h2{font:700 13px/1.4 'Space Grotesk',sans-serif;letter-spacing:.02em;margin:0 0 8px}
 .rights-notice p{font-size:12px;line-height:1.75;color:var(--muted);max-width:1050px;margin:0}
