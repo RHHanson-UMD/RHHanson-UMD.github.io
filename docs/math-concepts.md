@@ -18,8 +18,9 @@ framework, package installation, or mathematical library is introduced.
 - The Shared Mathematics Library Development Directive was supplied and read
   during implementation. The latest repository/deployment constraints override
   any earlier separate-site plan. The registry establishes all 16 requested
-  categories, eight implemented draft pages and 29 explicitly planned concepts.
-  This is an initial implementation, not completion of every phase in the directive.
+  categories. After batch F (#33), the current registry has 60 implemented draft
+  concepts and zero planned records; this count does not imply completion of
+  future additions or independent review of every phase in the directive.
 
 ## Authoring
 
