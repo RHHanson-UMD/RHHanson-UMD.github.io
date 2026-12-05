@@ -28,11 +28,23 @@ def group(g):
 known={g['id'] for g in resources['categories']}
 for r in resources['resources']:
     if r['category'] not in known: raise ValueError(f'Unknown category: {r["category"]}')
-html=SITE.read_text()
-html=replace_block(html,'COURSES','\n'.join(map(course_card,courses)))
-filters='<button class="filter-chip is-active" data-filter="all" aria-pressed="true">All resources</button>'+'\n'.join(f'<button class="filter-chip" data-filter="{escape(g["id"])}" aria-pressed="false">{escape(g["name"])}</button>' for g in resources['categories'])
-html=replace_block(html,'FILTERS',filters)
-html=replace_block(html,'RESOURCES','\n'.join(map(group,resources['categories'])))
+PAGES=ROOT/'content/pages'
+
+def fill_count(html, marker, value):
+    result,n=re.subn(fr'(<!-- {marker} -->)[^<]*(<!-- /{marker} -->)',lambda m:m.group(1)+str(value)+m.group(2),html)
+    if n<1: raise RuntimeError(f'Missing {marker} placeholder')
+    return result
+
+def make_page(home, filename, title, description, body):
+    """Wrap a content/pages fragment in the homepage's head, header and footer."""
+    top=home[:home.index(' <main id="main">')]
+    bottom=home[home.index(' </main>')+len(' </main>'):]
+    top=re.sub(r'<title>[^<]*</title>',f'<title>{escape(title)} | Learning Lab</title>',top)
+    top=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{escape(description,quote=True)}">',top)
+    top=top.replace(f'<a href="./{filename}">',f'<a href="./{filename}" aria-current="page">',1)
+    page=top+' <main id="main">\n'+body+' </main>'+bottom
+    (ROOT/'site'/filename).write_text(page,encoding='utf-8',newline='\n')
+
 import build_open_sources as bos
 library=json.loads(bos.DATA.read_text(encoding='utf-8'))
 topic_titles=bos.topic_ids()
@@ -56,12 +68,31 @@ def library_group(kind,heading):
     return (f'<details class="library-group" data-library-group="{escape(kind)}"><summary><span>{escape(heading)}</span><span class="library-count">{len(rows)}</span></summary>'
             f'<ul class="library-items">{"".join(map(library_item,rows))}</ul></details>')
 
+catalog=json.loads((ROOT/'content/math-concepts.json').read_text(encoding='utf-8'))
+math_count=sum(c.get('publication_status')!='planned' for c in catalog['concepts'])
+
+html=SITE.read_text(encoding='utf-8')
+html=replace_block(html,'COURSES','\n'.join(map(course_card,courses)))
+html=fill_count(html,'MATH_COUNT',math_count)
+html=fill_count(html,'LIBRARY_COUNT',len(library['sources']))
+SITE.write_text(html,encoding='utf-8',newline='\n')
+
+resources_page=(PAGES/'resources.html').read_text(encoding='utf-8')
+filters='<button class="filter-chip is-active" data-filter="all" aria-pressed="true">All resources</button>'+'\n'.join(f'<button class="filter-chip" data-filter="{escape(g["id"])}" aria-pressed="false">{escape(g["name"])}</button>' for g in resources['categories'])
+resources_page=replace_block(resources_page,'FILTERS',filters)
+resources_page=replace_block(resources_page,'RESOURCES','\n'.join(map(group,resources['categories'])))
+resources_page=re.sub(r'<div class="resource-counter" id="resource-counter" aria-live="polite">[^<]*</div>',f'<div class="resource-counter" id="resource-counter" aria-live="polite">{len(resources["resources"])} resources</div>',resources_page)
+make_page(html,'resources.html','Learning Resources','Curated links across math, programming, machine learning, academic writing and University of Maryland resources.',resources_page)
+
+library_page=(PAGES/'open-library.html').read_text(encoding='utf-8')
 library_filters='<button class="filter-chip is-active" data-library-filter="all" aria-pressed="true">All courses</button>'+''.join(f'<button class="filter-chip" data-library-filter="{c}" aria-pressed="false">{c.replace("-"," ")}</button>' for c in sorted(bos.COURSES))
-html=replace_block(html,'LIBRARY_FILTERS',library_filters)
-html=replace_block(html,'LIBRARY','\n'.join(filter(None,(library_group(k,v) for k,v in bos.KINDS.items()))))
-html=re.sub(r'<div class="resource-counter" id="library-counter" aria-live="polite">[^<]*</div>',f'<div class="resource-counter" id="library-counter" aria-live="polite">{len(library["sources"])} sources</div>',html)
-html=re.sub(r'<div class="resource-counter" id="resource-counter" aria-live="polite">[^<]*</div>',f'<div class="resource-counter" id="resource-counter" aria-live="polite">{len(resources["resources"])} resources</div>',html)
-SITE.write_text(html)
+library_page=replace_block(library_page,'LIBRARY_FILTERS',library_filters)
+library_page=replace_block(library_page,'LIBRARY','\n'.join(filter(None,(library_group(k,v) for k,v in bos.KINDS.items()))))
+library_page=re.sub(r'<div class="resource-counter" id="library-counter" aria-live="polite">[^<]*</div>',f'<div class="resource-counter" id="library-counter" aria-live="polite">{len(library["sources"])} sources</div>',library_page)
+make_page(html,'open-library.html','Open Library','Open textbooks, courseware, peer-reviewed journals, software and datasets, with license and figure-reuse ratings.',library_page)
+
+make_page(html,'about.html','About','What the RHHanson-UMD Learning Lab is, how it is built, and how sources are used.',(PAGES/'about.html').read_text(encoding='utf-8'))
+
 from build_math import build_math
 build_math(html)
-print(f'Built portal: {len(courses)} course cards, {len(resources["resources"])} reference links, {len(library["sources"])} open sources.')
+print(f'Built portal: {len(courses)} course cards, {len(resources["resources"])} reference links, {len(library["sources"])} open sources, {math_count} math concepts, 3 standalone pages.')

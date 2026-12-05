@@ -16,6 +16,9 @@ FILES = (
     "deployment-sha.txt",
     "index.html",
     "quick-reference.html",
+    "resources.html",
+    "open-library.html",
+    "about.html",
     "assets/styles.css",
     "assets/app.js",
     "math/index.html",
@@ -47,8 +50,11 @@ def inspect_payloads(pages, expected_sha):
     css = pages["assets/styles.css"]
     js = pages["assets/app.js"]
     for label, html, search_id in (
-        ("Homepage", home, 'id="resource-search"'),
+        ("Homepage", home, 'id="courses"'),
         ("Quick Reference", quick, 'id="quick-search"'),
+        ("Learning Resources", pages["resources.html"], 'id="resource-search"'),
+        ("Open Library", pages["open-library.html"], 'id="library-search"'),
+        ("About", pages["about.html"], 'id="about"'),
     ):
         if '<html lang="en" data-theme="dark">' not in html:
             problems.append(f"{label}: expected dark-first Learning Lab HTML")
@@ -56,8 +62,10 @@ def inspect_payloads(pages, expected_sha):
             problems.append(f"{label}: missing searchable content ({search_id})")
         if 'id="theme-toggle"' not in html:
             problems.append(f"{label}: missing theme toggle")
-    if 'href="./quick-reference.html"' not in home:
-        problems.append("Homepage: missing Quick Reference navigation")
+    for target in ("quick-reference.html", "resources.html", "open-library.html", "about.html"):
+        if f'href="./{target}"' not in home:
+            label = "Quick Reference" if target == "quick-reference.html" else target
+            problems.append(f"Homepage: missing {label} navigation")
     if "color-scheme:dark" not in css or "--bg:" not in css:
         problems.append("Stylesheet: expected dark palette variables")
     if "learning-lab-theme" not in js:

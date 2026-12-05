@@ -73,6 +73,17 @@ def main():
     courses = json.loads((ROOT / "content/courses.json").read_text())
     home = check_page("index.html")
     quick = check_page("quick-reference.html")
+    toolbox = check_page("resources.html")
+    library_html = check_page("open-library.html")
+    about = check_page("about.html")
+    nav_targets = ("./math/", "./resources.html", "./open-library.html",
+                   "./quick-reference.html", "./about.html")
+    for name, html in (("index.html", home), ("quick-reference.html", quick),
+                       ("resources.html", toolbox), ("open-library.html", library_html),
+                       ("about.html", about)):
+        for target in nav_targets:
+            require(f'href="{target}"' in html, f"{name}: missing navigation link to {target}")
+    require('id="about"' in about, "About page content missing")
     require('href="./math/"' in home, 'Homepage must link to Math Concepts')
     require('href="./math/"' in quick, 'Quick Reference must link to Math Concepts')
     math_pages = list((SITE / 'math').rglob('*.html'))
@@ -84,16 +95,18 @@ def main():
                 f'{page}: shared theme missing')
 
     require((SITE / ".nojekyll").is_file(), "Missing .nojekyll for Pages")
-    for marker in ("COURSES", "FILTERS", "RESOURCES", "LIBRARY_FILTERS", "LIBRARY"):
-        require(home.count(f"<!-- {marker}_BEGIN -->") == 1,
-                f"{marker}: missing/duplicate BEGIN marker")
-        require(home.count(f"<!-- {marker}_END -->") == 1,
-                f"{marker}: missing/duplicate END marker")
+    for html, markers in ((home, ("COURSES",)), (toolbox, ("FILTERS", "RESOURCES")),
+                          (library_html, ("LIBRARY_FILTERS", "LIBRARY"))):
+        for marker in markers:
+            require(html.count(f"<!-- {marker}_BEGIN -->") == 1,
+                    f"{marker}: missing/duplicate BEGIN marker")
+            require(html.count(f"<!-- {marker}_END -->") == 1,
+                    f"{marker}: missing/duplicate END marker")
 
     require('href="./quick-reference.html"' in home,
             "Homepage must link to Quick Reference")
     require('href="./"' in quick, "Quick Reference must link home")
-    require('id="resource-search"' in home, "Missing searchable toolbox")
+    require('id="resource-search"' in toolbox, "Missing searchable toolbox")
     require('id="quick-search"' in quick, "Missing quick-reference search")
     require("learning-lab-theme" in (SITE / "assets/app.js").read_text(),
             "Theme persistence removed from portal script")
@@ -106,7 +119,7 @@ def main():
     categories = {category["id"] for category in resources["categories"]}
     require(len(categories) == len(resources["categories"]), "Duplicate category ID")
     for category in categories:
-        require(f'data-category-group="{escape(category)}"' in home,
+        require(f'data-category-group="{escape(category)}"' in toolbox,
                 f"Missing resource category: {category}")
 
     urls = [resource["url"] for resource in resources["resources"]]
@@ -114,23 +127,21 @@ def main():
     for resource in resources["resources"]:
         require(resource["category"] in categories,
                 f"Unknown category: {resource['category']}")
-        require(escape(resource["url"], quote=True) in home,
+        require(escape(resource["url"], quote=True) in toolbox,
                 f"Missing toolbox link: {resource['name']}")
 
     library = json.loads((ROOT / "docs/open-sources/sources.json").read_text(encoding="utf-8"))
-    require('id="library-search"' in home, "Missing searchable open library")
-    require('href="#open-library"' in home and 'href="./#open-library"' in quick,
-            "Homepage and Quick Reference must link to the open library")
+    require('id="library-search"' in library_html, "Missing searchable open library")
     for source in library["sources"]:
-        require(escape(source["url"], quote=True) in home,
+        require(escape(source["url"], quote=True) in library_html,
                 f"Missing open-library link: {source['name']}")
-    require(home.count('class="library-item"') == len(library["sources"]),
+    require(library_html.count('class="library-item"') == len(library["sources"]),
             "Open library entry count does not match sources.json")
 
     print(f"Static Pages checks passed: {len(courses)} courses, "
           f"{len(urls)} resources, {len(categories)} categories, "
           f"{len(library['sources'])} open sources, "
-          "two dark-first pages and all local linked files.")
+          "five dark-first pages and all local linked files.")
 
 
 if __name__ == "__main__":

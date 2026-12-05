@@ -9,7 +9,8 @@ The main/shared infrastructure chat may directly maintain this repo, `RHHanson-U
 ## Canonical source and architecture
 
 - Edit `content/courses.json` for course cards and `content/resources.json` for curated references.
-- Run `python scripts/build.py` to regenerate `site/index.html`. Sections between `<!-- COURSES_BEGIN/END -->`, `<!-- FILTERS_BEGIN/END -->` and `<!-- RESOURCES_BEGIN/END -->` are generated and must not be hand-edited.
+- Run `python scripts/build.py` to regenerate the portal. `site/index.html` is the template for the shared head, header and footer; its `<!-- COURSES_BEGIN/END -->` block and count placeholders are generated.
+- `site/resources.html`, `site/open-library.html` and `site/about.html` are generated in full from `content/pages/*.html` (their filter, resource and library blocks from `content/resources.json` and `docs/open-sources/sources.json`). Edit the sources, never the generated pages. Math Concepts (`site/math/`) and `site/quick-reference.html` are the other standalone pages; keep the primary navigation identical on all of them.
 - `site/assets/app.js` handles theme, resource search/filter and counts; `site/assets/styles.css` holds theme variables and responsive CSS.
 - `site/quick-reference.html` contains the companion set of original refresher examples. Keep its links, search, keyboard access and theme compatible with the homepage.
 - `docs/RIGHTS.md` describes the public attribution/rights review process. Keep its policy and visible footer notices consistent.
@@ -48,7 +49,7 @@ Prefer small feature branches and reviewable PRs with linked issues. Check exist
 
 ## Repository-specific acceptance checks (tracked in #14)
 
-1. For every change to generated home content, edit the appropriate JSON input, run `python3 scripts/build.py`, then `python3 scripts/verify_site.py`, and verify `git diff --exit-code -- site/index.html` succeeds after the generated page is committed. Do not hand-edit generated course/resource blocks.
+1. For every change to generated home content, edit the appropriate JSON input, run `python3 scripts/build.py`, then `python3 scripts/verify_site.py`, and verify `git diff --exit-code -- site/` succeeds after the generated page is committed. Do not hand-edit generated course/resource blocks.
 2. Run the Python live-Pages tests separately when the verifier or deployment workflow changes; verify the public root page and `/quick-reference.html` after a deployment. Network access or green CI must not be mistaken for actual browser verification.
 3. Keep course-specific coverage, syllabus interpretation, figures and homework out of this portal's general knowledge map unless independently vetted as general education; file course-specific follow-ups in the course-owned repository.
 4. Treat cover artwork and other third-party imagery as publication-gated: confirm creation/redistribution rights and inspect visible mathematics before committing binaries. Do not embed private source URLs in issue bodies.
