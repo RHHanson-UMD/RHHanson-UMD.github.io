@@ -2657,7 +2657,7 @@
         "Compose local linear changes to obtain the chain rule; differentiating f(f⁻¹(y)) = y yields the inverse formula.",
         "Differentiate exp(p ln x) for powers; use the inverse of exp for ln and the inverse of sin on its principal interval for arcsin.",
         "Each differentiation of exp(tx) multiplies by fixed x; each differentiation of exp(jux) multiplies by jx. Induction gives the k-th rules.",
-        "After a justified interchange, M_X^(k)(0) = E[X^k] and φ_X^(k)(0) = j^k E[X^k]. Moment transforms are future probability material; see expectation (planned) and the interchange page."
+        "After a justified interchange, M_X^(k)(0) = E[X^k] and φ_X^(k)(0) = j^k E[X^k]. See the moment-generating-functions page for these transforms and the interchange page for the hypotheses."
       ],
       "example": "For h(x) = (x² + 2) exp(−2x²), product and chain rules give h′(x) = [2x − 4x(x² + 2)]exp(−2x²). Thus h′(1) = −10e^(−2).",
       "pitfall": "The derivative of an inverse function is not the reciprocal function 1/f. Also finite moments alone do not guarantee an MGF exists near zero.",
@@ -2700,6 +2700,10 @@
         {
           "type": "related",
           "target": "interchanging-limits"
+        },
+        {
+          "type": "application",
+          "target": "moment-generating-functions"
         }
       ],
       "references": [
