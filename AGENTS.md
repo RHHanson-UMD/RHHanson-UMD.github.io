@@ -68,3 +68,24 @@ Before creating a public commit, PR, Issue, comment, artifact, or Pages deployme
 6. **New repositories:** Copy this policy, the pinned-workflow baseline, secret scanning and publication guard into every new course repo before enabling Pages.
 
 The automated \`scripts/check_publication.py\` gate blocks common accidental disclosure paths, selected restricted file formats, private course-storage URLs, and unsafe workflow references. It cannot determine copyright ownership or detect every secret; maintain human rights/security review as a separate requirement.
+
+
+## Canonical Learning Lab development standards
+
+In addition to the repository-specific requirements above, read:
+
+- [AI development](docs/standards/AI-DEVELOPMENT.md)
+- [Mathematical validation](docs/standards/MATHEMATICAL-VALIDATION.md)
+- [Integration workflow](docs/standards/INTEGRATION-WORKFLOW.md)
+- [Cross-platform development](docs/standards/CROSS-PLATFORM.md)
+- [Source provenance](docs/standards/SOURCE-PROVENANCE.md)
+- [Publication rights](docs/RIGHTS.md)
+- [Security policy](SECURITY.md)
+
+These standards supplement existing ownership, architecture,
+security, and publication restrictions. They do not grant new
+repository access, merge authority, or migration authorization.
+
+Course repositories adopt the canonical standards through
+explicit course-owned changes. Preserve their local academic
+requirements and security policies.

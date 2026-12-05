@@ -1,0 +1,3401 @@
+{
+  "categories": [
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "description": "Numbers, equations, and algebraic structures."
+    },
+    {
+      "id": "trigonometry-geometry",
+      "name": "Trigonometry and Geometry",
+      "description": "Angles, coordinates, shapes, and rotations."
+    },
+    {
+      "id": "calculus",
+      "name": "Calculus",
+      "description": "Limits, derivatives, integrals, and local approximation."
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Linear Algebra",
+      "description": "Vectors, matrices, subspaces, and linear maps."
+    },
+    {
+      "id": "differential-difference-equations",
+      "name": "Differential and Difference Equations",
+      "description": "Continuous and discrete evolution equations."
+    },
+    {
+      "id": "probability",
+      "name": "Probability",
+      "description": "Random quantities, events, and conditioning."
+    },
+    {
+      "id": "statistics-estimation",
+      "name": "Statistics and Estimation",
+      "description": "Learning from observations and measuring uncertainty."
+    },
+    {
+      "id": "stochastic-processes",
+      "name": "Stochastic Processes",
+      "description": "Random quantities evolving over time."
+    },
+    {
+      "id": "transforms-harmonic-analysis",
+      "name": "Transforms and Harmonic Analysis",
+      "description": "Frequency representations and transform methods."
+    },
+    {
+      "id": "discrete-mathematics",
+      "name": "Discrete Mathematics and Logic",
+      "description": "Logic, sets, counting, and finite constructions."
+    },
+    {
+      "id": "graph-theory-algorithms",
+      "name": "Graph Theory and Algorithms",
+      "description": "Networks, certificates, algorithms, and complexity."
+    },
+    {
+      "id": "optimization",
+      "name": "Optimization",
+      "description": "Objectives, constraints, and iterative methods."
+    },
+    {
+      "id": "numerical-analysis",
+      "name": "Numerical Analysis",
+      "description": "Approximation, stability, and computation errors."
+    },
+    {
+      "id": "information-theory",
+      "name": "Information Theory",
+      "description": "Entropy, information, and coding."
+    },
+    {
+      "id": "abstract-advanced",
+      "name": "Abstract and Advanced Mathematics",
+      "description": "Broader mathematical structures and generalizations."
+    },
+    {
+      "id": "signals-systems",
+      "name": "Signal and Systems Mathematics",
+      "description": "Convolution, systems, sampling, and signal models."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "orthogonal-projection",
+      "title": "Orthogonal projection",
+      "category": "linear-algebra",
+      "summary": "Split a vector into a component along a direction and an orthogonal residual.",
+      "tags": [
+        "dot product",
+        "least squares",
+        "orthogonality"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": "projection",
+      "definition": "For real vectors u and a nonzero v of the same dimension, the projection of u onto span(v) is the unique multiple of v whose residual is perpendicular to v.",
+      "formula": "proj_v(u) = ((u · v) / (v · v)) v;    r = u − proj_v(u)",
+      "assumptions": [
+        "This page uses the real Euclidean dot product.",
+        "The direction v must be nonzero. Complex inner products require conjugation."
+      ],
+      "derivation": [
+        "Write the candidate projection as a v, with scalar a.",
+        "Orthogonality requires (u − a v) · v = 0.",
+        "Solve for a = (u · v)/(v · v). The denominator is positive for nonzero v.",
+        "For any scalar b, ||u − b v||² = ||r||² + (a − b)² ||v||², so the same a minimizes squared error."
+      ],
+      "example": "For u = (5, 0), v = (3, 4), a = 15/25 = 0.6. The projection is (1.8, 2.4), and the residual is (3.2, −2.4). Its dot product with v is 9.6 − 9.6 = 0.",
+      "pitfall": "Dividing by ||v|| instead of ||v||² gives the wrong scaling unless v is a unit vector.",
+      "question": "What happens when u is perpendicular to v?",
+      "answer": "u · v = 0, so the projection is the zero vector and the residual is u.",
+      "verification": "An exact 3–4–5 fixture and residual orthogonality are checked independently in the shared-engine tests.",
+      "secondary_categories": [
+        "optimization"
+      ],
+      "alternative_names": [
+        "vector projection",
+        "least-squares projection"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "proj",
+        "u·v",
+        "⟨u,v⟩"
+      ],
+      "difficulty": "intermediate",
+      "engine": "project",
+      "url": "/math/orthogonal-projection/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "projection"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra, projections and least squares",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "gradient",
+      "title": "Gradient and directional derivative",
+      "category": "calculus",
+      "summary": "Read the first-order change of a scalar function from its partial derivatives.",
+      "tags": [
+        "derivative",
+        "directional derivative",
+        "steepest ascent"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a differentiable real scalar function f on Euclidean space, the gradient collects its partial derivatives. Its dot product with a direction gives the directional derivative.",
+      "formula": "D_d f(x) = ∇f(x) · d;    f(x + h) = f(x) + ∇f(x) · h + o(||h||)",
+      "assumptions": [
+        "f is differentiable at x; existence of partial derivatives alone is insufficient.",
+        "Use a unit vector d when comparing change per unit distance."
+      ],
+      "derivation": [
+        "Differentiability gives a linear first-order approximation plus an error smaller than ||h||.",
+        "Set h = t d and divide the change by t.",
+        "As t tends to zero, the error vanishes and the limit is ∇f(x) · d.",
+        "Cauchy–Schwarz bounds this dot product by ||∇f(x)|| for unit d; equality holds in the gradient direction when the gradient is nonzero."
+      ],
+      "example": "For f(x,y) = x² + 2y², ∇f(1,1) = (2,4). In the unit direction d = (1,0), the derivative is 2; in d = (0,1), it is 4.",
+      "pitfall": "A zero gradient need not be a minimum: f(x) = −x² has derivative zero at its maximum x = 0.",
+      "question": "What is the directional derivative perpendicular to a nonzero gradient?",
+      "answer": "Zero. This describes first-order change only; the function can still change at higher order.",
+      "verification": "Differentiate the original polynomial term by term; coordinate difference quotients give 2 and 4 at (1,1).",
+      "secondary_categories": [
+        "optimization"
+      ],
+      "alternative_names": [
+        "directional derivative",
+        "nabla"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "∇f",
+        "df"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gradient/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax Calculus Volume 3, directional derivatives and the gradient",
+          "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "bayes-rule",
+      "title": "Bayes’ rule",
+      "category": "probability",
+      "summary": "Update a prior probability after observing evidence.",
+      "tags": [
+        "conditional probability",
+        "prior",
+        "posterior",
+        "base rate"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": "bayes",
+      "definition": "Bayes’ rule expresses the probability of an event A given evidence B using the likelihood of B under A and the prior probability of A.",
+      "formula": "P(A|B) = P(B|A) P(A) / P(B)",
+      "assumptions": [
+        "P(B) must be positive.",
+        "The demo partitions the population into A and its complement; P(B) = P(B|A)P(A) + P(B|not A)P(not A)."
+      ],
+      "derivation": [
+        "By conditional probability, P(A|B)P(B) = P(A ∩ B).",
+        "The same intersection is P(B|A)P(A).",
+        "Equate the two expressions and divide by positive P(B)."
+      ],
+      "example": "In a population of 1000, suppose 100 have A. Evidence occurs for 90 of these and for 180 of the other 900. Among the 270 with evidence, 90 have A: P(A|B) = 1/3.",
+      "pitfall": "P(A|B) and P(B|A) are generally different. A strong likelihood can still yield a modest posterior when A is rare.",
+      "question": "If B is equally likely under A and its complement, does observing B change the prior?",
+      "answer": "No, provided P(B) > 0. The common likelihood cancels and the posterior equals the prior.",
+      "verification": "The shared-engine result is compared with independent population counts, boundary priors, and zero-probability evidence.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "Bayes theorem",
+        "Bayesian update"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "P(A|B)",
+        "P(B|A)"
+      ],
+      "difficulty": "introductory",
+      "engine": "bayes",
+      "url": "/math/bayes-rule/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "bayes"
+      ],
+      "relationships": [],
+      "references": [
+        {
+          "title": "Hossein Pishro-Nik: Introduction to Probability, Bayes rule",
+          "url": "https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "discrete-convolution",
+      "title": "Discrete convolution",
+      "category": "signals-systems",
+      "summary": "Combine shifted, weighted copies of a finite sequence.",
+      "tags": [
+        "LTI",
+        "filter",
+        "impulse response",
+        "sequence"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "demo": "convolution",
+      "definition": "The discrete convolution of x and h sums products whose indices add to the output index. For an LTI system, convolving an input with the impulse response gives the output under suitable convergence conditions.",
+      "formula": "y[n] = Σ_k x[k] h[n − k]",
+      "assumptions": [
+        "The demonstration uses finite real sequences indexed from zero and zero elsewhere.",
+        "For lengths M and N, the full output has length M + N − 1. Infinite sequences require separate convergence assumptions."
+      ],
+      "derivation": [
+        "Decompose a finite input into weighted shifted impulses: x[n] = Σ_k x[k] δ[n−k].",
+        "Time invariance maps δ[n−k] to h[n−k].",
+        "Linearity allows the weights and sum to pass through the system, producing the convolution formula."
+      ],
+      "example": "For x = [1,2,3] and h = [1,−1], y = [1,1,1,−3]. In particular y[2] = 2(−1) + 3(1) = 1.",
+      "pitfall": "Convolution uses h[n−k]. Replacing it with h[n+k] changes the operation and may resemble a correlation convention.",
+      "question": "What does convolution with [1] do?",
+      "answer": "It returns the original sequence; [1] is the impulse at index zero.",
+      "verification": "Output fixtures are independently obtained by multiplying the coefficient polynomials, including signed cancellation and an impulse shift.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "convolution sum",
+        "linear convolution"
+      ],
+      "abbreviations": [
+        "LTI"
+      ],
+      "notation": [
+        "x*h",
+        "Σ",
+        "y[n]"
+      ],
+      "difficulty": "intermediate",
+      "engine": "convolve",
+      "url": "/math/discrete-convolution/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "convolution"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Signals and Systems, Lecture 4 Convolution",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "clique",
+      "title": "Cliques and verification",
+      "category": "graph-theory-algorithms",
+      "summary": "Check whether every pair in a selected vertex set is connected.",
+      "tags": [
+        "graph",
+        "certificate",
+        "complete subgraph",
+        "complexity"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "demo": "clique",
+      "definition": "A clique in a simple undirected graph is a vertex subset in which every pair of distinct vertices has an edge. Verifying a proposed clique is different from finding a largest clique.",
+      "formula": "S is a clique ⇔ for all distinct u,v in S, {u,v} ∈ E",
+      "assumptions": [
+        "Use a finite simple undirected graph with distinct labels and no self-loops.",
+        "The empty set and a singleton satisfy the pairwise condition vacuously."
+      ],
+      "derivation": [
+        "A set of k vertices has k(k−1)/2 unordered pairs.",
+        "A verifier checks each pair against the edge set.",
+        "One missing edge is a counterexample; if none is missing, the set is a clique.",
+        "The pair checks take O(k²) with constant-time edge lookup, after constructing the lookup table."
+      ],
+      "example": "With edges AB, AC, BC, CD, the set {A,B,C} is a clique. {A,C,D} is not: AD is absent.",
+      "pitfall": "A connected set need not be a clique. The path A–C–D is connected even when AD is absent.",
+      "question": "Does checking one proposed set solve the maximum-clique problem?",
+      "answer": "No. A valid certificate establishes that set’s property, not that no larger clique exists.",
+      "verification": "All subsets of the demo graph are checked against a separate pairwise adjacency oracle.",
+      "secondary_categories": [
+        "discrete-mathematics"
+      ],
+      "alternative_names": [
+        "complete subgraph",
+        "clique verification"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "K_n",
+        "G=(V,E)"
+      ],
+      "difficulty": "introductory",
+      "engine": "isClique",
+      "url": "/math/clique/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "clique"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "sat-subset-sum"
+        }
+      ],
+      "references": [
+        {
+          "title": "learning-core graph verifier and independent adjacency-oracle tests",
+          "url": "https://github.com/RHHanson-UMD/learning-core/tree/b075bda73ae0e169cfba32c7220ba71bb4bf5a7e",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "sat-subset-sum",
+      "title": "From 3-CNF-SAT to subset sum",
+      "category": "discrete-mathematics",
+      "summary": "Explore a fixed place-value construction that encodes clauses without carries.",
+      "tags": [
+        "reduction",
+        "SAT",
+        "NP-completeness",
+        "subset sum",
+        "logic"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "demo": "subset-sum",
+      "definition": "A reduction encodes instances of one decision problem as instances of another while preserving yes/no answers. This fixed example encodes a three-variable CNF formula as a subset-sum instance.",
+      "formula": "Target digits: 1 1 1 4 4 4 4 (columns x1, x2, x3, C1, C2, C3, C4)",
+      "assumptions": [
+        "This demo is one fixed construction, not a converter for arbitrary formulas.",
+        "There are two choice rows per variable and two slack rows, with clause weights 1 and 2, for each clause.",
+        "Decimal place values are used; a clause column sums to at most 6 over all available rows, so there are no carries."
+      ],
+      "derivation": [
+        "Each variable column targets 1, forcing exactly one of its true/false rows in any solution.",
+        "The chosen variable rows contribute the number of satisfied literals to each clause column.",
+        "The slack rows can add 0, 1, 2, or 3. A clause with 1, 2, or 3 true literals can therefore reach 4.",
+        "A false clause contributes zero and cannot reach 4. Thus a target subset exists exactly when a satisfying assignment exists for this formula."
+      ],
+      "example": "For (x1,x2,x3) = (0,0,1), clause counts are (1,2,3,1). Slack contributions (3,2,1,3) make every clause column equal to 4 and reach target 1114444.",
+      "pitfall": "A failed assignment does not show the whole subset-sum instance is impossible; another assignment may satisfy the formula.",
+      "question": "Why must a clause target exceed the maximum slack contribution?",
+      "answer": "Otherwise slack alone could fill a false clause, destroying the equivalence between satisfaction and reaching the target.",
+      "verification": "All eight assignments are checked using an independently written truth table; tests also verify the exact target and no-carry bound.",
+      "secondary_categories": [
+        "graph-theory-algorithms"
+      ],
+      "alternative_names": [
+        "satisfiability reduction",
+        "subset sum reduction"
+      ],
+      "abbreviations": [
+        "SAT",
+        "3-CNF",
+        "NP"
+      ],
+      "notation": [
+        "∧",
+        "∨",
+        "¬"
+      ],
+      "difficulty": "advanced",
+      "engine": "evaluateSubsetSum",
+      "url": "/math/sat-subset-sum/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "subset-sum"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "clique"
+        }
+      ],
+      "references": [
+        {
+          "title": "learning-core fixed construction and independent truth-table tests",
+          "url": "https://github.com/RHHanson-UMD/learning-core/tree/b075bda73ae0e169cfba32c7220ba71bb4bf5a7e",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "gradient-descent",
+      "title": "Gradient descent and step size",
+      "category": "optimization",
+      "summary": "See why an update direction and a suitable step size must work together.",
+      "tags": [
+        "convergence",
+        "learning rate",
+        "quadratic",
+        "iteration"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": "descent",
+      "definition": "Gradient descent updates a point by subtracting a step size times the gradient. Its behavior depends on the function and the step size.",
+      "formula": "x_(k+1) = x_k − α ∇f(x_k). For f(x) = x²/2: x_k = (1−α)^k x_0.",
+      "assumptions": [
+        "The demonstration is the scalar quadratic f(x) = x²/2 with fixed nonnegative α.",
+        "Convergence from a nonzero initial point occurs exactly when 0 < α < 2 for this quadratic; this bound is not universal."
+      ],
+      "derivation": [
+        "The derivative of x²/2 is x.",
+        "Substitution in the update gives x_(k+1) = (1−α)x_k.",
+        "Repeated substitution yields a geometric sequence.",
+        "The sequence tends to zero when |1−α| < 1. At α = 2 it alternates without shrinking; above 2 its magnitude grows for nonzero x_0."
+      ],
+      "example": "Starting at 8 with α = 0.5 gives 8, 4, 2, 1. With α = 3, starting at 2 gives 2, −4, 8, −16.",
+      "pitfall": "A negative gradient gives a local descent direction at a nonstationary point; it does not guarantee every finite step reduces the objective.",
+      "question": "What happens at α = 1 in this example?",
+      "answer": "The next iterate is zero for every starting point. This one-step behavior is special to this normalized quadratic.",
+      "verification": "The geometric closed form and independently calculated contracting, oscillating, and diverging fixtures verify the recurrence.",
+      "secondary_categories": [
+        "calculus",
+        "numerical-analysis"
+      ],
+      "alternative_names": [
+        "steepest descent"
+      ],
+      "abbreviations": [
+        "GD"
+      ],
+      "notation": [
+        "∇f",
+        "α",
+        "x_k"
+      ],
+      "difficulty": "intermediate",
+      "engine": "quadraticDescent",
+      "url": "/math/gradient-descent/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "descent"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "Boyd and Vandenberghe: Convex Optimization, Chapter 9",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Further reading / independent check; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "complex-exponential",
+      "title": "Complex exponentials",
+      "category": "algebra",
+      "summary": "Compute with complex numbers and connect Euler’s formula with unit-circle rotation.",
+      "tags": [
+        "Euler formula",
+        "phasor",
+        "frequency",
+        "unit circle",
+        "complex arithmetic",
+        "conjugate",
+        "complex division"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "demo": "complex-euler",
+      "definition": "A complex number a + bi has real coordinate a and imaginary coordinate b. A purely imaginary exponent iθ produces a point on the unit circle. Multiplication by that point rotates a complex number through angle θ.",
+      "formula": "exp(iθ) = cos θ + i sin θ;    |exp(iθ)| = 1\n(a + bi) ± (c + di) = (a ± c) + (b ± d)i\n(a + bi)(c + di) = (ac − bd) + (ad + bc)i\n(a + bi)/(c + di) = [(ac + bd) + (bc − ad)i]/(c² + d²)",
+      "assumptions": [
+        "θ is real and measured in radians; i² = −1.",
+        "For a discrete sequence exp(iωn), frequencies differing by 2π produce the same samples at integer n.",
+        "The quotient requires a nonzero denominator. Engineers may write j for the same imaginary unit i."
+      ],
+      "derivation": [
+        "Addition and subtraction act coordinate by coordinate. For multiplication, distribute the factors and replace i² with −1.",
+        "For division, multiply both numerator and denominator by c − di. The denominator becomes c² + d² because the imaginary terms cancel.",
+        "Expand exp(iθ) in its convergent power series.",
+        "Even powers give the cosine series; odd powers give i times the sine series.",
+        "The magnitude squared is cos²θ + sin²θ = 1.",
+        "Multiplication adds phases, giving the rotation interpretation."
+      ],
+      "example": "exp(iπ/2) = i. Multiplying 2+i by i gives −1+2i, a counterclockwise quarter turn. For z = 2 + 3i and w = 1 − 2i, their product has real part 2 − (−6) = 8 and imaginary part −4 + 3 = −1. Dividing z by w gives (−4 + 7i)/5.",
+      "pitfall": "A continuous frequency and its discrete sampled counterpart have different aliasing behavior; exp(i(ω+2π)n) = exp(iωn) only for integer n. For division, dividing real and imaginary parts separately would give 2 − 1.5i for z/w, which does not multiply back to z. Division by 0 + 0i has no defined result.",
+      "question": "What is exp(iπ) + 1?",
+      "answer": "Zero, since cos π = −1 and sin π = 0.",
+      "verification": "Substitution at phases 0, π/2, and π gives 1, i, and −1, consistent with the rotation and unit-magnitude identities. Arithmetic fixtures use independent integer expansions and conjugate division. Unit-circle fixtures include the negative diagonal and one full period, with tolerance for floating-point roundoff.",
+      "secondary_categories": [
+        "trigonometry-geometry",
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "Euler formula",
+        "complex sinusoid",
+        "phasor",
+        "complex numbers"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "e^(iθ)",
+        "exp(iθ)",
+        "jω"
+      ],
+      "difficulty": "introductory",
+      "engine": "unitPhasor",
+      "url": "/math/complex-exponential/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-02",
+      "demonstrations": [
+        "complex-euler"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        }
+      ],
+      "references": [
+        {
+          "title": "NIST Digital Library of Mathematical Functions: complex exponential, equation 4.2.24",
+          "url": "https://dlmf.nist.gov/4.2#E24",
+          "role": "Further reading / independent check; no material reproduced"
+        },
+        {
+          "title": "OpenStax Precalculus 2e, §3.1 Complex Numbers",
+          "url": "https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers",
+          "role": "Rectangular arithmetic and conjugate division"
+        }
+      ]
+    },
+    {
+      "id": "complex-arithmetic",
+      "title": "Complex-number operations",
+      "category": "algebra",
+      "summary": "Conjugate, modulus, reciprocal, polar form and integer powers of a complex number, including the four-cycle of powers of i.",
+      "tags": [
+        "conjugate",
+        "modulus",
+        "argument",
+        "polar form",
+        "De Moivre",
+        "powers of i",
+        "reciprocal"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For z = a + bi with real a and b, the conjugate is z* = a − bi and the modulus is |z| = √(a² + b²). A nonzero z can also be written in polar form z = r(cos θ + i sin θ), with r = |z| and θ = arg z, the angle of the point (a, b) measured from the positive real axis.",
+      "formula": "z* = a − bi;    |z|² = z z* = a² + b²\n1/z = z*/|z|²   (z ≠ 0)\nz₁z₂ = r₁r₂[cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)]\nzⁿ = rⁿ[cos(nθ) + i sin(nθ)]   (n ∈ ℤ, z ≠ 0 when n < 0)\ni⁰ = 1, i¹ = i, i² = −1, i³ = −i;   iⁿ⁺⁴ = iⁿ;   1/i = −i",
+      "assumptions": [
+        "a, b, r and θ are real; i² = −1. Engineering texts write j for the same unit.",
+        "The argument is defined only up to a multiple of 2π, and only for z ≠ 0. This page takes the principal value in (−π, π].",
+        "Negative powers and reciprocals require z ≠ 0."
+      ],
+      "derivation": [
+        "Multiplying z by z* gives (a + bi)(a − bi) = a² − (bi)² = a² + b², a nonnegative real number.",
+        "Dividing z* by that real number gives a number whose product with z is 1, so 1/z = z*/|z|².",
+        "Multiplying two polar forms and applying the angle-sum identities for cosine and sine shows that moduli multiply and angles add.",
+        "Repeating the product n times gives De Moivre's formula. For n < 0, apply it to 1/z, whose modulus is 1/r and angle is −θ.",
+        "Since i⁴ = (i²)² = 1, every power of i depends only on n mod 4; for example 1/i = i³ = −i."
+      ],
+      "example": "Take z = 3 − 4i. Then z* = 3 + 4i, |z| = 5, and 1/z = (3 + 4i)/25 = 0.12 + 0.16i. Check: (3 − 4i)(3 + 4i)/25 = 25/25 = 1. For powers of i: 2027 = 4·506 + 3, so i²⁰²⁷ = i³ = −i, and i⁻³ = 1/i³ = 1/(−i) = i, which matches −3 ≡ 1 (mod 4).",
+      "pitfall": "Computing the angle as arctan(b/a) loses the quadrant. For z = −1 − i, arctan(1) = π/4, but the point lies in the third quadrant and arg z = −3π/4. Use a two-argument arctangent, or check the signs of a and b.",
+      "question": "If |z₁| = 2 and |z₂| = 3, what is |z₁z₂|, and what is |z₁ + z₂| at most?",
+      "answer": "|z₁z₂| = 6 because moduli multiply. The sum obeys only the triangle inequality, |z₁ + z₂| ≤ 5, with equality when the two numbers point in the same direction.",
+      "verification": "Tests check the conjugate, modulus and reciprocal identities on integer fixtures (including the 3 − 4i example), the four-cycle of iⁿ for n = −8 … 8, and polar multiplication against rectangular multiplication at several angles.",
+      "secondary_categories": [
+        "trigonometry-geometry"
+      ],
+      "alternative_names": [
+        "complex arithmetic",
+        "polar form",
+        "De Moivre's formula"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "z*",
+        "z̄",
+        "|z|",
+        "arg z",
+        "i",
+        "j"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/complex-arithmetic/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "roots-of-unity"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax Precalculus 2e, §8.5 Polar Form of Complex Numbers",
+          "url": "https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers",
+          "role": "Polar form, products and De Moivre's theorem"
+        },
+        {
+          "title": "NIST Digital Library of Mathematical Functions §4.2: exponential and powers",
+          "url": "https://dlmf.nist.gov/4.2",
+          "role": "Independent check of complex exponential and power identities"
+        }
+      ]
+    },
+    {
+      "id": "roots-of-unity",
+      "title": "Roots of unity and finite exponential sums",
+      "category": "transforms-harmonic-analysis",
+      "summary": "Sums of M-th roots of unity vanish unless every term equals one. The same geometric series gives the closed form of a finite exponential sum.",
+      "tags": [
+        "roots of unity",
+        "orthogonality",
+        "geometric series",
+        "Dirichlet kernel",
+        "DFT",
+        "comb"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For an integer M ≥ 1, W_M = e^(−i2π/M) is a primitive M-th root of unity: W_M^M = 1. Its powers W_M^k, k = 0, …, M − 1, are the M equally spaced points on the unit circle.",
+      "formula": "W_M = e^(−i2π/M)\nΣ_{k=0}^{M−1} W_M^(kr) = M if M divides r, and 0 otherwise   (r ∈ ℤ)\nΣ_{n=0}^{M−1} e^(−iωn) = e^(−iω(M−1)/2) · sin(Mω/2)/sin(ω/2)   (ω ∉ 2πℤ);   = M when ω ∈ 2πℤ",
+      "assumptions": [
+        "M is a positive integer, r is an integer and ω is real.",
+        "The sign in W_M = e^(−i2π/M) follows the common signal-processing convention. The orthogonality result is the same with the opposite sign.",
+        "The closed form is 0/0 at ω ∈ 2πℤ. Its limit there is M, which is the value of the sum."
+      ],
+      "derivation": [
+        "If M divides r, every term W_M^(kr) = (W_M^M)^(kr/M) equals 1, so the sum is M.",
+        "Otherwise q = W_M^r ≠ 1, and the finite geometric series gives (1 − q^M)/(1 − q).",
+        "Since q^M = (W_M^M)^r = 1, the numerator is 0, so the sum vanishes.",
+        "For the exponential sum, the same series gives (1 − e^(−iωM))/(1 − e^(−iω)).",
+        "Factor e^(−iωM/2) from the numerator and e^(−iω/2) from the denominator; each remaining difference is 2i times a sine, which leaves the ratio of sines and the linear-phase factor e^(−iω(M−1)/2)."
+      ],
+      "example": "For M = 4, W_4 = −i. With r = 1 the sum is 1 + (−i) + (−1) + i = 0; with r = 2 it is 1 − 1 + 1 − 1 = 0; with r = 4 every term is 1 and the sum is 4. For the exponential sum with M = 3 and ω = π/2: directly, 1 + e^(−iπ/2) + e^(−iπ) = 1 − i − 1 = −i. The closed form gives e^(−iπ/2) · sin(3π/4)/sin(π/4) = (−i) · 1 = −i.",
+      "pitfall": "The closed form cannot be evaluated at ω = 0 (or any multiple of 2π), where it reads 0/0; the sum there is M. A second common slip is testing whether r is a multiple of M with the wrong modulus, for example treating r = 6, M = 4 as a multiple.",
+      "question": "What is Σ_{k=0}^{5} W_6^(3k)?",
+      "answer": "0. Here W_6^3 = e^(−iπ) = −1, so the terms alternate 1, −1, …, and six of them cancel. This agrees with the rule because 6 does not divide 3.",
+      "verification": "Tests evaluate the orthogonality sum for M = 1 … 8 and r = −10 … 10 against the divisibility rule, and the closed form of the exponential sum against direct summation at many frequencies, including the M = 3, ω = π/2 example.",
+      "secondary_categories": [
+        "algebra"
+      ],
+      "alternative_names": [
+        "root-of-unity orthogonality",
+        "Dirichlet kernel",
+        "finite geometric exponential sum"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "W_M",
+        "ω_M",
+        "e^(−i2π/M)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/roots-of-unity/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "complex-arithmetic"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "application",
+          "target": "discrete-convolution"
+        }
+      ],
+      "references": [
+        {
+          "title": "NIST Digital Library of Mathematical Functions §4.2: exponential and powers",
+          "url": "https://dlmf.nist.gov/4.2",
+          "role": "Independent check of complex exponential and power identities"
+        },
+        {
+          "title": "MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), G. Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: lectures and notes; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "vectors-matrices",
+      "title": "Vectors and matrices",
+      "category": "linear-algebra",
+      "summary": "Matrix products, the identity, and the reverse-order rules for transposes, conjugate transposes and inverses.",
+      "tags": [
+        "matrix product",
+        "identity",
+        "transpose",
+        "conjugate transpose",
+        "Hermitian transpose",
+        "dimensions"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "An m×n matrix A has entries A_ij in row i and column j. A vector is a matrix with one column. The product AB is defined when A has as many columns as B has rows, and its (i, j) entry is the sum of products of row i of A with column j of B.",
+      "formula": "(AB)_ij = Σ_k A_ik B_kj   (A is m×n, B is n×p, AB is m×p)\nAI = IA = A,   I = diag(1, …, 1)\n(AB)ᵀ = BᵀAᵀ;   (AB)ᴴ = BᴴAᴴ;   (AB)⁻¹ = B⁻¹A⁻¹\nIn general AB ≠ BA",
+      "assumptions": [
+        "Dimensions must be compatible for every product written.",
+        "ᵀ is the ordinary transpose and ᴴ the conjugate transpose; they coincide for real matrices.",
+        "The inverse rule needs both A and B square and invertible."
+      ],
+      "derivation": [
+        "Entry (i, j) of (AB)ᵀ is entry (j, i) of AB, which is Σ_k A_jk B_ki.",
+        "Entry (i, j) of BᵀAᵀ is Σ_k (Bᵀ)_ik (Aᵀ)_kj = Σ_k B_ki A_jk, the same sum.",
+        "Conjugating every entry gives the ᴴ version.",
+        "For inverses, (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AA⁻¹ = I, so B⁻¹A⁻¹ is the inverse of AB."
+      ],
+      "example": "Let A = [[1, 2], [0, 1]] and B = [[0, 1], [1, 0]]. Then AB = [[2, 1], [1, 0]] but BA = [[0, 1], [1, 2]], so the order matters. Check the transpose rule: Bᵀ = B and Aᵀ = [[1, 0], [2, 1]], so BᵀAᵀ = [[2, 1], [1, 0]], which equals (AB)ᵀ here because AB happens to be symmetric.",
+      "pitfall": "Writing (AB)ᵀ = AᵀBᵀ: with the matrices above, AᵀBᵀ = [[0, 1], [1, 2]] ≠ (AB)ᵀ. For complex data, using ᵀ where ᴴ is meant drops the conjugation and breaks norms and inner products.",
+      "question": "If A is 2×3 and B is 3×4, what are the sizes of AB and (AB)ᵀ, and is BA defined?",
+      "answer": "AB is 2×4 and (AB)ᵀ is 4×2. BA is not defined, because B has 4 columns and A has 2 rows.",
+      "verification": "Tests multiply the fixtures above and random integer matrices, and check the transpose, conjugate-transpose and inverse reverse-order rules exactly with rational arithmetic.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "matrix algebra",
+        "matrix multiplication"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Aᵀ",
+        "Aᴴ",
+        "A⁻¹",
+        "I"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/vectors-matrices/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        },
+        {
+          "title": "MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), G. Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: lectures and notes; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "determinants-inverses",
+      "title": "Determinants and inverses",
+      "category": "linear-algebra",
+      "summary": "Determinant rules, the 2×2 inverse formula, invertibility, and the rank of BBᴴ.",
+      "tags": [
+        "determinant",
+        "inverse",
+        "invertible",
+        "singular",
+        "rank",
+        "2×2 inverse"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "The determinant is a scalar function of a square matrix. A square matrix is invertible exactly when its determinant is nonzero; its inverse A⁻¹ then satisfies AA⁻¹ = A⁻¹A = I.",
+      "formula": "det(AB) = det A · det B;   det Aᵀ = det A;   det A⁻¹ = 1/det A;   det(cA) = cⁿ det A\nA = [[a, b], [c, d]]:   det A = ad − bc;   A⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]   (ad − bc ≠ 0)\nrank(BBᴴ) = rank B ≤ min(m, n)   (B is m×n)",
+      "assumptions": [
+        "A and B are n×n; c is a scalar.",
+        "The inverse exists only when the determinant is nonzero.",
+        "The rank identity uses the conjugate transpose; for real B it reads rank(BBᵀ) = rank B."
+      ],
+      "derivation": [
+        "Multiply A by the proposed 2×2 inverse: the diagonal entries become ad − bc and the off-diagonal entries cancel, giving (ad − bc)I.",
+        "Dividing by ad − bc gives I, which is possible exactly when ad − bc ≠ 0.",
+        "Taking determinants of AA⁻¹ = I and using the product rule gives det A · det A⁻¹ = 1.",
+        "Scaling every row by c multiplies the determinant by c once per row, hence cⁿ.",
+        "If BBᴴv = 0 then vᴴBBᴴv = ‖Bᴴv‖² = 0, so Bᴴv = 0. BBᴴ and Bᴴ therefore have the same null space, and rank(BBᴴ) = rank Bᴴ = rank B."
+      ],
+      "example": "For A = [[4, 7], [2, 6]], det A = 24 − 14 = 10 and A⁻¹ = (1/10)[[6, −7], [−2, 4]]. Check the first row of AA⁻¹: (4·6 + 7·(−2))/10 = 1 and (4·(−7) + 7·4)/10 = 0. With B = [[1, 2], [2, 4]] (rank 1), BBᵀ = [[5, 10], [10, 20]], whose determinant is 0, so it also has rank 1.",
+      "pitfall": "The determinant is not additive: with A = B = I₂, det(A + B) = det(2I₂) = 4, but det A + det B = 2. Likewise det(3A) is 27 det A for a 3×3 matrix, not 3 det A.",
+      "question": "A 3×3 matrix has det A = 2. What are det(3A) and det(A⁻¹)?",
+      "answer": "det(3A) = 3³ · 2 = 54 and det(A⁻¹) = 1/2.",
+      "verification": "Tests check the product, transpose, inverse and scaling rules on 3×3 integer matrices by cofactor expansion in exact rational arithmetic, the 2×2 inverse formula on the example, and rank(BBᵀ) = rank B by exact row reduction.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "matrix inverse",
+        "determinant rules"
+      ],
+      "abbreviations": [
+        "det"
+      ],
+      "notation": [
+        "det A",
+        "|A|",
+        "A⁻¹",
+        "rank"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/determinants-inverses/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "vectors-matrices"
+        }
+      ],
+      "references": [
+        {
+          "title": "NIST Digital Library of Mathematical Functions §1.3: Determinants, linear operators, and spectral expansions",
+          "url": "https://dlmf.nist.gov/1.3",
+          "role": "Independent check of determinant rules"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
+    },
+    {
+      "id": "matrix-transformations",
+      "title": "Matrix transformations",
+      "category": "linear-algebra",
+      "summary": "A matrix acts on the plane by sending basis vectors to its columns; composition is a product, and |det| scales area.",
+      "tags": [
+        "linear map",
+        "rotation",
+        "shear",
+        "scaling",
+        "reflection",
+        "composition",
+        "area scaling"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A matrix A defines the linear map x ↦ Ax. Its j-th column is the image of the j-th standard basis vector, so the columns determine the whole map. Applying B and then A is the single map x ↦ ABx.",
+      "formula": "Rotation by θ: R(θ) = [[cos θ, −sin θ], [sin θ, cos θ]]\nScaling: D = diag(s₁, s₂);   shear: S = [[1, k], [0, 1]];   reflection across the x-axis: F = diag(1, −1)\n“First B, then A” = AB\nArea(A·region) = |det A| · Area(region);   det A < 0 reverses orientation",
+      "assumptions": [
+        "Real 2×2 matrices acting on column vectors in the plane; the same ideas hold in n dimensions with volume in place of area.",
+        "Angles are in radians, measured counterclockwise."
+      ],
+      "derivation": [
+        "Any x = x₁e₁ + x₂e₂, and linearity gives Ax = x₁(Ae₁) + x₂(Ae₂), a combination of the columns.",
+        "Applying B and then A gives A(Bx) = (AB)x, so composition is a matrix product with the first map on the right.",
+        "The unit square maps to the parallelogram spanned by the columns. Its signed area is a₁₁a₂₂ − a₁₂a₂₁ = det A.",
+        "Every region can be approximated by small squares, each scaled by |det A|."
+      ],
+      "example": "The shear S = [[1, 1], [0, 1]] maps the unit square to the parallelogram with corners (0, 0), (1, 0), (2, 1) and (1, 1). Its area is still 1 = |det S|. Composition order: with R = R(π/2) = [[0, −1], [1, 0]] and D = diag(2, 1), “rotate, then scale” is DR = [[0, −2], [1, 0]], which sends e₁ to (0, 1). “Scale, then rotate” is RD = [[0, −1], [2, 0]], which sends e₁ to (0, 2).",
+      "pitfall": "Writing the matrices in the order the operations happen. “Rotate, then scale” is DR, not RD. The two differ unless the maps commute (for example, when the scaling is uniform).",
+      "question": "A 2×2 matrix has determinant −1. What does it do to areas and to orientation?",
+      "answer": "It preserves areas, because |det| = 1, and reverses orientation, as a reflection does.",
+      "verification": "Tests compare |det A| with the shoelace area of the image of the unit square for several matrices, including the shear, and check the composition example and R(α)R(β) = R(α + β).",
+      "secondary_categories": [
+        "trigonometry-geometry"
+      ],
+      "alternative_names": [
+        "linear transformations",
+        "linear maps",
+        "geometric transformations"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "x ↦ Ax",
+        "R(θ)",
+        "det A"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/matrix-transformations/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "determinants-inverses"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), G. Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: lectures and notes; no material reproduced"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
+    },
+    {
+      "id": "eigenvalues-eigenvectors",
+      "title": "Eigenvalues and eigenvectors",
+      "category": "linear-algebra",
+      "summary": "Directions a matrix only stretches, found from det(A − λI) = 0; trace and determinant are the sum and product of the eigenvalues.",
+      "tags": [
+        "eigenvalue",
+        "eigenvector",
+        "characteristic polynomial",
+        "diagonalization",
+        "spectral theorem",
+        "trace"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A nonzero vector v is an eigenvector of the square matrix A with eigenvalue λ when Av = λv. The eigenvalues are the roots of the characteristic polynomial det(A − λI).",
+      "formula": "Av = λv,  v ≠ 0   ⇔   det(A − λI) = 0\ntr A = Σᵢ λᵢ;   det A = Πᵢ λᵢ   (with algebraic multiplicity)\nIf A has n independent eigenvectors: A = VΛV⁻¹\nHermitian A = Aᴴ: real λᵢ and A = QΛQᴴ with QᴴQ = I",
+      "assumptions": [
+        "A is n×n with real or complex entries; eigenvalues may be complex even when A is real.",
+        "Diagonalization needs n linearly independent eigenvectors; not every matrix has them."
+      ],
+      "derivation": [
+        "Av = λv with v ≠ 0 means (A − λI)v = 0 has a nonzero solution, so A − λI is singular and det(A − λI) = 0.",
+        "Expanding the characteristic polynomial, the coefficient of λⁿ⁻¹ gives the trace and the constant term gives the determinant as the sum and product of the roots.",
+        "Stacking independent eigenvectors as the columns of V gives AV = VΛ, so A = VΛV⁻¹.",
+        "For Hermitian A, λ‖v‖² = vᴴAv is real, so λ is real. Eigenvectors for distinct eigenvalues are orthogonal."
+      ],
+      "example": "For A = [[2, 1], [1, 2]], det(A − λI) = (2 − λ)² − 1 = λ² − 4λ + 3 = (λ − 3)(λ − 1). For λ = 3, v = (1, 1): Av = (3, 3). For λ = 1, v = (1, −1): Av = (1, −1). The trace is 4 = 3 + 1 and the determinant is 3 = 3 · 1. A is symmetric, so the eigenvectors are orthogonal.",
+      "pitfall": "A repeated eigenvalue need not come with enough eigenvectors. [[1, 1], [0, 1]] has λ = 1 twice but only the direction (1, 0), so it cannot be diagonalized. Also, a real matrix can have no real eigenvalues: the 90° rotation has λ = ±i.",
+      "question": "What are the eigenvalues of an upper-triangular matrix?",
+      "answer": "Its diagonal entries, because det(A − λI) is the product of the diagonal entries of A − λI.",
+      "verification": "Tests check Av = λv for the example's eigenpairs, check trace and determinant against the sum and product of the quadratic-formula roots on random 2×2 matrices, and confirm that the defective example has a one-dimensional null space for A − I.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "eigenpairs",
+        "spectral decomposition",
+        "characteristic values"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "λ",
+        "Av = λv",
+        "VΛV⁻¹",
+        "QΛQᴴ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/eigenvalues-eigenvectors/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "determinants-inverses"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "matrix-transformations"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare 18.06, Lecture 21: Eigenvalues and eigenvectors",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/",
+          "role": "Further reading on the characteristic polynomial and diagonalization"
+        },
+        {
+          "title": "S. Axler, Linear Algebra Done Right, 4th ed. (open access)",
+          "url": "https://linear.axler.net/",
+          "role": "Further reading: inner products, Cauchy–Schwarz, operators; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "block-inverse-woodbury",
+      "title": "Block inverses, Schur complements and Woodbury",
+      "category": "linear-algebra",
+      "summary": "Invert a 2×2 block matrix through the Schur complement, and update an inverse after a low-rank change without recomputing it.",
+      "tags": [
+        "Schur complement",
+        "block matrix",
+        "Woodbury identity",
+        "Sherman–Morrison",
+        "matrix inversion lemma",
+        "low-rank update"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a block matrix M = [[A, B], [C, D]] with D invertible, the Schur complement of D is S = A − BD⁻¹C. When S is also invertible, M is invertible and its inverse can be written blockwise in terms of S⁻¹ and D⁻¹.",
+      "formula": "M = [[A, B], [C, D]],   S = A − BD⁻¹C\nM⁻¹ = [[S⁻¹, −S⁻¹BD⁻¹], [−D⁻¹CS⁻¹, D⁻¹ + D⁻¹CS⁻¹BD⁻¹]];   det M = det D · det S\nWoodbury: (A + BD⁻¹C)⁻¹ = A⁻¹ − A⁻¹B(D + CA⁻¹B)⁻¹CA⁻¹\nSherman–Morrison: (A + uvᵀ)⁻¹ = A⁻¹ − A⁻¹uvᵀA⁻¹/(1 + vᵀA⁻¹u)",
+      "assumptions": [
+        "Block sizes are compatible: A is p×p, D is q×q, B is p×q and C is q×p.",
+        "Every inverse that appears must exist. M can be singular even when A and D are invertible."
+      ],
+      "derivation": [
+        "Eliminate the lower-left block: multiplying M on the right by [[I, 0], [−D⁻¹C, I]] gives [[S, B], [0, D]].",
+        "Taking determinants gives det M = det S · det D.",
+        "Inverting the triangular factors and multiplying gives the block formula for M⁻¹.",
+        "Computing the upper-left block of M⁻¹ by eliminating with A instead gives (A + BD⁻¹C)⁻¹ in a second form; equating the two forms is the Woodbury identity (with the sign convention shown).",
+        "Taking B = u, C = vᵀ and D = 1 gives the rank-one Sherman–Morrison case."
+      ],
+      "example": "With 1×1 blocks A = 4, B = 2, C = 1, D = 3: S = 4 − 2·1/3 = 10/3, so the blocks of M⁻¹ are 3/10, −(3/10)(2)(1/3) = −1/5, −(1/3)(1)(3/10) = −1/10 and 1/3 + (1/3)(1)(3/10)(2)(1/3) = 2/5. Directly, M = [[4, 2], [1, 3]] has det 10 = 3 · 10/3 and inverse (1/10)[[3, −2], [−1, 4]], which agrees. Sherman–Morrison with A = I₂ and u = v = (1, 1): (I + uuᵀ)⁻¹ = I − uuᵀ/3 = [[2/3, −1/3], [−1/3, 2/3]], the inverse of [[2, 1], [1, 2]].",
+      "pitfall": "Invertible diagonal blocks do not make M invertible. A = B = C = D = 1 gives S = 1 − 1 = 0, and M = [[1, 1], [1, 1]] is singular. Check S, or 1 + vᵀA⁻¹u in the rank-one case, before using the formulas.",
+      "question": "Why is Woodbury useful when A⁻¹ is already known and the update has rank k ≪ n?",
+      "answer": "The only new inverse is the k×k matrix D + CA⁻¹B, instead of a fresh n×n inverse.",
+      "verification": "Tests check the 1×1-block and Sherman–Morrison examples exactly, and check the block inverse, the determinant factorization and the Woodbury identity on random 4×4 and 5×5 rational matrices in exact Fraction arithmetic.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "matrix inversion lemma",
+        "Schur complement formula",
+        "Sherman–Morrison–Woodbury"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "S = A − BD⁻¹C",
+        "M/D"
+      ],
+      "difficulty": "advanced",
+      "engine": null,
+      "url": "/math/block-inverse-woodbury/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "determinants-inverses"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Convex Optimization (free online edition), Appendix A",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
+        },
+        {
+          "title": "K. B. Petersen and M. S. Pedersen, The Matrix Cookbook (free PDF)",
+          "url": "https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf",
+          "role": "Independent check of the block-inverse and Woodbury identities"
+        }
+      ]
+    },
+    {
+      "id": "cauchy-schwarz",
+      "title": "Inner products and the Cauchy–Schwarz inequality",
+      "category": "linear-algebra",
+      "summary": "An inner product is bounded by the product of norms, with equality only for parallel vectors. The same inequality holds for integrals and for expectations.",
+      "tags": [
+        "inner product",
+        "norm",
+        "Cauchy–Schwarz",
+        "Pythagoras",
+        "orthogonality",
+        "correlation coefficient"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For complex column vectors the standard inner product is ⟨x, y⟩ = xᴴy and the norm is ‖x‖ = √(xᴴx). Vectors are orthogonal when their inner product is zero.",
+      "formula": "|xᴴy|² ≤ ‖x‖² ‖y‖²,   with equality iff x and y are linearly dependent\nxᴴy = 0  ⇒  ‖x + y‖² = ‖x‖² + ‖y‖²\n|∫ f g*|² ≤ ∫|f|² ∫|g|²;    |E[XY*]|² ≤ E|X|² E|Y|²",
+      "assumptions": [
+        "Vectors have the same length. The integral version needs square-integrable f and g on the same domain, and the expectation version needs finite second moments.",
+        "With ⟨x, y⟩ = xᴴy the conjugate falls on the first argument; some texts conjugate the second. The inequality is the same either way."
+      ],
+      "derivation": [
+        "If y = 0 both sides are 0. Otherwise write x = ty + r with t = yᴴx/yᴴy, so that yᴴr = 0.",
+        "Expanding ‖x‖² = ‖ty + r‖² and using yᴴr = 0 gives ‖x‖² = |t|²‖y‖² + ‖r‖².",
+        "Dropping ‖r‖² ≥ 0 gives ‖x‖² ≥ |yᴴx|²/‖y‖², which is the inequality.",
+        "Equality holds exactly when r = 0, that is, when x is a multiple of y.",
+        "The same argument works in any inner-product space, including functions and random variables."
+      ],
+      "example": "For x = (1, 2, 2) and y = (2, 0, 1): xᵀy = 4, ‖x‖² = 9 and ‖y‖² = 5, so 16 ≤ 45. Applied to centered random variables, the inequality gives |Cov(X, Y)| ≤ σ_X σ_Y, which is why a correlation coefficient lies in [−1, 1].",
+      "pitfall": "For complex vectors, xᵀy is not an inner product. With x = y = (1, i), xᵀy = 1 + i² = 0, which wrongly suggests that x is orthogonal to itself. The correct value is xᴴy = 2 = ‖x‖‖y‖, the equality case.",
+      "question": "When does |xᴴy| = ‖x‖ ‖y‖ hold?",
+      "answer": "Exactly when one vector is a scalar multiple of the other (including the case where either is zero).",
+      "verification": "Tests check the inequality and the equality case on random real and complex vectors with a fixed seed, the example values, the Pythagorean identity for constructed orthogonal pairs, and a sample-covariance version on simulated data.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "Cauchy–Bunyakovsky–Schwarz inequality",
+        "Schwarz inequality",
+        "inner product"
+      ],
+      "abbreviations": [
+        "CS"
+      ],
+      "notation": [
+        "⟨x, y⟩",
+        "xᴴy",
+        "‖x‖"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/cauchy-schwarz/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Axler, Linear Algebra Done Right, 4th ed. (open access)",
+          "url": "https://linear.axler.net/",
+          "role": "Further reading: inner products, Cauchy–Schwarz, operators; no material reproduced"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
+    },
+    {
+      "id": "quadratic-forms",
+      "title": "Quadratic forms and completing the square",
+      "category": "linear-algebra",
+      "summary": "Complete the square in a Hermitian quadratic to read off its minimizer R⁻¹p and its minimum value.",
+      "tags": [
+        "quadratic form",
+        "completing the square",
+        "normal equations",
+        "minimum",
+        "Hermitian",
+        "gradient"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A quadratic form is wᴴRw with R Hermitian. Adding a linear term and a constant gives f(w) = wᴴRw − 2 Re(wᴴp) + c, the shape of many mean-square-error and least-squares costs.",
+      "formula": "f(w) = wᴴRw − 2 Re(wᴴp) + c\n     = (w − R⁻¹p)ᴴ R (w − R⁻¹p) + c − pᴴR⁻¹p    (R = Rᴴ ≻ 0)\nMinimizer w* = R⁻¹p  (solves Rw = p);   minimum value c − pᴴR⁻¹p\nReal case: f(w) = wᵀRw − 2wᵀp + c,   ∇f = 2(Rw − p)",
+      "assumptions": [
+        "R is Hermitian (real symmetric in the real case) and positive definite, so R⁻¹ exists and the first term of the completed square is ≥ 0.",
+        "c is real. The factor 2 on the linear term is a convention; with a linear term −Re(wᴴp) instead, the minimizer is R⁻¹p/2."
+      ],
+      "derivation": [
+        "Let w* = R⁻¹p and expand (w − w*)ᴴR(w − w*) = wᴴRw − wᴴp − pᴴw + pᴴR⁻¹p, using Rᴴ = R.",
+        "Since wᴴp + pᴴw = 2 Re(wᴴp), this equals f(w) − c + pᴴR⁻¹p.",
+        "Rearranging gives the completed-square form.",
+        "Because R ≻ 0, the first term is positive unless w = w*, so w* is the unique minimizer and the minimum value is c − pᴴR⁻¹p."
+      ],
+      "example": "Let R = [[2, 1], [1, 2]], p = (1, 1) and c = 3. Then R⁻¹ = (1/3)[[2, −1], [−1, 2]], w* = R⁻¹p = (1/3, 1/3) and pᵀR⁻¹p = 2/3, so the minimum is 3 − 2/3 = 7/3. Directly: w*ᵀRw* = (1/9)(2 + 1 + 1 + 2) = 2/3 and 2w*ᵀp = 4/3, giving f(w*) = 2/3 − 4/3 + 3 = 7/3.",
+      "pitfall": "Without positive definiteness there may be no minimum. For R = diag(1, −1) the form is a saddle: f → −∞ along the second axis. If R is only positive semidefinite, a minimum exists only when p lies in the range of R, and then the minimizer is not unique.",
+      "question": "What equation does the minimizer satisfy, and why is it called the normal equation in least squares?",
+      "answer": "Rw = p. For ‖y − Aw‖² one has R = AᴴA and p = Aᴴy, so Rw = p becomes AᴴAw = Aᴴy: the residual is normal (orthogonal) to the columns of A.",
+      "verification": "Tests check the example exactly, compare the completed-square form with the expanded form at random points, confirm f(w) ≥ f(w*) under random perturbations for random positive-definite R, and confirm that the saddle example is unbounded below.",
+      "secondary_categories": [
+        "optimization"
+      ],
+      "alternative_names": [
+        "completing the square (matrix form)",
+        "Hermitian quadratic",
+        "quadratic cost"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "wᴴRw",
+        "R ≻ 0",
+        "w* = R⁻¹p"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/quadratic-forms/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        },
+        {
+          "type": "application",
+          "target": "gradient-descent"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Convex Optimization (free online edition), Appendix A",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
+    },
+    {
+      "id": "positive-semidefinite-matrices",
+      "title": "Positive semidefinite and definite matrices",
+      "category": "linear-algebra",
+      "summary": "Hermitian matrices with vᴴRv ≥ 0 for every v: nonnegative eigenvalues, square-root factors, and every covariance matrix.",
+      "tags": [
+        "positive semidefinite",
+        "positive definite",
+        "PSD",
+        "spectral factorization",
+        "covariance matrix",
+        "principal minors"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A Hermitian matrix R = Rᴴ is positive semidefinite (R ⪰ 0) when vᴴRv ≥ 0 for every vector v, and positive definite (R ≻ 0) when vᴴRv > 0 for every nonzero v.",
+      "formula": "R ⪰ 0  ⇔  vᴴRv ≥ 0 ∀v  ⇔  all eigenvalues λᵢ ≥ 0\nR ≻ 0  ⇔  vᴴRv > 0 ∀v ≠ 0  ⇔  all λᵢ > 0\nR = QΛQᴴ,  QᴴQ = I;   R = LLᴴ with L = QΛ^(1/2);   det R = Πᵢ λᵢ\n2×2 real: [[a, b], [b, c]] ⪰ 0  ⇔  a ≥ 0, c ≥ 0, ac − b² ≥ 0",
+      "assumptions": [
+        "The definitions apply to Hermitian (real symmetric) matrices; for non-symmetric matrices vᵀAv ≥ 0 does not give these properties.",
+        "For PSD, all principal minors must be nonnegative, not only the leading ones. For PD, the leading minors positive suffice."
+      ],
+      "derivation": [
+        "Write R = QΛQᴴ by the spectral theorem and put u = Qᴴv. Then vᴴRv = Σᵢ λᵢ|uᵢ|².",
+        "This is ≥ 0 for every v exactly when every λᵢ ≥ 0; choosing u as a basis vector isolates each λᵢ.",
+        "With nonnegative λᵢ, Λ^(1/2) is real and L = QΛ^(1/2) satisfies LLᴴ = QΛQᴴ = R.",
+        "A covariance matrix C = E[(x − μ)(x − μ)ᴴ] gives vᴴCv = E|vᴴ(x − μ)|² ≥ 0, so every covariance matrix is PSD."
+      ],
+      "example": "R = [[4, 2], [2, 3]] has a = 4 > 0 and det R = 12 − 4 = 8 > 0, so R ≻ 0. Its eigenvalues (7 ± √17)/2 ≈ 5.56 and 1.44 have sum 7 = tr R and product 8 = det R. Spot check with v = (1, −1): vᵀRv = 4 − 4 + 3 = 3 > 0.",
+      "pitfall": "Positive entries do not imply PSD: [[1, 2], [2, 1]] has eigenvalues 3 and −1, and v = (1, −1) gives vᵀRv = −2. Leading minors alone can also mislead: [[0, 0], [0, −1]] has leading minors 0 and 0 but is not PSD, which the principal minor c = −1 reveals.",
+      "question": "Is every covariance matrix positive definite?",
+      "answer": "No, only positive semidefinite. If some combination vᴴx is constant (for example X₂ = 2X₁, with v = (2, −1)), then vᴴCv = 0 and C is singular.",
+      "verification": "Tests check the example's minors, eigenvalues and spot value, the counterexamples, LLᴴ = R for factors built from computed eigenpairs of random symmetric PSD matrices, and nonnegativity of sample covariance matrices of simulated data in random directions.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "PSD matrix",
+        "PD matrix",
+        "nonnegative-definite matrix",
+        "Gram matrix"
+      ],
+      "abbreviations": [
+        "PSD",
+        "PD"
+      ],
+      "notation": [
+        "R ⪰ 0",
+        "R ≻ 0",
+        "Λ^(1/2)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/positive-semidefinite-matrices/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "application",
+          "target": "covariance"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Convex Optimization (free online edition), Appendix A",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
+        },
+        {
+          "title": "S. Axler, Linear Algebra Done Right, 4th ed. (open access)",
+          "url": "https://linear.axler.net/",
+          "role": "Further reading: inner products, Cauchy–Schwarz, operators; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "expectation",
+      "title": "Expectation",
+      "category": "probability",
+      "summary": "The probability-weighted average of a random variable, with linearity and the law of the unconscious statistician.",
+      "tags": [
+        "expectation",
+        "mean",
+        "linearity",
+        "LOTUS",
+        "indicator",
+        "independence"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "The expectation of a random variable X is its probability-weighted average: a sum over values for a discrete X, an integral against the density for a continuous X. It exists when E|X| < ∞.",
+      "formula": "E[X] = Σₓ x·P(X = x)     or     E[X] = ∫ x f_X(x) dx\nE[g(X)] = Σₓ g(x)·P(X = x)  or  ∫ g(x) f_X(x) dx     (law of the unconscious statistician)\nE[aX + bY + c] = aE[X] + bE[Y] + c     (always, if the expectations exist)\nE[XY] = E[X]E[Y]     (if X and Y are independent)\nE[1_A] = P(A)",
+      "assumptions": [
+        "E|X| < ∞, so that the sum or integral converges absolutely; otherwise E[X] is undefined (or +∞ for a nonnegative X).",
+        "Linearity needs no independence. The product rule E[XY] = E[X]E[Y] needs independence, or at least zero covariance."
+      ],
+      "derivation": [
+        "For a discrete X, group the outcomes ω by the value X(ω) = x: Σ_ω X(ω)P({ω}) = Σₓ x·P(X = x).",
+        "Linearity follows because sums and integrals are linear: Σ_ω (aX(ω) + bY(ω))P({ω}) = aΣ X(ω)P({ω}) + bΣ Y(ω)P({ω}).",
+        "For an indicator, E[1_A] = 1·P(A) + 0·P(Aᶜ) = P(A). Writing a count as a sum of indicators turns E[count] into a sum of probabilities.",
+        "If X and Y are independent, P(X = x, Y = y) = P(X = x)P(Y = y), so Σ xy P(X = x, Y = y) factors into E[X]E[Y]."
+      ],
+      "example": "Roll a fair die. E[X] = (1 + 2 + … + 6)/6 = 7/2 and E[X²] = (1 + 4 + … + 36)/6 = 91/6. By LOTUS, E[1/X] = (1 + 1/2 + … + 1/6)/6 = 49/120 ≈ 0.408, which is not 1/E[X] = 2/7 ≈ 0.286. For a random permutation of n items, the number of fixed points is a sum of n indicators, each with probability 1/n, so its expectation is 1 for every n, even though the indicators are dependent.",
+      "pitfall": "E[g(X)] is not g(E[X]) unless g is affine; for convex g, Jensen gives E[g(X)] ≥ g(E[X]). And not every random variable has a mean: for the standard Cauchy density 1/(π(1 + x²)), ∫|x| f(x) dx diverges, so sample averages never settle down.",
+      "question": "A box holds tickets numbered 1 to 10. You draw 3 without replacement. What is the expected sum?",
+      "answer": "Each draw is marginally uniform on 1..10 with mean 11/2, so by linearity the expected sum is 3·11/2 = 33/2, even though the draws are dependent.",
+      "verification": "Tests reproduce the die values exactly with fractions, count fixed points over every permutation for n ≤ 6, enumerate all 720 ordered draws of 3 tickets, and show that the partial integrals ∫₀ᴸ x/(π(1 + x²)) dx equal ln(1 + L²)/(2π) and grow without bound for the Cauchy density.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "expected value",
+        "mean",
+        "first moment"
+      ],
+      "abbreviations": [
+        "LOTUS"
+      ],
+      "notation": [
+        "E[X]",
+        "μ_X",
+        "E[g(X)]"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/expectation/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Expectation",
+          "url": "https://www.probabilitycourse.com/chapter3/3_2_2_expectation.php",
+          "role": "Expectation of discrete random variables and LOTUS"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "variance",
+      "title": "Variance",
+      "category": "probability",
+      "summary": "The mean squared deviation from the mean: its shortcut formula, scaling, and how it adds for sums.",
+      "tags": [
+        "variance",
+        "standard deviation",
+        "second moment",
+        "sum of variances",
+        "sample mean"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "The variance of X is the expected squared distance from its mean, Var X = E[(X − μ)²] with μ = E[X]. Its square root is the standard deviation. It exists when E[X²] < ∞.",
+      "formula": "Var X = E[(X − μ)²] = E[X²] − μ²\nVar(aX + b) = a² Var X\nVar(X + Y) = Var X + Var Y + 2 Cov(X, Y)\nVar(X₁ + … + Xₙ) = Σ Var Xᵢ   (pairwise uncorrelated)\nVar(X̄ₙ) = σ²/n   for the mean of n uncorrelated variables with variance σ²",
+      "assumptions": [
+        "E[X²] < ∞ (finite second moment).",
+        "The additivity of variances needs zero covariances; independence is sufficient but not necessary."
+      ],
+      "derivation": [
+        "Expand (X − μ)² = X² − 2μX + μ² and take expectations: E[X²] − 2μ² + μ² = E[X²] − μ².",
+        "For aX + b the mean is aμ + b, so the deviation is a(X − μ) and its square has expectation a² Var X; the shift b cancels.",
+        "For a sum, (X + Y − μ_X − μ_Y)² = (X − μ_X)² + (Y − μ_Y)² + 2(X − μ_X)(Y − μ_Y); the cross term has expectation 2 Cov(X, Y).",
+        "For the sample mean, Var(ΣXᵢ/n) = (1/n²)·nσ² = σ²/n when the covariances vanish."
+      ],
+      "example": "A fair die has E[X] = 7/2 and E[X²] = 91/6, so Var X = 91/6 − 49/4 = 35/12. The sum of two independent dice has variance 35/6, which an enumeration of all 36 outcomes confirms. Their difference has the same variance, 35/6, not 0.",
+      "pitfall": "Var(X − Y) = Var X + Var Y − 2Cov(X, Y), so for independent X and Y the variances add even for a difference. Numerically, E[X²] − μ² can lose every significant digit when the mean is large compared with the spread: for the data 10⁹ + 1, 10⁹ + 2, 10⁹ + 3 in double precision, the shortcut gives a badly wrong answer while the two-pass formula Σ(x − x̄)²/n gives 2/3.",
+      "question": "Ten independent measurements each have standard deviation 2. What is the standard deviation of their average?",
+      "answer": "Var = 4/10, so the standard deviation is 2/√10 ≈ 0.632.",
+      "verification": "Tests compute the die variance exactly, enumerate the 36 outcomes for the sum and the difference, check Var(aX + b) on random finite distributions with a fixed seed, and compare the shortcut and two-pass formulas on the large-offset data in floating point.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "second central moment",
+        "mean squared deviation"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Var X",
+        "σ²",
+        "σ_X"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/variance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Variance",
+          "url": "https://www.probabilitycourse.com/chapter3/3_2_4_variance.php",
+          "role": "Variance and its properties"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "covariance",
+      "title": "Covariance and covariance matrices",
+      "category": "statistics-estimation",
+      "summary": "How two random variables vary together, the correlation coefficient, and the covariance matrix of a random vector.",
+      "tags": [
+        "covariance",
+        "correlation coefficient",
+        "covariance matrix",
+        "uncorrelated",
+        "positive semidefinite",
+        "linear transformation"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "The covariance of X and Y is the expected product of their deviations from their means. For a random vector x, the covariance matrix collects every pairwise covariance; it is symmetric (Hermitian for complex data) and positive semidefinite.",
+      "formula": "Cov(X, Y) = E[(X − μ_X)(Y − μ_Y)] = E[XY] − μ_X μ_Y\nρ = Cov(X, Y)/(σ_X σ_Y),   −1 ≤ ρ ≤ 1\nR = Cov(x) = E[(x − μ)(x − μ)ᵀ]     (ᴴ for complex data)\nCov(Ax + b) = A R Aᵀ,     Var(aᵀx) = aᵀRa ≥ 0",
+      "assumptions": [
+        "Finite second moments.",
+        "For complex vectors, use the conjugate transpose: R = E[(x − μ)(x − μ)ᴴ]."
+      ],
+      "derivation": [
+        "Expanding the product gives E[XY] − μ_Xμ_Y, as for the variance (which is Cov(X, X)).",
+        "Covariance is bilinear: Cov(aX + bY, Z) = a Cov(X, Z) + b Cov(Y, Z). Applied entrywise, this gives Cov(Ax + b) = ARAᵀ.",
+        "With A = aᵀ (one row), aᵀRa = Var(aᵀx) ≥ 0 for every a, which is exactly positive semidefiniteness.",
+        "The Cauchy–Schwarz inequality applied to the centred variables gives |Cov(X, Y)| ≤ σ_X σ_Y, so |ρ| ≤ 1, with equality only if one is an affine function of the other."
+      ],
+      "example": "Let X be uniform on {−1, 0, 1} and Y = X². Then E[X] = 0 and E[XY] = E[X³] = 0, so Cov(X, Y) = 0, yet Y is a function of X. For x = (X, X + Z) with X and Z independent and of unit variance, R = [[1, 1], [1, 2]]; its determinant is 1 > 0, and ρ = 1/√2.",
+      "pitfall": "Zero covariance does not mean independence: the example above is uncorrelated but completely dependent. Only for jointly Gaussian variables does uncorrelated imply independent; two Gaussian variables that are not jointly Gaussian can be uncorrelated and dependent.",
+      "question": "Why can the matrix [[1, 2], [2, 1]] not be a covariance matrix?",
+      "answer": "Its determinant is −3 < 0, so it has a negative eigenvalue (−1, with eigenvector (1, −1)). Then Var(X₁ − X₂) = (1, −1)R(1, −1)ᵀ = −2 < 0, which is impossible.",
+      "verification": "Tests enumerate the uncorrelated-but-dependent example exactly, build the 2 × 2 example exactly from X, Z = ±1, check Cov(Ax) = ARAᵀ exactly on random finite distributions, and confirm the negative variance for the impossible matrix.",
+      "secondary_categories": [
+        "probability",
+        "linear-algebra"
+      ],
+      "alternative_names": [
+        "covariance matrix",
+        "variance–covariance matrix",
+        "correlation coefficient"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Cov(X, Y)",
+        "ρ",
+        "R = E[(x − μ)(x − μ)ᵀ]"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/covariance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Covariance and correlation",
+          "url": "https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php",
+          "role": "Covariance and correlation"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "conditional-probability",
+      "title": "Conditional probability",
+      "category": "probability",
+      "summary": "Probability updated by the knowledge that an event occurred, with the multiplication rule, total probability and independence.",
+      "tags": [
+        "conditional probability",
+        "multiplication rule",
+        "total probability",
+        "independence",
+        "partition"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "The conditional probability of A given B is the fraction of B occupied by A: P(A | B) = P(A ∩ B)/P(B), defined when P(B) > 0. As a function of A it is itself a probability measure.",
+      "formula": "P(A | B) = P(A ∩ B)/P(B),   P(B) > 0\nP(A ∩ B) = P(A | B) P(B)     (multiplication rule)\nP(A) = Σᵢ P(A | Bᵢ) P(Bᵢ)     for a partition B₁, B₂, … with P(Bᵢ) > 0\nA, B independent ⇔ P(A ∩ B) = P(A)P(B) ⇔ P(A | B) = P(A)  (when P(B) > 0)",
+      "assumptions": [
+        "P(B) > 0. Conditioning on an event of probability zero, such as {Y = y} for a continuous Y, needs conditional densities or a limit, not this ratio.",
+        "The Bᵢ in the total-probability formula are disjoint and cover the sample space."
+      ],
+      "derivation": [
+        "Restricting attention to B and rescaling so that B has probability 1 gives P(A ∩ B)/P(B).",
+        "Multiplying through by P(B) gives the multiplication rule; chaining it gives P(A₁ ∩ A₂ ∩ A₃) = P(A₁)P(A₂ | A₁)P(A₃ | A₁ ∩ A₂).",
+        "Since A is the disjoint union of the A ∩ Bᵢ, P(A) = Σ P(A ∩ Bᵢ) = Σ P(A | Bᵢ)P(Bᵢ)."
+      ],
+      "example": "Draw two cards without replacement from five cards numbered 1 to 5. Given that the first is odd (3 of 5 cards), the second must also be odd for the sum to be even, and 2 of the remaining 4 cards are odd: P(sum even | first odd) = 1/2. Unconditionally, P(sum even) = P(both odd) + P(both even) = (3/5)(2/4) + (2/5)(1/4) = 2/5.",
+      "pitfall": "P(A | B) and P(B | A) are different numbers; confusing them is the base-rate fallacy, which Bayes’ rule corrects. Also, pairwise independence of three events does not imply mutual independence: for two fair coin flips, the events \"first is heads\", \"second is heads\" and \"the flips agree\" are pairwise independent, but all three together have probability 1/4, not 1/8.",
+      "question": "If A and B are independent, are A and Bᶜ independent?",
+      "answer": "Yes: P(A ∩ Bᶜ) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)P(Bᶜ).",
+      "verification": "Tests enumerate all 20 ordered draws for the card example, enumerate the four coin outcomes for the pairwise-but-not-mutual counterexample, and check total probability and the complement rule on random finite sample spaces with a fixed seed.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "conditioning",
+        "multiplication rule",
+        "law of total probability"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "P(A | B)",
+        "P(A ∩ B)"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/conditional-probability/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "bayes-rule"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Conditional probability",
+          "url": "https://www.probabilitycourse.com/chapter1/1_4_0_conditional_probability.php",
+          "role": "Conditional probability, the multiplication rule and total probability"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "law-of-total-variance",
+      "title": "Law of total variance and the tower rule",
+      "category": "probability",
+      "summary": "Split a variance into the average conditional variance plus the variance of the conditional mean.",
+      "tags": [
+        "law of total variance",
+        "tower rule",
+        "iterated expectation",
+        "conditional expectation",
+        "conditional variance",
+        "mixture"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "Conditioning on X splits the variance of Y into two parts: the spread that remains once X is known, averaged over X, and the spread of the conditional mean as X varies. The tower rule E[E[Y | X]] = E[Y] is the first-moment version.",
+      "formula": "E[Y] = E[ E[Y | X] ]     (tower rule)\nVar Y = E[ Var(Y | X) ] + Var( E[Y | X] )\nVar(Y | X) = E[Y² | X] − (E[Y | X])²",
+      "assumptions": [
+        "E[Y²] < ∞.",
+        "E[Y | X] and Var(Y | X) are random variables: functions of X."
+      ],
+      "derivation": [
+        "By the tower rule, E[Y²] = E[ E[Y² | X] ] = E[ Var(Y | X) + (E[Y | X])² ].",
+        "Subtract (E[Y])² = (E[ E[Y | X] ])².",
+        "The remaining E[(E[Y | X])²] − (E[E[Y | X]])² is Var(E[Y | X])."
+      ],
+      "example": "Let X = 1 with probability 1/4 and X = 0 otherwise. Given X = 0, Y has mean 0 and variance 1; given X = 1, mean 4 and variance 9. Then E[Y] = 1, E[Var(Y | X)] = (3/4)·1 + (1/4)·9 = 3 and Var(E[Y | X]) = (1/4)·16 − 1² = 3, so Var Y = 6. With Gaussian components, a direct numerical integral of the mixture density gives the same 6.",
+      "pitfall": "The average conditional variance alone underestimates Var Y whenever the conditional mean moves with X; in the example it gives 3 instead of 6. Conversely, Var(E[Y | X]) alone ignores the noise left after conditioning.",
+      "question": "Y = X + N with N independent of X, E[N] = 0 and Var N = σ². What are the two terms?",
+      "answer": "E[Y | X] = X and Var(Y | X) = σ², so Var Y = σ² + Var X: the noise term plus the signal term.",
+      "verification": "Tests reproduce the mixture example exactly with fractions, integrate the Gaussian mixture density numerically, check the split on random finite joint distributions with a fixed seed, and confirm the signal-plus-noise case.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "Eve’s law",
+        "variance decomposition",
+        "law of iterated expectations",
+        "tower property"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "E[Y | X]",
+        "Var(Y | X)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/law-of-total-variance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Conditional expectation",
+          "url": "https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php",
+          "role": "Conditional expectation, iterated expectations and the law of total variance"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "gaussian-moments",
+      "title": "Gaussian moments and Isserlis’ theorem",
+      "category": "probability",
+      "summary": "Every moment of a Gaussian in closed form, and the fourth-moment rule for jointly Gaussian variables.",
+      "tags": [
+        "Gaussian",
+        "normal distribution",
+        "moments",
+        "double factorial",
+        "Isserlis",
+        "Wick",
+        "fourth moment"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a zero-mean Gaussian with variance σ², odd moments vanish and even moments are (2k − 1)!! σ^{2k}. For zero-mean jointly Gaussian variables, a fourth moment is the sum of the three ways of pairing the four factors (Isserlis’ theorem).",
+      "formula": "X ~ N(0, σ²):   E[X^{2k}] = (2k − 1)!! σ^{2k} = (2k)!/(2ᵏ k!) σ^{2k},   E[X^{2k+1}] = 0\nE[X²] = σ²,  E[X⁴] = 3σ⁴,  E[X⁶] = 15σ⁶,  E|X| = σ√(2/π)\nX ~ N(μ, σ²):  E[X²] = μ² + σ²,  E[X⁴] = μ⁴ + 6μ²σ² + 3σ⁴\nZero-mean jointly Gaussian:  E[X₁X₂X₃X₄] = R₁₂R₃₄ + R₁₃R₂₄ + R₁₄R₂₃,  Rᵢⱼ = E[XᵢXⱼ]\nVar(X²) = 2σ⁴  for X ~ N(0, σ²)",
+      "assumptions": [
+        "The single-variable formulas need X Gaussian.",
+        "Isserlis’ theorem needs (X₁, …, X₄) jointly Gaussian with zero mean; Gaussian marginals are not enough."
+      ],
+      "derivation": [
+        "Integrate by parts with the density φ(x) ∝ e^{−x²/(2σ²)}: since x φ(x) = −σ² φ′(x), E[X^{n+1}] = σ² n E[X^{n−1}].",
+        "Starting from E[X⁰] = 1 and E[X¹] = 0 this gives the double-factorial even moments and zero odd moments.",
+        "For jointly Gaussian variables, differentiate the moment-generating function exp(tᵀRt/2) four times at t = 0; only the pairings survive.",
+        "With all four equal, Isserlis gives E[X⁴] = 3σ⁴, so Var(X²) = 3σ⁴ − σ⁴ = 2σ⁴."
+      ],
+      "example": "For σ = 2: E[X⁴] = 3·16 = 48 and E[X⁶] = 15·64 = 960. For zero-mean jointly Gaussian X, Y with variances 1 and correlation ρ, E[X²Y²] = 1 + 2ρ², so Cov(X², Y²) = 2ρ².",
+      "pitfall": "Isserlis’ theorem fails without joint Gaussianity. Let X ~ N(0, 1) and Y = SX with S = ±1 a fair sign independent of X. Both are N(0, 1) and E[XY] = 0, so the pairing formula would give E[X²Y²] = 1. But X²Y² = X⁴, so E[X²Y²] = 3.",
+      "question": "What is E[X⁸] for X ~ N(0, 1)?",
+      "answer": "7!! = 7·5·3·1 = 105.",
+      "verification": "Tests integrate x^n against the Gaussian density numerically for n ≤ 8 and several σ, check the recursion and the double-factorial formula exactly, compare Isserlis with a fixed-seed Monte Carlo for a random covariance matrix, and evaluate the sign-flip counterexample exactly.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "normal moments",
+        "Wick’s theorem",
+        "Isserlis’ theorem"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "(2k − 1)!!",
+        "N(μ, σ²)",
+        "Rᵢⱼ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gaussian-moments/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Normal distribution",
+          "url": "https://www.probabilitycourse.com/chapter4/4_2_3_normal.php",
+          "role": "The normal distribution and its moments"
+        },
+        {
+          "title": "NIST DLMF §7.2: error function definitions and Gaussian integral",
+          "url": "https://dlmf.nist.gov/7.2",
+          "role": "Gaussian integral identities used in the moment recursion"
+        }
+      ]
+    },
+    {
+      "id": "moment-generating-functions",
+      "title": "Moment-generating functions",
+      "category": "probability",
+      "summary": "E[e^{tX}]: derivatives at 0 give moments, and independent sums multiply.",
+      "tags": [
+        "moment-generating function",
+        "MGF",
+        "moments",
+        "sum of independent variables",
+        "characteristic function"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "The moment-generating function of X is M_X(t) = E[e^{tX}] for the real t where it is finite. When it is finite on an interval around 0, its derivatives at 0 are the moments of X, and it determines the distribution.",
+      "formula": "M_X(t) = E[e^{tX}],   M_X^{(n)}(0) = E[Xⁿ]\nX, Y independent:  M_{X+Y}(t) = M_X(t) M_Y(t)\nN(μ, σ²): exp(μt + σ²t²/2)     Exp(λ): λ/(λ − t), t < λ     Poisson(λ): exp(λ(eᵗ − 1))\nCharacteristic function φ_X(ω) = E[e^{jωX}] always exists",
+      "assumptions": [
+        "M_X(t) < ∞ for |t| < h for some h > 0. Then all moments exist and the series Σ E[Xⁿ]tⁿ/n! converges there.",
+        "The product rule for sums needs independence."
+      ],
+      "derivation": [
+        "Expand e^{tX} = Σ (tX)ⁿ/n! and take expectations term by term (justified inside the interval of convergence): M_X(t) = Σ E[Xⁿ] tⁿ/n!.",
+        "Comparing with the Taylor series of M_X at 0 gives M_X^{(n)}(0) = E[Xⁿ].",
+        "For independent X and Y, E[e^{t(X+Y)}] = E[e^{tX}]E[e^{tY}]."
+      ],
+      "example": "For Exp(λ), M(t) = λ/(λ − t) = Σ (t/λ)ⁿ, so E[Xⁿ] = n!/λⁿ: mean 1/λ, variance 2/λ² − 1/λ² = 1/λ². For independent Poisson(2) and Poisson(3), the product of MGFs is exp(5(eᵗ − 1)), so the sum is Poisson(5).",
+      "pitfall": "An MGF need not exist even when every moment does: for the lognormal e^Z with Z ~ N(0, 1), E[e^{t e^Z}] = ∞ for every t > 0. The Cauchy distribution has no MGF and no mean. In both cases use the characteristic function instead.",
+      "question": "M_X(t) = exp(2t + 3t²). Find E[X] and Var X.",
+      "answer": "This is N(μ, σ²) with μ = 2 and σ²/2 = 3, so E[X] = 2 and Var X = 6. Directly: M′(0) = 2 and M″(0) = 6 + 4 = 10, so Var X = 10 − 4 = 6.",
+      "verification": "Tests compare central finite differences of the closed-form MGFs at 0 with known moments, integrate E[e^{tX}] numerically for the exponential, convolve the Poisson(2) and Poisson(3) probability mass functions exactly, and show that the lognormal integrand grows without bound for t > 0.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "MGF",
+        "Laplace transform of the distribution"
+      ],
+      "abbreviations": [
+        "MGF"
+      ],
+      "notation": [
+        "M_X(t)",
+        "φ_X(ω)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/moment-generating-functions/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-moments"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Moment generating functions",
+          "url": "https://www.probabilitycourse.com/chapter6/6_1_3_moment_functions.php",
+          "role": "Moment generating functions and their use for sums of independent variables"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "title": "Correlation",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/correlation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "fourier-transform",
+      "title": "Fourier transforms",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/fourier-transform/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "z-transform",
+      "title": "Z-transform",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/z-transform/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "sampling-aliasing",
+      "title": "Sampling and aliasing",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/sampling-aliasing/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "random-processes",
+      "title": "Random processes",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/random-processes/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "autocorrelation",
+      "title": "Autocorrelation",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/autocorrelation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "power-spectral-density",
+      "title": "Power spectral density",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/power-spectral-density/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "least-squares",
+      "title": "Least-squares estimation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
+      "url": "/math/least-squares/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "C"
+    },
+    {
+      "id": "matrix-decompositions",
+      "title": "Matrix decompositions",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/matrix-decompositions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "singular-value-decomposition",
+      "title": "Singular value decomposition",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/singular-value-decomposition/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "hessian",
+      "title": "Hessian",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/hessian/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "convexity",
+      "title": "Convexity",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/convexity/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "maximum-likelihood",
+      "title": "Maximum likelihood estimation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/maximum-likelihood/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "bayesian-estimation",
+      "title": "Bayesian estimation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/bayesian-estimation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "entropy-mutual-information",
+      "title": "Entropy and mutual information",
+      "category": "information-theory",
+      "secondary_categories": [],
+      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "url": "/math/entropy-mutual-information/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "D"
+    },
+    {
+      "id": "boolean-logic",
+      "title": "Boolean logic",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/boolean-logic/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "set-theory",
+      "title": "Set theory",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/set-theory/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "combinatorics",
+      "title": "Combinatorics",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/combinatorics/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "recurrence-relations",
+      "title": "Recurrence relations",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/recurrence-relations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "complexity-analysis",
+      "title": "Complexity analysis",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/complexity-analysis/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "numerical-errors",
+      "title": "Numerical approximation errors",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
+      "url": "/math/numerical-errors/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "planned",
+      "verification_status": "unverified",
+      "references": [],
+      "last_verified": null,
+      "phase": "E"
+    },
+    {
+      "id": "exponent-rules",
+      "title": "Exponent rules",
+      "category": "algebra",
+      "summary": "Combine positive-base powers, simplify roots, and track the imaginary-unit cycle.",
+      "tags": [
+        "powers",
+        "roots",
+        "imaginary unit"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "For b > 0, a real power means b^x = exp(x ln b). Integer powers of the imaginary unit instead follow multiplication in the complex numbers; engineering j = i and i² = −1.",
+      "formula": "i^0,…,i^7 = 1, i, −1, −i, 1, i, −1, −i\nFor integer n: i^(n+4) = i^n; 1/i = −i\nb^x b^y = b^(x+y); b^x/b^y = b^(x−y); (b^x)^y = b^(xy)\n(bc)^x = b^x c^x; (b/c)^x = b^x/c^x\nb^0 = 1; b^(−x) = 1/b^x; b^(m/n) = (b^m)^(1/n)\n√(x²) = |x|\ne^a + e^b = e^a (1 + e^(b−a))",
+      "assumptions": [
+        "Positive real b,c and real x,y are required for the real exponent laws here; m is an integer and n a positive integer. The root is the positive real root.",
+        "The square-root identity holds for every real x. The i-power statements hold for all integers, including negative ones. Complex principal powers need branch choices and do not obey all these rules."
+      ],
+      "derivation": [
+        "Define b^x through the real logarithm; multiplication of exponentials adds exponents.",
+        "Apply the same definition to products and quotients, using ln(bc) = ln b + ln c.",
+        "Integer powers give i² = −1 and i⁴ = 1, so reducing an integer exponent modulo four preserves the value.",
+        "The principal square root is nonnegative, hence √(x²) is |x|. Factor a common exponential in a sum instead of adding its exponents."
+      ],
+      "example": "With b = 4, 4^(3/2) = √(4³) = 8 and 4^(−3/2) = 1/8. For n = −5, n mod 4 = 3 and i^(−5) = −i. Also √((−7)²) = 7.",
+      "pitfall": "e^a + e^b is generally not e^(a+b): at a = b = 0 the values are 2 and 1. Negative bases also invalidate unrestricted real-power rules.",
+      "question": "Simplify e² + e⁵ without merging a sum into a product.",
+      "answer": "Factor e² to get e²(1 + e³).",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_exponents. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "powers",
+        "roots",
+        "imaginary unit"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "i",
+        "j",
+        "b^x"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/exponent-rules/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "floor-ceiling-modulo"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "logarithm-rules",
+      "title": "Logarithm rules",
+      "category": "algebra",
+      "summary": "Convert multiplication into addition with explicit positive-argument domains.",
+      "tags": [
+        "logs",
+        "change of base"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "For b > 0 and b ≠ 1, log_b x is the unique real exponent y satisfying b^y = x. Its argument must be positive.",
+      "formula": "log_b(xy) = log_b x + log_b y\nlog_b(x/y) = log_b x − log_b y\nlog_b(x^r) = r log_b x\nlog_b x = ln x / ln b\na^(log_b n) = n^(log_b a)",
+      "assumptions": [
+        "x,y,a,n are positive reals; b > 0 with b ≠ 1, and r is real.",
+        "ln is the natural logarithm. The formulas are real identities, not unqualified rules for complex logarithms."
+      ],
+      "derivation": [
+        "Set x = b^u and y = b^v; multiply or divide the powers and invert with log_b.",
+        "Use x^r = b^(ru) to obtain the power rule.",
+        "Taking ln of b^u = x gives u ln b = ln x; ln b is nonzero.",
+        "Both a^(log_b n) and n^(log_b a) equal exp((ln a)(ln n)/ln b)."
+      ],
+      "example": "For b = 3, x = 9 and y = 27, log_3(xy) = log_3 243 = 5 = 2 + 3. Also 9^(log_3 27) = 9³ = 729 = 27² = 27^(log_3 9).",
+      "pitfall": "log(x + y) does not split into log x + log y. For negative x, ln(x²) = 2 ln|x| is valid, whereas 2 ln x is not real.",
+      "question": "What is log_(1/2) 8, and is a base below one allowed?",
+      "answer": "It is −3 because (1/2)^(−3) = 8. Bases between zero and one are allowed; base one is not.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_logarithms. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "logs",
+        "change of base"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "ln",
+        "log_b"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/logarithm-rules/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "exponent-rules"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "derivative-rules",
+      "title": "Derivative rules",
+      "category": "calculus",
+      "summary": "Differentiate powers, compositions, inverse functions, and exponential moment kernels.",
+      "tags": [
+        "differentiation",
+        "chain rule",
+        "inverse function"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "A derivative is the limit of a difference quotient. It measures local first-order change; the chain rule propagates that change through a composition.",
+      "formula": "d(x^p)/dx = p x^(p−1); d ln|x|/dx = 1/x; d√x/dx = 1/(2√x)\nd exp(ax+b)/dx = a exp(ax+b); d(a^x)/dx = a^x ln a\nd exp(−a x²)/dx = −2ax exp(−a x²)\n(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²\n(f∘g)′(x) = f′(g(x))g′(x); (f⁻¹)′(y) = 1/f′(f⁻¹(y))\n(sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec² x\n(arctan x)′ = 1/(1+x²); (arcsin x)′ = 1/√(1−x²)\n(ln g(x))′ = g′(x)/g(x)\n∂_t^k exp(tx) = x^k exp(tx); ∂_u^k exp(jux) = (jx)^k exp(jux)",
+      "assumptions": [
+        "For arbitrary real p use x > 0; integer powers extend wherever defined. ln|x| needs x ≠ 0, √x needs x > 0 for a finite derivative.",
+        "For a^x, a > 0; a,b in exp(ax+b) and the Gaussian kernel are real constants. Angles use radians; tan excludes cos x = 0. arcsin is the principal inverse with |x| < 1.",
+        "f,g are differentiable on the interval, quotient denominators are nonzero, and ln g requires g > 0. An inverse is locally differentiable when f is continuously differentiable and f′ ≠ 0 there.",
+        "Kernel x is fixed and real; k is a nonnegative integer. Moving derivatives through an expectation requires integrability and interchange hypotheses, not just the kernel identity."
+      ],
+      "derivation": [
+        "Expand products at x+h and subtract fg to isolate the two first-order terms; apply this to g·(1/g) for the quotient.",
+        "Compose local linear changes to obtain the chain rule; differentiating f(f⁻¹(y)) = y yields the inverse formula.",
+        "Differentiate exp(p ln x) for powers; use the inverse of exp for ln and the inverse of sin on its principal interval for arcsin.",
+        "Each differentiation of exp(tx) multiplies by fixed x; each differentiation of exp(jux) multiplies by jx. Induction gives the k-th rules.",
+        "After a justified interchange, M_X^(k)(0) = E[X^k] and φ_X^(k)(0) = j^k E[X^k]. See the moment-generating-functions page for these transforms and the interchange page for the hypotheses."
+      ],
+      "example": "For h(x) = (x² + 2) exp(−2x²), product and chain rules give h′(x) = [2x − 4x(x² + 2)]exp(−2x²). Thus h′(1) = −10e^(−2).",
+      "pitfall": "The derivative of an inverse function is not the reciprocal function 1/f. Also finite moments alone do not guarantee an MGF exists near zero.",
+      "question": "Differentiate ln(3 + x²) at x = 2.",
+      "answer": "The derivative is 2x/(3 + x²); at 2 it is 4/7.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_derivatives and test_kernel_derivatives. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "differentiation",
+        "chain rule",
+        "inverse function"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "f′",
+        "∂",
+        "MGF",
+        "characteristic function"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/derivative-rules/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "logarithm-rules"
+        },
+        {
+          "type": "related",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        },
+        {
+          "type": "application",
+          "target": "moment-generating-functions"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Probabilistic Systems Analysis and Applied Probability",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "antiderivatives",
+      "title": "Antiderivatives",
+      "category": "calculus",
+      "summary": "Recognize primitive functions and keep constants and domain intervals explicit.",
+      "tags": [
+        "primitives",
+        "integral table"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "An antiderivative F of f on an interval satisfies F′ = f there. Every antiderivative on that interval differs by a constant C.",
+      "formula": "∫ x^p dx = x^(p+1)/(p+1) + C  (p ≠ −1)\n∫ dx/x = ln|x| + C\n∫ exp(ax+b) dx = exp(ax+b)/a + C  (a ≠ 0)\n∫ a^x dx = a^x/ln a + C  (a > 0, a ≠ 1)\n∫ sin x dx = −cos x + C; ∫ cos x dx = sin x + C\n∫ sec² x dx = tan x + C\n∫ dx/(1+x²) = arctan x + C\n∫ dx/√(1−x²) = arcsin x + C\n∫ (ln x)/x dx = (ln x)²/2 + C\n∫ (ln x)/x² dx = −(ln x+1)/x + C\n∫ x exp(−ax²) dx = −exp(−ax²)/(2a) + C  (a ≠ 0)\n∫ exp(jux) dx = exp(jux)/(ju) + C  (u ≠ 0)",
+      "assumptions": [
+        "Real p uses x > 0; integer powers may extend to other valid intervals. The reciprocal excludes zero and may have different constants on the two half-lines.",
+        "ln x expressions require x > 0; arcsin requires −1 < x < 1; sec² excludes poles. Use connected intervals without singularities.",
+        "a in exp(ax+b) and x exp(−ax²) is real and nonzero; the zero cases integrate as exp(b)x + C and x²/2 + C. For a^x at a = 1 the primitive is x + C.",
+        "u is a fixed real frequency, j² = −1, and C may be complex. At u = 0 the last primitive is x + C."
+      ],
+      "derivation": [
+        "Reverse the derivative power rule; its division by p+1 explains the separate reciprocal case.",
+        "Reverse the chain rule for exponential, logarithmic and inverse-trigonometric entries.",
+        "For (ln x)/x use the substitution v = ln x; for (ln x)/x² apply integration by parts.",
+        "For x exp(−ax²) substitute v = −ax². For the complex kernel differentiate the candidate exp(jux)/(ju) directly.",
+        "Differentiate each candidate on its domain. The mean value theorem shows that any two real primitives differ by a constant on an interval (apply separately to complex components)."
+      ],
+      "example": "On x > 0, ∫ from 1 to e² of (ln x)/x dx = [(ln x)²/2]_1^(e²) = 2. The indefinite result is (ln x)²/2 + C.",
+      "pitfall": "Dropping +C loses the family of primitives. An expression containing 1/a or 1/u does not cover a zero parameter; use the separate cases.",
+      "question": "Evaluate ∫ from 0 to 1 of x exp(−3x²) dx.",
+      "answer": "Using −exp(−3x²)/6 gives (1 − exp(−3))/6.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_antiderivatives. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "primitives",
+        "integral table"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "∫",
+        "+C"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/antiderivatives/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "integration-techniques"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "integration-techniques",
+      "title": "Integration techniques",
+      "category": "calculus",
+      "summary": "Use substitution, parts, and endpoint tests to evaluate integrals responsibly.",
+      "tags": [
+        "integration by parts",
+        "substitution",
+        "improper p integrals"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "Substitution converts an integral through a differentiable change of variable. Integration by parts transfers a derivative between two factors. Improper integrals are limits, not formal endpoint substitutions.",
+      "formula": "∫ u dv = uv − ∫ v du  (indefinite results include +C)\n∫_a^b u(x)v′(x) dx = [u(x)v(x)]_a^b − ∫_a^b u′(x)v(x) dx\n∫_a^b f(g(x))g′(x) dx = ∫_(g(a))^(g(b)) f(t) dt\n∫_1^∞ x^(−p) dx = 1/(p−1) for p > 1; diverges for p ≤ 1\n∫_0^1 x^(−p) dx = 1/(1−p) for p < 1; diverges for p ≥ 1",
+      "assumptions": [
+        "For the elementary finite-interval formulas, u,v,g are continuously differentiable and f is continuous on the relevant images. Signed limits preserve orientation; monotonicity is not needed for the displayed chain-rule identity.",
+        "p is real. At a singular or infinite endpoint define the integral by a one-sided limit; if there are multiple singular endpoints each limit must converge separately."
+      ],
+      "derivation": [
+        "Integrate the product derivative (uv)′ = u′v + uv′ and rearrange to obtain parts.",
+        "If F′ = f then (F∘g)′ = f(g)g′; the fundamental theorem gives the substitution with transformed limits.",
+        "For p ≠ 1, integrate x^(−p) to x^(1−p)/(1−p) on a truncated interval.",
+        "At infinity the boundary term vanishes exactly when 1−p < 0; at zero it vanishes exactly when 1−p > 0.",
+        "At p = 1 the primitive ln x diverges at both relevant improper endpoints."
+      ],
+      "example": "Take u = x and dv = exp(−2x)dx. Then ∫_0^1 x exp(−2x)dx = [−x exp(−2x)/2]_0^1 + (1/2)∫_0^1 exp(−2x)dx = (1 − 3exp(−2))/4.",
+      "pitfall": "An integrand can converge at infinity and diverge at zero: x^(−2) has ∫_1^∞ = 1 but ∫_0^1 = ∞. Changing variables without changing limits also gives wrong values.",
+      "question": "What is ∫_0^1 x^(−1/2)dx, and why is it allowed?",
+      "answer": "Its value is 2; the singularity is integrable because p = 1/2 < 1. Use the limit from ε > 0.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_integration_techniques. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "integration by parts",
+        "substitution",
+        "improper p integrals"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "u dv",
+        "p-integral"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/integration-techniques/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "antiderivatives"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "leibniz-integral-rule",
+      "title": "Leibniz integral rule",
+      "category": "calculus",
+      "summary": "Separate moving-boundary contributions from changes inside an integral.",
+      "tags": [
+        "moving endpoints",
+        "fundamental theorem of calculus"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "When an integral depends on a parameter through both its limits and its integrand, its derivative has two boundary terms plus the integral of the parameter derivative.",
+      "formula": "d/dx ∫_a^(g(x)) f(t)dt = f(g(x))g′(x)\nI(x) = ∫_(a(x))^(b(x)) f(t,x)dt\nI′(x) = f(b(x),x)b′(x) − f(a(x),x)a′(x) + ∫_(a(x))^(b(x)) ∂_x f(t,x)dt",
+      "assumptions": [
+        "a,b,g are continuously differentiable on an open parameter interval. For the finite-interval full rule, f and ∂_x f are continuous on a neighborhood of the swept integration region; locally the endpoints lie in a compact interval.",
+        "The fixed-lower-limit rule needs f continuous on the image intervals. Signed integrals permit endpoint crossings. Infinite limits or singular kernels require additional domination conditions; see interchanging limits."
+      ],
+      "derivation": [
+        "First keep endpoints fixed: continuity of ∂_x f on a compact local region permits differentiation inside the integral.",
+        "The small strip added at the upper endpoint contributes f(b(x),x)b′(x).",
+        "The strip removed at the lower endpoint contributes −f(a(x),x)a′(x).",
+        "Add the three contributions. If f has no explicit x dependence and the lower endpoint is fixed, only the upper strip remains."
+      ],
+      "example": "Let I(x) = ∫_x^(2x) (t + x²)dt. Direct integration gives I(x) = 3x²/2 + x³. The rule gives (2x + x²)·2 − (x + x²) + ∫_x^(2x) 2x dt = 3x + 3x²; at x = 2 it is 18.",
+      "pitfall": "Differentiating only the integrand misses moving endpoints. For ∫_0^(x²) 1 dt the integrand derivative is zero but the answer is 2x.",
+      "question": "Differentiate ∫_1^(sin x) exp(t²)dt.",
+      "answer": "The derivative is exp(sin² x) cos x by the fixed-lower-limit rule.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_leibniz_rule. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "moving endpoints",
+        "fundamental theorem of calculus"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "FTC",
+        "Leibniz"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/leibniz-integral-rule/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 3",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "interchanging-limits",
+      "title": "Interchanging limits and integrals",
+      "category": "abstract-advanced",
+      "summary": "Use Tonelli, Fubini, and domination to justify changes in integration order or differentiation.",
+      "tags": [
+        "Tonelli",
+        "Fubini",
+        "dominated convergence",
+        "differentiation under the integral"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "An interchange theorem supplies hypotheses under which infinite operations commute. Nonnegativity, absolute integrability and domination are different sufficient conditions with different conclusions.",
+      "formula": "Tonelli: f ≥ 0 ⇒ ∫(∫ f(x,y)dy)dx = ∫(∫ f(x,y)dx)dy = ∫ f d(μ×ν), possibly +∞\nFubini: ∫ |f| d(μ×ν) < ∞ ⇒ the iterated integrals exist a.e. and equal the finite product integral\nDominated convergence: f_n → f a.e., |f_n| ≤ G, ∫G < ∞ ⇒ lim ∫f_n = ∫f\nIf |∂_x f(t,x)| ≤ G(t) locally and ∫G < ∞, then d/dx ∫f(t,x)dt = ∫∂_x f(t,x)dt",
+      "assumptions": [
+        "Tonelli and Fubini here use measurable functions on σ-finite measure spaces. Fubini requires absolute integrability, not just two finite iterated values.",
+        "For differentiation at x0 on a fixed integration domain, assume f(·,x0) integrable and f(t,·) continuously differentiable for almost every t in a common neighborhood of x0. A single integrable G bounds |∂_x f| throughout that neighborhood.",
+        "Expectations are integrals with respect to a fixed probability law. Parameter-dependent laws require their own density or measure treatment. For dominated convergence, the same G must bound every n."
+      ],
+      "derivation": [
+        "For nonnegative simple functions, finite sums can be interchanged. Monotone approximation extends this to measurable nonnegative f (Tonelli).",
+        "If ∫|f| < ∞, apply Tonelli to positive and negative parts; both are finite so subtraction is legitimate (Fubini).",
+        "Domination controls tails while almost-everywhere convergence controls pointwise behavior; together they permit dominated convergence.",
+        "Bound parameter difference quotients by G using the derivative bound; dominated convergence then justifies differentiation under the integral or expectation.",
+        "Failure example: on (0,1)² set f(x,y) = (x²−y²)/(x²+y²)². Integrating y first gives 1/(1+x²), hence π/4. Integrating x first gives −1/(1+y²), hence −π/4. Near the origin |f| has a logarithmically divergent integral, so Fubini does not apply."
+      ],
+      "example": "For I(x) = ∫_0^∞ exp(−xt)dt near x = 2, use x in (1,3). Then |∂_x exp(−xt)| ≤ t exp(−t), whose integral is 1. Differentiation is justified and I′(2) = −∫_0^∞ t exp(−2t)dt = −1/4, matching the derivative of 1/x.",
+      "pitfall": "For f_n(t) = n on (0,1/n), zero otherwise in (0,1), f_n → 0 pointwise but ∫f_n = 1. There is no common integrable bound; pointwise convergence alone is insufficient.",
+      "question": "Does Tonelli guarantee a finite integral for every nonnegative measurable function?",
+      "answer": "No. It guarantees equality in the extended nonnegative reals; all the integrals may be +∞.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_interchanging_limits. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "calculus"
+      ],
+      "alternative_names": [
+        "Tonelli",
+        "Fubini",
+        "dominated convergence",
+        "differentiation under the integral"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "a.e.",
+        "∫|f|"
+      ],
+      "difficulty": "advanced",
+      "engine": null,
+      "url": "/math/interchanging-limits/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Measure and Integration, 18.125",
+          "url": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "gaussian-integrals",
+      "title": "Exponential and Gaussian integrals",
+      "category": "calculus",
+      "summary": "Normalize exponential tails and Gaussian kernels by parts and completing the square.",
+      "tags": [
+        "completing the square",
+        "Gaussian normalization",
+        "exponential tails"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "Exponential tails have factorial moments. A Gaussian kernel becomes a centered square times a constant, and its positive-definite multivariate version factors along orthogonal eigen-directions.",
+      "formula": "∫ x exp(−λx)dx = −exp(−λx)(x/λ + 1/λ²) + C\n∫ x² exp(−λx)dx = −exp(−λx)(x²/λ + 2x/λ² + 2/λ³) + C\n∫_a^∞ exp(−λx)dx = exp(−λa)/λ\n∫_0^∞ x^n exp(−λx)dx = n!/λ^(n+1)\n−ax² + bx + c = −a(x−b/(2a))² + c + b²/(4a)\n∫_ℝ exp(−ax²+bx+c)dx = √(π/a) exp(c+b²/(4a))\n∫_0^∞ exp(−ax²)dx = (1/2)√(π/a)\n∫_0^∞ x exp(−ax²)dx = 1/(2a)\n∫_(ℝ^d) exp(−xᵀAx/2)dx = (2π)^(d/2)/√det A",
+      "assumptions": [
+        "λ > 0 for exponential tails and moments; n is a nonnegative integer and the tail lower bound is any finite real. The two indefinite formulas require λ ≠ 0; at λ = 0 use x²/2 + C and x³/3 + C.",
+        "For Gaussian integrals a > 0 and b,c are real. The square-completion algebra itself only requires a ≠ 0. At a ≤ 0 the full-line real Gaussian integral is not finite.",
+        "d is a positive integer and A is real symmetric positive definite. A positive determinant alone is insufficient. Lebesgue volume is used on ℝ^d."
+      ],
+      "derivation": [
+        "Apply integration by parts repeatedly to x^n exp(−λx); the boundary term at infinity vanishes for λ > 0. The resulting recurrence gives n!/λ^(n+1).",
+        "For G = ∫_ℝ exp(−x²)dx, Tonelli gives G² = ∫_(ℝ²) exp(−x²−y²)dxdy. Polar coordinates give 2π∫_0^∞ r exp(−r²)dr = π, so G = √π.",
+        "Complete the square and substitute y = √a(x−b/(2a)); evenness gives the half-line integral. Substitute v = ax² for the radial integral.",
+        "Diagonalize A = Q diag(λ₁,…,λ_d)Qᵀ with λ_i > 0. Orthogonal change of variables has absolute Jacobian one; multiply the one-dimensional √(2π/λ_i) integrals."
+      ],
+      "example": "For −2x² + 8x − 5 = −2(x−2)² + 3, the full-line integral is exp(3)√(π/2). For A = [[4,1],[1,2]], det A = 7 and A is positive definite, so the two-dimensional normalization is 2π/√7.",
+      "pitfall": "A symmetric matrix with eigenvalues −1,−1 has positive determinant but its Gaussian grows. Singular positive-semidefinite matrices also leave an undamped direction and give an infinite full-space integral.",
+      "question": "Evaluate ∫_0^∞ x³ exp(−2x)dx.",
+      "answer": "It is 3!/2⁴ = 3/8.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_exponential_integrals and test_gaussian_integrals. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "completing the square",
+        "Gaussian normalization",
+        "exponential tails"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "exp(−ax²)",
+        "det A"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gaussian-integrals/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "jacobian-change-of-variables"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "NIST DLMF §7.2: error function definitions and Gaussian integral",
+          "url": "https://dlmf.nist.gov/7.2",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 3",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "jacobian-change-of-variables",
+      "title": "Jacobian change of variables",
+      "category": "calculus",
+      "summary": "Transform area and densities with absolute determinants, inverse branches, and support.",
+      "tags": [
+        "Jacobian",
+        "polar coordinates",
+        "transformed density"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "The Jacobian matrix is the derivative of a multivariable map. Its absolute determinant is the local volume scale. A density transformation sums the contributions from all regular inverse branches.",
+      "formula": "For (x,y) = h(u,v): Dh = [[x_u,x_v],[y_u,y_v]]\ndet Dh = x_u y_v − x_v y_u; dx dy = |det Dh| du dv\n∫_(h(U)) F(x,y)dxdy = ∫_U F(h(u,v)) |det Dh(u,v)|dudv\nY = g(X): f_Y(y) = Σ_k f_X(h_k(y)) |det Dh_k(y)|\nx = r cos θ, y = r sin θ ⇒ dx dy = r dr dθ  (r ≥ 0)\nDisk area = πR²; ball volume = 4πR³/3\nBall slice at height z: area = π(R²−z²), |z| ≤ R (zero outside)",
+      "assumptions": [
+        "The elementary integral change requires h a C¹ bijection between open regions with nonzero determinant and C¹ inverse; boundaries of measure zero can be handled separately. The integrand is nonnegative measurable or absolutely integrable.",
+        "The density formula assumes X has a density and equal source/target dimension. Inverse branches h_k are smooth and nonsingular, disjoint in the source and exhaustive up to sets of X-probability zero; sum only branches in the source support.",
+        "If g is constant on a set of positive probability, Y has an atom there and cannot be represented by only the displayed density. Critical values may require separate analysis; the regular formula holds almost everywhere where its hypotheses apply.",
+        "Use r ≥ 0 and any angular interval of length 2π, avoiding double counting except negligible seams and the origin. R ≥ 0; R = 0 has zero volume."
+      ],
+      "derivation": [
+        "Linearize h near a point. The image of a small rectangle is a parallelogram whose area is |det Dh| times the original area.",
+        "Partition the domain into small pieces and pass to the integral; use absolute value because orientation does not make area negative.",
+        "On each inverse branch preserve probability f_X(x)dx = f_X(h_k(y))|det Dh_k(y)|dy and add disjoint contributions. Map the support first.",
+        "For polar h, the determinant is r(cos²θ + sin²θ) = r. Integrating r over 0 ≤ r ≤ R and one angular turn yields πR².",
+        "A ball has a disk slice of radius √(R²−z²). Integrating π(R²−z²) from −R to R gives 4πR³/3."
+      ],
+      "example": "Let X be uniform on (−2,2) and Y = X². For 0 < y < 4 the two inverse branches are ±√y, each with |h′| = 1/(2√y). Thus f_Y(y) = 1/(4√y) there and zero outside. Its integral from 0 to 4 is 1, and P(Y ≤ 1) = 1/2. There is no atom at zero because P(X = 0) = 0.",
+      "pitfall": "Using only +√y loses half the mass for a symmetric source. For X uniform on (−1,1) and Y = max(X,0), P(Y = 0) = 1/2; the continuous density 1/2 on (0,1) accounts only for the other half.",
+      "question": "For x = 2u and y = −3v, what factor multiplies du dv?",
+      "answer": "The determinant is −6; the area factor is its absolute value, 6.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_jacobians_and_densities. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "Jacobian",
+        "polar coordinates",
+        "transformed density"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "|det Dh|",
+        "r dr dθ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/jacobian-change-of-variables/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "matrix-transformations"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 3",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Probabilistic Systems Analysis and Applied Probability",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "series-and-sums",
+      "title": "Series and sums",
+      "category": "algebra",
+      "summary": "Evaluate finite sums exactly and state convergence conditions for infinite series.",
+      "tags": [
+        "geometric series",
+        "harmonic numbers",
+        "telescoping"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "A finite sum adds a specified set of terms; an infinite series is the limit of its partial sums. Telescoping works by cancellation, and geometric convergence depends on the ratio.",
+      "formula": "Σ_(k=1)^n k = n(n+1)/2\nΣ_(k=N)^M k = M(M+1)/2 − (N−1)N/2\nΣ_(k=0)^n r^k = (1−r^(n+1))/(1−r) for r ≠ 1; = n+1 for r = 1\nΣ_(k=0)^∞ r^k = 1/(1−r), |r| < 1\nΣ_(k=1)^∞ k r^k = r/(1−r)², |r| < 1\nH_n = Σ_(k=1)^n 1/k; ln(n+1) ≤ H_n ≤ 1+ln n\nΣ_(k=N)^M (1/k − 1/(k+1)) = 1/N − 1/(M+1)\nΠ_(k=N)^M k/(k+1) = N/(M+1)\ne^x = Σ_(k=0)^∞ x^k/k!",
+      "assumptions": [
+        "n is a nonnegative integer for arithmetic and geometric sums; H_n requires n ≥ 1. Partial ranges and telescoping use integers 1 ≤ N ≤ M.",
+        "r is real (the geometric identities also extend to complex r); infinite geometric and weighted series need |r| < 1. At |r| ≥ 1 their terms fail the necessary zero-term test.",
+        "The exponential series converges absolutely for every real x (also every complex x). Empty sums/products use zero/one when explicitly needed."
+      ],
+      "derivation": [
+        "Pair k with n+1−k to obtain the arithmetic sum; subtract prefixes for partial ranges.",
+        "Subtract r times a finite geometric sum from itself. For |r| < 1, its last-power remainder tends to zero; at r = 1 count terms instead.",
+        "On each |r| ≤ ρ < 1 the differentiated geometric series converges uniformly. Differentiate and multiply by r to obtain Σ k r^k.",
+        "Bound the decreasing function 1/x by left and right rectangle sums to obtain the harmonic inequalities; write out adjacent terms to telescope sums and products.",
+        "Taylor expansion of exp at zero gives the factorial coefficients. For fixed real x, the remainder is bounded by exp(|x|)|x|^(n+1)/(n+1)!, which tends to zero."
+      ],
+      "example": "The integers 6 through 14 sum to 105 − 15 = 90. At r = 1/3, Σ_(k=1)^∞ k/3^k = (1/3)/(2/3)² = 3/4. For N = 3, M = 8 the telescoping product is 3/9 = 1/3.",
+      "pitfall": "The finite geometric quotient is 0/0 at r = 1; use n+1. The harmonic series diverges even though 1/n → 0, as its logarithmic lower bound shows.",
+      "question": "What is Σ_(k=4)^9 (1/k − 1/(k+1))?",
+      "answer": "It is 1/4 − 1/10 = 3/20.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_series_and_sums. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "discrete-mathematics"
+      ],
+      "alternative_names": [
+        "geometric series",
+        "harmonic numbers",
+        "telescoping"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Σ",
+        "Π",
+        "H_n"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/series-and-sums/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "exponent-rules"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "trig-identities",
+      "title": "Trigonometric identities",
+      "category": "trigonometry-geometry",
+      "summary": "Connect real trigonometry and complex exponentials without changing angle conventions.",
+      "tags": [
+        "Euler formula",
+        "product to sum",
+        "phasor magnitude"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "Euler’s formula identifies a unit complex exponential with a point on the unit circle. Adding, subtracting and multiplying these representations produces useful trigonometric identities.",
+      "formula": "exp(jθ) = cos θ + j sin θ\ncos θ = (exp(jθ)+exp(−jθ))/2\nsin θ = (exp(jθ)−exp(−jθ))/(2j)\nsin² θ + cos² θ = 1\ncos a cos b = [cos(a−b)+cos(a+b)]/2\n|1−r exp(−jω)|² = 1+r²−2r cos ω",
+      "assumptions": [
+        "θ,a,b,ω and r are real, all angles are in radians and j = i with j² = −1.",
+        "The squared magnitude is z conjugate(z). The r formula uses real r; complex r needs its conjugate and a different cross term."
+      ],
+      "derivation": [
+        "Group the absolutely convergent power series of exp(jθ) into even and odd powers; these are cos θ and j sin θ.",
+        "Replace θ by −θ and add or subtract the two Euler formulas to isolate cos and sin. The existing complex-exponential page gives the canonical complex-exponential explanation.",
+        "Multiply exp(jθ) by its conjugate exp(−jθ) = 1 to get cos²θ + sin²θ = 1.",
+        "Expand cos a cos b through exponentials and pair conjugate terms to get product-to-sum.",
+        "Expand (1−r exp(−jω))(1−r exp(jω)); replace the exponential sum by 2 cos ω."
+      ],
+      "example": "For r = 1/2 and ω = π/3, |1−r exp(−jω)|² = 1 + 1/4 − 1/2 = 3/4. Directly the complex number is 3/4 + j√3/4, whose squared magnitude is 9/16 + 3/16 = 3/4.",
+      "pitfall": "The product-to-sum identity includes a factor 1/2. At a = b = 0, omitting it gives 2 instead of 1. Degrees cannot be inserted into formulas expecting radians.",
+      "question": "What is |1−exp(−jω)|² at ω = π?",
+      "answer": "It is 2 − 2cos π = 4; the magnitude itself is 2.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_trigonometry. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "Euler formula",
+        "product to sum",
+        "phasor magnitude"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "sin",
+        "cos",
+        "exp(jθ)"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/trig-identities/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "floor-ceiling-modulo",
+      "title": "Floor, ceiling, and modulo",
+      "category": "discrete-mathematics",
+      "summary": "Round toward integer bounds and define a nonnegative Euclidean remainder.",
+      "tags": [
+        "Euclidean remainder",
+        "integer rounding",
+        "modular arithmetic"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "The floor of a real number is the greatest integer no larger than it; the ceiling is the least integer no smaller than it. Euclidean modulo selects a nonnegative remainder for a positive modulus.",
+      "formula": "x−1 < floor(x) ≤ x ≤ ceil(x) < x+1\nceil(x) = −floor(−x)\nn = m floor(n/m) + (n mod m)\n0 ≤ n mod m < m",
+      "assumptions": [
+        "x is any finite real. n is an integer and m is a positive integer for the Euclidean division formula.",
+        "These are exact mathematical operations. Floating-point n/m near an integer can round incorrectly for large values; exact integer division avoids that issue. m = 0 is undefined."
+      ],
+      "derivation": [
+        "If q = floor(x), then q ≤ x < q+1 by maximality, giving x−1 < q ≤ x.",
+        "The least integer above x becomes the greatest integer below −x after sign reversal, so ceil(x) = −floor(−x).",
+        "Choose q = floor(n/m) with m > 0. Multiply q ≤ n/m < q+1 by m.",
+        "Subtract mq: the integer r = n−mq lies in [0,m), proving both decomposition and uniqueness of the Euclidean remainder."
+      ],
+      "example": "For n = −17 and m = 5, floor(−17/5) = −4 and the Euclidean remainder is 3, since −17 = 5(−4) + 3. Also floor(−2.3) = −3 and ceil(−2.3) = −2.",
+      "pitfall": "Truncation toward zero is not floor for a negative noninteger. Python % with positive m yields the Euclidean remainder; JavaScript % is a remainder with the dividend’s sign, so −17 % 5 is −2 there. For small exact integers, ((n % m) + m) % m normalizes it to [0,m).",
+      "question": "What are floor(−4), ceil(−4), and −4 mod 3?",
+      "answer": "The bounds both equal −4, and the Euclidean remainder is 2 because −4 = 3(−2) + 2.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_floor_ceiling_modulo. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "Euclidean remainder",
+        "integer rounding",
+        "modular arithmetic"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "⌊x⌋",
+        "⌈x⌉",
+        "mod"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/floor-ceiling-modulo/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "exponent-rules"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    }
+  ]
+}

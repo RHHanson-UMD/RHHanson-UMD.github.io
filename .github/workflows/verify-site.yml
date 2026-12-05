@@ -20,7 +20,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 (Node 24)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5 (Node 24)
       - name: Build portal from canonical JSON
         run: python3 scripts/build.py
       - name: Check generated Pages files and local links
@@ -28,4 +28,4 @@ jobs:
       - name: Run offline live-deployment verification tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Ensure committed homepage matches generator output
-        run: git diff --exit-code -- site/index.html
+        run: git diff --exit-code -- site/

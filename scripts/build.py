@@ -35,4 +35,6 @@ html=replace_block(html,'FILTERS',filters)
 html=replace_block(html,'RESOURCES','\n'.join(map(group,resources['categories'])))
 html=re.sub(r'<div class="resource-counter" id="resource-counter" aria-live="polite">[^<]*</div>',f'<div class="resource-counter" id="resource-counter" aria-live="polite">{len(resources["resources"])} resources</div>',html)
 SITE.write_text(html)
+from build_math import build_math
+build_math(html)
 print(f'Built portal: {len(courses)} course cards, {len(resources["resources"])} reference links.')
