@@ -25,8 +25,12 @@ PAGE = re.compile(FIELDS['page']['allOf'][1]['pattern'])
 
 
 def escaped(value):
-    """Keep diagnostics on one line, even for malformed keys or filenames."""
-    return str(value).encode('unicode_escape').decode('ascii')
+    """Keep diagnostics on one line, even for malformed keys or filenames.
+
+    Only non-printable characters (newlines, tabs, other control characters) are
+    escaped. Backslashes are left alone, so Windows paths print unchanged.
+    """
+    return ''.join(c if c.isprintable() else c.encode('unicode_escape').decode('ascii') for c in str(value))
 
 
 def private_strings(value):
