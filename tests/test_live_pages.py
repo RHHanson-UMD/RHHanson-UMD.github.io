@@ -15,8 +15,26 @@ def expected_pages():
         "index.html": (
             '<html lang="en" data-theme="dark">'
             '<button id="theme-toggle"></button>'
-            '<input id="resource-search">'
-            '<a href="./quick-reference.html">Quick Reference</a></html>'
+            '<section id="courses"></section>'
+            '<a href="./quick-reference.html">Quick Reference</a>'
+            '<a href="./resources.html">Learning Resources</a>'
+            '<a href="./open-library.html">Open Library</a>'
+            '<a href="./about.html">About</a></html>'
+        ),
+        "resources.html": (
+            '<html lang="en" data-theme="dark">'
+            '<button id="theme-toggle"></button>'
+            '<input id="resource-search"></html>'
+        ),
+        "open-library.html": (
+            '<html lang="en" data-theme="dark">'
+            '<button id="theme-toggle"></button>'
+            '<input id="library-search"></html>'
+        ),
+        "about.html": (
+            '<html lang="en" data-theme="dark">'
+            '<button id="theme-toggle"></button>'
+            '<section id="about"></section></html>'
         ),
         "quick-reference.html": (
             '<html lang="en" data-theme="dark">'
@@ -55,6 +73,12 @@ class LivePagesGateTests(unittest.TestCase):
         del pages["quick-reference.html"]
         self.assertIn("Missing response: quick-reference.html",
                       inspect_payloads(pages, SHA))
+
+    def test_missing_standalone_page_fails(self):
+        for path in ("resources.html", "open-library.html", "about.html"):
+            pages = expected_pages()
+            pages[path] = "<html><body>Not found</body></html>"
+            self.assertTrue(inspect_payloads(pages, SHA), path)
 
     def test_missing_stylesheet_fails(self):
         pages = expected_pages()

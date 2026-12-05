@@ -73,3 +73,6 @@ libraryChips.forEach(chip => chip.addEventListener('click', () => {
   updateLibrary();
 }));
 libraryInput?.addEventListener('input', updateLibrary);
+// Sections that moved to their own pages: keep old homepage links working.
+const movedSections = { '#resources': './resources.html', '#open-library': './open-library.html', '#about': './about.html', '#math': './math/' };
+if (movedSections[location.hash] && !document.getElementById(location.hash.slice(1))) location.replace(movedSections[location.hash]);

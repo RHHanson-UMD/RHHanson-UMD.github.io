@@ -158,7 +158,7 @@ def render(data: dict, topics: dict[str, str]) -> str:
     w("")
     w(f"{len(sources)} sources. To add one, edit `sources.json`, then run "
       "`python scripts/build_open_sources.py`, `python scripts/build.py` (which lists every "
-      "source in the homepage Open Library) and the tests.")
+      "source on the Open Library page) and the tests.")
     w("")
     w("## Engineering areas")
     w("")
