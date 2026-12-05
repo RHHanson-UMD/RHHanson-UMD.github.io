@@ -67,6 +67,15 @@ floating-point output. Inputs are bounded and invalid/undefined cases display
 an explanation. Tests use independent population counts, polynomial products,
 geometric sequences, adjacency matrices and truth tables.
 
+Text-only records (no `demo`/`engine`) are verified by independent Python tests.
+For example, `tests/test_math_linear_algebra.py` covers the complex-number and
+linear-algebra batch (#33, batch C). It uses only the standard library, exact
+`Fraction` arithmetic where possible and fixed seeds elsewhere. Each worked
+example and counterexample stated in a record is reproduced there.
+`tests/test_math_probability.py` does the same for the probability batch
+(#33, batch D), adding Simpson quadrature and fixed-seed Monte Carlo where
+exact enumeration is not possible.
+
 Pure computations belong in the existing `learning-core` repository. Local
 copies under `site/assets/vendor/learning-core/` are pinned artifacts, not a
 second maintained library. `provenance.json` records the full source SHA and
@@ -122,16 +131,16 @@ metadata indicates general relevance, not verified instructor coverage.
 | --- | --- | --- |
 | A | 12 calculus/algebra records and conventions | Codex, PR #35 |
 | B | Combinatorics, complexity, recurrences, Master theorem, Boolean logic, set theory, numerical errors | Codex, after A |
-| C | Complex and linear algebra foundations | VM agent |
-| D | Probability foundations and moments | VM agent |
-| E | Signals, processes and projection/least-squares extensions | VM agent |
-| F | Advanced decomposition, optimization, estimation and information topics | Available agent after coordination |
+| C | Complex and linear algebra foundations | Project-management session, PR #36 |
+| D | Probability foundations and moments | VM agent, PR #37 |
+| E | Signals, processes and projection/least-squares extensions | VM agent, PR #40 |
+| F | Advanced decomposition, optimization, estimation and information topics | Project-management session (next) |
 
-Batch A adds 12 new records and keeps the original 37 unchanged. Batch B
-promotes six existing planned IDs and adds only `master-theorem`; canonical
-URLs and existing categories are retained. In the combined A+B branch, the
-catalog contains 50 records: 27 implemented drafts and 23 planned. These counts
-are branch content, not a claim about merged or deployed pages.
+Batch A added 12 new records. Batch B promotes six existing planned IDs and
+adds only `master-theorem`; canonical URLs and existing categories are
+retained. Current record counts come from `content/math-concepts.json` on
+`main` (the build prints them); this document does not track them, so it
+cannot go stale.
 
 Batch B maps M08 to `combinatorics` and `complexity-analysis`, and M09 to
 `recurrence-relations` and `master-theorem`. Boolean logic, set theory and

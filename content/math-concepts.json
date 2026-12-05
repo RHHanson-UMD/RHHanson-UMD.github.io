@@ -651,185 +651,1366 @@
       "id": "complex-arithmetic",
       "title": "Complex-number operations",
       "category": "algebra",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/complex-arithmetic/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Conjugate, modulus, reciprocal, polar form and integer powers of a complex number, including the four-cycle of powers of i.",
+      "tags": [
+        "conjugate",
+        "modulus",
+        "argument",
+        "polar form",
+        "De Moivre",
+        "powers of i",
+        "reciprocal"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "For z = a + bi with real a and b, the conjugate is z* = a − bi and the modulus is |z| = √(a² + b²). A nonzero z can also be written in polar form z = r(cos θ + i sin θ), with r = |z| and θ = arg z, the angle of the point (a, b) measured from the positive real axis.",
+      "formula": "z* = a − bi;    |z|² = z z* = a² + b²\n1/z = z*/|z|²   (z ≠ 0)\nz₁z₂ = r₁r₂[cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)]\nzⁿ = rⁿ[cos(nθ) + i sin(nθ)]   (n ∈ ℤ, z ≠ 0 when n < 0)\ni⁰ = 1, i¹ = i, i² = −1, i³ = −i;   iⁿ⁺⁴ = iⁿ;   1/i = −i",
+      "assumptions": [
+        "a, b, r and θ are real; i² = −1. Engineering texts write j for the same unit.",
+        "The argument is defined only up to a multiple of 2π, and only for z ≠ 0. This page takes the principal value in (−π, π].",
+        "Negative powers and reciprocals require z ≠ 0."
+      ],
+      "derivation": [
+        "Multiplying z by z* gives (a + bi)(a − bi) = a² − (bi)² = a² + b², a nonnegative real number.",
+        "Dividing z* by that real number gives a number whose product with z is 1, so 1/z = z*/|z|².",
+        "Multiplying two polar forms and applying the angle-sum identities for cosine and sine shows that moduli multiply and angles add.",
+        "Repeating the product n times gives De Moivre's formula. For n < 0, apply it to 1/z, whose modulus is 1/r and angle is −θ.",
+        "Since i⁴ = (i²)² = 1, every power of i depends only on n mod 4; for example 1/i = i³ = −i."
+      ],
+      "example": "Take z = 3 − 4i. Then z* = 3 + 4i, |z| = 5, and 1/z = (3 + 4i)/25 = 0.12 + 0.16i. Check: (3 − 4i)(3 + 4i)/25 = 25/25 = 1. For powers of i: 2027 = 4·506 + 3, so i²⁰²⁷ = i³ = −i, and i⁻³ = 1/i³ = 1/(−i) = i, which matches −3 ≡ 1 (mod 4).",
+      "pitfall": "Computing the angle as arctan(b/a) loses the quadrant. For z = −1 − i, arctan(1) = π/4, but the point lies in the third quadrant and arg z = −3π/4. Use a two-argument arctangent, or check the signs of a and b.",
+      "question": "If |z₁| = 2 and |z₂| = 3, what is |z₁z₂|, and what is |z₁ + z₂| at most?",
+      "answer": "|z₁z₂| = 6 because moduli multiply. The sum obeys only the triangle inequality, |z₁ + z₂| ≤ 5, with equality when the two numbers point in the same direction.",
+      "verification": "Tests check the conjugate, modulus and reciprocal identities on integer fixtures (including the 3 − 4i example), the four-cycle of iⁿ for n = −8 … 8, and polar multiplication against rectangular multiplication at several angles.",
+      "secondary_categories": [
+        "trigonometry-geometry"
+      ],
+      "alternative_names": [
+        "complex arithmetic",
+        "polar form",
+        "De Moivre's formula"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "z*",
+        "z̄",
+        "|z|",
+        "arg z",
+        "i",
+        "j"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/complex-arithmetic/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "roots-of-unity"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax Precalculus 2e, §8.5 Polar Form of Complex Numbers",
+          "url": "https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers",
+          "role": "Polar form, products and De Moivre's theorem"
+        },
+        {
+          "title": "NIST Digital Library of Mathematical Functions §4.2: exponential and powers",
+          "url": "https://dlmf.nist.gov/4.2",
+          "role": "Independent check of complex exponential and power identities"
+        }
+      ]
+    },
+    {
+      "id": "roots-of-unity",
+      "title": "Roots of unity and finite exponential sums",
+      "category": "transforms-harmonic-analysis",
+      "summary": "Sums of M-th roots of unity vanish unless every term equals one. The same geometric series gives the closed form of a finite exponential sum.",
+      "tags": [
+        "roots of unity",
+        "orthogonality",
+        "geometric series",
+        "Dirichlet kernel",
+        "DFT",
+        "comb"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For an integer M ≥ 1, W_M = e^(−i2π/M) is a primitive M-th root of unity: W_M^M = 1. Its powers W_M^k, k = 0, …, M − 1, are the M equally spaced points on the unit circle.",
+      "formula": "W_M = e^(−i2π/M)\nΣ_{k=0}^{M−1} W_M^(kr) = M if M divides r, and 0 otherwise   (r ∈ ℤ)\nΣ_{n=0}^{M−1} e^(−iωn) = e^(−iω(M−1)/2) · sin(Mω/2)/sin(ω/2)   (ω ∉ 2πℤ);   = M when ω ∈ 2πℤ",
+      "assumptions": [
+        "M is a positive integer, r is an integer and ω is real.",
+        "The sign in W_M = e^(−i2π/M) follows the common signal-processing convention. The orthogonality result is the same with the opposite sign.",
+        "The closed form is 0/0 at ω ∈ 2πℤ. Its limit there is M, which is the value of the sum."
+      ],
+      "derivation": [
+        "If M divides r, every term W_M^(kr) = (W_M^M)^(kr/M) equals 1, so the sum is M.",
+        "Otherwise q = W_M^r ≠ 1, and the finite geometric series gives (1 − q^M)/(1 − q).",
+        "Since q^M = (W_M^M)^r = 1, the numerator is 0, so the sum vanishes.",
+        "For the exponential sum, the same series gives (1 − e^(−iωM))/(1 − e^(−iω)).",
+        "Factor e^(−iωM/2) from the numerator and e^(−iω/2) from the denominator; each remaining difference is 2i times a sine, which leaves the ratio of sines and the linear-phase factor e^(−iω(M−1)/2)."
+      ],
+      "example": "For M = 4, W_4 = −i. With r = 1 the sum is 1 + (−i) + (−1) + i = 0; with r = 2 it is 1 − 1 + 1 − 1 = 0; with r = 4 every term is 1 and the sum is 4. For the exponential sum with M = 3 and ω = π/2: directly, 1 + e^(−iπ/2) + e^(−iπ) = 1 − i − 1 = −i. The closed form gives e^(−iπ/2) · sin(3π/4)/sin(π/4) = (−i) · 1 = −i.",
+      "pitfall": "The closed form cannot be evaluated at ω = 0 (or any multiple of 2π), where it reads 0/0; the sum there is M. A second common slip is testing whether r is a multiple of M with the wrong modulus, for example treating r = 6, M = 4 as a multiple.",
+      "question": "What is Σ_{k=0}^{5} W_6^(3k)?",
+      "answer": "0. Here W_6^3 = e^(−iπ) = −1, so the terms alternate 1, −1, …, and six of them cancel. This agrees with the rule because 6 does not divide 3.",
+      "verification": "Tests evaluate the orthogonality sum for M = 1 … 8 and r = −10 … 10 against the divisibility rule, and the closed form of the exponential sum against direct summation at many frequencies, including the M = 3, ω = π/2 example.",
+      "secondary_categories": [
+        "algebra"
+      ],
+      "alternative_names": [
+        "root-of-unity orthogonality",
+        "Dirichlet kernel",
+        "finite geometric exponential sum"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "W_M",
+        "ω_M",
+        "e^(−i2π/M)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/roots-of-unity/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "complex-arithmetic"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "application",
+          "target": "discrete-convolution"
+        }
+      ],
+      "references": [
+        {
+          "title": "NIST Digital Library of Mathematical Functions §4.2: exponential and powers",
+          "url": "https://dlmf.nist.gov/4.2",
+          "role": "Independent check of complex exponential and power identities"
+        },
+        {
+          "title": "MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), G. Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: lectures and notes; no material reproduced"
+        }
+      ]
     },
     {
       "id": "vectors-matrices",
       "title": "Vectors and matrices",
       "category": "linear-algebra",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/vectors-matrices/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Matrix products, the identity, and the reverse-order rules for transposes, conjugate transposes and inverses.",
+      "tags": [
+        "matrix product",
+        "identity",
+        "transpose",
+        "conjugate transpose",
+        "Hermitian transpose",
+        "dimensions"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
       "demo": null,
+      "definition": "An m×n matrix A has entries A_ij in row i and column j. A vector is a matrix with one column. The product AB is defined when A has as many columns as B has rows, and its (i, j) entry is the sum of products of row i of A with column j of B.",
+      "formula": "(AB)_ij = Σ_k A_ik B_kj   (A is m×n, B is n×p, AB is m×p)\nAI = IA = A,   I = diag(1, …, 1)\n(AB)ᵀ = BᵀAᵀ;   (AB)ᴴ = BᴴAᴴ;   (AB)⁻¹ = B⁻¹A⁻¹\nIn general AB ≠ BA",
+      "assumptions": [
+        "Dimensions must be compatible for every product written.",
+        "ᵀ is the ordinary transpose and ᴴ the conjugate transpose; they coincide for real matrices.",
+        "The inverse rule needs both A and B square and invertible."
+      ],
+      "derivation": [
+        "Entry (i, j) of (AB)ᵀ is entry (j, i) of AB, which is Σ_k A_jk B_ki.",
+        "Entry (i, j) of BᵀAᵀ is Σ_k (Bᵀ)_ik (Aᵀ)_kj = Σ_k B_ki A_jk, the same sum.",
+        "Conjugating every entry gives the ᴴ version.",
+        "For inverses, (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AA⁻¹ = I, so B⁻¹A⁻¹ is the inverse of AB."
+      ],
+      "example": "Let A = [[1, 2], [0, 1]] and B = [[0, 1], [1, 0]]. Then AB = [[2, 1], [1, 0]] but BA = [[0, 1], [1, 2]], so the order matters. Check the transpose rule: Bᵀ = B and Aᵀ = [[1, 0], [2, 1]], so BᵀAᵀ = [[2, 1], [1, 0]], which equals (AB)ᵀ here because AB happens to be symmetric.",
+      "pitfall": "Writing (AB)ᵀ = AᵀBᵀ: with the matrices above, AᵀBᵀ = [[0, 1], [1, 2]] ≠ (AB)ᵀ. For complex data, using ᵀ where ᴴ is meant drops the conjugation and breaks norms and inner products.",
+      "question": "If A is 2×3 and B is 3×4, what are the sizes of AB and (AB)ᵀ, and is BA defined?",
+      "answer": "AB is 2×4 and (AB)ᵀ is 4×2. BA is not defined, because B has 4 columns and A has 2 rows.",
+      "verification": "Tests multiply the fixtures above and random integer matrices, and check the transpose, conjugate-transpose and inverse reverse-order rules exactly with rational arithmetic.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "matrix algebra",
+        "matrix multiplication"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Aᵀ",
+        "Aᴴ",
+        "A⁻¹",
+        "I"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/vectors-matrices/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        },
+        {
+          "title": "MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), G. Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: lectures and notes; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "determinants-inverses",
+      "title": "Determinants and inverses",
+      "category": "linear-algebra",
+      "summary": "Determinant rules, the 2×2 inverse formula, invertibility, and the rank of BBᴴ.",
+      "tags": [
+        "determinant",
+        "inverse",
+        "invertible",
+        "singular",
+        "rank",
+        "2×2 inverse"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "The determinant is a scalar function of a square matrix. A square matrix is invertible exactly when its determinant is nonzero; its inverse A⁻¹ then satisfies AA⁻¹ = A⁻¹A = I.",
+      "formula": "det(AB) = det A · det B;   det Aᵀ = det A;   det A⁻¹ = 1/det A;   det(cA) = cⁿ det A\nA = [[a, b], [c, d]]:   det A = ad − bc;   A⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]   (ad − bc ≠ 0)\nrank(BBᴴ) = rank B ≤ min(m, n)   (B is m×n)",
+      "assumptions": [
+        "A and B are n×n; c is a scalar.",
+        "The inverse exists only when the determinant is nonzero.",
+        "The rank identity uses the conjugate transpose; for real B it reads rank(BBᵀ) = rank B."
+      ],
+      "derivation": [
+        "Multiply A by the proposed 2×2 inverse: the diagonal entries become ad − bc and the off-diagonal entries cancel, giving (ad − bc)I.",
+        "Dividing by ad − bc gives I, which is possible exactly when ad − bc ≠ 0.",
+        "Taking determinants of AA⁻¹ = I and using the product rule gives det A · det A⁻¹ = 1.",
+        "Scaling every row by c multiplies the determinant by c once per row, hence cⁿ.",
+        "If BBᴴv = 0 then vᴴBBᴴv = ‖Bᴴv‖² = 0, so Bᴴv = 0. BBᴴ and Bᴴ therefore have the same null space, and rank(BBᴴ) = rank Bᴴ = rank B."
+      ],
+      "example": "For A = [[4, 7], [2, 6]], det A = 24 − 14 = 10 and A⁻¹ = (1/10)[[6, −7], [−2, 4]]. Check the first row of AA⁻¹: (4·6 + 7·(−2))/10 = 1 and (4·(−7) + 7·4)/10 = 0. With B = [[1, 2], [2, 4]] (rank 1), BBᵀ = [[5, 10], [10, 20]], whose determinant is 0, so it also has rank 1.",
+      "pitfall": "The determinant is not additive: with A = B = I₂, det(A + B) = det(2I₂) = 4, but det A + det B = 2. Likewise det(3A) is 27 det A for a 3×3 matrix, not 3 det A.",
+      "question": "A 3×3 matrix has det A = 2. What are det(3A) and det(A⁻¹)?",
+      "answer": "det(3A) = 3³ · 2 = 54 and det(A⁻¹) = 1/2.",
+      "verification": "Tests check the product, transpose, inverse and scaling rules on 3×3 integer matrices by cofactor expansion in exact rational arithmetic, the 2×2 inverse formula on the example, and rank(BBᵀ) = rank B by exact row reduction.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "matrix inverse",
+        "determinant rules"
+      ],
+      "abbreviations": [
+        "det"
+      ],
+      "notation": [
+        "det A",
+        "|A|",
+        "A⁻¹",
+        "rank"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/determinants-inverses/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "vectors-matrices"
+        }
+      ],
+      "references": [
+        {
+          "title": "NIST Digital Library of Mathematical Functions §1.3: Determinants, linear operators, and spectral expansions",
+          "url": "https://dlmf.nist.gov/1.3",
+          "role": "Independent check of determinant rules"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
     },
     {
       "id": "matrix-transformations",
       "title": "Matrix transformations",
       "category": "linear-algebra",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/matrix-transformations/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "A matrix acts on the plane by sending basis vectors to its columns; composition is a product, and |det| scales area.",
+      "tags": [
+        "linear map",
+        "rotation",
+        "shear",
+        "scaling",
+        "reflection",
+        "composition",
+        "area scaling"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "A matrix A defines the linear map x ↦ Ax. Its j-th column is the image of the j-th standard basis vector, so the columns determine the whole map. Applying B and then A is the single map x ↦ ABx.",
+      "formula": "Rotation by θ: R(θ) = [[cos θ, −sin θ], [sin θ, cos θ]]\nScaling: D = diag(s₁, s₂);   shear: S = [[1, k], [0, 1]];   reflection across the x-axis: F = diag(1, −1)\n“First B, then A” = AB\nArea(A·region) = |det A| · Area(region);   det A < 0 reverses orientation",
+      "assumptions": [
+        "Real 2×2 matrices acting on column vectors in the plane; the same ideas hold in n dimensions with volume in place of area.",
+        "Angles are in radians, measured counterclockwise."
+      ],
+      "derivation": [
+        "Any x = x₁e₁ + x₂e₂, and linearity gives Ax = x₁(Ae₁) + x₂(Ae₂), a combination of the columns.",
+        "Applying B and then A gives A(Bx) = (AB)x, so composition is a matrix product with the first map on the right.",
+        "The unit square maps to the parallelogram spanned by the columns. Its signed area is a₁₁a₂₂ − a₁₂a₂₁ = det A.",
+        "Every region can be approximated by small squares, each scaled by |det A|."
+      ],
+      "example": "The shear S = [[1, 1], [0, 1]] maps the unit square to the parallelogram with corners (0, 0), (1, 0), (2, 1) and (1, 1). Its area is still 1 = |det S|. Composition order: with R = R(π/2) = [[0, −1], [1, 0]] and D = diag(2, 1), “rotate, then scale” is DR = [[0, −2], [1, 0]], which sends e₁ to (0, 1). “Scale, then rotate” is RD = [[0, −1], [2, 0]], which sends e₁ to (0, 2).",
+      "pitfall": "Writing the matrices in the order the operations happen. “Rotate, then scale” is DR, not RD. The two differ unless the maps commute (for example, when the scaling is uniform).",
+      "question": "A 2×2 matrix has determinant −1. What does it do to areas and to orientation?",
+      "answer": "It preserves areas, because |det| = 1, and reverses orientation, as a reflection does.",
+      "verification": "Tests compare |det A| with the shoelace area of the image of the unit square for several matrices, including the shear, and check the composition example and R(α)R(β) = R(α + β).",
+      "secondary_categories": [
+        "trigonometry-geometry"
+      ],
+      "alternative_names": [
+        "linear transformations",
+        "linear maps",
+        "geometric transformations"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "x ↦ Ax",
+        "R(θ)",
+        "det A"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/matrix-transformations/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "determinants-inverses"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), G. Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: lectures and notes; no material reproduced"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
     },
     {
       "id": "eigenvalues-eigenvectors",
       "title": "Eigenvalues and eigenvectors",
       "category": "linear-algebra",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/eigenvalues-eigenvectors/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Directions a matrix only stretches, found from det(A − λI) = 0; trace and determinant are the sum and product of the eigenvalues.",
+      "tags": [
+        "eigenvalue",
+        "eigenvector",
+        "characteristic polynomial",
+        "diagonalization",
+        "spectral theorem",
+        "trace"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "A nonzero vector v is an eigenvector of the square matrix A with eigenvalue λ when Av = λv. The eigenvalues are the roots of the characteristic polynomial det(A − λI).",
+      "formula": "Av = λv,  v ≠ 0   ⇔   det(A − λI) = 0\ntr A = Σᵢ λᵢ;   det A = Πᵢ λᵢ   (with algebraic multiplicity)\nIf A has n independent eigenvectors: A = VΛV⁻¹\nHermitian A = Aᴴ: real λᵢ and A = QΛQᴴ with QᴴQ = I",
+      "assumptions": [
+        "A is n×n with real or complex entries; eigenvalues may be complex even when A is real.",
+        "Diagonalization needs n linearly independent eigenvectors; not every matrix has them."
+      ],
+      "derivation": [
+        "Av = λv with v ≠ 0 means (A − λI)v = 0 has a nonzero solution, so A − λI is singular and det(A − λI) = 0.",
+        "Expanding the characteristic polynomial, the coefficient of λⁿ⁻¹ gives the trace and the constant term gives the determinant as the sum and product of the roots.",
+        "Stacking independent eigenvectors as the columns of V gives AV = VΛ, so A = VΛV⁻¹.",
+        "For Hermitian A, λ‖v‖² = vᴴAv is real, so λ is real. Eigenvectors for distinct eigenvalues are orthogonal."
+      ],
+      "example": "For A = [[2, 1], [1, 2]], det(A − λI) = (2 − λ)² − 1 = λ² − 4λ + 3 = (λ − 3)(λ − 1). For λ = 3, v = (1, 1): Av = (3, 3). For λ = 1, v = (1, −1): Av = (1, −1). The trace is 4 = 3 + 1 and the determinant is 3 = 3 · 1. A is symmetric, so the eigenvectors are orthogonal.",
+      "pitfall": "A repeated eigenvalue need not come with enough eigenvectors. [[1, 1], [0, 1]] has λ = 1 twice but only the direction (1, 0), so it cannot be diagonalized. Also, a real matrix can have no real eigenvalues: the 90° rotation has λ = ±i.",
+      "question": "What are the eigenvalues of an upper-triangular matrix?",
+      "answer": "Its diagonal entries, because det(A − λI) is the product of the diagonal entries of A − λI.",
+      "verification": "Tests check Av = λv for the example's eigenpairs, check trace and determinant against the sum and product of the quadratic-formula roots on random 2×2 matrices, and confirm that the defective example has a one-dimensional null space for A − I.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "eigenpairs",
+        "spectral decomposition",
+        "characteristic values"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "λ",
+        "Av = λv",
+        "VΛV⁻¹",
+        "QΛQᴴ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/eigenvalues-eigenvectors/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "determinants-inverses"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "matrix-transformations"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare 18.06, Lecture 21: Eigenvalues and eigenvectors",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/",
+          "role": "Further reading on the characteristic polynomial and diagonalization"
+        },
+        {
+          "title": "S. Axler, Linear Algebra Done Right, 4th ed. (open access)",
+          "url": "https://linear.axler.net/",
+          "role": "Further reading: inner products, Cauchy–Schwarz, operators; no material reproduced"
+        }
+      ]
+    },
+    {
+      "id": "block-inverse-woodbury",
+      "title": "Block inverses, Schur complements and Woodbury",
+      "category": "linear-algebra",
+      "summary": "Invert a 2×2 block matrix through the Schur complement, and update an inverse after a low-rank change without recomputing it.",
+      "tags": [
+        "Schur complement",
+        "block matrix",
+        "Woodbury identity",
+        "Sherman–Morrison",
+        "matrix inversion lemma",
+        "low-rank update"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a block matrix M = [[A, B], [C, D]] with D invertible, the Schur complement of D is S = A − BD⁻¹C. When S is also invertible, M is invertible and its inverse can be written blockwise in terms of S⁻¹ and D⁻¹.",
+      "formula": "M = [[A, B], [C, D]],   S = A − BD⁻¹C\nM⁻¹ = [[S⁻¹, −S⁻¹BD⁻¹], [−D⁻¹CS⁻¹, D⁻¹ + D⁻¹CS⁻¹BD⁻¹]];   det M = det D · det S\nWoodbury: (A + BD⁻¹C)⁻¹ = A⁻¹ − A⁻¹B(D + CA⁻¹B)⁻¹CA⁻¹\nSherman–Morrison: (A + uvᵀ)⁻¹ = A⁻¹ − A⁻¹uvᵀA⁻¹/(1 + vᵀA⁻¹u)",
+      "assumptions": [
+        "Block sizes are compatible: A is p×p, D is q×q, B is p×q and C is q×p.",
+        "Every inverse that appears must exist. M can be singular even when A and D are invertible."
+      ],
+      "derivation": [
+        "Eliminate the lower-left block: multiplying M on the right by [[I, 0], [−D⁻¹C, I]] gives [[S, B], [0, D]].",
+        "Taking determinants gives det M = det S · det D.",
+        "Inverting the triangular factors and multiplying gives the block formula for M⁻¹.",
+        "Computing the upper-left block of M⁻¹ by eliminating with A instead gives (A + BD⁻¹C)⁻¹ in a second form; equating the two forms is the Woodbury identity (with the sign convention shown).",
+        "Taking B = u, C = vᵀ and D = 1 gives the rank-one Sherman–Morrison case."
+      ],
+      "example": "With 1×1 blocks A = 4, B = 2, C = 1, D = 3: S = 4 − 2·1/3 = 10/3, so the blocks of M⁻¹ are 3/10, −(3/10)(2)(1/3) = −1/5, −(1/3)(1)(3/10) = −1/10 and 1/3 + (1/3)(1)(3/10)(2)(1/3) = 2/5. Directly, M = [[4, 2], [1, 3]] has det 10 = 3 · 10/3 and inverse (1/10)[[3, −2], [−1, 4]], which agrees. Sherman–Morrison with A = I₂ and u = v = (1, 1): (I + uuᵀ)⁻¹ = I − uuᵀ/3 = [[2/3, −1/3], [−1/3, 2/3]], the inverse of [[2, 1], [1, 2]].",
+      "pitfall": "Invertible diagonal blocks do not make M invertible. A = B = C = D = 1 gives S = 1 − 1 = 0, and M = [[1, 1], [1, 1]] is singular. Check S, or 1 + vᵀA⁻¹u in the rank-one case, before using the formulas.",
+      "question": "Why is Woodbury useful when A⁻¹ is already known and the update has rank k ≪ n?",
+      "answer": "The only new inverse is the k×k matrix D + CA⁻¹B, instead of a fresh n×n inverse.",
+      "verification": "Tests check the 1×1-block and Sherman–Morrison examples exactly, and check the block inverse, the determinant factorization and the Woodbury identity on random 4×4 and 5×5 rational matrices in exact Fraction arithmetic.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "matrix inversion lemma",
+        "Schur complement formula",
+        "Sherman–Morrison–Woodbury"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "S = A − BD⁻¹C",
+        "M/D"
+      ],
+      "difficulty": "advanced",
+      "engine": null,
+      "url": "/math/block-inverse-woodbury/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "determinants-inverses"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Convex Optimization (free online edition), Appendix A",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
+        },
+        {
+          "title": "K. B. Petersen and M. S. Pedersen, The Matrix Cookbook (free PDF)",
+          "url": "https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf",
+          "role": "Independent check of the block-inverse and Woodbury identities"
+        }
+      ]
+    },
+    {
+      "id": "cauchy-schwarz",
+      "title": "Inner products and the Cauchy–Schwarz inequality",
+      "category": "linear-algebra",
+      "summary": "An inner product is bounded by the product of norms, with equality only for parallel vectors. The same inequality holds for integrals and for expectations.",
+      "tags": [
+        "inner product",
+        "norm",
+        "Cauchy–Schwarz",
+        "Pythagoras",
+        "orthogonality",
+        "correlation coefficient"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For complex column vectors the standard inner product is ⟨x, y⟩ = xᴴy and the norm is ‖x‖ = √(xᴴx). Vectors are orthogonal when their inner product is zero.",
+      "formula": "|xᴴy|² ≤ ‖x‖² ‖y‖²,   with equality iff x and y are linearly dependent\nxᴴy = 0  ⇒  ‖x + y‖² = ‖x‖² + ‖y‖²\n|∫ f g*|² ≤ ∫|f|² ∫|g|²;    |E[XY*]|² ≤ E|X|² E|Y|²",
+      "assumptions": [
+        "Vectors have the same length. The integral version needs square-integrable f and g on the same domain, and the expectation version needs finite second moments.",
+        "With ⟨x, y⟩ = xᴴy the conjugate falls on the first argument; some texts conjugate the second. The inequality is the same either way."
+      ],
+      "derivation": [
+        "If y = 0 both sides are 0. Otherwise write x = ty + r with t = yᴴx/yᴴy, so that yᴴr = 0.",
+        "Expanding ‖x‖² = ‖ty + r‖² and using yᴴr = 0 gives ‖x‖² = |t|²‖y‖² + ‖r‖².",
+        "Dropping ‖r‖² ≥ 0 gives ‖x‖² ≥ |yᴴx|²/‖y‖², which is the inequality.",
+        "Equality holds exactly when r = 0, that is, when x is a multiple of y.",
+        "The same argument works in any inner-product space, including functions and random variables."
+      ],
+      "example": "For x = (1, 2, 2) and y = (2, 0, 1): xᵀy = 4, ‖x‖² = 9 and ‖y‖² = 5, so 16 ≤ 45. Applied to centered random variables, the inequality gives |Cov(X, Y)| ≤ σ_X σ_Y, which is why a correlation coefficient lies in [−1, 1].",
+      "pitfall": "For complex vectors, xᵀy is not an inner product. With x = y = (1, i), xᵀy = 1 + i² = 0, which wrongly suggests that x is orthogonal to itself. The correct value is xᴴy = 2 = ‖x‖‖y‖, the equality case.",
+      "question": "When does |xᴴy| = ‖x‖ ‖y‖ hold?",
+      "answer": "Exactly when one vector is a scalar multiple of the other (including the case where either is zero).",
+      "verification": "Tests check the inequality and the equality case on random real and complex vectors with a fixed seed, the example values, the Pythagorean identity for constructed orthogonal pairs, and a sample-covariance version on simulated data.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "Cauchy–Bunyakovsky–Schwarz inequality",
+        "Schwarz inequality",
+        "inner product"
+      ],
+      "abbreviations": [
+        "CS"
+      ],
+      "notation": [
+        "⟨x, y⟩",
+        "xᴴy",
+        "‖x‖"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/cauchy-schwarz/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Axler, Linear Algebra Done Right, 4th ed. (open access)",
+          "url": "https://linear.axler.net/",
+          "role": "Further reading: inner products, Cauchy–Schwarz, operators; no material reproduced"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
+    },
+    {
+      "id": "quadratic-forms",
+      "title": "Quadratic forms and completing the square",
+      "category": "linear-algebra",
+      "summary": "Complete the square in a Hermitian quadratic to read off its minimizer R⁻¹p and its minimum value.",
+      "tags": [
+        "quadratic form",
+        "completing the square",
+        "normal equations",
+        "minimum",
+        "Hermitian",
+        "gradient"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A quadratic form is wᴴRw with R Hermitian. Adding a linear term and a constant gives f(w) = wᴴRw − 2 Re(wᴴp) + c, the shape of many mean-square-error and least-squares costs.",
+      "formula": "f(w) = wᴴRw − 2 Re(wᴴp) + c\n     = (w − R⁻¹p)ᴴ R (w − R⁻¹p) + c − pᴴR⁻¹p    (R = Rᴴ ≻ 0)\nMinimizer w* = R⁻¹p  (solves Rw = p);   minimum value c − pᴴR⁻¹p\nReal case: f(w) = wᵀRw − 2wᵀp + c,   ∇f = 2(Rw − p)",
+      "assumptions": [
+        "R is Hermitian (real symmetric in the real case) and positive definite, so R⁻¹ exists and the first term of the completed square is ≥ 0.",
+        "c is real. The factor 2 on the linear term is a convention; with a linear term −Re(wᴴp) instead, the minimizer is R⁻¹p/2."
+      ],
+      "derivation": [
+        "Let w* = R⁻¹p and expand (w − w*)ᴴR(w − w*) = wᴴRw − wᴴp − pᴴw + pᴴR⁻¹p, using Rᴴ = R.",
+        "Since wᴴp + pᴴw = 2 Re(wᴴp), this equals f(w) − c + pᴴR⁻¹p.",
+        "Rearranging gives the completed-square form.",
+        "Because R ≻ 0, the first term is positive unless w = w*, so w* is the unique minimizer and the minimum value is c − pᴴR⁻¹p."
+      ],
+      "example": "Let R = [[2, 1], [1, 2]], p = (1, 1) and c = 3. Then R⁻¹ = (1/3)[[2, −1], [−1, 2]], w* = R⁻¹p = (1/3, 1/3) and pᵀR⁻¹p = 2/3, so the minimum is 3 − 2/3 = 7/3. Directly: w*ᵀRw* = (1/9)(2 + 1 + 1 + 2) = 2/3 and 2w*ᵀp = 4/3, giving f(w*) = 2/3 − 4/3 + 3 = 7/3.",
+      "pitfall": "Without positive definiteness there may be no minimum. For R = diag(1, −1) the form is a saddle: f → −∞ along the second axis. If R is only positive semidefinite, a minimum exists only when p lies in the range of R, and then the minimizer is not unique.",
+      "question": "What equation does the minimizer satisfy, and why is it called the normal equation in least squares?",
+      "answer": "Rw = p. For ‖y − Aw‖² one has R = AᴴA and p = Aᴴy, so Rw = p becomes AᴴAw = Aᴴy: the residual is normal (orthogonal) to the columns of A.",
+      "verification": "Tests check the example exactly, compare the completed-square form with the expanded form at random points, confirm f(w) ≥ f(w*) under random perturbations for random positive-definite R, and confirm that the saddle example is unbounded below.",
+      "secondary_categories": [
+        "optimization"
+      ],
+      "alternative_names": [
+        "completing the square (matrix form)",
+        "Hermitian quadratic",
+        "quadratic cost"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "wᴴRw",
+        "R ≻ 0",
+        "w* = R⁻¹p"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/quadratic-forms/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        },
+        {
+          "type": "application",
+          "target": "gradient-descent"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Convex Optimization (free online edition), Appendix A",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Further reading: vectors, matrices, products, inverses"
+        }
+      ]
+    },
+    {
+      "id": "positive-semidefinite-matrices",
+      "title": "Positive semidefinite and definite matrices",
+      "category": "linear-algebra",
+      "summary": "Hermitian matrices with vᴴRv ≥ 0 for every v: nonnegative eigenvalues, square-root factors, and every covariance matrix.",
+      "tags": [
+        "positive semidefinite",
+        "positive definite",
+        "PSD",
+        "spectral factorization",
+        "covariance matrix",
+        "principal minors"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "A Hermitian matrix R = Rᴴ is positive semidefinite (R ⪰ 0) when vᴴRv ≥ 0 for every vector v, and positive definite (R ≻ 0) when vᴴRv > 0 for every nonzero v.",
+      "formula": "R ⪰ 0  ⇔  vᴴRv ≥ 0 ∀v  ⇔  all eigenvalues λᵢ ≥ 0\nR ≻ 0  ⇔  vᴴRv > 0 ∀v ≠ 0  ⇔  all λᵢ > 0\nR = QΛQᴴ,  QᴴQ = I;   R = LLᴴ with L = QΛ^(1/2);   det R = Πᵢ λᵢ\n2×2 real: [[a, b], [b, c]] ⪰ 0  ⇔  a ≥ 0, c ≥ 0, ac − b² ≥ 0",
+      "assumptions": [
+        "The definitions apply to Hermitian (real symmetric) matrices; for non-symmetric matrices vᵀAv ≥ 0 does not give these properties.",
+        "For PSD, all principal minors must be nonnegative, not only the leading ones. For PD, the leading minors positive suffice."
+      ],
+      "derivation": [
+        "Write R = QΛQᴴ by the spectral theorem and put u = Qᴴv. Then vᴴRv = Σᵢ λᵢ|uᵢ|².",
+        "This is ≥ 0 for every v exactly when every λᵢ ≥ 0; choosing u as a basis vector isolates each λᵢ.",
+        "With nonnegative λᵢ, Λ^(1/2) is real and L = QΛ^(1/2) satisfies LLᴴ = QΛQᴴ = R.",
+        "A covariance matrix C = E[(x − μ)(x − μ)ᴴ] gives vᴴCv = E|vᴴ(x − μ)|² ≥ 0, so every covariance matrix is PSD."
+      ],
+      "example": "R = [[4, 2], [2, 3]] has a = 4 > 0 and det R = 12 − 4 = 8 > 0, so R ≻ 0. Its eigenvalues (7 ± √17)/2 ≈ 5.56 and 1.44 have sum 7 = tr R and product 8 = det R. Spot check with v = (1, −1): vᵀRv = 4 − 4 + 3 = 3 > 0.",
+      "pitfall": "Positive entries do not imply PSD: [[1, 2], [2, 1]] has eigenvalues 3 and −1, and v = (1, −1) gives vᵀRv = −2. Leading minors alone can also mislead: [[0, 0], [0, −1]] has leading minors 0 and 0 but is not PSD, which the principal minor c = −1 reveals.",
+      "question": "Is every covariance matrix positive definite?",
+      "answer": "No, only positive semidefinite. If some combination vᴴx is constant (for example X₂ = 2X₁, with v = (2, −1)), then vᴴCv = 0 and C is singular.",
+      "verification": "Tests check the example's minors, eigenvalues and spot value, the counterexamples, LLᴴ = R for factors built from computed eigenpairs of random symmetric PSD matrices, and nonnegativity of sample covariance matrices of simulated data in random directions.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "PSD matrix",
+        "PD matrix",
+        "nonnegative-definite matrix",
+        "Gram matrix"
+      ],
+      "abbreviations": [
+        "PSD",
+        "PD"
+      ],
+      "notation": [
+        "R ⪰ 0",
+        "R ≻ 0",
+        "Λ^(1/2)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/positive-semidefinite-matrices/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "application",
+          "target": "covariance"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Convex Optimization (free online edition), Appendix A",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
+        },
+        {
+          "title": "S. Axler, Linear Algebra Done Right, 4th ed. (open access)",
+          "url": "https://linear.axler.net/",
+          "role": "Further reading: inner products, Cauchy–Schwarz, operators; no material reproduced"
+        }
+      ]
     },
     {
       "id": "expectation",
       "title": "Expectation",
       "category": "probability",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/expectation/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "The probability-weighted average of a random variable, with linearity and the law of the unconscious statistician.",
+      "tags": [
+        "expectation",
+        "mean",
+        "linearity",
+        "LOTUS",
+        "indicator",
+        "independence"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The expectation of a random variable X is its probability-weighted average: a sum over values for a discrete X, an integral against the density for a continuous X. It exists when E|X| < ∞.",
+      "formula": "E[X] = Σₓ x·P(X = x)     or     E[X] = ∫ x f_X(x) dx\nE[g(X)] = Σₓ g(x)·P(X = x)  or  ∫ g(x) f_X(x) dx     (law of the unconscious statistician)\nE[aX + bY + c] = aE[X] + bE[Y] + c     (always, if the expectations exist)\nE[XY] = E[X]E[Y]     (if X and Y are independent)\nE[1_A] = P(A)",
+      "assumptions": [
+        "E|X| < ∞, so that the sum or integral converges absolutely; otherwise E[X] is undefined (or +∞ for a nonnegative X).",
+        "Linearity needs no independence. The product rule E[XY] = E[X]E[Y] needs independence, or at least zero covariance."
+      ],
+      "derivation": [
+        "For a discrete X, group the outcomes ω by the value X(ω) = x: Σ_ω X(ω)P({ω}) = Σₓ x·P(X = x).",
+        "Linearity follows because sums and integrals are linear: Σ_ω (aX(ω) + bY(ω))P({ω}) = aΣ X(ω)P({ω}) + bΣ Y(ω)P({ω}).",
+        "For an indicator, E[1_A] = 1·P(A) + 0·P(Aᶜ) = P(A). Writing a count as a sum of indicators turns E[count] into a sum of probabilities.",
+        "If X and Y are independent, P(X = x, Y = y) = P(X = x)P(Y = y), so Σ xy P(X = x, Y = y) factors into E[X]E[Y]."
+      ],
+      "example": "Roll a fair die. E[X] = (1 + 2 + … + 6)/6 = 7/2 and E[X²] = (1 + 4 + … + 36)/6 = 91/6. By LOTUS, E[1/X] = (1 + 1/2 + … + 1/6)/6 = 49/120 ≈ 0.408, which is not 1/E[X] = 2/7 ≈ 0.286. For a random permutation of n items, the number of fixed points is a sum of n indicators, each with probability 1/n, so its expectation is 1 for every n, even though the indicators are dependent.",
+      "pitfall": "E[g(X)] is not g(E[X]) unless g is affine; for convex g, Jensen gives E[g(X)] ≥ g(E[X]). And not every random variable has a mean: for the standard Cauchy density 1/(π(1 + x²)), ∫|x| f(x) dx diverges, so sample averages never settle down.",
+      "question": "A box holds tickets numbered 1 to 10. You draw 3 without replacement. What is the expected sum?",
+      "answer": "Each draw is marginally uniform on 1..10 with mean 11/2, so by linearity the expected sum is 3·11/2 = 33/2, even though the draws are dependent.",
+      "verification": "Tests reproduce the die values exactly with fractions, count fixed points over every permutation for n ≤ 6, enumerate all 720 ordered draws of 3 tickets, and show that the partial integrals ∫₀ᴸ x/(π(1 + x²)) dx equal ln(1 + L²)/(2π) and grow without bound for the Cauchy density.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "expected value",
+        "mean",
+        "first moment"
+      ],
+      "abbreviations": [
+        "LOTUS"
+      ],
+      "notation": [
+        "E[X]",
+        "μ_X",
+        "E[g(X)]"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/expectation/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Expectation",
+          "url": "https://www.probabilitycourse.com/chapter3/3_2_2_expectation.php",
+          "role": "Expectation of discrete random variables and LOTUS"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "variance",
       "title": "Variance",
       "category": "probability",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/variance/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "The mean squared deviation from the mean: its shortcut formula, scaling, and how it adds for sums.",
+      "tags": [
+        "variance",
+        "standard deviation",
+        "second moment",
+        "sum of variances",
+        "sample mean"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The variance of X is the expected squared distance from its mean, Var X = E[(X − μ)²] with μ = E[X]. Its square root is the standard deviation. It exists when E[X²] < ∞.",
+      "formula": "Var X = E[(X − μ)²] = E[X²] − μ²\nVar(aX + b) = a² Var X\nVar(X + Y) = Var X + Var Y + 2 Cov(X, Y)\nVar(X₁ + … + Xₙ) = Σ Var Xᵢ   (pairwise uncorrelated)\nVar(X̄ₙ) = σ²/n   for the mean of n uncorrelated variables with variance σ²",
+      "assumptions": [
+        "E[X²] < ∞ (finite second moment).",
+        "The additivity of variances needs zero covariances; independence is sufficient but not necessary."
+      ],
+      "derivation": [
+        "Expand (X − μ)² = X² − 2μX + μ² and take expectations: E[X²] − 2μ² + μ² = E[X²] − μ².",
+        "For aX + b the mean is aμ + b, so the deviation is a(X − μ) and its square has expectation a² Var X; the shift b cancels.",
+        "For a sum, (X + Y − μ_X − μ_Y)² = (X − μ_X)² + (Y − μ_Y)² + 2(X − μ_X)(Y − μ_Y); the cross term has expectation 2 Cov(X, Y).",
+        "For the sample mean, Var(ΣXᵢ/n) = (1/n²)·nσ² = σ²/n when the covariances vanish."
+      ],
+      "example": "A fair die has E[X] = 7/2 and E[X²] = 91/6, so Var X = 91/6 − 49/4 = 35/12. The sum of two independent dice has variance 35/6, which an enumeration of all 36 outcomes confirms. Their difference has the same variance, 35/6, not 0.",
+      "pitfall": "Var(X − Y) = Var X + Var Y − 2Cov(X, Y), so for independent X and Y the variances add even for a difference. Numerically, E[X²] − μ² can lose every significant digit when the mean is large compared with the spread: for the data 10⁹ + 1, 10⁹ + 2, 10⁹ + 3 in double precision, the shortcut gives a badly wrong answer while the two-pass formula Σ(x − x̄)²/n gives 2/3.",
+      "question": "Ten independent measurements each have standard deviation 2. What is the standard deviation of their average?",
+      "answer": "Var = 4/10, so the standard deviation is 2/√10 ≈ 0.632.",
+      "verification": "Tests compute the die variance exactly, enumerate the 36 outcomes for the sum and the difference, check Var(aX + b) on random finite distributions with a fixed seed, and compare the shortcut and two-pass formulas on the large-offset data in floating point.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "second central moment",
+        "mean squared deviation"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Var X",
+        "σ²",
+        "σ_X"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/variance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Variance",
+          "url": "https://www.probabilitycourse.com/chapter3/3_2_4_variance.php",
+          "role": "Variance and its properties"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "covariance",
-      "title": "Covariance",
+      "title": "Covariance and covariance matrices",
       "category": "statistics-estimation",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/covariance/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "How two random variables vary together, the correlation coefficient, and the covariance matrix of a random vector.",
+      "tags": [
+        "covariance",
+        "correlation coefficient",
+        "covariance matrix",
+        "uncorrelated",
+        "positive semidefinite",
+        "linear transformation"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The covariance of X and Y is the expected product of their deviations from their means. For a random vector x, the covariance matrix collects every pairwise covariance; it is symmetric (Hermitian for complex data) and positive semidefinite.",
+      "formula": "Cov(X, Y) = E[(X − μ_X)(Y − μ_Y)] = E[XY] − μ_X μ_Y\nρ = Cov(X, Y)/(σ_X σ_Y),   −1 ≤ ρ ≤ 1\nR = Cov(x) = E[(x − μ)(x − μ)ᵀ]     (ᴴ for complex data)\nCov(Ax + b) = A R Aᵀ,     Var(aᵀx) = aᵀRa ≥ 0",
+      "assumptions": [
+        "Finite second moments.",
+        "For complex vectors, use the conjugate transpose: R = E[(x − μ)(x − μ)ᴴ]."
+      ],
+      "derivation": [
+        "Expanding the product gives E[XY] − μ_Xμ_Y, as for the variance (which is Cov(X, X)).",
+        "Covariance is bilinear: Cov(aX + bY, Z) = a Cov(X, Z) + b Cov(Y, Z). Applied entrywise, this gives Cov(Ax + b) = ARAᵀ.",
+        "With A = aᵀ (one row), aᵀRa = Var(aᵀx) ≥ 0 for every a, which is exactly positive semidefiniteness.",
+        "The Cauchy–Schwarz inequality applied to the centred variables gives |Cov(X, Y)| ≤ σ_X σ_Y, so |ρ| ≤ 1, with equality only if one is an affine function of the other."
+      ],
+      "example": "Let X be uniform on {−1, 0, 1} and Y = X². Then E[X] = 0 and E[XY] = E[X³] = 0, so Cov(X, Y) = 0, yet Y is a function of X. For x = (X, X + Z) with X and Z independent and of unit variance, R = [[1, 1], [1, 2]]; its determinant is 1 > 0, and ρ = 1/√2.",
+      "pitfall": "Zero covariance does not mean independence: the example above is uncorrelated but completely dependent. Only for jointly Gaussian variables does uncorrelated imply independent; two Gaussian variables that are not jointly Gaussian can be uncorrelated and dependent.",
+      "question": "Why can the matrix [[1, 2], [2, 1]] not be a covariance matrix?",
+      "answer": "Its determinant is −3 < 0, so it has a negative eigenvalue (−1, with eigenvector (1, −1)). Then Var(X₁ − X₂) = (1, −1)R(1, −1)ᵀ = −2 < 0, which is impossible.",
+      "verification": "Tests enumerate the uncorrelated-but-dependent example exactly, build the 2 × 2 example exactly from X, Z = ±1, check Cov(Ax) = ARAᵀ exactly on random finite distributions, and confirm the negative variance for the impossible matrix.",
+      "secondary_categories": [
+        "probability",
+        "linear-algebra"
+      ],
+      "alternative_names": [
+        "covariance matrix",
+        "variance–covariance matrix",
+        "correlation coefficient"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Cov(X, Y)",
+        "ρ",
+        "R = E[(x − μ)(x − μ)ᵀ]"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/covariance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Covariance and correlation",
+          "url": "https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php",
+          "role": "Covariance and correlation"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "conditional-probability",
       "title": "Conditional probability",
       "category": "probability",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/conditional-probability/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Probability updated by the knowledge that an event occurred, with the multiplication rule, total probability and independence.",
+      "tags": [
+        "conditional probability",
+        "multiplication rule",
+        "total probability",
+        "independence",
+        "partition"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "The conditional probability of A given B is the fraction of B occupied by A: P(A | B) = P(A ∩ B)/P(B), defined when P(B) > 0. As a function of A it is itself a probability measure.",
+      "formula": "P(A | B) = P(A ∩ B)/P(B),   P(B) > 0\nP(A ∩ B) = P(A | B) P(B)     (multiplication rule)\nP(A) = Σᵢ P(A | Bᵢ) P(Bᵢ)     for a partition B₁, B₂, … with P(Bᵢ) > 0\nA, B independent ⇔ P(A ∩ B) = P(A)P(B) ⇔ P(A | B) = P(A)  (when P(B) > 0)",
+      "assumptions": [
+        "P(B) > 0. Conditioning on an event of probability zero, such as {Y = y} for a continuous Y, needs conditional densities or a limit, not this ratio.",
+        "The Bᵢ in the total-probability formula are disjoint and cover the sample space."
+      ],
+      "derivation": [
+        "Restricting attention to B and rescaling so that B has probability 1 gives P(A ∩ B)/P(B).",
+        "Multiplying through by P(B) gives the multiplication rule; chaining it gives P(A₁ ∩ A₂ ∩ A₃) = P(A₁)P(A₂ | A₁)P(A₃ | A₁ ∩ A₂).",
+        "Since A is the disjoint union of the A ∩ Bᵢ, P(A) = Σ P(A ∩ Bᵢ) = Σ P(A | Bᵢ)P(Bᵢ)."
+      ],
+      "example": "Draw two cards without replacement from five cards numbered 1 to 5. Given that the first is odd (3 of 5 cards), the second must also be odd for the sum to be even, and 2 of the remaining 4 cards are odd: P(sum even | first odd) = 1/2. Unconditionally, P(sum even) = P(both odd) + P(both even) = (3/5)(2/4) + (2/5)(1/4) = 2/5.",
+      "pitfall": "P(A | B) and P(B | A) are different numbers; confusing them is the base-rate fallacy, which Bayes’ rule corrects. Also, pairwise independence of three events does not imply mutual independence: for two fair coin flips, the events \"first is heads\", \"second is heads\" and \"the flips agree\" are pairwise independent, but all three together have probability 1/4, not 1/8.",
+      "question": "If A and B are independent, are A and Bᶜ independent?",
+      "answer": "Yes: P(A ∩ Bᶜ) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)P(Bᶜ).",
+      "verification": "Tests enumerate all 20 ordered draws for the card example, enumerate the four coin outcomes for the pairwise-but-not-mutual counterexample, and check total probability and the complement rule on random finite sample spaces with a fixed seed.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "conditioning",
+        "multiplication rule",
+        "law of total probability"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "P(A | B)",
+        "P(A ∩ B)"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/conditional-probability/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "bayes-rule"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Conditional probability",
+          "url": "https://www.probabilitycourse.com/chapter1/1_4_0_conditional_probability.php",
+          "role": "Conditional probability, the multiplication rule and total probability"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "law-of-total-variance",
+      "title": "Law of total variance and the tower rule",
+      "category": "probability",
+      "summary": "Split a variance into the average conditional variance plus the variance of the conditional mean.",
+      "tags": [
+        "law of total variance",
+        "tower rule",
+        "iterated expectation",
+        "conditional expectation",
+        "conditional variance",
+        "mixture"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "Conditioning on X splits the variance of Y into two parts: the spread that remains once X is known, averaged over X, and the spread of the conditional mean as X varies. The tower rule E[E[Y | X]] = E[Y] is the first-moment version.",
+      "formula": "E[Y] = E[ E[Y | X] ]     (tower rule)\nVar Y = E[ Var(Y | X) ] + Var( E[Y | X] )\nVar(Y | X) = E[Y² | X] − (E[Y | X])²",
+      "assumptions": [
+        "E[Y²] < ∞.",
+        "E[Y | X] and Var(Y | X) are random variables: functions of X."
+      ],
+      "derivation": [
+        "By the tower rule, E[Y²] = E[ E[Y² | X] ] = E[ Var(Y | X) + (E[Y | X])² ].",
+        "Subtract (E[Y])² = (E[ E[Y | X] ])².",
+        "The remaining E[(E[Y | X])²] − (E[E[Y | X]])² is Var(E[Y | X])."
+      ],
+      "example": "Let X = 1 with probability 1/4 and X = 0 otherwise. Given X = 0, Y has mean 0 and variance 1; given X = 1, mean 4 and variance 9. Then E[Y] = 1, E[Var(Y | X)] = (3/4)·1 + (1/4)·9 = 3 and Var(E[Y | X]) = (1/4)·16 − 1² = 3, so Var Y = 6. With Gaussian components, a direct numerical integral of the mixture density gives the same 6.",
+      "pitfall": "The average conditional variance alone underestimates Var Y whenever the conditional mean moves with X; in the example it gives 3 instead of 6. Conversely, Var(E[Y | X]) alone ignores the noise left after conditioning.",
+      "question": "Y = X + N with N independent of X, E[N] = 0 and Var N = σ². What are the two terms?",
+      "answer": "E[Y | X] = X and Var(Y | X) = σ², so Var Y = σ² + Var X: the noise term plus the signal term.",
+      "verification": "Tests reproduce the mixture example exactly with fractions, integrate the Gaussian mixture density numerically, check the split on random finite joint distributions with a fixed seed, and confirm the signal-plus-noise case.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "Eve’s law",
+        "variance decomposition",
+        "law of iterated expectations",
+        "tower property"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "E[Y | X]",
+        "Var(Y | X)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/law-of-total-variance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Conditional expectation",
+          "url": "https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php",
+          "role": "Conditional expectation, iterated expectations and the law of total variance"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "gaussian-moments",
+      "title": "Gaussian moments and Isserlis’ theorem",
+      "category": "probability",
+      "summary": "Every moment of a Gaussian in closed form, and the fourth-moment rule for jointly Gaussian variables.",
+      "tags": [
+        "Gaussian",
+        "normal distribution",
+        "moments",
+        "double factorial",
+        "Isserlis",
+        "Wick",
+        "fourth moment"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a zero-mean Gaussian with variance σ², odd moments vanish and even moments are (2k − 1)!! σ^{2k}. For zero-mean jointly Gaussian variables, a fourth moment is the sum of the three ways of pairing the four factors (Isserlis’ theorem).",
+      "formula": "X ~ N(0, σ²):   E[X^{2k}] = (2k − 1)!! σ^{2k} = (2k)!/(2ᵏ k!) σ^{2k},   E[X^{2k+1}] = 0\nE[X²] = σ²,  E[X⁴] = 3σ⁴,  E[X⁶] = 15σ⁶,  E|X| = σ√(2/π)\nX ~ N(μ, σ²):  E[X²] = μ² + σ²,  E[X⁴] = μ⁴ + 6μ²σ² + 3σ⁴\nZero-mean jointly Gaussian:  E[X₁X₂X₃X₄] = R₁₂R₃₄ + R₁₃R₂₄ + R₁₄R₂₃,  Rᵢⱼ = E[XᵢXⱼ]\nVar(X²) = 2σ⁴  for X ~ N(0, σ²)",
+      "assumptions": [
+        "The single-variable formulas need X Gaussian.",
+        "Isserlis’ theorem needs (X₁, …, X₄) jointly Gaussian with zero mean; Gaussian marginals are not enough."
+      ],
+      "derivation": [
+        "Integrate by parts with the density φ(x) ∝ e^{−x²/(2σ²)}: since x φ(x) = −σ² φ′(x), E[X^{n+1}] = σ² n E[X^{n−1}].",
+        "Starting from E[X⁰] = 1 and E[X¹] = 0 this gives the double-factorial even moments and zero odd moments.",
+        "For jointly Gaussian variables, differentiate the moment-generating function exp(tᵀRt/2) four times at t = 0; only the pairings survive.",
+        "With all four equal, Isserlis gives E[X⁴] = 3σ⁴, so Var(X²) = 3σ⁴ − σ⁴ = 2σ⁴."
+      ],
+      "example": "For σ = 2: E[X⁴] = 3·16 = 48 and E[X⁶] = 15·64 = 960. For zero-mean jointly Gaussian X, Y with variances 1 and correlation ρ, E[X²Y²] = 1 + 2ρ², so Cov(X², Y²) = 2ρ².",
+      "pitfall": "Isserlis’ theorem fails without joint Gaussianity. Let X ~ N(0, 1) and Y = SX with S = ±1 a fair sign independent of X. Both are N(0, 1) and E[XY] = 0, so the pairing formula would give E[X²Y²] = 1. But X²Y² = X⁴, so E[X²Y²] = 3.",
+      "question": "What is E[X⁸] for X ~ N(0, 1)?",
+      "answer": "7!! = 7·5·3·1 = 105.",
+      "verification": "Tests integrate x^n against the Gaussian density numerically for n ≤ 8 and several σ, check the recursion and the double-factorial formula exactly, compare Isserlis with a fixed-seed Monte Carlo for a random covariance matrix, and evaluate the sign-flip counterexample exactly.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "normal moments",
+        "Wick’s theorem",
+        "Isserlis’ theorem"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "(2k − 1)!!",
+        "N(μ, σ²)",
+        "Rᵢⱼ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gaussian-moments/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Normal distribution",
+          "url": "https://www.probabilitycourse.com/chapter4/4_2_3_normal.php",
+          "role": "The normal distribution and its moments"
+        },
+        {
+          "title": "NIST DLMF §7.2: error function definitions and Gaussian integral",
+          "url": "https://dlmf.nist.gov/7.2",
+          "role": "Gaussian integral identities used in the moment recursion"
+        }
+      ]
+    },
+    {
+      "id": "moment-generating-functions",
+      "title": "Moment-generating functions",
+      "category": "probability",
+      "summary": "E[e^{tX}]: derivatives at 0 give moments, and independent sums multiply.",
+      "tags": [
+        "moment-generating function",
+        "MGF",
+        "moments",
+        "sum of independent variables",
+        "characteristic function"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "The moment-generating function of X is M_X(t) = E[e^{tX}] for the real t where it is finite. When it is finite on an interval around 0, its derivatives at 0 are the moments of X, and it determines the distribution.",
+      "formula": "M_X(t) = E[e^{tX}],   M_X^{(n)}(0) = E[Xⁿ]\nX, Y independent:  M_{X+Y}(t) = M_X(t) M_Y(t)\nN(μ, σ²): exp(μt + σ²t²/2)     Exp(λ): λ/(λ − t), t < λ     Poisson(λ): exp(λ(eᵗ − 1))\nCharacteristic function φ_X(ω) = E[e^{jωX}] always exists",
+      "assumptions": [
+        "M_X(t) < ∞ for |t| < h for some h > 0. Then all moments exist and the series Σ E[Xⁿ]tⁿ/n! converges there.",
+        "The product rule for sums needs independence."
+      ],
+      "derivation": [
+        "Expand e^{tX} = Σ (tX)ⁿ/n! and take expectations term by term (justified inside the interval of convergence): M_X(t) = Σ E[Xⁿ] tⁿ/n!.",
+        "Comparing with the Taylor series of M_X at 0 gives M_X^{(n)}(0) = E[Xⁿ].",
+        "For independent X and Y, E[e^{t(X+Y)}] = E[e^{tX}]E[e^{tY}]."
+      ],
+      "example": "For Exp(λ), M(t) = λ/(λ − t) = Σ (t/λ)ⁿ, so E[Xⁿ] = n!/λⁿ: mean 1/λ, variance 2/λ² − 1/λ² = 1/λ². For independent Poisson(2) and Poisson(3), the product of MGFs is exp(5(eᵗ − 1)), so the sum is Poisson(5).",
+      "pitfall": "An MGF need not exist even when every moment does: for the lognormal e^Z with Z ~ N(0, 1), E[e^{t e^Z}] = ∞ for every t > 0. The Cauchy distribution has no MGF and no mean. In both cases use the characteristic function instead.",
+      "question": "M_X(t) = exp(2t + 3t²). Find E[X] and Var X.",
+      "answer": "This is N(μ, σ²) with μ = 2 and σ²/2 = 3, so E[X] = 2 and Var X = 6. Directly: M′(0) = 2 and M″(0) = 6 + 4 = 10, so Var X = 10 − 4 = 6.",
+      "verification": "Tests compare central finite differences of the closed-form MGFs at 0 with known moments, integrate E[e^{tX}] numerically for the exponential, convolve the Poisson(2) and Poisson(3) probability mass functions exactly, and show that the lognormal integrand grows without bound for t > 0.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "MGF",
+        "Laplace transform of the distribution"
+      ],
+      "abbreviations": [
+        "MGF"
+      ],
+      "notation": [
+        "M_X(t)",
+        "φ_X(ω)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/moment-generating-functions/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-moments"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Moment generating functions",
+          "url": "https://www.probabilitycourse.com/chapter6/6_1_3_moment_functions.php",
+          "role": "Moment generating functions and their use for sums of independent variables"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "correlation",
@@ -1802,7 +2983,7 @@
         "Compose local linear changes to obtain the chain rule; differentiating f(f⁻¹(y)) = y yields the inverse formula.",
         "Differentiate exp(p ln x) for powers; use the inverse of exp for ln and the inverse of sin on its principal interval for arcsin.",
         "Each differentiation of exp(tx) multiplies by fixed x; each differentiation of exp(jux) multiplies by jx. Induction gives the k-th rules.",
-        "After a justified interchange, M_X^(k)(0) = E[X^k] and φ_X^(k)(0) = j^k E[X^k]. Moment transforms are future probability material; see expectation (planned) and the interchange page."
+        "After a justified interchange, M_X^(k)(0) = E[X^k] and φ_X^(k)(0) = j^k E[X^k]. See the moment-generating-functions page for these transforms and the interchange page for the hypotheses."
       ],
       "example": "For h(x) = (x² + 2) exp(−2x²), product and chain rules give h′(x) = [2x − 4x(x² + 2)]exp(−2x²). Thus h′(1) = −10e^(−2).",
       "pitfall": "The derivative of an inverse function is not the reciprocal function 1/f. Also finite moments alone do not guarantee an MGF exists near zero.",
@@ -1845,6 +3026,10 @@
         {
           "type": "related",
           "target": "interchanging-limits"
+        },
+        {
+          "type": "application",
+          "target": "moment-generating-functions"
         }
       ],
       "references": [
