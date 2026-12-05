@@ -2781,161 +2781,575 @@
       "title": "Matrix decompositions",
       "category": "linear-algebra",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Factor a real matrix into simpler pieces for stable solves, least squares and spectral reasoning.",
       "url": "/math/matrix-decompositions/",
-      "alternative_names": [],
+      "alternative_names": [
+        "LU",
+        "Cholesky",
+        "QR",
+        "spectral factorization"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "LU",
+        "Cholesky",
+        "QR",
+        "spectral factorization"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "determinants-inverses"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra, Spring 2010",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "A matrix factorization separates a linear map into factors with useful structure. Pivoted LU tracks row exchanges; Cholesky exploits positive definiteness; QR separates orthogonal directions from triangular coordinates; a symmetric eigendecomposition isolates spectral directions.",
+      "formula": "Pivoted LU: PA = LU; solve Ly = Pb, then Ux = y\nCholesky: A = LLᵀ, L lower triangular with positive diagonal\nThin QR: A = QR, QᵀQ = I_n; least squares Rx = Qᵀb\nReal symmetric spectral theorem: A = QΛQᵀ, QᵀQ = I",
+      "assumptions": [
+        "LU here uses a nonsingular real n×n matrix, partial row pivoting, unit-diagonal L and nonsingular upper-triangular U. P permutes rows; track the same permutation on b.",
+        "For real symmetric A, a Cholesky factor with strictly positive diagonal exists uniquely exactly when A is positive definite. Positive semidefiniteness alone does not suffice for this positive-diagonal form.",
+        "Thin QR here assumes m ≥ n and linearly independent columns of A, so Q is m×n and R is invertible n×n. Rank-deficient problems require pivoted/rank-revealing methods or SVD.",
+        "The orthogonal eigendecomposition requires real symmetric A; general real matrices need not have real eigenvalues or orthogonal eigenvectors. These are exact identities; finite-precision algorithms introduce rounding."
+      ],
+      "derivation": [
+        "Eliminate one column at a time. Exchange the largest-magnitude available pivot into place before division; storing the multipliers yields PA = LU.",
+        "Match the entries of A with LLᵀ successively. Positive definiteness makes each diagonal square-root argument positive, and choosing its positive root fixes the factor uniquely.",
+        "Orthogonalize independent columns to obtain QR. Since ||Ax−b||² = ||Rx−Qᵀb||² + ||(I−QQᵀ)b||², solve Rx = Qᵀb. Householder QR is generally more robust numerically than classical Gram–Schmidt.",
+        "For symmetric A, orthonormal eigenvectors form Q and the corresponding eigenvalues form Λ. Reconstruction verifies the chosen factors, while positive eigenvalues characterize positive definiteness."
+      ],
+      "example": "For A=[[0,2],[1,3]], partial pivoting gives P=[[0,1],[1,0]], L=I, U=[[1,3],[0,2]]. With b=(4,7), Ly=Pb=(7,4) and Ux=y give x=(1,2). For B=[[4,2],[2,3]], Cholesky gives L=[[2,0],[1,√2]]. For C=[[1,1],[1,−1],[0,1]], thin QR has Q columns (1,1,0)/√2 and (1,−1,1)/√3, and R=diag(√2,√3). For b=(2,0,1), the least-squares x is (1,1) with zero residual. The symmetric matrix [[2,1],[1,2]] has orthonormal directions (1,1)/√2 and (1,−1)/√2 and eigenvalues 3 and 1.",
+      "pitfall": "Unpivoted LU divides by zero on [[0,2],[1,3]] even though its determinant is −2. Cholesky fails on [[1,2],[2,1]]: the second squared diagonal would be −3. Applying the symmetric spectral formula to an arbitrary nonsymmetric matrix is also invalid.",
+      "question": "Does [[1,1],[1,1]] have a Cholesky factor with a strictly positive diagonal?",
+      "answer": "No. It is positive semidefinite and singular. A factor [[1,0],[1,0]] reconstructs it, but its second diagonal is zero, so the positive-diagonal existence/uniqueness statement does not apply.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_decompositions. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "singular-value-decomposition",
       "title": "Singular value decomposition",
       "category": "linear-algebra",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Use orthogonal singular directions to measure rank, approximation error and minimum-norm least squares.",
       "url": "/math/singular-value-decomposition/",
-      "alternative_names": [],
+      "alternative_names": [
+        "SVD",
+        "pseudoinverse",
+        "Eckart–Young",
+        "condition number"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "SVD",
+        "pseudoinverse",
+        "Eckart–Young",
+        "condition number"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "numerical-errors"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra, Spring 2010",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "Every real m×n matrix has a singular value decomposition A=UΣVᵀ, with square orthogonal U,V and a rectangular diagonal Σ containing nonnegative singular values in descending order. Unlike eigenvectors, left and right singular vectors may live in different spaces.",
+      "formula": "σ₁ ≥ … ≥ σ_p ≥ 0, p=min(m,n); eigenvalues(AᵀA) = σ_i² plus extra zeros\nrank(A) = #{σ_i > 0}; ||A||₂ = σ₁; ||A||_F² = Σ_i σ_i²\nA_k = Σ_(i=1)^k σ_i u_i v_iᵀ; min_(rank(B)≤k) ||A−B||₂ = σ_(k+1)\nA⁺ = VΣ⁺Uᵀ; x_min = A⁺b\nFull column rank: κ₂(A)=σ₁/σ_n; square singular A: κ₂(A)=∞\nOn the nonzero singular subspaces: κ_eff=σ₁/σ_r, r=rank(A)>0",
+      "assumptions": [
+        "All matrices and vectors here are finite-dimensional and real. Zero singular values are exact mathematical zeros; numerical rank needs a stated tolerance and scale.",
+        "For 0 ≤ k < p, Eckart–Young minimizes error over rank at most k. If k ≥ rank(A), the error is zero. Repeated singular values can make the best approximation nonunique.",
+        "Σ⁺ reciprocates only nonzero singular values and transposes the rectangular shape. A⁺b is the unique smallest-Euclidean-norm vector among all least-squares minimizers, even if Ax=b is inconsistent.",
+        "For m≥n, the ordinary conditioning of an injective solve uses σ_n; it is infinite when full column rank fails. σ₁/σ_r describes only a restricted nonzero-subspace problem for a deficient matrix, not its ordinary inverse conditioning; it is undefined for A=0."
+      ],
+      "derivation": [
+        "Diagonalize the symmetric positive-semidefinite Gram matrix AᵀA. Its nonnegative eigenvalues give squared singular values; normalize Av_i for each positive value to form u_i, then complete orthonormal bases.",
+        "Orthogonal changes of coordinates preserve Euclidean length. Maximizing ||Σz|| over unit z gives σ₁; summing squared matrix entries gives Σσ_i².",
+        "Truncation discards the smaller singular directions. Any rank-at-most-k competitor has a null direction in the span of the first k+1 right singular vectors, forcing error at least σ_(k+1); A_k attains it.",
+        "Minimize each singular-coordinate residual separately. Divide by positive σ_i and set unconstrained null-space coordinates to zero to obtain the minimum-norm pseudoinverse solution."
+      ],
+      "example": "Take V=[[3/5,−4/5],[4/5,3/5]], U=I and Σ=diag(3,1). Then A=[[9/5,12/5],[−4/5,3/5]], AᵀA=[[97/25,96/25],[96/25,153/25]], whose eigenvalues are 9 and 1. Thus ||A||₂=3, ||A||_F²=10 and κ₂=3. Keeping the first singular term gives A₁=[[9/5,12/5],[0,0]] with spectral error 1. For the rank-one matrix B=[[1,2],[2,4]], B⁺=B/25; with b=(3,6), B⁺b=(3/5,6/5) has minimum norm among x satisfying x₁+2x₂=3.",
+      "pitfall": "The nonnormal matrix [[0,2],[0,0]] has both eigenvalues zero but singular values 2 and 0. Absolute eigenvalues equal singular values for normal matrices (with complex spectral theory if needed), not for general matrices. For diag(3,0), σ₁/σ_r=1 only on the retained line; ordinary inverse conditioning is infinite.",
+      "question": "What happens when the two singular values are both 2 and k=1?",
+      "answer": "Every best rank-at-most-one approximation has optimal spectral error 2. The retained singular direction need not be unique. For example diag(2,0) and diag(0,2) both approximate 2I with error 2.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_svd_spectrum_and_approximation, test_pseudoinverse. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "hessian",
       "title": "Hessian",
       "category": "calculus",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Read second-order curvature without confusing a semidefinite test with a conclusion.",
       "url": "/math/hessian/",
-      "alternative_names": [],
+      "alternative_names": [
+        "second derivative matrix",
+        "curvature",
+        "Taylor expansion"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "second derivative matrix",
+        "curvature",
+        "Taylor expansion"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Multivariable Calculus, Fall 2007",
+          "url": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Boyd and Vandenberghe: Convex Optimization (free book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "The Hessian of a real scalar function collects its second partial derivatives. At a stationary point its quadratic form gives the leading second-order change, but zero curvature directions require higher-order analysis.",
+      "formula": "H_ij(x)=∂²f(x)/(∂x_i∂x_j)\nf(x+h)=f(x)+∇f(x)ᵀh+½hᵀH(x)h+o(||h||²)\nAt ∇f(x*)=0: H≻0 ⇒ strict local minimum; H≺0 ⇒ strict local maximum; H indefinite ⇒ saddle\nf(x)=½xᵀAx−bᵀx: H=(A+Aᵀ)/2, hence H=A when A is symmetric",
+      "assumptions": [
+        "Assume f is C² on an open neighborhood of the point, so mixed partials commute and H is symmetric. The Taylor remainder is a local small-o statement, not an exact global quadratic model.",
+        "The second-derivative classification assumes an unconstrained interior stationary point. Boundary and constrained extrema require separate analysis.",
+        "Positive/negative semidefinite Hessians are inconclusive for strict extrema without further reasoning. The zero matrix is both positive and negative semidefinite."
+      ],
+      "derivation": [
+        "Differentiate each component of the gradient to assemble H. Under C² regularity, exchanging the differentiation order makes H symmetric.",
+        "Apply one-variable Taylor expansion along the line t↦x+th. Its second derivative at t=0 is hᵀH(x)h, giving the second-order term and local remainder.",
+        "At a stationary point, positive definiteness bounds the quadratic term below by a positive multiple of ||h||², which dominates the small-o remainder; negative definiteness reverses the argument.",
+        "Opposite signs along two directions imply a saddle. If a direction has zero quadratic term, inspect higher-order terms rather than classifying it from H alone."
+      ],
+      "example": "Let f(x,y)=2x²+xy+3y²−5x−7y. Then ∇f=(4x+y−5,x+6y−7) and H=[[4,1],[1,6]]. The stationary point is (1,1); completing the shift gives f(1+u,1+v)=−6+2u²+uv+3v². Because the leading minor is 4 and determinant is 23, H is positive definite and (1,1) is a strict (indeed global) minimum.",
+      "pitfall": "At zero, x⁴, −x⁴ and x³ all have derivative and Hessian zero but respectively have a strict minimum, strict maximum and neither. In two dimensions x⁴+y² has a semidefinite Hessian at zero and a strict minimum, while x⁴−y⁴ has zero Hessian and is a saddle. Also, H is A for ½xᵀAx only with symmetric A; the antisymmetric part contributes zero.",
+      "question": "Can a positive-definite Hessian alone make a nonstationary point a local minimum?",
+      "answer": "No. f(x)=x² has H=2 everywhere, but x=1 is not a local minimum because f′(1)=2. The stationary-point hypothesis matters.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_hessian. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "convexity",
       "title": "Convexity",
       "category": "optimization",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Recognize global structure, distinguish smoothness from convexity, and solve a nonsmooth scalar problem.",
       "url": "/math/convexity/",
-      "alternative_names": [],
+      "alternative_names": [
+        "Jensen inequality",
+        "soft threshold",
+        "convex set",
+        "subgradient"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "Jensen inequality",
+        "soft threshold",
+        "convex set",
+        "subgradient"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Boyd and Vandenberghe: Convex Optimization (free book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "A set C is convex when every segment between two points of C stays in C. A function on C is convex when its value along each such segment lies below the chord between endpoint values.",
+      "formula": "θx+(1−θ)y ∈ C; f(θx+(1−θ)y) ≤ θf(x)+(1−θ)f(y), 0≤θ≤1\nDifferentiable convex f: f(y) ≥ f(x)+∇f(x)ᵀ(y−x)\nC² on an open convex domain: f convex ⇔ H(x)⪰0 everywhere\nJensen: f(E[X]) ≤ E[f(X)]\nargmin_x {½(x−y)²+λ|x|} = sign(y) max(|y|−λ,0), λ≥0",
+      "assumptions": [
+        "The function is real-valued on a convex domain. The first-order equivalence assumes differentiability on an open convex domain; the Hessian equivalence also assumes C² there.",
+        "Every local minimizer of a convex function on a convex feasible set is global. Strict convexity ensures at most one minimizer, not existence; exp(x) on R is strictly convex with no minimizer.",
+        "For Jensen here, X is an integrable random vector in the convex domain, E[X] belongs to that domain and f(X) is integrable. More general extended-expectation versions require care.",
+        "The soft-threshold problem is scalar with finite real y and λ≥0. Its strictly convex quadratic term guarantees a unique minimizer despite the kink of |x|."
+      ],
+      "derivation": [
+        "Use the segment definition to restrict the multivariable problem to one-dimensional lines. Convex slopes are nondecreasing, giving the supporting-tangent inequality when derivatives exist.",
+        "Differentiate along lines again for C² functions. Nonnegative directional curvature vᵀHv everywhere is equivalent to convexity on an open convex domain.",
+        "If a local minimizer had a better point elsewhere, nearby points on their segment would already be better, a contradiction. Strict chord inequalities similarly rule out two distinct minimizers.",
+        "For soft thresholding, solve x−y+λ=0 on x>0 and x−y−λ=0 on x<0. At x=0 the subgradient condition 0∈−y+λ[−1,1] holds exactly when |y|≤λ.",
+        "Norms and squared affine residuals are convex by the triangle inequality and nonnegative quadratic curvature, respectively. Jensen extends the chord inequality to averages; an integrable limiting argument yields the expectation form."
+      ],
+      "example": "For y=−3 and λ=1, the soft-threshold solution is x*=−2. Its objective is ½(−2+3)²+2=2.5, compared with 4.5 at zero and 3 at −3. For a random variable taking −1 with probability 1/4 and 3 with probability 3/4, E[X]=2; with f(t)=t², Jensen reads 4 ≤ E[X²]=7. Squared least squares ||Ax−b||² is convex because its Hessian is 2AᵀA; uniqueness needs full column rank or another strictness condition.",
+      "pitfall": "Convex does not mean differentiable: |x| is convex with a kink at zero. Nonnegative weighted sums of convex functions stay convex, but their products need not: x² and (x−2)² are convex and nonnegative, yet their product has second derivative −4 at x=1. A Hessian positive semidefinite at one point says nothing about convexity everywhere.",
+      "question": "With y=0.4 and λ=1, does the soft-threshold minimizer stay positive?",
+      "answer": "No. |y|≤λ, so x*=0. The subgradient interval at zero contains y, and no nonzero point improves the objective.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_convexity_and_soft_threshold, test_jensen. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "maximum-likelihood",
       "title": "Maximum likelihood estimation",
       "category": "statistics-estimation",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Fit a probability model while checking boundaries, existence and the limits of information bounds.",
       "url": "/math/maximum-likelihood/",
-      "alternative_names": [],
+      "alternative_names": [
+        "MLE",
+        "score",
+        "Fisher information",
+        "Cramér–Rao"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "MLE",
+        "score",
+        "Fisher information",
+        "Cramér–Rao"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "bayesian-estimation"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Statistics for Applications, Fall 2016",
+          "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "Maximum likelihood chooses a parameter that maximizes the joint density or mass of the observed sample, viewed as a function of that parameter. The logarithm preserves positive likelihood maximizers; a zero score is only a candidate at a differentiable interior optimum.",
+      "formula": "L(θ)=Π_(i=1)^n f(x_i;θ); ℓ(θ)=Σ_i ln f(x_i;θ); score=∂ℓ/∂θ\nBernoulli: p̂=x̄; Exponential(rate λ): λ̂=1/x̄\nGaussian: μ̂=x̄; σ̂²=(1/n)Σ_i(x_i−x̄)²\nInvariance: an MLE for g(θ) is g(θ̂), using the induced/profile likelihood\nI_n(θ)=E_θ[(∂ℓ/∂θ)²]=−E_θ[∂²ℓ/∂θ²]; Var_θ(T)≥1/I_n(θ) for unbiased T estimating scalar θ",
+      "assumptions": [
+        "Samples are i.i.d. in each stated model and n≥1. Bernoulli p∈[0,1]; an all-zero/all-one sample has a boundary MLE. Exponential means rate λ>0 with density λ exp(−λx), x≥0, and the finite MLE requires x̄>0.",
+        "For a Gaussian with both mean and variance unknown, variance is constrained to σ²>0. The formula gives an attained MLE only when the empirical spread is positive; identical observations make the likelihood unbounded as σ²↓0.",
+        "The scalar Cramér–Rao statement assumes an open parameter interval, parameter-independent support, sufficient differentiability and domination to interchange integration and differentiation, mean-zero score, and finite positive Fisher information. T must be unbiased for θ with the requisite differentiability/integrability.",
+        "Information adds for independent data, I_n=nI_1. The unbiased bound is not a blanket bound for biased MLEs. Invariance uses maximization over fibers of g when g is not one-to-one."
+      ],
+      "derivation": [
+        "Factor the i.i.d. likelihood and take natural logarithms. In each interior case, differentiate, locate stationary candidates, and inspect curvature and boundaries.",
+        "For Bernoulli, counts give s ln p+(n−s)ln(1−p), maximized by s/n including endpoints. For exponential data, n ln λ−λΣx_i has maximum n/Σx_i when the sum is positive.",
+        "For Gaussian data, completing the square centers the residual at x̄. Optimizing the variance then gives the residual sum divided by n, not n−1.",
+        "The identity Σ(X_i−X̄)²=Σ(X_i−μ)²−n(X̄−μ)² gives expected residual sum (n−1)σ² and hence the variance MLE bias.",
+        "Under regularity, differentiating unbiasedness yields Cov(T,score)=1. Cauchy–Schwarz gives Var(T)I_n≥1. Expected score-square and negative expected curvature agree only under the required interchange assumptions."
+      ],
+      "example": "For Bernoulli observations (1,0,1,1), p̂=3/4. For exponential observations (1,2,3), λ̂=1/2. For Gaussian observations (1,2,3), μ̂=2 and σ̂²=2/3, while the unbiased sample variance is 1. For Bernoulli 0<p<1, I_n(p)=n/[p(1−p)]; X̄ has variance p(1−p)/n and attains the unbiased bound. At n=4,p=1/2 this variance is 1/16.",
+      "pitfall": "A zero score does not establish a global maximum, and a maximum can lie at a boundary. For exponential observations all equal to zero, likelihood grows without bound as λ→∞. For identical Gaussian observations the positive-variance parameter space has no finite joint MLE. Dividing Gaussian residual squares by n produces bias: E[σ̂²]=(n−1)σ²/n.",
+      "question": "If θ̂ maximizes likelihood and g(θ)=θ² is not injective, can g(θ̂) still be an MLE?",
+      "answer": "Yes, for the induced likelihood L_g(η)=sup_{θ:g(θ)=η}L(θ). The fiber containing θ̂ attains the original maximum. This does not mean substituting a single arbitrary inverse branch of g is valid.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_mle_closed_forms, test_mle_bias_and_information. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "bayesian-estimation",
       "title": "Bayesian estimation",
       "category": "statistics-estimation",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Combine evidence with a prior, then choose an estimator by its loss function.",
       "url": "/math/bayesian-estimation/",
-      "alternative_names": [],
+      "alternative_names": [
+        "MMSE",
+        "MAP",
+        "posterior mean",
+        "conjugate prior",
+        "ridge regression"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "MMSE",
+        "MAP",
+        "posterior mean",
+        "conjugate prior",
+        "ridge regression"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "bayes-rule"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "maximum-likelihood"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MacKay: Information Theory, Inference, and Learning Algorithms (free book)",
+          "url": "https://www.inference.org.uk/mackay/itila/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Hajek: Random Processes for Engineers (free book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "Bayesian inference normalizes likelihood times prior to obtain a posterior distribution. An estimate is a decision minimizing posterior expected loss; the posterior by itself does not choose a loss or a unique summary.",
+      "formula": "π(θ|x)=p(x|θ)π(θ)/∫p(x|t)π(t)dt\nSquared loss ⇒ E[θ|x]; absolute loss ⇒ a posterior median\nDiscrete 0–1 loss ⇒ a posterior mode (MAP)\nBeta(α,β) + s successes in n Bernoulli trials ⇒ Beta(α+s,β+n−s)\nθ∼N(m₀,τ²), y|θ∼N(θ,s²): v=(1/τ²+1/s²)^−1, m=v(m₀/τ²+y/s²)\nGaussian linear model: MAP solves min_θ ||y−Aθ||²/(2s²)+||θ||²/(2τ²)",
+      "assumptions": [
+        "A proper posterior requires a finite positive normalizing constant. Squared-loss optimality requires a finite posterior second moment here; absolute-loss optimality assumes a finite first moment. Medians and modes need not be unique.",
+        "Exact 0–1 loss selects a mode for a discrete parameter. For a continuous posterior every singleton has probability zero, so exact 0–1 loss does not identify a density mode. Continuous MAP maximizes a density in specified coordinates; small-neighborhood losses motivate it under suitable smoothness/interior conditions.",
+        "Beta conjugacy assumes α,β>0 and Bernoulli sampling. For Gaussian updating assume positive prior variance τ² and known positive observation-noise variance s², with independent noise.",
+        "For ridge, y|θ∼N(Aθ,s²I), θ∼N(0,τ²I). Independent Laplace priors proportional to exp(−λ|θ_j|) instead give an ℓ1 penalty λΣ|θ_j|; the scaling of the residual term matters. Continuous MAP depends on the chosen parameterization."
+      ],
+      "derivation": [
+        "Multiply the prior by likelihood and normalize. In Beta–Bernoulli updating the powers of θ and 1−θ add, yielding updated shape parameters.",
+        "Expand E[(a−θ)²|x] as (a−E[θ|x])²+Var(θ|x), so the posterior mean minimizes squared loss. The subgradient of absolute loss changes sign at a median.",
+        "For discrete exact 0–1 loss the posterior risk is 1−P(θ=a|x), minimized at a mode. Distinguish this from maximizing a continuous density.",
+        "For Gaussian updating, collect the quadratic and linear powers of θ and complete the square. Precisions add, producing m and v.",
+        "Take the negative log posterior in a Gaussian linear model. A Gaussian prior gives a quadratic ridge penalty and normal equations (AᵀA+(s²/τ²)I)θ=Aᵀy; a Laplace prior gives an ℓ1 penalty instead."
+      ],
+      "example": "With prior Beta(2,3), n=4 and s=3, the posterior is Beta(5,4), with mean 5/9 and interior density mode 4/7. For m₀=1,τ²=4 and observation y=3 with s²=1, posterior precision is 5/4, variance 4/5 and mean 13/5. In the scalar linear model A=2,y=5,s²=1,τ²=4, the MAP is 10/(4+1/4)=40/17, which also solves ridge regression. With A=1,y=3,s²=1 and Laplace rate λ=1, MAP is soft thresholding: 2.",
+      "pitfall": "MMSE, median and MAP answer different loss questions. A posterior on {0,1,10} with probabilities (0.4,0.35,0.25) has mean 2.85, median 1 and mode 0. A continuous density mode is not invariant under nonlinear reparameterization because the transformed density includes a Jacobian.",
+      "question": "For a uniform Beta(1,1) prior and one success with no failures, what are the posterior mean and density mode?",
+      "answer": "The posterior is Beta(2,1). Its mean is 2/3. Its density on [0,1] is increasing, so its boundary density mode is 1; the interior Beta mode formula (α−1)/(α+β−2) needs separate boundary handling.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_bayes_beta_and_decisions, test_bayes_gaussian_and_map. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "entropy-mutual-information",
       "title": "Entropy and mutual information",
       "category": "information-theory",
       "secondary_categories": [],
-      "summary": "Planned Phase D concept; explanation and verification are not yet available.",
+      "summary": "Quantify discrete uncertainty and dependence while keeping differential entropy separate.",
       "url": "/math/entropy-mutual-information/",
-      "alternative_names": [],
+      "alternative_names": [
+        "entropy",
+        "KL divergence",
+        "mutual information",
+        "differential entropy"
+      ],
       "abbreviations": [],
       "notation": [],
       "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
+      "tags": [
+        "entropy",
+        "KL divergence",
+        "mutual information",
+        "differential entropy"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "logarithm-rules"
+        },
+        {
+          "type": "related",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "bayesian-estimation"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "engine": null,
       "demo": null,
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "D"
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MacKay: Information Theory, Inference, and Learning Algorithms (free book)",
+          "url": "https://www.inference.org.uk/mackay/itila/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "phase": "D",
+      "definition": "Discrete entropy measures average self-information in bits. Mutual information is the KL divergence between the joint law and the product of its marginals; it measures dependence rather than linear correlation. Differential entropy uses a density and behaves differently under changes of scale.",
+      "formula": "H(X)=−Σ_x p(x)log₂p(x), with 0 log₂0=0\n0≤H(X)≤log₂|𝒳|; H(X,Y)=H(X)+H(Y|X)\nD(p||q)=Σ_x p(x)log₂[p(x)/q(x)]≥0\nI(X;Y)=H(X)−H(X|Y)=D(p_XY||p_Xp_Y)≥0\nh(N(μ,σ²))=½log₂(2πeσ²); h(aX+b)=h(X)+log₂|a|, a≠0",
+      "assumptions": [
+        "Discrete entropy and joint/conditional formulas here use finite nonempty alphabets. Probabilities are nonnegative and sum to one. Entropy is zero exactly for a point mass and reaches log₂|𝒳| exactly for the uniform law on the stated alphabet.",
+        "In KL sums omit terms with p=0; if p>0 but q=0 the divergence is +∞. Finite KL is zero exactly when the distributions coincide. Conditional distributions for zero-probability conditioning events do not affect the weighted entropy.",
+        "Mutual information is zero exactly under independence, not merely zero covariance. Logs are base 2; natural logs require division by ln 2.",
+        "Differential entropy assumes an absolutely continuous scalar law and convergence of the relevant integral; the Gaussian formula requires σ²>0. Density values carry units, so entropy depends on the coordinate scale."
+      ],
+      "derivation": [
+        "Average −log₂p(X) to obtain H. Nonnegativity follows because p≤1; comparing p with the uniform distribution via KL gives the finite-alphabet upper bound.",
+        "For finite KL, apply −ln t≥1−t to q/p on the positive support of p and sum; missing q-mass cannot make the lower bound negative. Equality requires p=q. A positive p over zero q gives infinite divergence.",
+        "Factor the joint law as p(x)p(y|x) inside its logarithm to obtain the chain rule. Expand the log ratio in joint-versus-product KL to obtain I=H(X)+H(Y)−H(X,Y).",
+        "KL equality gives I=0 precisely when the joint law equals the product of marginals. Dependence can remain even when linear correlation vanishes.",
+        "For a Gaussian, substitute its log density into −E[log₂ f(X)] and use E[(X−μ)²]=σ². A change of variables contributes log₂|a| under scaling, explaining why differential entropy need not be nonnegative."
+      ],
+      "example": "Let P(X,Y)=[[3/8,1/8],[1/8,3/8]]. Both marginals are uniform, so H(X)=H(Y)=1 bit. H(Y|X)=h₂(1/4)≈0.811278, H(X,Y)≈1.811278 and I≈0.188722 bit. For p=(3/4,1/4), q=(1/2,1/2), D(p||q)=1−h₂(1/4)≈0.188722. A Gaussian of standard deviation 0.1 has h≈−1.274833 bits; multiplying it by 10 adds log₂10 and gives h≈2.047096 bits.",
+      "pitfall": "Discrete entropy is nonnegative, but differential entropy can be negative and changes with scale. Zero covariance does not imply zero mutual information: if X is uniform on {−1,0,1} and Y=X², covariance is zero but Y is a nonconstant deterministic function of X, so I(X;Y)=H(Y)>0.",
+      "question": "If X and Y are independent fair bits, what are H(X,Y) and I(X;Y)?",
+      "answer": "The four joint outcomes each have probability 1/4, so H(X,Y)=2 bits. H(X|Y)=H(X)=1, giving I(X;Y)=0.",
+      "verification": "Independent deterministic checks in tests/test_math_batch_f.py: test_information_discrete, test_gaussian_entropy. Reconstruction, enumeration, finite differences, optimization or quadrature check the stated formula families and original examples. Numerical tolerances and truncation limits are documented in the tests; finite fixtures do not prove general theorems."
     },
     {
       "id": "boolean-logic",
