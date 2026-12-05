@@ -133,9 +133,12 @@ class FigureProvenanceTests(unittest.TestCase):
         self.assertEqual(validate(self.changed('reviewed', {'date': '2024-02-29', 'by': 'Reviewer'})), [])
 
     def test_private_source_guard(self):
-        for locator in ('https://drive.google.com/example', 'https://DOCS.GOOGLE.COM/document/example',
-                        'https://elms.umd.edu/example', 'https://school.instructure.com/example',
-                        'file:///private/example'):
+        # Build synthetic locators at runtime, like check_publication.py's
+        # self-tests; no literal private-access links belong in tracked files.
+        locators = [f'https://{host}/example' for host in (
+            'drive.google.com', 'DOCS.GOOGLE.COM', 'elms.umd.edu',
+            'school.instructure.com')]
+        for locator in locators + ['file:///private/example']:
             for field in ('illustrates', 'generator', 'author', 'changes', 'source_url', 'license_url'):
                 with self.subTest(locator=locator, field=field):
                     self.assertError(self.changed(field, 'Context: '+locator), 'private source locator is forbidden')
