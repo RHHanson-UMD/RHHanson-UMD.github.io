@@ -1313,6 +1313,904 @@
       "references": [],
       "last_verified": null,
       "phase": "E"
+    },
+    {
+      "id": "exponent-rules",
+      "title": "Exponent rules",
+      "category": "algebra",
+      "summary": "Combine positive-base powers, simplify roots, and track the imaginary-unit cycle.",
+      "tags": [
+        "powers",
+        "roots",
+        "imaginary unit"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "For b > 0, a real power means b^x = exp(x ln b). Integer powers of the imaginary unit instead follow multiplication in the complex numbers; engineering j = i and i² = −1.",
+      "formula": "i^0,…,i^7 = 1, i, −1, −i, 1, i, −1, −i\nFor integer n: i^(n+4) = i^n; 1/i = −i\nb^x b^y = b^(x+y); b^x/b^y = b^(x−y); (b^x)^y = b^(xy)\n(bc)^x = b^x c^x; (b/c)^x = b^x/c^x\nb^0 = 1; b^(−x) = 1/b^x; b^(m/n) = (b^m)^(1/n)\n√(x²) = |x|\ne^a + e^b = e^a (1 + e^(b−a))",
+      "assumptions": [
+        "Positive real b,c and real x,y are required for the real exponent laws here; m is an integer and n a positive integer. The root is the positive real root.",
+        "The square-root identity holds for every real x. The i-power statements hold for all integers, including negative ones. Complex principal powers need branch choices and do not obey all these rules."
+      ],
+      "derivation": [
+        "Define b^x through the real logarithm; multiplication of exponentials adds exponents.",
+        "Apply the same definition to products and quotients, using ln(bc) = ln b + ln c.",
+        "Integer powers give i² = −1 and i⁴ = 1, so reducing an integer exponent modulo four preserves the value.",
+        "The principal square root is nonnegative, hence √(x²) is |x|. Factor a common exponential in a sum instead of adding its exponents."
+      ],
+      "example": "With b = 4, 4^(3/2) = √(4³) = 8 and 4^(−3/2) = 1/8. For n = −5, n mod 4 = 3 and i^(−5) = −i. Also √((−7)²) = 7.",
+      "pitfall": "e^a + e^b is generally not e^(a+b): at a = b = 0 the values are 2 and 1. Negative bases also invalidate unrestricted real-power rules.",
+      "question": "Simplify e² + e⁵ without merging a sum into a product.",
+      "answer": "Factor e² to get e²(1 + e³).",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_exponents. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "powers",
+        "roots",
+        "imaginary unit"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "i",
+        "j",
+        "b^x"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/exponent-rules/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "floor-ceiling-modulo"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "logarithm-rules",
+      "title": "Logarithm rules",
+      "category": "algebra",
+      "summary": "Convert multiplication into addition with explicit positive-argument domains.",
+      "tags": [
+        "logs",
+        "change of base"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "For b > 0 and b ≠ 1, log_b x is the unique real exponent y satisfying b^y = x. Its argument must be positive.",
+      "formula": "log_b(xy) = log_b x + log_b y\nlog_b(x/y) = log_b x − log_b y\nlog_b(x^r) = r log_b x\nlog_b x = ln x / ln b\na^(log_b n) = n^(log_b a)",
+      "assumptions": [
+        "x,y,a,n are positive reals; b > 0 with b ≠ 1, and r is real.",
+        "ln is the natural logarithm. The formulas are real identities, not unqualified rules for complex logarithms."
+      ],
+      "derivation": [
+        "Set x = b^u and y = b^v; multiply or divide the powers and invert with log_b.",
+        "Use x^r = b^(ru) to obtain the power rule.",
+        "Taking ln of b^u = x gives u ln b = ln x; ln b is nonzero.",
+        "Both a^(log_b n) and n^(log_b a) equal exp((ln a)(ln n)/ln b)."
+      ],
+      "example": "For b = 3, x = 9 and y = 27, log_3(xy) = log_3 243 = 5 = 2 + 3. Also 9^(log_3 27) = 9³ = 729 = 27² = 27^(log_3 9).",
+      "pitfall": "log(x + y) does not split into log x + log y. For negative x, ln(x²) = 2 ln|x| is valid, whereas 2 ln x is not real.",
+      "question": "What is log_(1/2) 8, and is a base below one allowed?",
+      "answer": "It is −3 because (1/2)^(−3) = 8. Bases between zero and one are allowed; base one is not.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_logarithms. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "logs",
+        "change of base"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "ln",
+        "log_b"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/logarithm-rules/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "exponent-rules"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "derivative-rules",
+      "title": "Derivative rules",
+      "category": "calculus",
+      "summary": "Differentiate powers, compositions, inverse functions, and exponential moment kernels.",
+      "tags": [
+        "differentiation",
+        "chain rule",
+        "inverse function"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "A derivative is the limit of a difference quotient. It measures local first-order change; the chain rule propagates that change through a composition.",
+      "formula": "d(x^p)/dx = p x^(p−1); d ln|x|/dx = 1/x; d√x/dx = 1/(2√x)\nd exp(ax+b)/dx = a exp(ax+b); d(a^x)/dx = a^x ln a\nd exp(−a x²)/dx = −2ax exp(−a x²)\n(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²\n(f∘g)′(x) = f′(g(x))g′(x); (f⁻¹)′(y) = 1/f′(f⁻¹(y))\n(sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec² x\n(arctan x)′ = 1/(1+x²); (arcsin x)′ = 1/√(1−x²)\n(ln g(x))′ = g′(x)/g(x)\n∂_t^k exp(tx) = x^k exp(tx); ∂_u^k exp(jux) = (jx)^k exp(jux)",
+      "assumptions": [
+        "For arbitrary real p use x > 0; integer powers extend wherever defined. ln|x| needs x ≠ 0, √x needs x > 0 for a finite derivative.",
+        "For a^x, a > 0; a,b in exp(ax+b) and the Gaussian kernel are real constants. Angles use radians; tan excludes cos x = 0. arcsin is the principal inverse with |x| < 1.",
+        "f,g are differentiable on the interval, quotient denominators are nonzero, and ln g requires g > 0. An inverse is locally differentiable when f is continuously differentiable and f′ ≠ 0 there.",
+        "Kernel x is fixed and real; k is a nonnegative integer. Moving derivatives through an expectation requires integrability and interchange hypotheses, not just the kernel identity."
+      ],
+      "derivation": [
+        "Expand products at x+h and subtract fg to isolate the two first-order terms; apply this to g·(1/g) for the quotient.",
+        "Compose local linear changes to obtain the chain rule; differentiating f(f⁻¹(y)) = y yields the inverse formula.",
+        "Differentiate exp(p ln x) for powers; use the inverse of exp for ln and the inverse of sin on its principal interval for arcsin.",
+        "Each differentiation of exp(tx) multiplies by fixed x; each differentiation of exp(jux) multiplies by jx. Induction gives the k-th rules.",
+        "After a justified interchange, M_X^(k)(0) = E[X^k] and φ_X^(k)(0) = j^k E[X^k]. Moment transforms are future probability material; see expectation (planned) and the interchange page."
+      ],
+      "example": "For h(x) = (x² + 2) exp(−2x²), product and chain rules give h′(x) = [2x − 4x(x² + 2)]exp(−2x²). Thus h′(1) = −10e^(−2).",
+      "pitfall": "The derivative of an inverse function is not the reciprocal function 1/f. Also finite moments alone do not guarantee an MGF exists near zero.",
+      "question": "Differentiate ln(3 + x²) at x = 2.",
+      "answer": "The derivative is 2x/(3 + x²); at 2 it is 4/7.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_derivatives and test_kernel_derivatives. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "differentiation",
+        "chain rule",
+        "inverse function"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "f′",
+        "∂",
+        "MGF",
+        "characteristic function"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/derivative-rules/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "logarithm-rules"
+        },
+        {
+          "type": "related",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Probabilistic Systems Analysis and Applied Probability",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "antiderivatives",
+      "title": "Antiderivatives",
+      "category": "calculus",
+      "summary": "Recognize primitive functions and keep constants and domain intervals explicit.",
+      "tags": [
+        "primitives",
+        "integral table"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "An antiderivative F of f on an interval satisfies F′ = f there. Every antiderivative on that interval differs by a constant C.",
+      "formula": "∫ x^p dx = x^(p+1)/(p+1) + C  (p ≠ −1)\n∫ dx/x = ln|x| + C\n∫ exp(ax+b) dx = exp(ax+b)/a + C  (a ≠ 0)\n∫ a^x dx = a^x/ln a + C  (a > 0, a ≠ 1)\n∫ sin x dx = −cos x + C; ∫ cos x dx = sin x + C\n∫ sec² x dx = tan x + C\n∫ dx/(1+x²) = arctan x + C\n∫ dx/√(1−x²) = arcsin x + C\n∫ (ln x)/x dx = (ln x)²/2 + C\n∫ (ln x)/x² dx = −(ln x+1)/x + C\n∫ x exp(−ax²) dx = −exp(−ax²)/(2a) + C  (a ≠ 0)\n∫ exp(jux) dx = exp(jux)/(ju) + C  (u ≠ 0)",
+      "assumptions": [
+        "Real p uses x > 0; integer powers may extend to other valid intervals. The reciprocal excludes zero and may have different constants on the two half-lines.",
+        "ln x expressions require x > 0; arcsin requires −1 < x < 1; sec² excludes poles. Use connected intervals without singularities.",
+        "a in exp(ax+b) and x exp(−ax²) is real and nonzero; the zero cases integrate as exp(b)x + C and x²/2 + C. For a^x at a = 1 the primitive is x + C.",
+        "u is a fixed real frequency, j² = −1, and C may be complex. At u = 0 the last primitive is x + C."
+      ],
+      "derivation": [
+        "Reverse the derivative power rule; its division by p+1 explains the separate reciprocal case.",
+        "Reverse the chain rule for exponential, logarithmic and inverse-trigonometric entries.",
+        "For (ln x)/x use the substitution v = ln x; for (ln x)/x² apply integration by parts.",
+        "For x exp(−ax²) substitute v = −ax². For the complex kernel differentiate the candidate exp(jux)/(ju) directly.",
+        "Differentiate each candidate on its domain. The mean value theorem shows that any two real primitives differ by a constant on an interval (apply separately to complex components)."
+      ],
+      "example": "On x > 0, ∫ from 1 to e² of (ln x)/x dx = [(ln x)²/2]_1^(e²) = 2. The indefinite result is (ln x)²/2 + C.",
+      "pitfall": "Dropping +C loses the family of primitives. An expression containing 1/a or 1/u does not cover a zero parameter; use the separate cases.",
+      "question": "Evaluate ∫ from 0 to 1 of x exp(−3x²) dx.",
+      "answer": "Using −exp(−3x²)/6 gives (1 − exp(−3))/6.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_antiderivatives. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "primitives",
+        "integral table"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "∫",
+        "+C"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/antiderivatives/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "integration-techniques"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "integration-techniques",
+      "title": "Integration techniques",
+      "category": "calculus",
+      "summary": "Use substitution, parts, and endpoint tests to evaluate integrals responsibly.",
+      "tags": [
+        "integration by parts",
+        "substitution",
+        "improper p integrals"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "Substitution converts an integral through a differentiable change of variable. Integration by parts transfers a derivative between two factors. Improper integrals are limits, not formal endpoint substitutions.",
+      "formula": "∫ u dv = uv − ∫ v du  (indefinite results include +C)\n∫_a^b u(x)v′(x) dx = [u(x)v(x)]_a^b − ∫_a^b u′(x)v(x) dx\n∫_a^b f(g(x))g′(x) dx = ∫_(g(a))^(g(b)) f(t) dt\n∫_1^∞ x^(−p) dx = 1/(p−1) for p > 1; diverges for p ≤ 1\n∫_0^1 x^(−p) dx = 1/(1−p) for p < 1; diverges for p ≥ 1",
+      "assumptions": [
+        "For the elementary finite-interval formulas, u,v,g are continuously differentiable and f is continuous on the relevant images. Signed limits preserve orientation; monotonicity is not needed for the displayed chain-rule identity.",
+        "p is real. At a singular or infinite endpoint define the integral by a one-sided limit; if there are multiple singular endpoints each limit must converge separately."
+      ],
+      "derivation": [
+        "Integrate the product derivative (uv)′ = u′v + uv′ and rearrange to obtain parts.",
+        "If F′ = f then (F∘g)′ = f(g)g′; the fundamental theorem gives the substitution with transformed limits.",
+        "For p ≠ 1, integrate x^(−p) to x^(1−p)/(1−p) on a truncated interval.",
+        "At infinity the boundary term vanishes exactly when 1−p < 0; at zero it vanishes exactly when 1−p > 0.",
+        "At p = 1 the primitive ln x diverges at both relevant improper endpoints."
+      ],
+      "example": "Take u = x and dv = exp(−2x)dx. Then ∫_0^1 x exp(−2x)dx = [−x exp(−2x)/2]_0^1 + (1/2)∫_0^1 exp(−2x)dx = (1 − 3exp(−2))/4.",
+      "pitfall": "An integrand can converge at infinity and diverge at zero: x^(−2) has ∫_1^∞ = 1 but ∫_0^1 = ∞. Changing variables without changing limits also gives wrong values.",
+      "question": "What is ∫_0^1 x^(−1/2)dx, and why is it allowed?",
+      "answer": "Its value is 2; the singularity is integrable because p = 1/2 < 1. Use the limit from ε > 0.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_integration_techniques. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "integration by parts",
+        "substitution",
+        "improper p integrals"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "u dv",
+        "p-integral"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/integration-techniques/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "antiderivatives"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "leibniz-integral-rule",
+      "title": "Leibniz integral rule",
+      "category": "calculus",
+      "summary": "Separate moving-boundary contributions from changes inside an integral.",
+      "tags": [
+        "moving endpoints",
+        "fundamental theorem of calculus"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "When an integral depends on a parameter through both its limits and its integrand, its derivative has two boundary terms plus the integral of the parameter derivative.",
+      "formula": "d/dx ∫_a^(g(x)) f(t)dt = f(g(x))g′(x)\nI(x) = ∫_(a(x))^(b(x)) f(t,x)dt\nI′(x) = f(b(x),x)b′(x) − f(a(x),x)a′(x) + ∫_(a(x))^(b(x)) ∂_x f(t,x)dt",
+      "assumptions": [
+        "a,b,g are continuously differentiable on an open parameter interval. For the finite-interval full rule, f and ∂_x f are continuous on a neighborhood of the swept integration region; locally the endpoints lie in a compact interval.",
+        "The fixed-lower-limit rule needs f continuous on the image intervals. Signed integrals permit endpoint crossings. Infinite limits or singular kernels require additional domination conditions; see interchanging limits."
+      ],
+      "derivation": [
+        "First keep endpoints fixed: continuity of ∂_x f on a compact local region permits differentiation inside the integral.",
+        "The small strip added at the upper endpoint contributes f(b(x),x)b′(x).",
+        "The strip removed at the lower endpoint contributes −f(a(x),x)a′(x).",
+        "Add the three contributions. If f has no explicit x dependence and the lower endpoint is fixed, only the upper strip remains."
+      ],
+      "example": "Let I(x) = ∫_x^(2x) (t + x²)dt. Direct integration gives I(x) = 3x²/2 + x³. The rule gives (2x + x²)·2 − (x + x²) + ∫_x^(2x) 2x dt = 3x + 3x²; at x = 2 it is 18.",
+      "pitfall": "Differentiating only the integrand misses moving endpoints. For ∫_0^(x²) 1 dt the integrand derivative is zero but the answer is 2x.",
+      "question": "Differentiate ∫_1^(sin x) exp(t²)dt.",
+      "answer": "The derivative is exp(sin² x) cos x by the fixed-lower-limit rule.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_leibniz_rule. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "moving endpoints",
+        "fundamental theorem of calculus"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "FTC",
+        "Leibniz"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/leibniz-integral-rule/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 3",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "interchanging-limits",
+      "title": "Interchanging limits and integrals",
+      "category": "abstract-advanced",
+      "summary": "Use Tonelli, Fubini, and domination to justify changes in integration order or differentiation.",
+      "tags": [
+        "Tonelli",
+        "Fubini",
+        "dominated convergence",
+        "differentiation under the integral"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "An interchange theorem supplies hypotheses under which infinite operations commute. Nonnegativity, absolute integrability and domination are different sufficient conditions with different conclusions.",
+      "formula": "Tonelli: f ≥ 0 ⇒ ∫(∫ f(x,y)dy)dx = ∫(∫ f(x,y)dx)dy = ∫ f d(μ×ν), possibly +∞\nFubini: ∫ |f| d(μ×ν) < ∞ ⇒ the iterated integrals exist a.e. and equal the finite product integral\nDominated convergence: f_n → f a.e., |f_n| ≤ G, ∫G < ∞ ⇒ lim ∫f_n = ∫f\nIf |∂_x f(t,x)| ≤ G(t) locally and ∫G < ∞, then d/dx ∫f(t,x)dt = ∫∂_x f(t,x)dt",
+      "assumptions": [
+        "Tonelli and Fubini here use measurable functions on σ-finite measure spaces. Fubini requires absolute integrability, not just two finite iterated values.",
+        "For differentiation at x0 on a fixed integration domain, assume f(·,x0) integrable and f(t,·) continuously differentiable for almost every t in a common neighborhood of x0. A single integrable G bounds |∂_x f| throughout that neighborhood.",
+        "Expectations are integrals with respect to a fixed probability law. Parameter-dependent laws require their own density or measure treatment. For dominated convergence, the same G must bound every n."
+      ],
+      "derivation": [
+        "For nonnegative simple functions, finite sums can be interchanged. Monotone approximation extends this to measurable nonnegative f (Tonelli).",
+        "If ∫|f| < ∞, apply Tonelli to positive and negative parts; both are finite so subtraction is legitimate (Fubini).",
+        "Domination controls tails while almost-everywhere convergence controls pointwise behavior; together they permit dominated convergence.",
+        "Bound parameter difference quotients by G using the derivative bound; dominated convergence then justifies differentiation under the integral or expectation.",
+        "Failure example: on (0,1)² set f(x,y) = (x²−y²)/(x²+y²)². Integrating y first gives 1/(1+x²), hence π/4. Integrating x first gives −1/(1+y²), hence −π/4. Near the origin |f| has a logarithmically divergent integral, so Fubini does not apply."
+      ],
+      "example": "For I(x) = ∫_0^∞ exp(−xt)dt near x = 2, use x in (1,3). Then |∂_x exp(−xt)| ≤ t exp(−t), whose integral is 1. Differentiation is justified and I′(2) = −∫_0^∞ t exp(−2t)dt = −1/4, matching the derivative of 1/x.",
+      "pitfall": "For f_n(t) = n on (0,1/n), zero otherwise in (0,1), f_n → 0 pointwise but ∫f_n = 1. There is no common integrable bound; pointwise convergence alone is insufficient.",
+      "question": "Does Tonelli guarantee a finite integral for every nonnegative measurable function?",
+      "answer": "No. It guarantees equality in the extended nonnegative reals; all the integrals may be +∞.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_interchanging_limits. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "calculus"
+      ],
+      "alternative_names": [
+        "Tonelli",
+        "Fubini",
+        "dominated convergence",
+        "differentiation under the integral"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "a.e.",
+        "∫|f|"
+      ],
+      "difficulty": "advanced",
+      "engine": null,
+      "url": "/math/interchanging-limits/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Measure and Integration, 18.125",
+          "url": "https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "gaussian-integrals",
+      "title": "Exponential and Gaussian integrals",
+      "category": "calculus",
+      "summary": "Normalize exponential tails and Gaussian kernels by parts and completing the square.",
+      "tags": [
+        "completing the square",
+        "Gaussian normalization",
+        "exponential tails"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "Exponential tails have factorial moments. A Gaussian kernel becomes a centered square times a constant, and its positive-definite multivariate version factors along orthogonal eigen-directions.",
+      "formula": "∫ x exp(−λx)dx = −exp(−λx)(x/λ + 1/λ²) + C\n∫ x² exp(−λx)dx = −exp(−λx)(x²/λ + 2x/λ² + 2/λ³) + C\n∫_a^∞ exp(−λx)dx = exp(−λa)/λ\n∫_0^∞ x^n exp(−λx)dx = n!/λ^(n+1)\n−ax² + bx + c = −a(x−b/(2a))² + c + b²/(4a)\n∫_ℝ exp(−ax²+bx+c)dx = √(π/a) exp(c+b²/(4a))\n∫_0^∞ exp(−ax²)dx = (1/2)√(π/a)\n∫_0^∞ x exp(−ax²)dx = 1/(2a)\n∫_(ℝ^d) exp(−xᵀAx/2)dx = (2π)^(d/2)/√det A",
+      "assumptions": [
+        "λ > 0 for exponential tails and moments; n is a nonnegative integer and the tail lower bound is any finite real. The two indefinite formulas require λ ≠ 0; at λ = 0 use x²/2 + C and x³/3 + C.",
+        "For Gaussian integrals a > 0 and b,c are real. The square-completion algebra itself only requires a ≠ 0. At a ≤ 0 the full-line real Gaussian integral is not finite.",
+        "d is a positive integer and A is real symmetric positive definite. A positive determinant alone is insufficient. Lebesgue volume is used on ℝ^d."
+      ],
+      "derivation": [
+        "Apply integration by parts repeatedly to x^n exp(−λx); the boundary term at infinity vanishes for λ > 0. The resulting recurrence gives n!/λ^(n+1).",
+        "For G = ∫_ℝ exp(−x²)dx, Tonelli gives G² = ∫_(ℝ²) exp(−x²−y²)dxdy. Polar coordinates give 2π∫_0^∞ r exp(−r²)dr = π, so G = √π.",
+        "Complete the square and substitute y = √a(x−b/(2a)); evenness gives the half-line integral. Substitute v = ax² for the radial integral.",
+        "Diagonalize A = Q diag(λ₁,…,λ_d)Qᵀ with λ_i > 0. Orthogonal change of variables has absolute Jacobian one; multiply the one-dimensional √(2π/λ_i) integrals."
+      ],
+      "example": "For −2x² + 8x − 5 = −2(x−2)² + 3, the full-line integral is exp(3)√(π/2). For A = [[4,1],[1,2]], det A = 7 and A is positive definite, so the two-dimensional normalization is 2π/√7.",
+      "pitfall": "A symmetric matrix with eigenvalues −1,−1 has positive determinant but its Gaussian grows. Singular positive-semidefinite matrices also leave an undamped direction and give an infinite full-space integral.",
+      "question": "Evaluate ∫_0^∞ x³ exp(−2x)dx.",
+      "answer": "It is 3!/2⁴ = 3/8.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_exponential_integrals and test_gaussian_integrals. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "completing the square",
+        "Gaussian normalization",
+        "exponential tails"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "exp(−ax²)",
+        "det A"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gaussian-integrals/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "jacobian-change-of-variables"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "NIST DLMF §7.2: error function definitions and Gaussian integral",
+          "url": "https://dlmf.nist.gov/7.2",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 3",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "jacobian-change-of-variables",
+      "title": "Jacobian change of variables",
+      "category": "calculus",
+      "summary": "Transform area and densities with absolute determinants, inverse branches, and support.",
+      "tags": [
+        "Jacobian",
+        "polar coordinates",
+        "transformed density"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "The Jacobian matrix is the derivative of a multivariable map. Its absolute determinant is the local volume scale. A density transformation sums the contributions from all regular inverse branches.",
+      "formula": "For (x,y) = h(u,v): Dh = [[x_u,x_v],[y_u,y_v]]\ndet Dh = x_u y_v − x_v y_u; dx dy = |det Dh| du dv\n∫_(h(U)) F(x,y)dxdy = ∫_U F(h(u,v)) |det Dh(u,v)|dudv\nY = g(X): f_Y(y) = Σ_k f_X(h_k(y)) |det Dh_k(y)|\nx = r cos θ, y = r sin θ ⇒ dx dy = r dr dθ  (r ≥ 0)\nDisk area = πR²; ball volume = 4πR³/3\nBall slice at height z: area = π(R²−z²), |z| ≤ R (zero outside)",
+      "assumptions": [
+        "The elementary integral change requires h a C¹ bijection between open regions with nonzero determinant and C¹ inverse; boundaries of measure zero can be handled separately. The integrand is nonnegative measurable or absolutely integrable.",
+        "The density formula assumes X has a density and equal source/target dimension. Inverse branches h_k are smooth and nonsingular, disjoint in the source and exhaustive up to sets of X-probability zero; sum only branches in the source support.",
+        "If g is constant on a set of positive probability, Y has an atom there and cannot be represented by only the displayed density. Critical values may require separate analysis; the regular formula holds almost everywhere where its hypotheses apply.",
+        "Use r ≥ 0 and any angular interval of length 2π, avoiding double counting except negligible seams and the origin. R ≥ 0; R = 0 has zero volume."
+      ],
+      "derivation": [
+        "Linearize h near a point. The image of a small rectangle is a parallelogram whose area is |det Dh| times the original area.",
+        "Partition the domain into small pieces and pass to the integral; use absolute value because orientation does not make area negative.",
+        "On each inverse branch preserve probability f_X(x)dx = f_X(h_k(y))|det Dh_k(y)|dy and add disjoint contributions. Map the support first.",
+        "For polar h, the determinant is r(cos²θ + sin²θ) = r. Integrating r over 0 ≤ r ≤ R and one angular turn yields πR².",
+        "A ball has a disk slice of radius √(R²−z²). Integrating π(R²−z²) from −R to R gives 4πR³/3."
+      ],
+      "example": "Let X be uniform on (−2,2) and Y = X². For 0 < y < 4 the two inverse branches are ±√y, each with |h′| = 1/(2√y). Thus f_Y(y) = 1/(4√y) there and zero outside. Its integral from 0 to 4 is 1, and P(Y ≤ 1) = 1/2. There is no atom at zero because P(X = 0) = 0.",
+      "pitfall": "Using only +√y loses half the mass for a symmetric source. For X uniform on (−1,1) and Y = max(X,0), P(Y = 0) = 1/2; the continuous density 1/2 on (0,1) accounts only for the other half.",
+      "question": "For x = 2u and y = −3v, what factor multiplies du dv?",
+      "answer": "The determinant is −6; the area factor is its absolute value, 6.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_jacobians_and_densities. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "Jacobian",
+        "polar coordinates",
+        "transformed density"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "|det Dh|",
+        "r dr dθ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/jacobian-change-of-variables/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "matrix-transformations"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 3",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Probabilistic Systems Analysis and Applied Probability",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "series-and-sums",
+      "title": "Series and sums",
+      "category": "algebra",
+      "summary": "Evaluate finite sums exactly and state convergence conditions for infinite series.",
+      "tags": [
+        "geometric series",
+        "harmonic numbers",
+        "telescoping"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "A finite sum adds a specified set of terms; an infinite series is the limit of its partial sums. Telescoping works by cancellation, and geometric convergence depends on the ratio.",
+      "formula": "Σ_(k=1)^n k = n(n+1)/2\nΣ_(k=N)^M k = M(M+1)/2 − (N−1)N/2\nΣ_(k=0)^n r^k = (1−r^(n+1))/(1−r) for r ≠ 1; = n+1 for r = 1\nΣ_(k=0)^∞ r^k = 1/(1−r), |r| < 1\nΣ_(k=1)^∞ k r^k = r/(1−r)², |r| < 1\nH_n = Σ_(k=1)^n 1/k; ln(n+1) ≤ H_n ≤ 1+ln n\nΣ_(k=N)^M (1/k − 1/(k+1)) = 1/N − 1/(M+1)\nΠ_(k=N)^M k/(k+1) = N/(M+1)\ne^x = Σ_(k=0)^∞ x^k/k!",
+      "assumptions": [
+        "n is a nonnegative integer for arithmetic and geometric sums; H_n requires n ≥ 1. Partial ranges and telescoping use integers 1 ≤ N ≤ M.",
+        "r is real (the geometric identities also extend to complex r); infinite geometric and weighted series need |r| < 1. At |r| ≥ 1 their terms fail the necessary zero-term test.",
+        "The exponential series converges absolutely for every real x (also every complex x). Empty sums/products use zero/one when explicitly needed."
+      ],
+      "derivation": [
+        "Pair k with n+1−k to obtain the arithmetic sum; subtract prefixes for partial ranges.",
+        "Subtract r times a finite geometric sum from itself. For |r| < 1, its last-power remainder tends to zero; at r = 1 count terms instead.",
+        "On each |r| ≤ ρ < 1 the differentiated geometric series converges uniformly. Differentiate and multiply by r to obtain Σ k r^k.",
+        "Bound the decreasing function 1/x by left and right rectangle sums to obtain the harmonic inequalities; write out adjacent terms to telescope sums and products.",
+        "Taylor expansion of exp at zero gives the factorial coefficients. For fixed real x, the remainder is bounded by exp(|x|)|x|^(n+1)/(n+1)!, which tends to zero."
+      ],
+      "example": "The integers 6 through 14 sum to 105 − 15 = 90. At r = 1/3, Σ_(k=1)^∞ k/3^k = (1/3)/(2/3)² = 3/4. For N = 3, M = 8 the telescoping product is 3/9 = 1/3.",
+      "pitfall": "The finite geometric quotient is 0/0 at r = 1; use n+1. The harmonic series diverges even though 1/n → 0, as its logarithmic lower bound shows.",
+      "question": "What is Σ_(k=4)^9 (1/k − 1/(k+1))?",
+      "answer": "It is 1/4 − 1/10 = 3/20.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_series_and_sums. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [
+        "discrete-mathematics"
+      ],
+      "alternative_names": [
+        "geometric series",
+        "harmonic numbers",
+        "telescoping"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Σ",
+        "Π",
+        "H_n"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/series-and-sums/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "exponent-rules"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "trig-identities",
+      "title": "Trigonometric identities",
+      "category": "trigonometry-geometry",
+      "summary": "Connect real trigonometry and complex exponentials without changing angle conventions.",
+      "tags": [
+        "Euler formula",
+        "product to sum",
+        "phasor magnitude"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "Euler’s formula identifies a unit complex exponential with a point on the unit circle. Adding, subtracting and multiplying these representations produces useful trigonometric identities.",
+      "formula": "exp(jθ) = cos θ + j sin θ\ncos θ = (exp(jθ)+exp(−jθ))/2\nsin θ = (exp(jθ)−exp(−jθ))/(2j)\nsin² θ + cos² θ = 1\ncos a cos b = [cos(a−b)+cos(a+b)]/2\n|1−r exp(−jω)|² = 1+r²−2r cos ω",
+      "assumptions": [
+        "θ,a,b,ω and r are real, all angles are in radians and j = i with j² = −1.",
+        "The squared magnitude is z conjugate(z). The r formula uses real r; complex r needs its conjugate and a different cross term."
+      ],
+      "derivation": [
+        "Group the absolutely convergent power series of exp(jθ) into even and odd powers; these are cos θ and j sin θ.",
+        "Replace θ by −θ and add or subtract the two Euler formulas to isolate cos and sin. The existing complex-exponential page gives the canonical complex-exponential explanation.",
+        "Multiply exp(jθ) by its conjugate exp(−jθ) = 1 to get cos²θ + sin²θ = 1.",
+        "Expand cos a cos b through exponentials and pair conjugate terms to get product-to-sum.",
+        "Expand (1−r exp(−jω))(1−r exp(jω)); replace the exponential sum by 2 cos ω."
+      ],
+      "example": "For r = 1/2 and ω = π/3, |1−r exp(−jω)|² = 1 + 1/4 − 1/2 = 3/4. Directly the complex number is 3/4 + j√3/4, whose squared magnitude is 9/16 + 3/16 = 3/4.",
+      "pitfall": "The product-to-sum identity includes a factor 1/2. At a = b = 0, omitting it gives 2 instead of 1. Degrees cannot be inserted into formulas expecting radians.",
+      "question": "What is |1−exp(−jω)|² at ω = π?",
+      "answer": "It is 2 − 2cos π = 4; the magnitude itself is 2.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_trigonometry. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "Euler formula",
+        "product to sum",
+        "phasor magnitude"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "sin",
+        "cos",
+        "exp(jθ)"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/trig-identities/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "OpenStax: Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "OpenStax: Calculus Volume 2",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "floor-ceiling-modulo",
+      "title": "Floor, ceiling, and modulo",
+      "category": "discrete-mathematics",
+      "summary": "Round toward integer bounds and define a nonnegative Euclidean remainder.",
+      "tags": [
+        "Euclidean remainder",
+        "integer rounding",
+        "modular arithmetic"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630",
+        "ENEE-641"
+      ],
+      "demo": null,
+      "definition": "The floor of a real number is the greatest integer no larger than it; the ceiling is the least integer no smaller than it. Euclidean modulo selects a nonnegative remainder for a positive modulus.",
+      "formula": "x−1 < floor(x) ≤ x ≤ ceil(x) < x+1\nceil(x) = −floor(−x)\nn = m floor(n/m) + (n mod m)\n0 ≤ n mod m < m",
+      "assumptions": [
+        "x is any finite real. n is an integer and m is a positive integer for the Euclidean division formula.",
+        "These are exact mathematical operations. Floating-point n/m near an integer can round incorrectly for large values; exact integer division avoids that issue. m = 0 is undefined."
+      ],
+      "derivation": [
+        "If q = floor(x), then q ≤ x < q+1 by maximality, giving x−1 < q ≤ x.",
+        "The least integer above x becomes the greatest integer below −x after sign reversal, so ceil(x) = −floor(−x).",
+        "Choose q = floor(n/m) with m > 0. Multiply q ≤ n/m < q+1 by m.",
+        "Subtract mq: the integer r = n−mq lies in [0,m), proving both decomposition and uniqueness of the Euclidean remainder."
+      ],
+      "example": "For n = −17 and m = 5, floor(−17/5) = −4 and the Euclidean remainder is 3, since −17 = 5(−4) + 3. Also floor(−2.3) = −3 and ceil(−2.3) = −2.",
+      "pitfall": "Truncation toward zero is not floor for a negative noninteger. Python % with positive m yields the Euclidean remainder; JavaScript % is a remainder with the dividend’s sign, so −17 % 5 is −2 there. For small exact integers, ((n % m) + m) % m normalizes it to [0,m).",
+      "question": "What are floor(−4), ceil(−4), and −4 mod 3?",
+      "answer": "The bounds both equal −4, and the Euclidean remainder is 2 because −4 = 3(−2) + 2.",
+      "verification": "Independent deterministic checks: tests/test_math_batch_a.py, test_floor_ceiling_modulo. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "Euclidean remainder",
+        "integer rounding",
+        "modular arithmetic"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "⌊x⌋",
+        "⌈x⌉",
+        "mod"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/floor-ceiling-modulo/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "exponent-rules"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     }
   ]
 }
