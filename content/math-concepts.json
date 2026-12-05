@@ -1460,93 +1460,557 @@
       "id": "expectation",
       "title": "Expectation",
       "category": "probability",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/expectation/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "The probability-weighted average of a random variable, with linearity and the law of the unconscious statistician.",
+      "tags": [
+        "expectation",
+        "mean",
+        "linearity",
+        "LOTUS",
+        "indicator",
+        "independence"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The expectation of a random variable X is its probability-weighted average: a sum over values for a discrete X, an integral against the density for a continuous X. It exists when E|X| < ∞.",
+      "formula": "E[X] = Σₓ x·P(X = x)     or     E[X] = ∫ x f_X(x) dx\nE[g(X)] = Σₓ g(x)·P(X = x)  or  ∫ g(x) f_X(x) dx     (law of the unconscious statistician)\nE[aX + bY + c] = aE[X] + bE[Y] + c     (always, if the expectations exist)\nE[XY] = E[X]E[Y]     (if X and Y are independent)\nE[1_A] = P(A)",
+      "assumptions": [
+        "E|X| < ∞, so that the sum or integral converges absolutely; otherwise E[X] is undefined (or +∞ for a nonnegative X).",
+        "Linearity needs no independence. The product rule E[XY] = E[X]E[Y] needs independence, or at least zero covariance."
+      ],
+      "derivation": [
+        "For a discrete X, group the outcomes ω by the value X(ω) = x: Σ_ω X(ω)P({ω}) = Σₓ x·P(X = x).",
+        "Linearity follows because sums and integrals are linear: Σ_ω (aX(ω) + bY(ω))P({ω}) = aΣ X(ω)P({ω}) + bΣ Y(ω)P({ω}).",
+        "For an indicator, E[1_A] = 1·P(A) + 0·P(Aᶜ) = P(A). Writing a count as a sum of indicators turns E[count] into a sum of probabilities.",
+        "If X and Y are independent, P(X = x, Y = y) = P(X = x)P(Y = y), so Σ xy P(X = x, Y = y) factors into E[X]E[Y]."
+      ],
+      "example": "Roll a fair die. E[X] = (1 + 2 + … + 6)/6 = 7/2 and E[X²] = (1 + 4 + … + 36)/6 = 91/6. By LOTUS, E[1/X] = (1 + 1/2 + … + 1/6)/6 = 49/120 ≈ 0.408, which is not 1/E[X] = 2/7 ≈ 0.286. For a random permutation of n items, the number of fixed points is a sum of n indicators, each with probability 1/n, so its expectation is 1 for every n, even though the indicators are dependent.",
+      "pitfall": "E[g(X)] is not g(E[X]) unless g is affine; for convex g, Jensen gives E[g(X)] ≥ g(E[X]). And not every random variable has a mean: for the standard Cauchy density 1/(π(1 + x²)), ∫|x| f(x) dx diverges, so sample averages never settle down.",
+      "question": "A box holds tickets numbered 1 to 10. You draw 3 without replacement. What is the expected sum?",
+      "answer": "Each draw is marginally uniform on 1..10 with mean 11/2, so by linearity the expected sum is 3·11/2 = 33/2, even though the draws are dependent.",
+      "verification": "Tests reproduce the die values exactly with fractions, count fixed points over every permutation for n ≤ 6, enumerate all 720 ordered draws of 3 tickets, and show that the partial integrals ∫₀ᴸ x/(π(1 + x²)) dx equal ln(1 + L²)/(2π) and grow without bound for the Cauchy density.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "expected value",
+        "mean",
+        "first moment"
+      ],
+      "abbreviations": [
+        "LOTUS"
+      ],
+      "notation": [
+        "E[X]",
+        "μ_X",
+        "E[g(X)]"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/expectation/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Expectation",
+          "url": "https://www.probabilitycourse.com/chapter3/3_2_2_expectation.php",
+          "role": "Expectation of discrete random variables and LOTUS"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "variance",
       "title": "Variance",
       "category": "probability",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/variance/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "The mean squared deviation from the mean: its shortcut formula, scaling, and how it adds for sums.",
+      "tags": [
+        "variance",
+        "standard deviation",
+        "second moment",
+        "sum of variances",
+        "sample mean"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The variance of X is the expected squared distance from its mean, Var X = E[(X − μ)²] with μ = E[X]. Its square root is the standard deviation. It exists when E[X²] < ∞.",
+      "formula": "Var X = E[(X − μ)²] = E[X²] − μ²\nVar(aX + b) = a² Var X\nVar(X + Y) = Var X + Var Y + 2 Cov(X, Y)\nVar(X₁ + … + Xₙ) = Σ Var Xᵢ   (pairwise uncorrelated)\nVar(X̄ₙ) = σ²/n   for the mean of n uncorrelated variables with variance σ²",
+      "assumptions": [
+        "E[X²] < ∞ (finite second moment).",
+        "The additivity of variances needs zero covariances; independence is sufficient but not necessary."
+      ],
+      "derivation": [
+        "Expand (X − μ)² = X² − 2μX + μ² and take expectations: E[X²] − 2μ² + μ² = E[X²] − μ².",
+        "For aX + b the mean is aμ + b, so the deviation is a(X − μ) and its square has expectation a² Var X; the shift b cancels.",
+        "For a sum, (X + Y − μ_X − μ_Y)² = (X − μ_X)² + (Y − μ_Y)² + 2(X − μ_X)(Y − μ_Y); the cross term has expectation 2 Cov(X, Y).",
+        "For the sample mean, Var(ΣXᵢ/n) = (1/n²)·nσ² = σ²/n when the covariances vanish."
+      ],
+      "example": "A fair die has E[X] = 7/2 and E[X²] = 91/6, so Var X = 91/6 − 49/4 = 35/12. The sum of two independent dice has variance 35/6, which an enumeration of all 36 outcomes confirms. Their difference has the same variance, 35/6, not 0.",
+      "pitfall": "Var(X − Y) = Var X + Var Y − 2Cov(X, Y), so for independent X and Y the variances add even for a difference. Numerically, E[X²] − μ² can lose every significant digit when the mean is large compared with the spread: for the data 10⁹ + 1, 10⁹ + 2, 10⁹ + 3 in double precision, the shortcut gives a badly wrong answer while the two-pass formula Σ(x − x̄)²/n gives 2/3.",
+      "question": "Ten independent measurements each have standard deviation 2. What is the standard deviation of their average?",
+      "answer": "Var = 4/10, so the standard deviation is 2/√10 ≈ 0.632.",
+      "verification": "Tests compute the die variance exactly, enumerate the 36 outcomes for the sum and the difference, check Var(aX + b) on random finite distributions with a fixed seed, and compare the shortcut and two-pass formulas on the large-offset data in floating point.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "second central moment",
+        "mean squared deviation"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Var X",
+        "σ²",
+        "σ_X"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/variance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Variance",
+          "url": "https://www.probabilitycourse.com/chapter3/3_2_4_variance.php",
+          "role": "Variance and its properties"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "covariance",
-      "title": "Covariance",
+      "title": "Covariance and covariance matrices",
       "category": "statistics-estimation",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/covariance/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "How two random variables vary together, the correlation coefficient, and the covariance matrix of a random vector.",
+      "tags": [
+        "covariance",
+        "correlation coefficient",
+        "covariance matrix",
+        "uncorrelated",
+        "positive semidefinite",
+        "linear transformation"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The covariance of X and Y is the expected product of their deviations from their means. For a random vector x, the covariance matrix collects every pairwise covariance; it is symmetric (Hermitian for complex data) and positive semidefinite.",
+      "formula": "Cov(X, Y) = E[(X − μ_X)(Y − μ_Y)] = E[XY] − μ_X μ_Y\nρ = Cov(X, Y)/(σ_X σ_Y),   −1 ≤ ρ ≤ 1\nR = Cov(x) = E[(x − μ)(x − μ)ᵀ]     (ᴴ for complex data)\nCov(Ax + b) = A R Aᵀ,     Var(aᵀx) = aᵀRa ≥ 0",
+      "assumptions": [
+        "Finite second moments.",
+        "For complex vectors, use the conjugate transpose: R = E[(x − μ)(x − μ)ᴴ]."
+      ],
+      "derivation": [
+        "Expanding the product gives E[XY] − μ_Xμ_Y, as for the variance (which is Cov(X, X)).",
+        "Covariance is bilinear: Cov(aX + bY, Z) = a Cov(X, Z) + b Cov(Y, Z). Applied entrywise, this gives Cov(Ax + b) = ARAᵀ.",
+        "With A = aᵀ (one row), aᵀRa = Var(aᵀx) ≥ 0 for every a, which is exactly positive semidefiniteness.",
+        "The Cauchy–Schwarz inequality applied to the centred variables gives |Cov(X, Y)| ≤ σ_X σ_Y, so |ρ| ≤ 1, with equality only if one is an affine function of the other."
+      ],
+      "example": "Let X be uniform on {−1, 0, 1} and Y = X². Then E[X] = 0 and E[XY] = E[X³] = 0, so Cov(X, Y) = 0, yet Y is a function of X. For x = (X, X + Z) with X and Z independent and of unit variance, R = [[1, 1], [1, 2]]; its determinant is 1 > 0, and ρ = 1/√2.",
+      "pitfall": "Zero covariance does not mean independence: the example above is uncorrelated but completely dependent. Only for jointly Gaussian variables does uncorrelated imply independent; two Gaussian variables that are not jointly Gaussian can be uncorrelated and dependent.",
+      "question": "Why can the matrix [[1, 2], [2, 1]] not be a covariance matrix?",
+      "answer": "Its determinant is −3 < 0, so it has a negative eigenvalue (−1, with eigenvector (1, −1)). Then Var(X₁ − X₂) = (1, −1)R(1, −1)ᵀ = −2 < 0, which is impossible.",
+      "verification": "Tests enumerate the uncorrelated-but-dependent example exactly, build the 2 × 2 example exactly from X, Z = ±1, check Cov(Ax) = ARAᵀ exactly on random finite distributions, and confirm the negative variance for the impossible matrix.",
+      "secondary_categories": [
+        "probability",
+        "linear-algebra"
+      ],
+      "alternative_names": [
+        "covariance matrix",
+        "variance–covariance matrix",
+        "correlation coefficient"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Cov(X, Y)",
+        "ρ",
+        "R = E[(x − μ)(x − μ)ᵀ]"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/covariance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Covariance and correlation",
+          "url": "https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php",
+          "role": "Covariance and correlation"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "conditional-probability",
       "title": "Conditional probability",
       "category": "probability",
-      "secondary_categories": [],
-      "summary": "Planned Phase B concept; explanation and verification are not yet available.",
-      "url": "/math/conditional-probability/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Probability updated by the knowledge that an event occurred, with the multiplication rule, total probability and independence.",
+      "tags": [
+        "conditional probability",
+        "multiplication rule",
+        "total probability",
+        "independence",
+        "partition"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "The conditional probability of A given B is the fraction of B occupied by A: P(A | B) = P(A ∩ B)/P(B), defined when P(B) > 0. As a function of A it is itself a probability measure.",
+      "formula": "P(A | B) = P(A ∩ B)/P(B),   P(B) > 0\nP(A ∩ B) = P(A | B) P(B)     (multiplication rule)\nP(A) = Σᵢ P(A | Bᵢ) P(Bᵢ)     for a partition B₁, B₂, … with P(Bᵢ) > 0\nA, B independent ⇔ P(A ∩ B) = P(A)P(B) ⇔ P(A | B) = P(A)  (when P(B) > 0)",
+      "assumptions": [
+        "P(B) > 0. Conditioning on an event of probability zero, such as {Y = y} for a continuous Y, needs conditional densities or a limit, not this ratio.",
+        "The Bᵢ in the total-probability formula are disjoint and cover the sample space."
+      ],
+      "derivation": [
+        "Restricting attention to B and rescaling so that B has probability 1 gives P(A ∩ B)/P(B).",
+        "Multiplying through by P(B) gives the multiplication rule; chaining it gives P(A₁ ∩ A₂ ∩ A₃) = P(A₁)P(A₂ | A₁)P(A₃ | A₁ ∩ A₂).",
+        "Since A is the disjoint union of the A ∩ Bᵢ, P(A) = Σ P(A ∩ Bᵢ) = Σ P(A | Bᵢ)P(Bᵢ)."
+      ],
+      "example": "Draw two cards without replacement from five cards numbered 1 to 5. Given that the first is odd (3 of 5 cards), the second must also be odd for the sum to be even, and 2 of the remaining 4 cards are odd: P(sum even | first odd) = 1/2. Unconditionally, P(sum even) = P(both odd) + P(both even) = (3/5)(2/4) + (2/5)(1/4) = 2/5.",
+      "pitfall": "P(A | B) and P(B | A) are different numbers; confusing them is the base-rate fallacy, which Bayes’ rule corrects. Also, pairwise independence of three events does not imply mutual independence: for two fair coin flips, the events \"first is heads\", \"second is heads\" and \"the flips agree\" are pairwise independent, but all three together have probability 1/4, not 1/8.",
+      "question": "If A and B are independent, are A and Bᶜ independent?",
+      "answer": "Yes: P(A ∩ Bᶜ) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)P(Bᶜ).",
+      "verification": "Tests enumerate all 20 ordered draws for the card example, enumerate the four coin outcomes for the pairwise-but-not-mutual counterexample, and check total probability and the complement rule on random finite sample spaces with a fixed seed.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "conditioning",
+        "multiplication rule",
+        "law of total probability"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "P(A | B)",
+        "P(A ∩ B)"
+      ],
+      "difficulty": "introductory",
+      "engine": null,
+      "url": "/math/conditional-probability/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "B"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "bayes-rule"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Conditional probability",
+          "url": "https://www.probabilitycourse.com/chapter1/1_4_0_conditional_probability.php",
+          "role": "Conditional probability, the multiplication rule and total probability"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "law-of-total-variance",
+      "title": "Law of total variance and the tower rule",
+      "category": "probability",
+      "summary": "Split a variance into the average conditional variance plus the variance of the conditional mean.",
+      "tags": [
+        "law of total variance",
+        "tower rule",
+        "iterated expectation",
+        "conditional expectation",
+        "conditional variance",
+        "mixture"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "Conditioning on X splits the variance of Y into two parts: the spread that remains once X is known, averaged over X, and the spread of the conditional mean as X varies. The tower rule E[E[Y | X]] = E[Y] is the first-moment version.",
+      "formula": "E[Y] = E[ E[Y | X] ]     (tower rule)\nVar Y = E[ Var(Y | X) ] + Var( E[Y | X] )\nVar(Y | X) = E[Y² | X] − (E[Y | X])²",
+      "assumptions": [
+        "E[Y²] < ∞.",
+        "E[Y | X] and Var(Y | X) are random variables: functions of X."
+      ],
+      "derivation": [
+        "By the tower rule, E[Y²] = E[ E[Y² | X] ] = E[ Var(Y | X) + (E[Y | X])² ].",
+        "Subtract (E[Y])² = (E[ E[Y | X] ])².",
+        "The remaining E[(E[Y | X])²] − (E[E[Y | X]])² is Var(E[Y | X])."
+      ],
+      "example": "Let X = 1 with probability 1/4 and X = 0 otherwise. Given X = 0, Y has mean 0 and variance 1; given X = 1, mean 4 and variance 9. Then E[Y] = 1, E[Var(Y | X)] = (3/4)·1 + (1/4)·9 = 3 and Var(E[Y | X]) = (1/4)·16 − 1² = 3, so Var Y = 6. With Gaussian components, a direct numerical integral of the mixture density gives the same 6.",
+      "pitfall": "The average conditional variance alone underestimates Var Y whenever the conditional mean moves with X; in the example it gives 3 instead of 6. Conversely, Var(E[Y | X]) alone ignores the noise left after conditioning.",
+      "question": "Y = X + N with N independent of X, E[N] = 0 and Var N = σ². What are the two terms?",
+      "answer": "E[Y | X] = X and Var(Y | X) = σ², so Var Y = σ² + Var X: the noise term plus the signal term.",
+      "verification": "Tests reproduce the mixture example exactly with fractions, integrate the Gaussian mixture density numerically, check the split on random finite joint distributions with a fixed seed, and confirm the signal-plus-noise case.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "Eve’s law",
+        "variance decomposition",
+        "law of iterated expectations",
+        "tower property"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "E[Y | X]",
+        "Var(Y | X)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/law-of-total-variance/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Conditional expectation",
+          "url": "https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php",
+          "role": "Conditional expectation, iterated expectations and the law of total variance"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
+    },
+    {
+      "id": "gaussian-moments",
+      "title": "Gaussian moments and Isserlis’ theorem",
+      "category": "probability",
+      "summary": "Every moment of a Gaussian in closed form, and the fourth-moment rule for jointly Gaussian variables.",
+      "tags": [
+        "Gaussian",
+        "normal distribution",
+        "moments",
+        "double factorial",
+        "Isserlis",
+        "Wick",
+        "fourth moment"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "For a zero-mean Gaussian with variance σ², odd moments vanish and even moments are (2k − 1)!! σ^{2k}. For zero-mean jointly Gaussian variables, a fourth moment is the sum of the three ways of pairing the four factors (Isserlis’ theorem).",
+      "formula": "X ~ N(0, σ²):   E[X^{2k}] = (2k − 1)!! σ^{2k} = (2k)!/(2ᵏ k!) σ^{2k},   E[X^{2k+1}] = 0\nE[X²] = σ²,  E[X⁴] = 3σ⁴,  E[X⁶] = 15σ⁶,  E|X| = σ√(2/π)\nX ~ N(μ, σ²):  E[X²] = μ² + σ²,  E[X⁴] = μ⁴ + 6μ²σ² + 3σ⁴\nZero-mean jointly Gaussian:  E[X₁X₂X₃X₄] = R₁₂R₃₄ + R₁₃R₂₄ + R₁₄R₂₃,  Rᵢⱼ = E[XᵢXⱼ]\nVar(X²) = 2σ⁴  for X ~ N(0, σ²)",
+      "assumptions": [
+        "The single-variable formulas need X Gaussian.",
+        "Isserlis’ theorem needs (X₁, …, X₄) jointly Gaussian with zero mean; Gaussian marginals are not enough."
+      ],
+      "derivation": [
+        "Integrate by parts with the density φ(x) ∝ e^{−x²/(2σ²)}: since x φ(x) = −σ² φ′(x), E[X^{n+1}] = σ² n E[X^{n−1}].",
+        "Starting from E[X⁰] = 1 and E[X¹] = 0 this gives the double-factorial even moments and zero odd moments.",
+        "For jointly Gaussian variables, differentiate the moment-generating function exp(tᵀRt/2) four times at t = 0; only the pairings survive.",
+        "With all four equal, Isserlis gives E[X⁴] = 3σ⁴, so Var(X²) = 3σ⁴ − σ⁴ = 2σ⁴."
+      ],
+      "example": "For σ = 2: E[X⁴] = 3·16 = 48 and E[X⁶] = 15·64 = 960. For zero-mean jointly Gaussian X, Y with variances 1 and correlation ρ, E[X²Y²] = 1 + 2ρ², so Cov(X², Y²) = 2ρ².",
+      "pitfall": "Isserlis’ theorem fails without joint Gaussianity. Let X ~ N(0, 1) and Y = SX with S = ±1 a fair sign independent of X. Both are N(0, 1) and E[XY] = 0, so the pairing formula would give E[X²Y²] = 1. But X²Y² = X⁴, so E[X²Y²] = 3.",
+      "question": "What is E[X⁸] for X ~ N(0, 1)?",
+      "answer": "7!! = 7·5·3·1 = 105.",
+      "verification": "Tests integrate x^n against the Gaussian density numerically for n ≤ 8 and several σ, check the recursion and the double-factorial formula exactly, compare Isserlis with a fixed-seed Monte Carlo for a random covariance matrix, and evaluate the sign-flip counterexample exactly.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "normal moments",
+        "Wick’s theorem",
+        "Isserlis’ theorem"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "(2k − 1)!!",
+        "N(μ, σ²)",
+        "Rᵢⱼ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/gaussian-moments/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Normal distribution",
+          "url": "https://www.probabilitycourse.com/chapter4/4_2_3_normal.php",
+          "role": "The normal distribution and its moments"
+        },
+        {
+          "title": "NIST DLMF §7.2: error function definitions and Gaussian integral",
+          "url": "https://dlmf.nist.gov/7.2",
+          "role": "Gaussian integral identities used in the moment recursion"
+        }
+      ]
+    },
+    {
+      "id": "moment-generating-functions",
+      "title": "Moment-generating functions",
+      "category": "probability",
+      "summary": "E[e^{tX}]: derivatives at 0 give moments, and independent sums multiply.",
+      "tags": [
+        "moment-generating function",
+        "MGF",
+        "moments",
+        "sum of independent variables",
+        "characteristic function"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "The moment-generating function of X is M_X(t) = E[e^{tX}] for the real t where it is finite. When it is finite on an interval around 0, its derivatives at 0 are the moments of X, and it determines the distribution.",
+      "formula": "M_X(t) = E[e^{tX}],   M_X^{(n)}(0) = E[Xⁿ]\nX, Y independent:  M_{X+Y}(t) = M_X(t) M_Y(t)\nN(μ, σ²): exp(μt + σ²t²/2)     Exp(λ): λ/(λ − t), t < λ     Poisson(λ): exp(λ(eᵗ − 1))\nCharacteristic function φ_X(ω) = E[e^{jωX}] always exists",
+      "assumptions": [
+        "M_X(t) < ∞ for |t| < h for some h > 0. Then all moments exist and the series Σ E[Xⁿ]tⁿ/n! converges there.",
+        "The product rule for sums needs independence."
+      ],
+      "derivation": [
+        "Expand e^{tX} = Σ (tX)ⁿ/n! and take expectations term by term (justified inside the interval of convergence): M_X(t) = Σ E[Xⁿ] tⁿ/n!.",
+        "Comparing with the Taylor series of M_X at 0 gives M_X^{(n)}(0) = E[Xⁿ].",
+        "For independent X and Y, E[e^{t(X+Y)}] = E[e^{tX}]E[e^{tY}]."
+      ],
+      "example": "For Exp(λ), M(t) = λ/(λ − t) = Σ (t/λ)ⁿ, so E[Xⁿ] = n!/λⁿ: mean 1/λ, variance 2/λ² − 1/λ² = 1/λ². For independent Poisson(2) and Poisson(3), the product of MGFs is exp(5(eᵗ − 1)), so the sum is Poisson(5).",
+      "pitfall": "An MGF need not exist even when every moment does: for the lognormal e^Z with Z ~ N(0, 1), E[e^{t e^Z}] = ∞ for every t > 0. The Cauchy distribution has no MGF and no mean. In both cases use the characteristic function instead.",
+      "question": "M_X(t) = exp(2t + 3t²). Find E[X] and Var X.",
+      "answer": "This is N(μ, σ²) with μ = 2 and σ²/2 = 3, so E[X] = 2 and Var X = 6. Directly: M′(0) = 2 and M″(0) = 6 + 4 = 10, so Var X = 10 − 4 = 6.",
+      "verification": "Tests compare central finite differences of the closed-form MGFs at 0 with known moments, integrate E[e^{tX}] numerically for the exponential, convolve the Poisson(2) and Poisson(3) probability mass functions exactly, and show that the lognormal integrand grows without bound for t > 0.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "MGF",
+        "Laplace transform of the distribution"
+      ],
+      "abbreviations": [
+        "MGF"
+      ],
+      "notation": [
+        "M_X(t)",
+        "φ_X(ω)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/moment-generating-functions/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-moments"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Moment generating functions",
+          "url": "https://www.probabilitycourse.com/chapter6/6_1_3_moment_functions.php",
+          "role": "Moment generating functions and their use for sums of independent variables"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "correlation",
