@@ -214,6 +214,13 @@ class FigureProvenanceTests(unittest.TestCase):
             self.assertEqual(result.stderr.splitlines(), [
                 f'{path}: example-computed-sine: unknown field bad\\nkey'])
 
+    def test_escaped_keeps_backslashes_and_escapes_controls(self):
+        from validate_figures import escaped
+        windows_path = r'C:\data\figures.json'
+        self.assertEqual(escaped(windows_path), windows_path)
+        self.assertEqual(escaped('bad\nkey\tx'), r'bad\nkey\tx')
+        self.assertEqual(escaped('caf\u00e9'), 'caf\u00e9')
+
     def test_cli_invalid_encoding_and_usage(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'invalid-utf8.json'
