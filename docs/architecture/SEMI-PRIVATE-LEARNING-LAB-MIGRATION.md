@@ -1,5 +1,7 @@
 # Semi-private Learning Lab migration — architecture and implementation plan
 
+> **Status update (2026-12-05): fallback only.** The owner chose to keep the Learning Lab public with publication governance. See [PUBLIC-LEARNING-LAB-GOVERNANCE.md](PUBLIC-LEARNING-LAB-GOVERNANCE.md). This plan applies only to a course where that document's fallback trigger is met, and every approval gate below still applies. The text below is unchanged from 2026-11-23.
+
 **Status:** Owner direction recorded; architecture under review; **no production cutover authorized**.  
 **Date:** 2026-11-23  
 **Scope:** Entire RHHanson-UMD Learning Lab ecosystem, not only ENEE 641.  
