@@ -66,6 +66,12 @@ floating-point output. Inputs are bounded and invalid/undefined cases display
 an explanation. Tests use independent population counts, polynomial products,
 geometric sequences, adjacency matrices and truth tables.
 
+Text-only records (no `demo`/`engine`) are verified by independent Python tests.
+For example, `tests/test_math_linear_algebra.py` covers the complex-number and
+linear-algebra batch (#33, batch C). It uses only the standard library, exact
+`Fraction` arithmetic where possible and fixed seeds elsewhere. Each worked
+example and counterexample stated in a record is reproduced there.
+
 Pure computations belong in the existing `learning-core` repository. Local
 copies under `site/assets/vendor/learning-core/` are pinned artifacts, not a
 second maintained library. `provenance.json` records the full source SHA and
