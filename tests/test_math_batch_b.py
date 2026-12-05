@@ -72,8 +72,10 @@ class BatchBMathTests(unittest.TestCase):
         for c in (2,3):
             for n in (10,20,40):
                 self.assertGreater(Fraction(math.factorial(2*n),c**(2*n)),Fraction(math.factorial(n),c**n))
-        # O(n²) need not be tight for f(n)=n: ratio decreases to zero.
-        self.assertLess(Fraction(100,100**2),Fraction(10,10**2))
+        # n ∉ Ω(n²): for every constant c > 0 some n has n < c·n² (any n > 1/c).
+        for c in (Fraction(1,10),Fraction(1,1000),Fraction(1,10**6)):
+            n=int(1/c)+1
+            self.assertLess(Fraction(n),c*n*n)
 
     def test_recurrences(self):
         for r in (Fraction(-2),Fraction(0),Fraction(1),Fraction(3),Fraction(1,2)):
@@ -85,7 +87,11 @@ class BatchBMathTests(unittest.TestCase):
                     self.assertEqual(value,expansion)
                     self.assertEqual(value,closed)
                     value=r*value+c
-        self.assertEqual(5*3**3-1,134)
+        # The record's simplified closed form against its own recurrence.
+        a=4
+        for n in range(1,15):
+            a=3*a+2
+            self.assertEqual(a,5*3**n-1)
         # Compute original recursion bottom-up, independent of tree expansion.
         for a,b,power in ((2,2,1),(3,2,2),(1,3,0),(4,2,1)):
             values={1:7}
@@ -99,7 +105,6 @@ class BatchBMathTests(unittest.TestCase):
             n=2**m
             if m:t=2*t+n
             self.assertEqual(t,n*(1+m))
-        self.assertEqual(8*(1+3),32)
 
     def test_master_theorem(self):
         # Each family is solved by exact recurrence evaluation, then checked
@@ -155,16 +160,15 @@ class BatchBMathTests(unittest.TestCase):
             self.assertEqual(p==q,implies and converse)
             self.assertEqual(not(p and q),(not p) or (not q))
             self.assertEqual(not(p or q),(not p) and (not q))
-            self.assertEqual(implies,q or (not p))  # contrapositive ¬q⇒¬p
+            # Contrapositive: build ¬q ⇒ ¬p from the definition of ⇒ and compare.
+            contrapositive=(not (not q)) or (not p)
+            self.assertEqual(implies,contrapositive)
             self.assertEqual(p and (q or r),(p and q) or (p and r))
             self.assertEqual(p or (q and r),(p or q) and (p or r))
         for size in range(5):
             for values in itertools.product((False,True),repeat=size):
                 self.assertEqual(not all(values),any(not v for v in values))
                 self.assertEqual(not any(values),all(not v for v in values))
-        self.assertTrue(all([]))
-        self.assertFalse(any([]))
-        self.assertNotEqual((not False) or True,(not True) or False)
         # Quantifier-order counterexample on a finite domain: equality.
         domain=range(3)
         self.assertTrue(all(any(x==y for y in domain) for x in domain))
@@ -238,11 +242,17 @@ class BatchBMathTests(unittest.TestCase):
             h=1e-6
             ratio=(((x*(1+h))**2-x*x)/(x*x))/h
             self.assertAlmostEqual(ratio,2,delta=2e-6)
-        # Stable equivalent expression for relative condition of sqrt(1+x)-1.
-        for x in (1e-2,1e-4,1e-6):
-            s=math.sqrt(1+x)
-            condition=(s+1)/(2*s)
-            self.assertLess(abs(condition-1),x)
+        # κ_rel of f(x)=√(1+x)−1 from its definition |x f′(x)/f(x)|, with f′ by a
+        # high-precision central difference, against the record's (s+1)/(2s) → 1.
+        with localcontext() as ctx:
+            ctx.prec=60
+            f=lambda t:(1+t).sqrt()-1
+            for x in (Decimal('1e-2'),Decimal('1e-4'),Decimal('1e-6')):
+                h=x*Decimal('1e-20')
+                kappa=abs(x*((f(x+h)-f(x-h))/(2*h))/f(x))
+                s=(1+x).sqrt()
+                self.assertLess(abs(kappa-(s+1)/(2*s)),Decimal('1e-30'))
+                self.assertLess(abs(kappa-1),x)
 
     def test_batch_b_catalog_contract(self):
         # Acceptance metadata and test references must resolve to real checks.

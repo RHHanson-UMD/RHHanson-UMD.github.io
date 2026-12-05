@@ -2460,7 +2460,7 @@
         "For each element of A choose independently whether it belongs to a subset. Two choices per element give 2^|A| subsets, including the empty subset."
       ],
       "example": "For U={1,2,3,4,5,6}, A={1,2,4}, B={2,3,4,6}, the intersection is {2,4} and union {1,2,3,4,6}. Thus |A∪B|=3+4−2=5. Also Aᶜ={3,5,6}, |A×B|=12, and A has 8 subsets.",
-      "pitfall": "Membership and containment differ: 2∈{1,2} but {2}⊆{1,2}. Complements are ambiguous without a universe. Finite subtraction formulas cannot be applied as ordinary subtraction of infinite cardinalities.",
+      "pitfall": "Membership and containment differ: 2∈{1,2} and {2}⊆{1,2}, but {2}∉{1,2}. Complements are ambiguous without a universe. Finite subtraction formulas cannot be applied as ordinary subtraction of infinite cardinalities.",
       "question": "If A is empty, what are A×B and 𝒫(A)?",
       "answer": "A×B is empty. The power set is {∅}, which contains one element; 2^0=1.",
       "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_set_theory. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
@@ -2756,10 +2756,10 @@
       ],
       "demo": null,
       "definition": "Numerical error is the difference between a computed approximation and a specified exact target. Conditioning describes sensitivity of the mathematical problem; stability describes how an algorithm propagates rounding and other small perturbations.",
-      "formula": "Absolute error = |x̂−x|; relative error = |x̂−x|/|x|  (x ≠ 0)\n|x̂−x| ≤ atol + rtol |x|  (mixed acceptance criterion)\nfl(a ∘ b) = (a ∘ b)(1+δ), |δ| ≤ u  (normal-range rounded result)\nFor binary64 round-to-nearest: u = 2^(−53); spacing above 1 = 2^(−52)\nκ_rel(x) = |x f′(x)/f(x)|  (first-order scalar relative conditioning)\n√(1+x)−1 = x/[√(1+x)+1], x ≥ −1\n|(e^x) − Σ_(k=0)^n x^k/k!| ≤ e^|x| |x|^(n+1)/(n+1)!",
+      "formula": "Absolute error = |x̂−x|; relative error = |x̂−x|/|x|  (x ≠ 0)\n|x̂−x| ≤ atol + rtol |x|  (mixed acceptance criterion)\nfl(a ∘ b) = (a ∘ b)(1+δ), fl(√a) = √a (1+δ), |δ| ≤ u  (normal-range rounded result)\nFor binary64 round-to-nearest: u = 2^(−53); spacing above 1 = 2^(−52)\nκ_rel(x) = |x f′(x)/f(x)|  (first-order scalar relative conditioning)\n√(1+x)−1 = x/[√(1+x)+1], x ≥ −1\n|(e^x) − Σ_(k=0)^n x^k/k!| ≤ e^|x| |x|^(n+1)/(n+1)!",
       "assumptions": [
         "x̂ is approximate and x exact; relative error is undefined at zero. atol,rtol are nonnegative, chosen from the application rather than a universal default.",
-        "The floating-point model uses round-to-nearest for basic +,−,×,÷ with valid operands, no overflow and a normal-range exact result; underflow and subnormal arithmetic need an absolute-error treatment. It is not a blanket accuracy promise for elementary library functions.",
+        "The floating-point model uses round-to-nearest for basic +,−,×,÷ and √ (IEEE 754 rounds all five correctly) with valid operands, no overflow and a normal-range exact result; underflow and subnormal arithmetic need an absolute-error treatment. It is not a blanket accuracy promise for elementary library functions.",
         "κ_rel assumes differentiable scalar f near a nonzero input x and f(x)≠0; its interpretation is local and first order. A small perturbation must remain in the domain.",
         "The rationalized square-root identity uses real x ≥ −1; the denominator is positive. The exponential remainder uses real x and integer n ≥ 0.",
         "Forward error measures output error. Backward error asks how much input must be changed for the computed answer to be exact. Neither is synonymous with discretization or series truncation error."
@@ -2771,7 +2771,7 @@
         "For small x, √(1+x) and 1 are nearly equal, so subtracting them exposes errors already present in √(1+x). Multiply numerator and denominator by √(1+x)+1 to avoid that cancellation.",
         "Taylor’s theorem bounds exponential truncation independently of floating-point evaluation. A stable algorithm still cannot remove sensitivity inherent in an ill-conditioned problem."
       ],
-      "example": "At x=10^(−16), binary64 may round 1+x to 1, so √(1+x)−1 evaluates to 0. The rationalized formula gives approximately 5×10^(−17), close to the high-precision exact target. For f(x)=√(1+x)−1, κ_rel tends to 1 as x→0 through nonzero values: the cancellation is an algorithm issue, not large local relative conditioning.",
+      "example": "At x=10^(−16), binary64 round-to-nearest rounds 1+x to 1 (x is below half the spacing 2^(−52)), so √(1+x)−1 evaluates to 0. The rationalized formula gives approximately 5×10^(−17), close to the high-precision exact target. For f(x)=√(1+x)−1, κ_rel tends to 1 as x→0 through nonzero values: the cancellation is an algorithm issue, not large local relative conditioning.",
       "pitfall": "Machine epsilon is not an absolute error bound for every computed quantity. Relative error cannot be reported at an exact target of zero. Overflow, underflow, and subtracting rounded nearly equal values require explicit treatment.",
       "question": "For f(x)=x² at x=3, what is κ_rel?",
       "answer": "It is |x·2x/x²|=2. A small relative input perturbation produces approximately twice as much relative output perturbation.",
@@ -3752,7 +3752,7 @@
         "When no case applies, return to the recursion-tree sum rather than forcing the recurrence into the nearest-looking case."
       ],
       "example": "With T(1)=1: 4T(n/2)+n is case 1 with p=2 and gives Θ(n²); 2T(n/2)+n is case 2 and gives Θ(n log n); 2T(n/2)+n² is case 3, since 2(n/2)² = n²/2, and gives Θ(n²).",
-      "pitfall": "For T(n)=2T(n/2)+n/log₂ n at n ≥ 2, the toll is smaller than n but not O(n^(1−ε)) for any fixed ε>0. It fits none of these cases. On n=2^m the level sum is nH_m, so T(n)=Θ(n log log n). Unequal splits such as T(n/3)+T(2n/3)+n are also outside this statement.",
+      "pitfall": "For T(n)=2T(n/2)+n/log₂ n at n ≥ 2, the toll is smaller than n but not O(n^(1−ε)) for any fixed ε>0. It fits none of these cases. On n=2^m the level sum is nH_m, so T(n)=Θ(n log log n). Above case 2 there is a matching gap: T(n)=2T(n/2)+n log₂ n has a toll that is Ω(n) but not Ω(n^(1+ε)), so none of the three cases applies; the level sum gives Θ(n log² n). A polynomial lower bound alone does not give case 3 either: with a=b=2, a toll equal to n² at odd m and n³ at even m (n=2^m) is Ω(n^(1+ε)), yet a f(n/b)/f(n) is unbounded, so regularity fails. Unequal splits such as T(n/3)+T(2n/3)+n are also outside this statement.",
       "question": "Does T(n)=4T(n/2)+n³ satisfy case 3 regularity?",
       "answer": "Yes. p=2, the polynomial gap is one, and 4(n/2)³ = n³/2, so q=1/2 works and T(n)=Θ(n³).",
       "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_master_theorem. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",

@@ -145,9 +145,10 @@ cannot go stale.
 Batch B maps M08 to `combinatorics` and `complexity-analysis`, and M09 to
 `recurrence-relations` and `master-theorem`. Boolean logic, set theory and
 numerical errors complete additional planned foundations. M00–M07 and the
-trigonometric identities in M10 are addressed by A. The remaining M10–M16
-coverage is assigned to later batches; a broad page title alone does not
-establish completion of an inventory row.
+trigonometric identities in M10 are addressed by A; C, D and E cover the
+complex, linear-algebra, probability and signals rows, and F the remaining
+advanced rows. A broad page title alone does not establish completion of an
+inventory row.
 
 Validation for B lives in `tests/test_math_batch_b.py`: exhaustive small
 counting/truth/set cases, exact rational recurrences and recursion-tree sums,
@@ -158,10 +159,9 @@ requires case-3 regularity, and includes a recurrence outside those cases.
 Numerical errors distinguish conditioning, algorithm stability, rounding and
 truncation rather than treating machine epsilon as a universal tolerance.
 
-One implementation PR per agent remains the coordination limit. While #35 is
-open, B is prepared on `math/batch-b-discrete-algorithms`, based on A, without a
-second PR. After owner integration of A, update B against main, retain only B's
-changes, regenerate `site/math/`, rerun validation and open its focused PR.
-Do not merge an agent's own implementation PR. Keep implementation, local
+One implementation PR per agent remains the coordination limit. When batches
+overlap, the later PR merges current `main` into its branch and regenerates
+`site/math/` rather than resolving generated HTML by hand. Do not merge an
+agent's own implementation PR. Keep implementation, local
 validation, remote checks, owner approval, deployment and live verification as
 separate states; issue/PR checkpoints carry the latest evidence.
