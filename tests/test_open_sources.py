@@ -36,6 +36,7 @@ class OpenSourceIndexTests(unittest.TestCase):
         self.assertTrue(self.errors_for(license="per-article", figure_reuse="adapt"))
         self.assertFalse(self.errors_for(license="CC-BY-NC-ND-4.0", figure_reuse="link-only"))
         self.assertFalse(self.errors_for(license="CC-BY-4.0", figure_reuse="adapt"))
+        self.assertTrue(self.errors_for(license="GPL-3.0", figure_reuse="adapt"))
 
     def test_rejects_bad_fields(self):
         self.assertTrue(self.errors_for(url="http://example.org/"))
@@ -47,6 +48,18 @@ class OpenSourceIndexTests(unittest.TestCase):
         data = copy.deepcopy(self.data)
         data["sources"].append(copy.deepcopy(data["sources"][0]))
         self.assertTrue(bos.validate(data, self.topics))
+
+    def test_engineering_areas(self):
+        self.assertTrue(self.errors_for(areas=["eng-not-an-area"]))
+        data = copy.deepcopy(self.data)
+        data["engineering_areas"].append({"id": "eng-orphan", "title": "Orphan", "courses": [],
+                                          "concepts": ["x"]})
+        self.assertTrue(any("eng-orphan" in e for e in bos.validate(data, self.topics)))
+        data = copy.deepcopy(self.data)
+        data["engineering_areas"][0]["courses"] = ["ENEE-999"]
+        self.assertTrue(bos.validate(data, self.topics))
+        for course in bos.COURSES:
+            self.assertTrue(any(course in a["courses"] for a in self.data["engineering_areas"]), course)
 
     def test_every_course_and_peer_reviewed_source_present(self):
         for course in bos.COURSES:
