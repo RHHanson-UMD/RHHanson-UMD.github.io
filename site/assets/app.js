@@ -42,3 +42,34 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   updateResources();
 }));
 input?.addEventListener('input', updateResources);
+const libraryInput = document.getElementById('library-search');
+const libraryChips = [...document.querySelectorAll('[data-library-filter]')];
+const libraryItems = [...document.querySelectorAll('.library-item')];
+const libraryGroups = [...document.querySelectorAll('[data-library-group]')];
+const libraryCounter = document.getElementById('library-counter');
+const libraryEmpty = document.getElementById('empty-library');
+let libraryCourse = 'all';
+function updateLibrary() {
+  const q = libraryInput.value.trim().toLocaleLowerCase();
+  const filtering = Boolean(q) || libraryCourse !== 'all';
+  let visibleCount = 0;
+  libraryItems.forEach(item => {
+    const matches = (libraryCourse === 'all' || item.dataset.courses.split(' ').includes(libraryCourse)) && (!q || item.dataset.search.includes(q));
+    item.hidden = !matches;
+    if (matches) visibleCount++;
+  });
+  libraryGroups.forEach(group => {
+    const shown = group.querySelectorAll('.library-item:not([hidden])').length;
+    group.hidden = shown === 0;
+    group.querySelector('.library-count').textContent = String(shown);
+    if (filtering) group.open = shown > 0;
+  });
+  libraryCounter.textContent = `${visibleCount} source${visibleCount === 1 ? '' : 's'}`;
+  libraryEmpty.hidden = visibleCount !== 0;
+}
+libraryChips.forEach(chip => chip.addEventListener('click', () => {
+  libraryCourse = chip.dataset.libraryFilter;
+  libraryChips.forEach(c => { const active = c === chip; c.classList.toggle('is-active', active); c.setAttribute('aria-pressed', String(active)); });
+  updateLibrary();
+}));
+libraryInput?.addEventListener('input', updateLibrary);

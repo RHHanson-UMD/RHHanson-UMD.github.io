@@ -11,7 +11,7 @@ A starting point for finding material quickly: open textbooks, open courseware, 
 
 A site-level license is a starting point, not a guarantee. Third-party figures inside a source are often excluded, so confirm the license on the specific item before adapting it. Sources rated *link and cite only* are still good to read, cite and learn from. Course textbooks are listed only as each syllabus lists them; this index does not list them.
 
-97 sources. To add one, edit `sources.json`, then run `python scripts/build_open_sources.py` and the tests.
+97 sources. To add one, edit `sources.json`, then run `python scripts/build_open_sources.py`, `python scripts/build.py` (which lists every source in the homepage Open Library) and the tests.
 
 ## Engineering areas
 
