@@ -79,6 +79,8 @@ In addition to the repository-specific requirements above, read:
 - [Integration workflow](docs/standards/INTEGRATION-WORKFLOW.md)
 - [Cross-platform development](docs/standards/CROSS-PLATFORM.md)
 - [Source provenance](docs/standards/SOURCE-PROVENANCE.md)
+- [Figure provenance](docs/standards/FIGURE-PROVENANCE.md)
+- [Public Learning Lab governance](docs/architecture/PUBLIC-LEARNING-LAB-GOVERNANCE.md)
 - [Publication rights](docs/RIGHTS.md)
 - [Security policy](SECURITY.md)
 
