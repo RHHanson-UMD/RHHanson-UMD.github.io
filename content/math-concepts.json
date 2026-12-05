@@ -98,7 +98,7 @@
       ],
       "demo": "projection",
       "definition": "For real vectors u and a nonzero v of the same dimension, the projection of u onto span(v) is the unique multiple of v whose residual is perpendicular to v.",
-      "formula": "proj_v(u) = ((u · v) / (v · v)) v;    r = u − proj_v(u)",
+      "formula": "proj_v(u) = ((u · v) / (v · v)) v;    r = u − proj_v(u)\nOnto the column space of A (full column rank):  P = A(AᵀA)^{−1}Aᵀ,   P² = P,   Pᵀ = P\nPythagoras:  ‖u‖² = ‖Pu‖² + ‖u − Pu‖²",
       "assumptions": [
         "This page uses the real Euclidean dot product.",
         "The direction v must be nonzero. Complex inner products require conjugation."
@@ -107,13 +107,15 @@
         "Write the candidate projection as a v, with scalar a.",
         "Orthogonality requires (u − a v) · v = 0.",
         "Solve for a = (u · v)/(v · v). The denominator is positive for nonzero v.",
-        "For any scalar b, ||u − b v||² = ||r||² + (a − b)² ||v||², so the same a minimizes squared error."
+        "For any scalar b, ||u − b v||² = ||r||² + (a − b)² ||v||², so the same a minimizes squared error.",
+        "For a subspace spanned by the columns of A, write the projection as Ac. Orthogonality to every column, Aᵀ(u − Ac) = 0, gives c = (AᵀA)^{−1}Aᵀu: the normal equations of least squares.",
+        "P² = P because projecting twice changes nothing, and Pᵀ = P because P is built symmetrically from A; together these characterize orthogonal projections."
       ],
       "example": "For u = (5, 0), v = (3, 4), a = 15/25 = 0.6. The projection is (1.8, 2.4), and the residual is (3.2, −2.4). Its dot product with v is 9.6 − 9.6 = 0.",
-      "pitfall": "Dividing by ||v|| instead of ||v||² gives the wrong scaling unless v is a unit vector.",
+      "pitfall": "Dividing by ||v|| instead of ||v||² gives the wrong scaling unless v is a unit vector. A matrix with P² = P that is not symmetric is an oblique projection: its residual is not perpendicular to the subspace, and it does not minimize distance.",
       "question": "What happens when u is perpendicular to v?",
       "answer": "u · v = 0, so the projection is the zero vector and the residual is u.",
-      "verification": "An exact 3–4–5 fixture and residual orthogonality are checked independently in the shared-engine tests.",
+      "verification": "An exact 3–4–5 fixture and residual orthogonality are checked independently in the shared-engine tests. tests/test_math_signals.py checks P² = P, Pᵀ = P and residual orthogonality exactly for random integer matrices, and an oblique counterexample.",
       "secondary_categories": [
         "optimization"
       ],
@@ -132,7 +134,7 @@
       "url": "/math/orthogonal-projection/",
       "publication_status": "draft",
       "verification_status": "cross_checked",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-05",
       "demonstrations": [
         "projection"
       ],
@@ -140,6 +142,18 @@
         {
           "type": "related",
           "target": "gradient-descent"
+        },
+        {
+          "type": "application",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
         }
       ],
       "references": [
@@ -147,6 +161,11 @@
           "title": "MIT OpenCourseWare: Linear Algebra, projections and least squares",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
           "role": "Further reading / independent check; no material reproduced"
+        },
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Least squares, the normal equations and QR"
         }
       ]
     },
@@ -296,7 +315,7 @@
       ],
       "demo": "convolution",
       "definition": "The discrete convolution of x and h sums products whose indices add to the output index. For an LTI system, convolving an input with the impulse response gives the output under suitable convergence conditions.",
-      "formula": "y[n] = Σ_k x[k] h[n − k]",
+      "formula": "y[n] = Σ_k x[k] h[n − k]\nCircular (N points):  (x ⊛ h)[n] = Σ_{k=0}^{N−1} x[k] h[(n − k) mod N],   DFT{x ⊛ h}[k] = X[k]H[k]\nz-transform:  Y(z) = X(z)H(z)",
       "assumptions": [
         "The demonstration uses finite real sequences indexed from zero and zero elsewhere.",
         "For lengths M and N, the full output has length M + N − 1. Infinite sequences require separate convergence assumptions."
@@ -306,11 +325,11 @@
         "Time invariance maps δ[n−k] to h[n−k].",
         "Linearity allows the weights and sum to pass through the system, producing the convolution formula."
       ],
-      "example": "For x = [1,2,3] and h = [1,−1], y = [1,1,1,−3]. In particular y[2] = 2(−1) + 3(1) = 1.",
-      "pitfall": "Convolution uses h[n−k]. Replacing it with h[n+k] changes the operation and may resemble a correlation convention.",
+      "example": "For x = [1,2,3] and h = [1,−1], y = [1,1,1,−3]. In particular y[2] = 2(−1) + 3(1) = 1. With 3-point circular convolution, the last value −3 wraps onto index 0, giving [−2, 1, 1]; zero-padding both to 4 points recovers [1, 1, 1, −3].",
+      "pitfall": "Convolution uses h[n−k]. Replacing it with h[n+k] changes the operation and may resemble a correlation convention. Multiplying N-point DFTs gives circular convolution: the tail of the linear result wraps around unless both sequences are zero-padded to at least M + N − 1 points.",
       "question": "What does convolution with [1] do?",
       "answer": "It returns the original sequence; [1] is the impulse at index zero.",
-      "verification": "Output fixtures are independently obtained by multiplying the coefficient polynomials, including signed cancellation and an impulse shift.",
+      "verification": "Output fixtures are independently obtained by multiplying the coefficient polynomials, including signed cancellation and an impulse shift. The circular-convolution example and the DFT product rule are checked separately in tests/test_math_signals.py.",
       "secondary_categories": [
         "transforms-harmonic-analysis"
       ],
@@ -331,7 +350,7 @@
       "url": "/math/discrete-convolution/",
       "publication_status": "draft",
       "verification_status": "cross_checked",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-05",
       "demonstrations": [
         "convolution"
       ],
@@ -339,6 +358,18 @@
         {
           "type": "related",
           "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "correlation"
         }
       ],
       "references": [
@@ -2014,187 +2045,736 @@
     },
     {
       "id": "correlation",
-      "title": "Correlation",
+      "title": "Cross-correlation of signals",
       "category": "signals-systems",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/correlation/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Slide one signal past another and sum the products; the peak lag estimates a delay.",
+      "tags": [
+        "cross-correlation",
+        "autocorrelation",
+        "lag",
+        "delay estimation",
+        "matched filter",
+        "energy"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The deterministic cross-correlation of two finite-energy sequences measures how well x matches a shifted copy of y at each lag l. With y = x it is the (deterministic) autocorrelation, whose value at lag 0 is the energy.",
+      "formula": "r_xy[l] = Σₙ x[n + l] y*[n]\nr_xy[l] = (x * ỹ)[l],   ỹ[n] = y*[−n]     (correlation is convolution with a time-reversed conjugate)\nr_yx[l] = r_xy*[−l],   r_xx[0] = E_x = Σ|x[n]|²\n|r_xy[l]| ≤ √(E_x E_y),   DTFT: R_xy(ω) = X(ω) Y*(ω)",
+      "assumptions": [
+        "Finite energy.",
+        "Books also write Σ x[n] y*[n − l], which is the same, or put the shift on the other signal, which reverses the sign of the lag. Check the convention before reading a delay off a plot."
+      ],
+      "derivation": [
+        "Substituting m = −k in (x * ỹ)[l] = Σₖ x[k] y*[k − l] and renaming k = n + l gives Σₙ x[n + l] y*[n].",
+        "The bound is the Cauchy–Schwarz inequality applied to the sequences x[n + l] and y[n].",
+        "The convolution theorem with the transform of ỹ, which is Y*(ω), gives R_xy(ω) = X(ω)Y*(ω)."
+      ],
+      "example": "Let y = [1, 2, 3] at n = 0, 1, 2 and x the same pulse delayed by 2, so x = [0, 0, 1, 2, 3]. Then r_xy[2] = 1 + 4 + 9 = 14 = E_y, the peak, while r_xy[1] = r_xy[3] = 8 and r_xy[0] = r_xy[4] = 3. The peak lag 2 is the delay.",
+      "pitfall": "Correlation is not commutative: r_yx[l] = r_xy*[−l], so swapping the arguments mirrors the lag axis. Without normalizing by √(E_x E_y), a large-amplitude signal can produce a bigger peak than a better-matched small one.",
+      "question": "Why is a matched filter for a pulse p[n] the time-reversed conjugate p*[−n]?",
+      "answer": "Filtering the received signal with p*[−n] computes the convolution with a time-reversed conjugate, which is exactly the cross-correlation with p; by the Cauchy–Schwarz bound its peak is largest when the received signal is a scaled, shifted copy of p.",
+      "verification": "Tests compute the example correlation sequence exactly, check the convolution identity, the conjugate-mirror symmetry and the Cauchy–Schwarz bound on fixed-seed random complex sequences, and compare the DFT of a zero-padded correlation with X Y*.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "cross-correlation",
+        "deterministic autocorrelation",
+        "sliding inner product"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "r_xy[l]",
+        "E_x"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/correlation/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        }
+      ],
+      "references": [
+        {
+          "title": "J. O. Smith III, Mathematics of the Discrete Fourier Transform (DFT), with Audio Applications (free online edition)",
+          "url": "https://ccrma.stanford.edu/~jos/mdft/",
+          "role": "The DFT, its theorems (convolution, correlation, Parseval) and sampling"
+        },
+        {
+          "title": "MIT OpenCourseWare RES.6-007, Signals and Systems (Spring 2011)",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+          "role": "Free lectures on Fourier transforms, sampling and the z-transform"
+        }
+      ]
     },
     {
       "id": "fourier-transform",
-      "title": "Fourier transforms",
+      "title": "Fourier transforms: CTFT, DTFT and DFT",
       "category": "transforms-harmonic-analysis",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/fourier-transform/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "The three Fourier transforms an engineer meets, their conventions, and how they relate.",
+      "tags": [
+        "Fourier transform",
+        "CTFT",
+        "DTFT",
+        "DFT",
+        "FFT",
+        "frequency",
+        "conventions"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "A Fourier transform writes a signal as a combination of complex exponentials. The continuous-time transform (CTFT) acts on functions of t, the discrete-time transform (DTFT) on sequences and gives a 2π-periodic function of ω, and the discrete Fourier transform (DFT) on N samples and gives N numbers. The FFT is a fast algorithm for the DFT, not a different transform.",
+      "formula": "CTFT:  X(Ω) = ∫ x(t) e^{−jΩt} dt,          x(t) = (1/2π) ∫ X(Ω) e^{jΩt} dΩ\nDTFT:  X(ω) = Σₙ x[n] e^{−jωn},           x[n] = (1/2π) ∫_{−π}^{π} X(ω) e^{jωn} dω\nDFT:   X[k] = Σ_{n=0}^{N−1} x[n] W_N^{kn},  x[n] = (1/N) Σ_{k=0}^{N−1} X[k] W_N^{−kn},   W_N = e^{−j2π/N}\nIf x[n] = 0 outside 0 ≤ n ≤ N − 1:   X[k] = X(ω) at ω = 2πk/N\nUnits: Ω in rad/s, ω = Ω/f_s in rad/sample",
+      "assumptions": [
+        "The CTFT and DTFT need convergence: absolute summability or integrability gives continuous transforms; finite energy gives them in the mean-square sense.",
+        "Conventions differ between books: the sign of the exponent, where the 1/2π or 1/N goes, and whether frequency is in hertz (then no 1/2π). This page follows the site conventions page."
+      ],
+      "derivation": [
+        "The inverse DFT works because Σ_{k=0}^{N−1} W_N^{k(n−m)} equals N when n ≡ m (mod N) and 0 otherwise (a sum of roots of unity).",
+        "The inverse DTFT works because (1/2π)∫_{−π}^{π} e^{jω(n−m)} dω equals 1 when n = m and 0 otherwise.",
+        "For a sequence supported on 0..N−1, evaluating the DTFT sum at ω = 2πk/N gives exactly the DFT sum, so the DFT samples one period of the DTFT at N equally spaced frequencies."
+      ],
+      "example": "For x = [1, 1, 0, 0], X[k] = 1 + e^{−jπk/2}, so X = [2, 1 − j, 0, 1 + j]. These are the DTFT X(ω) = 1 + e^{−jω} at ω = 0, π/2, π and 3π/2. In continuous time, the Gaussian e^{−t²/2} has CTFT √(2π) e^{−Ω²/2}: it is its own transform up to a constant.",
+      "pitfall": "The DFT treats its N samples as one period of a periodic sequence. Shifts are circular, products of DFTs give circular convolution, and zero-padding only samples the same DTFT more densely; it does not add resolution or information.",
+      "question": "What is the N-point DFT of the constant sequence x[n] = 1?",
+      "answer": "X[0] = N and X[k] = 0 for k ≠ 0, because Σ_{n=0}^{N−1} W_N^{kn} is a sum of all N-th roots of unity (raised to the k) when k ≠ 0.",
+      "verification": "Tests compute the example DFT exactly in complex arithmetic, check DFT round trips and the DFT-as-DTFT-samples identity on fixed-seed random sequences, evaluate the Gaussian CTFT by quadrature at several Ω, and confirm that zero-padding reproduces DTFT samples.",
+      "secondary_categories": [
+        "signals-systems"
+      ],
+      "alternative_names": [
+        "Fourier analysis",
+        "spectrum",
+        "FFT"
+      ],
+      "abbreviations": [
+        "CTFT",
+        "DTFT",
+        "DFT",
+        "FFT"
+      ],
+      "notation": [
+        "X(Ω)",
+        "X(ω)",
+        "X[k]",
+        "W_N"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/fourier-transform/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "roots-of-unity"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare RES.6-007, Signals and Systems (Spring 2011)",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+          "role": "Free lectures on Fourier transforms, sampling and the z-transform"
+        },
+        {
+          "title": "J. O. Smith III, Mathematics of the Discrete Fourier Transform (DFT), with Audio Applications (free online edition)",
+          "url": "https://ccrma.stanford.edu/~jos/mdft/",
+          "role": "The DFT, its theorems (convolution, correlation, Parseval) and sampling"
+        }
+      ]
     },
     {
       "id": "z-transform",
-      "title": "Z-transform",
+      "title": "The z-transform and its region of convergence",
       "category": "transforms-harmonic-analysis",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/z-transform/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "A power series in z⁻¹ that turns convolution into multiplication; the region of convergence is part of the answer.",
+      "tags": [
+        "z-transform",
+        "region of convergence",
+        "ROC",
+        "poles",
+        "stability",
+        "causality",
+        "transfer function"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The bilateral z-transform of a sequence is the series X(z) = Σ x[n] z^{−n}, together with the set of complex z where it converges, the region of convergence (ROC). The ROC is an annulus centred at the origin. On the unit circle |z| = 1, when it lies in the ROC, X(z) is the DTFT.",
+      "formula": "X(z) = Σₙ x[n] z^{−n},   z ∈ ROC\naⁿ u[n]  ↔  1/(1 − a z^{−1}),   |z| > |a|\n−aⁿ u[−n−1]  ↔  1/(1 − a z^{−1}),   |z| < |a|\n(x * h)[n]  ↔  X(z) H(z)   on the intersection of the ROCs\nX(ω) = X(z) at z = e^{jω}   if the unit circle is in the ROC",
+      "assumptions": [
+        "u[n] is the unit step (1 for n ≥ 0).",
+        "The algebraic expression and the ROC together determine the sequence."
+      ],
+      "derivation": [
+        "For x[n] = aⁿu[n], the series Σ_{n≥0} (a z^{−1})ⁿ is geometric and converges exactly when |a z^{−1}| < 1, that is |z| > |a|, with sum 1/(1 − a z^{−1}).",
+        "For −aⁿu[−n−1], substitute m = −n: −Σ_{m≥1} (a^{−1}z)^m = −(z/a)/(1 − z/a) = 1/(1 − a z^{−1}), converging when |z| < |a|.",
+        "Convolution becomes multiplication because Σₙ Σₖ x[k]h[n−k] z^{−n} = Σₖ x[k]z^{−k} Σₘ h[m] z^{−m}, with absolute convergence on both ROCs."
+      ],
+      "example": "h[n] = (1/2)ⁿu[n] has H(z) = 1/(1 − ½z^{−1}) with ROC |z| > ½, which contains the unit circle, so the system is stable. Filtering h with [1, −½] gives the impulse: (1 − ½z^{−1})H(z) = 1. At z = 1, the series Σ(1/2)ⁿ = 2 matches H(1) = 2.",
+      "pitfall": "The same expression 1/(1 − a z^{−1}) is the transform of two different sequences, one causal and one anticausal. Quoting a pole without the ROC does not identify the signal; for a = 2, the causal choice grows without bound while the anticausal one decays.",
+      "question": "When is a causal LTI system with a rational transfer function stable?",
+      "answer": "When every pole lies strictly inside the unit circle. Causality makes the ROC the outside of the outermost pole, and stability needs the unit circle in the ROC.",
+      "verification": "Tests sum both series numerically inside their ROCs and compare with the closed form, show that the causal series diverges inside |z| < |a|, convolve [1, −½] with (½)ⁿ exactly, and check the convolution-product rule on random finite sequences with a fixed seed.",
+      "secondary_categories": [
+        "signals-systems"
+      ],
+      "alternative_names": [
+        "bilateral z-transform",
+        "transfer function"
+      ],
+      "abbreviations": [
+        "ROC"
+      ],
+      "notation": [
+        "X(z)",
+        "z^{−1}",
+        "ROC"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/z-transform/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare RES.6-007, Signals and Systems (Spring 2011)",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+          "role": "Free lectures on Fourier transforms, sampling and the z-transform"
+        }
+      ]
+    },
+    {
+      "id": "parseval-theorem",
+      "title": "Parseval’s theorem",
+      "category": "transforms-harmonic-analysis",
+      "summary": "Energy computed in time equals energy computed in frequency, with the right constant for each transform.",
+      "tags": [
+        "Parseval",
+        "Plancherel",
+        "energy",
+        "unitary",
+        "DFT",
+        "DTFT"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "demo": null,
+      "definition": "Parseval’s theorem says a Fourier transform preserves energy up to a convention-dependent constant: summing |x|² over time gives the same number as integrating or summing |X|² over frequency, suitably scaled. The general inner-product form also holds.",
+      "formula": "DFT:   Σ_{n=0}^{N−1} |x[n]|² = (1/N) Σ_{k=0}^{N−1} |X[k]|²\nDTFT:  Σₙ |x[n]|² = (1/2π) ∫_{−π}^{π} |X(ω)|² dω\nCTFT:  ∫ |x(t)|² dt = (1/2π) ∫ |X(Ω)|² dΩ     (= ∫ |X(f)|² df in hertz)\nInner products:  Σ x[n] y*[n] = (1/N) Σ X[k] Y*[k]",
+      "assumptions": [
+        "Finite energy: Σ|x[n]|² < ∞ or ∫|x(t)|² dt < ∞.",
+        "The constants match the conventions on this site. With the unitary DFT (1/√N both ways) the 1/N disappears."
+      ],
+      "derivation": [
+        "Write the DFT as X = Wx with Wₖₙ = W_N^{kn}. Orthogonality of the roots of unity gives WᴴW = N I.",
+        "Then Σ|X[k]|² = XᴴX = xᴴWᴴWx = N xᴴx, which is the DFT form.",
+        "The DTFT form follows the same way from (1/2π)∫ e^{jω(n−m)} dω = δ[n − m]."
+      ],
+      "example": "For x = [1, 1, 0, 0], the energy is 2 and X = [2, 1 − j, 0, 1 + j], so (1/4)(4 + 2 + 0 + 2) = 2. For x[n] = 1 at n = 0 and 1, |X(ω)|² = |1 + e^{−jω}|² = 2 + 2 cos ω, and (1/2π)∫_{−π}^{π}(2 + 2cos ω) dω = 2.",
+      "pitfall": "Forgetting the 1/N (or 1/2π) is the usual error: Σ|X[k]|² is N times the energy for the unnormalized DFT. Parseval also says nothing about phase: very different signals with the same |X| have the same energy.",
+      "question": "A length-8 signal has DFT magnitudes |X[k]| = 4 for every k. What is its energy?",
+      "answer": "(1/8)·8·16 = 16.",
+      "verification": "Tests check the DFT form and the inner-product form on fixed-seed random complex vectors of several lengths, reproduce the example exactly, and integrate |1 + e^{−jω}|² numerically.",
+      "secondary_categories": [
+        "signals-systems"
+      ],
+      "alternative_names": [
+        "Plancherel’s theorem",
+        "Rayleigh’s energy theorem",
+        "energy theorem"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "Σ|x[n]|²",
+        "(1/N)Σ|X[k]|²"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/parseval-theorem/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "roots-of-unity"
+        }
+      ],
+      "references": [
+        {
+          "title": "J. O. Smith III, Mathematics of the Discrete Fourier Transform (DFT), with Audio Applications (free online edition)",
+          "url": "https://ccrma.stanford.edu/~jos/mdft/",
+          "role": "The DFT, its theorems (convolution, correlation, Parseval) and sampling"
+        },
+        {
+          "title": "MIT OpenCourseWare RES.6-007, Signals and Systems (Spring 2011)",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+          "role": "Free lectures on Fourier transforms, sampling and the z-transform"
+        }
+      ]
     },
     {
       "id": "sampling-aliasing",
       "title": "Sampling and aliasing",
       "category": "signals-systems",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/sampling-aliasing/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Sampling repeats the spectrum every f_s; frequencies above f_s/2 fold back as aliases.",
+      "tags": [
+        "sampling",
+        "aliasing",
+        "Nyquist",
+        "Poisson summation",
+        "reconstruction",
+        "bandlimited"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "Sampling x(t) every T seconds gives x[n] = x(nT). Its DTFT is a sum of copies of the continuous spectrum spaced by the sampling rate f_s = 1/T. If the signal is bandlimited to B hertz and f_s > 2B, the copies do not overlap and x(t) can be recovered; otherwise components above f_s/2 appear at lower frequencies (aliases).",
+      "formula": "x[n] = x(nT),  f_s = 1/T,  ω = ΩT\nX_d(ω) = (1/T) Σ_k X_c((ω − 2πk)/T)     (X_c = CTFT in Ω, X_d = DTFT)\nNo aliasing if X_c(Ω) = 0 for |Ω| ≥ π/T, i.e. f_s > 2B\nReconstruction: x(t) = Σₙ x[n] sinc((t − nT)/T),  sinc u = sin(πu)/(πu)\nA tone at f appears at |f − m f_s|, with m the nearest integer to f/f_s",
+      "assumptions": [
+        "Ideal (instantaneous) sampling. Exact reconstruction needs a bandlimited signal and the ideal sinc interpolator.",
+        "The condition is strict: f_s = 2B is not enough in general."
+      ],
+      "derivation": [
+        "Multiply x(t) by an impulse train with period T. The impulse train’s transform is another impulse train in frequency with spacing 2π/T, and multiplication in time becomes convolution in frequency, which places copies of X_c at every multiple of 2π/T.",
+        "Rescaling Ω = ω/T turns the spectrum of the impulse-sampled signal into the DTFT of x[n], giving the formula with the factor 1/T.",
+        "Evaluated at ω = 0, the formula is the Poisson summation formula Σₙ x(nT) = (1/T) Σ_k X_c(2πk/T)."
+      ],
+      "example": "A 7 kHz cosine sampled at 10 kHz gives cos(2π·0.7n) = cos(2π·0.3n), exactly the samples of a 3 kHz cosine: the 7 kHz tone aliases to |7 − 10| = 3 kHz. A 4 kHz tone at the same rate is below f_s/2 = 5 kHz and stays at 4 kHz.",
+      "pitfall": "Sampling exactly at twice the frequency can lose the signal: sin(2π·(f_s/2)·t) sampled at t = n/f_s gives sin(πn) = 0 for every n. Aliasing also cannot be undone after sampling, which is why the anti-aliasing filter comes before the sampler.",
+      "question": "Audio is sampled at 8 kHz. Where does an 11 kHz tone appear?",
+      "answer": "11/8 is nearest to m = 1, so it appears at |11 − 8| = 3 kHz.",
+      "verification": "Tests check sample-by-sample equality of the 7 kHz and 3 kHz cosines, the zero samples at f_s/2, Poisson summation for a Gaussian at several T and ω by direct summation, and the alias formula against brute-force sample matching for many tones.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "Nyquist–Shannon sampling theorem",
+        "Nyquist rate",
+        "folding"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "f_s",
+        "T",
+        "ω = ΩT"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/sampling-aliasing/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fourier-transform"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare RES.6-007, Signals and Systems (Spring 2011)",
+          "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/",
+          "role": "Free lectures on Fourier transforms, sampling and the z-transform"
+        },
+        {
+          "title": "J. O. Smith III, Mathematics of the Discrete Fourier Transform (DFT), with Audio Applications (free online edition)",
+          "url": "https://ccrma.stanford.edu/~jos/mdft/",
+          "role": "The DFT, its theorems (convolution, correlation, Parseval) and sampling"
+        }
+      ]
     },
     {
       "id": "random-processes",
-      "title": "Random processes",
+      "title": "Random processes and stationarity",
       "category": "stochastic-processes",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/random-processes/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "A random process is an indexed family of random variables; stationarity says its statistics do not depend on time.",
+      "tags": [
+        "random process",
+        "stochastic process",
+        "stationarity",
+        "WSS",
+        "strict-sense stationary",
+        "mean function",
+        "ergodic"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "A discrete-time random process is a sequence X[n] of random variables on one probability space. It is strict-sense stationary if every finite set of samples has the same joint distribution after a time shift, and wide-sense stationary (WSS) if its mean is constant and its autocorrelation depends only on the time difference.",
+      "formula": "Mean function μ_X[n] = E[X[n]]\nAutocorrelation R_X[n₁, n₂] = E[X[n₁] X*[n₂]],   autocovariance C_X[n₁, n₂] = R_X[n₁, n₂] − μ_X[n₁] μ_X*[n₂]\nWSS:  μ_X[n] = μ  and  R_X[n + k, n] = R_X[k]  for all n\nStrict-sense stationary with finite second moments ⇒ WSS;  WSS Gaussian ⇒ strict-sense stationary",
+      "assumptions": [
+        "Finite second moments, so that the autocorrelation exists.",
+        "Ergodicity (time averages equal ensemble averages) is a separate property, not implied by stationarity."
+      ],
+      "derivation": [
+        "If all joint distributions are shift invariant, then in particular E[X[n]] and E[X[n + k]X*[n]] do not depend on n, which is WSS.",
+        "A Gaussian process is determined by its mean and covariance functions, so WSS fixes every joint distribution up to a shift, which is strict-sense stationarity."
+      ],
+      "example": "Let W[n] be independent with mean 0 and variance σ², and X[n] = W[n] + W[n − 1]. Then μ = 0, R_X[0] = 2σ², R_X[±1] = σ² and R_X[k] = 0 for |k| ≥ 2, independent of n, so X is WSS. The running sum S[n] = W[1] + … + W[n] has Var S[n] = nσ², which grows with n, so it is not stationary.",
+      "pitfall": "WSS does not imply strict-sense stationarity. Let X[n] be independent, equal to ±1 with probability ½ each for even n, and standard Gaussian for odd n. Every sample has mean 0 and variance 1 and different samples are uncorrelated, so the process is WSS, but X[0] and X[1] have different distributions.",
+      "question": "Let A ~ N(0, 1) and X[n] = A for all n. Is X stationary, and does its time average estimate the mean 0?",
+      "answer": "It is strict-sense stationary (every sample is the same N(0, 1) variable), with R_X[k] = 1 for every k. But the time average of any realization equals A, not 0: the process is not ergodic in the mean.",
+      "verification": "Tests compute the moving-sum autocorrelation exactly by enumerating ±1 noise, check the random-walk variance exactly, compare the two marginal distributions of the WSS counterexample, and estimate the moving-sum autocorrelation with a fixed-seed Monte Carlo.",
+      "secondary_categories": [
+        "probability"
+      ],
+      "alternative_names": [
+        "stochastic process",
+        "time series",
+        "wide-sense stationary",
+        "strictly stationary"
+      ],
+      "abbreviations": [
+        "WSS",
+        "SSS"
+      ],
+      "notation": [
+        "X[n]",
+        "μ_X[n]",
+        "R_X[k]"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/random-processes/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Random processes, basic concepts",
+          "url": "https://www.probabilitycourse.com/chapter10/10_1_0_basic_concepts.php",
+          "role": "Random processes: definitions and examples"
+        },
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Stationary processes",
+          "url": "https://www.probabilitycourse.com/chapter10/10_1_4_stationary_processes.php",
+          "role": "Strict-sense and wide-sense stationarity"
+        },
+        {
+          "title": "MIT OpenCourseWare 6.041SC, Probabilistic Systems Analysis and Applied Probability (Fall 2013)",
+          "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+          "role": "Free lecture videos, notes and problem sets covering this topic"
+        }
+      ]
     },
     {
       "id": "autocorrelation",
-      "title": "Autocorrelation",
+      "title": "Autocorrelation of a WSS process",
       "category": "stochastic-processes",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/autocorrelation/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "R_X[k] = E[X[n + k] X*[n]]: its symmetry, its bound at lag 0, its positive semidefiniteness, and how to estimate it.",
+      "tags": [
+        "autocorrelation",
+        "WSS",
+        "Toeplitz",
+        "positive semidefinite",
+        "sample autocorrelation",
+        "AR(1)",
+        "biased estimator"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "For a wide-sense stationary process, the autocorrelation R_X[k] is the correlation between samples k apart. It is Hermitian symmetric, largest in magnitude at lag 0 (the average power), and every Toeplitz matrix built from it is positive semidefinite.",
+      "formula": "R_X[k] = E[X[n + k] X*[n]]\nR_X[−k] = R_X*[k],   |R_X[k]| ≤ R_X[0] = E|X[n]|²\n[R_X[i − j]]_{i,j=1}^{m} ⪰ 0   for every m\nAR(1) X[n] = aX[n − 1] + W[n], |a| < 1, Var W = σ²:   R_X[k] = σ² a^{|k|}/(1 − a²)\nEstimate from N samples:  r̂[k] = (1/N) Σ_{n=0}^{N−1−k} x[n + k] x*[n]   (biased; 1/(N − k) is unbiased)",
+      "assumptions": [
+        "X is WSS with finite power. For a nonzero mean, the autocovariance subtracts |μ|².",
+        "The AR(1) formula needs |a| < 1 and W white, uncorrelated with past X."
+      ],
+      "derivation": [
+        "Positive semidefiniteness: for any vector c, Σ_{i,j} cᵢ* R_X[i − j] c_j = E|Σ_j c_j* X[n + j]|² ≥ 0 after rearranging (a variance cannot be negative).",
+        "The m = 2 case gives R_X[0]² − |R_X[k]|² ≥ 0, which is the lag-0 bound.",
+        "For AR(1), multiply X[n + k] = aX[n + k − 1] + W[n + k] by X[n] and take expectations: R_X[k] = aR_X[k − 1] for k ≥ 1, and R_X[0] = a²R_X[0] + σ²."
+      ],
+      "example": "With a = ½ and σ² = 1, R_X[0] = 1/(1 − ¼) = 4/3 and R_X[k] = (4/3)(½)^{|k|}, so R_X[1] = 2/3 and R_X[2] = 1/3. The 3 × 3 Toeplitz matrix of R_X[0], R_X[1], R_X[2] has determinant 4/3 > 0, as it must.",
+      "pitfall": "The unbiased estimate can fail to be a valid autocorrelation. For the data x = [1, 0, 1], dividing by N − k gives r̂[0] = 2/3, r̂[1] = 0 and r̂[2] = 1, which exceeds r̂[0]; its Toeplitz matrix has eigenvalue −1/3. The biased (1/N) estimate gives r̂[2] = 1/3 and stays positive semidefinite.",
+      "question": "Can R[0] = 1, R[1] = 0.9, R[2] = 0 be the autocorrelation of a WSS process?",
+      "answer": "No. The 3 × 3 Toeplitz matrix [[1, 0.9, 0], [0.9, 1, 0.9], [0, 0.9, 1]] has determinant 1 − 2(0.81) = −0.62 < 0, so it is not positive semidefinite.",
+      "verification": "Tests derive the AR(1) values exactly from the recursion, compare them with a fixed-seed simulation, check the 3 × 3 determinants exactly, reproduce the estimator counterexample with fractions, and confirm that the biased estimate is positive semidefinite on random data.",
+      "secondary_categories": [
+        "statistics-estimation"
+      ],
+      "alternative_names": [
+        "autocorrelation function",
+        "autocorrelation sequence",
+        "ACF"
+      ],
+      "abbreviations": [
+        "ACF"
+      ],
+      "notation": [
+        "R_X[k]",
+        "r̂[k]"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/autocorrelation/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "random-processes"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "correlation"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Mean and correlation functions",
+          "url": "https://www.probabilitycourse.com/chapter10/10_1_2_mean_and_correlation_functions.php",
+          "role": "Mean, autocorrelation and autocovariance functions"
+        },
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Stationary processes",
+          "url": "https://www.probabilitycourse.com/chapter10/10_1_4_stationary_processes.php",
+          "role": "Autocorrelation of wide-sense stationary processes"
+        }
+      ]
     },
     {
       "id": "power-spectral-density",
       "title": "Power spectral density",
       "category": "stochastic-processes",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/power-spectral-density/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "The DTFT of the autocorrelation: how a WSS process distributes its power over frequency, and how filters reshape it.",
+      "tags": [
+        "power spectral density",
+        "PSD",
+        "Wiener–Khinchin",
+        "white noise",
+        "LTI filter",
+        "periodogram"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "The power spectral density (PSD) of a WSS process is the DTFT of its autocorrelation. It is real and nonnegative, its average over one period is the power R_X[0], and an LTI filter multiplies it by |H(ω)|².",
+      "formula": "S_X(ω) = Σ_k R_X[k] e^{−jωk},    R_X[k] = (1/2π) ∫_{−π}^{π} S_X(ω) e^{jωk} dω\nS_X(ω) ≥ 0,   R_X[0] = (1/2π) ∫ S_X(ω) dω\nY = h * X:   S_Y(ω) = |H(ω)|² S_X(ω)\nWhite noise: S_W(ω) = σ².   AR(1): S_X(ω) = σ²/(1 − 2a cos ω + a²)",
+      "assumptions": [
+        "X is WSS and Σ|R_X[k]| < ∞, so S_X is continuous.",
+        "ω is in rad/sample. In hertz, f = ω f_s/(2π), and the density per hertz carries an extra 1/f_s."
+      ],
+      "derivation": [
+        "Nonnegativity follows from positive semidefiniteness of R_X: S_X(ω) is the limit of (1/N) E|Σ_{n<N} X[n] e^{−jωn}|² ≥ 0.",
+        "For Y = h * X, R_Y[k] = Σ_{i,m} h[i] h*[m] R_X[k − i + m], whose DTFT is H(ω) H*(ω) S_X(ω).",
+        "An AR(1) process is white noise through H(ω) = 1/(1 − a e^{−jω}), and |1 − a e^{−jω}|² = 1 − 2a cos ω + a²."
+      ],
+      "example": "For X[n] = W[n] + W[n − 1] with white W of variance σ², S_X(ω) = σ²|1 + e^{−jω}|² = 2σ²(1 + cos ω), which also equals R_X[0] + 2R_X[1] cos ω. For AR(1) with a = ½ and σ² = 1, S_X(0) = 4 and S_X(π) = 4/9, and its average over [−π, π] is 4/3 = R_X[0].",
+      "pitfall": "The periodogram |Σ_{n<N} x[n]e^{−jωn}|²/N is asymptotically unbiased but not consistent: its variance stays near S_X(ω)² however large N gets. Averaging over segments or smoothing over frequency is needed.",
+      "question": "White noise with σ² = 2 passes through h = [1, 1]. What is the output PSD at ω = 0 and ω = π?",
+      "answer": "|H(ω)|² = 2 + 2 cos ω, so S_Y(0) = 2·4 = 8 and S_Y(π) = 0.",
+      "verification": "Tests recover R_X[k] from S_X by quadrature for the moving-sum and AR(1) examples, check |H|²S_X against the output autocorrelation computed directly, and show with a fixed-seed Monte Carlo that the periodogram variance does not shrink from N = 64 to N = 1024.",
+      "secondary_categories": [
+        "transforms-harmonic-analysis"
+      ],
+      "alternative_names": [
+        "power spectrum",
+        "spectral density",
+        "Wiener–Khinchin theorem"
+      ],
+      "abbreviations": [
+        "PSD"
+      ],
+      "notation": [
+        "S_X(ω)",
+        "|H(ω)|²"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/power-spectral-density/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "parseval-theorem"
+        }
+      ],
+      "references": [
+        {
+          "title": "H. Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (free online edition): Power spectral density",
+          "url": "https://www.probabilitycourse.com/chapter10/10_2_1_power_spectral_density.php",
+          "role": "Power spectral density and the Wiener–Khinchin relation (continuous-time treatment)"
+        }
+      ]
     },
     {
       "id": "least-squares",
-      "title": "Least-squares estimation",
+      "title": "Least squares",
       "category": "statistics-estimation",
-      "secondary_categories": [],
-      "summary": "Planned Phase C concept; explanation and verification are not yet available.",
-      "url": "/math/least-squares/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Choose x to minimize ‖y − Ax‖²: the normal equations, the projection picture, and why QR is preferred numerically.",
+      "tags": [
+        "least squares",
+        "normal equations",
+        "projection",
+        "residual",
+        "QR",
+        "line fitting",
+        "conditioning"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
       "demo": null,
+      "definition": "A least-squares solution of an overdetermined system Ax ≈ y minimizes the squared residual ‖y − Ax‖². Geometrically, Ax̂ is the orthogonal projection of y onto the column space of A, so the residual is orthogonal to every column.",
+      "formula": "minimize ‖y − Ax‖²,   A ∈ ℂ^{m×n}, m ≥ n\nNormal equations: AᴴA x̂ = Aᴴy;   full column rank ⇒ x̂ = (AᴴA)^{−1}Aᴴy\nResidual r = y − Ax̂ satisfies Aᴴr = 0;   ‖y‖² = ‖Ax̂‖² + ‖r‖²\nWith A = QR (Q orthonormal columns):  R x̂ = Qᴴy",
+      "assumptions": [
+        "Full column rank for a unique solution. If the rank is deficient, the minimizers form an affine set and the minimum-norm one uses the pseudoinverse.",
+        "Errors are measured in the plain Euclidean norm; weighted least squares replaces it with a weighted one."
+      ],
+      "derivation": [
+        "‖y − Ax‖² = xᴴAᴴAx − 2 Re(xᴴAᴴy) + ‖y‖² is a quadratic form with R = AᴴA and p = Aᴴy.",
+        "Completing the square gives the minimizer R^{−1}p, i.e. the normal equations; R ≻ 0 exactly when A has full column rank.",
+        "Aᴴ(y − Ax̂) = 0 says the residual is orthogonal to the columns of A, and Pythagoras gives the energy split."
+      ],
+      "example": "Fit y = c₀ + c₁t to the points (0, 1), (1, 2), (2, 2). Then AᵀA = [[3, 3], [3, 5]] and Aᵀy = [5, 6], so (c₀, c₁) = (7/6, 1/2). The residuals are (−1/6, 1/3, −1/6): they sum to 0 and Σ tᵢ rᵢ = 0, as orthogonality requires.",
+      "pitfall": "Forming AᴴA squares the condition number. With A = [[1, 1], [ε, 0], [0, ε]] and ε = 10⁻⁸, AᵀA = [[1 + ε², 1], [1, 1 + ε²]] rounds in double precision to [[1, 1], [1, 1]], which is singular, although A has full rank. A stable QR (Householder or modified Gram–Schmidt) works on A directly and avoids this; classical Gram–Schmidt can also lose orthogonality here.",
+      "question": "Why is the least-squares residual orthogonal to the fitted values Ax̂?",
+      "answer": "Because Aᴴr = 0, so (Ax̂)ᴴr = x̂ᴴAᴴr = 0.",
+      "verification": "Tests solve the line fit exactly with fractions, compare the normal-equation and modified Gram–Schmidt QR solutions on fixed-seed random problems, check residual orthogonality and the energy split, and show that the rounded AᵀA in the pitfall is exactly singular.",
+      "secondary_categories": [
+        "linear-algebra",
+        "optimization"
+      ],
+      "alternative_names": [
+        "linear regression",
+        "ordinary least squares",
+        "normal equations"
+      ],
+      "abbreviations": [
+        "LS",
+        "OLS"
+      ],
+      "notation": [
+        "x̂",
+        "AᴴA",
+        "r = y − Ax̂"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/least-squares/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "C"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "orthogonal-projection"
+        },
+        {
+          "type": "recommended_prerequisite",
+          "target": "quadratic-forms"
+        },
+        {
+          "type": "related",
+          "target": "determinants-inverses"
+        }
+      ],
+      "references": [
+        {
+          "title": "S. Boyd and L. Vandenberghe, Introduction to Applied Linear Algebra (free online edition)",
+          "url": "https://web.stanford.edu/~boyd/vmls/",
+          "role": "Least squares, the normal equations and QR"
+        },
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra, projections and least squares",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Further reading: projection matrices and least squares"
+        }
+      ]
     },
     {
       "id": "matrix-decompositions",

@@ -75,6 +75,9 @@ example and counterexample stated in a record is reproduced there.
 `tests/test_math_probability.py` does the same for the probability batch
 (#33, batch D), adding Simpson quadrature and fixed-seed Monte Carlo where
 exact enumeration is not possible.
+`tests/test_math_signals.py` covers batch E (transforms, sampling, random
+processes and least squares), including the text-only extensions of the
+discrete-convolution and orthogonal-projection pages.
 
 Pure computations belong in the existing `learning-core` repository. Local
 copies under `site/assets/vendor/learning-core/` are pinned artifacts, not a
