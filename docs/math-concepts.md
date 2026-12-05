@@ -58,8 +58,9 @@ works without JavaScript; interactive demonstrations require JavaScript.
 
 ## Mathematical verification and reuse
 
-Six demonstrations cover projection, Bayes, finite convolution, quadratic
-descent, clique verification, and a fixed SAT/subset-sum construction.
+Seven existing demonstrations cover projection, Bayes, finite convolution,
+quadratic descent, clique verification, a fixed SAT/subset-sum construction,
+and complex arithmetic with the Euler unit circle.
 Definitions and derivations are original; no private course sources were used.
 Pages state domain assumptions and distinguish exact identities from rounded
 floating-point output. Inputs are bounded and invalid/undefined cases display
@@ -106,3 +107,52 @@ smoke check must verify Math Concepts and representative module assets as well
 as the root and Quick Reference. Review keyboard operation, both themes,
 invalid inputs and narrow layouts in a browser; automated tests alone do not
 establish browser or live-deployment success.
+
+
+## Text-only expansion and batch coordination (2026-12-05)
+
+Issue #33 records the current expansion plan and supersedes older demo tasks
+in #31 for this work: new batches are text-only, use the existing static build,
+and make no learning-core, vendor, homepage or workflow changes. Original
+worked examples, explicit domains, derivations, pitfalls, self-checks, free
+public references and independent formula-family checks are required. Course
+metadata indicates general relevance, not verified instructor coverage.
+
+| Batch | Scope | Responsibility |
+| --- | --- | --- |
+| A | 12 calculus/algebra records and conventions | Codex, PR #35 |
+| B | Combinatorics, complexity, recurrences, Master theorem, Boolean logic, set theory, numerical errors | Codex, after A |
+| C | Complex and linear algebra foundations | VM agent |
+| D | Probability foundations and moments | VM agent |
+| E | Signals, processes and projection/least-squares extensions | VM agent |
+| F | Advanced decomposition, optimization, estimation and information topics | Available agent after coordination |
+
+Batch A adds 12 new records and keeps the original 37 unchanged. Batch B
+promotes six existing planned IDs and adds only `master-theorem`; canonical
+URLs and existing categories are retained. In the combined A+B branch, the
+catalog contains 50 records: 27 implemented drafts and 23 planned. These counts
+are branch content, not a claim about merged or deployed pages.
+
+Batch B maps M08 to `combinatorics` and `complexity-analysis`, and M09 to
+`recurrence-relations` and `master-theorem`. Boolean logic, set theory and
+numerical errors complete additional planned foundations. M00–M07 and the
+trigonometric identities in M10 are addressed by A. The remaining M10–M16
+coverage is assigned to later batches; a broad page title alone does not
+establish completion of an inventory row.
+
+Validation for B lives in `tests/test_math_batch_b.py`: exhaustive small
+counting/truth/set cases, exact rational recurrences and recursion-tree sums,
+explicit asymptotic-bound fixtures, and high-precision numerical-error
+references. Finite fixtures are not proofs of asymptotic theorems. In
+particular, the Master theorem page states only the classical three cases,
+requires case-3 regularity, and includes a recurrence outside those cases.
+Numerical errors distinguish conditioning, algorithm stability, rounding and
+truncation rather than treating machine epsilon as a universal tolerance.
+
+One implementation PR per agent remains the coordination limit. While #35 is
+open, B is prepared on `math/batch-b-discrete-algorithms`, based on A, without a
+second PR. After owner integration of A, update B against main, retain only B's
+changes, regenerate `site/math/`, rerun validation and open its focused PR.
+Do not merge an agent's own implementation PR. Keep implementation, local
+validation, remote checks, owner approval, deployment and live verification as
+separate states; issue/PR checkpoints carry the latest evidence.

@@ -1180,139 +1180,465 @@
       "id": "boolean-logic",
       "title": "Boolean logic",
       "category": "discrete-mathematics",
-      "secondary_categories": [],
-      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
-      "url": "/math/boolean-logic/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Evaluate propositions, distinguish implication from equivalence, and negate quantifiers correctly.",
+      "tags": [
+        "propositions",
+        "truth tables",
+        "quantifiers",
+        "De Morgan"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "A proposition has a truth value. Logical connectives build compound propositions, while quantifiers state that a predicate holds for every element or for at least one element of a specified domain.",
+      "formula": "p ⇒ q ≡ ¬p ∨ q; p ⇔ q ≡ (p ⇒ q) ∧ (q ⇒ p)\n¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q\np ⇒ q ≡ ¬q ⇒ ¬p  (contrapositive)\np ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)\np ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)\n¬∀x∈D P(x) ≡ ∃x∈D ¬P(x)\n¬∃x∈D P(x) ≡ ∀x∈D ¬P(x)",
+      "assumptions": [
+        "p,q,r are propositions with classical two-valued truth semantics. ≡ means logical equivalence; ⇒ is material implication, not a causal or temporal claim.",
+        "Quantifiers range over an explicit domain D; predicates have a truth value for every element. For empty D, a universal statement is true and an existential statement false.",
+        "Quantifier order generally matters. These formulas do not exchange ∀ and ∃ without justification."
+      ],
+      "derivation": [
+        "Material implication fails only when its antecedent is true and its consequent false; this is exactly the truth table of ¬p ∨ q.",
+        "Compare truth values for all assignments to verify the equivalence, contrapositive, De Morgan and distributive identities.",
+        "A negated universal statement needs one counterexample; a negated existential statement says there are none.",
+        "For an empty domain there is no counterexample to a universal statement and no witness to an existential one, preserving both quantifier-negation laws."
+      ],
+      "example": "For p=true, q=false, r=true, p⇒q is false, ¬q⇒¬p is also false, and p∧(q∨r) is true. On D={1,2,3}, P(x): x<3 is not universal; x=3 witnesses ∃x ¬P(x).",
+      "pitfall": "An implication is not equivalent to its converse: p=false and q=true makes p⇒q true but q⇒p false. Also ∀x∃y (y>x) on integers is true, whereas ∃y∀x (y>x) is false.",
+      "question": "Negate: every element of D satisfies P.",
+      "answer": "There exists an element of D that does not satisfy P: ∃x∈D ¬P(x). This negation is false if D is empty.",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_boolean_logic. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "propositions",
+        "truth tables",
+        "quantifiers",
+        "De Morgan"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "¬",
+        "∧",
+        "∨",
+        "⇒",
+        "∀",
+        "∃"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/boolean-logic/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "E"
+      "relationships": [
+        {
+          "type": "related",
+          "target": "set-theory"
+        },
+        {
+          "type": "related",
+          "target": "sat-subset-sum"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     },
     {
       "id": "set-theory",
       "title": "Set theory",
       "category": "discrete-mathematics",
-      "secondary_categories": [],
-      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
-      "url": "/math/set-theory/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Use membership to reason about unions, intersections, complements, products, and counting.",
+      "tags": [
+        "union",
+        "intersection",
+        "power set",
+        "inclusion exclusion"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "A set is a collection determined by membership, without order or repeated elements. Set identities can be proved by checking whether an arbitrary element belongs to each side.",
+      "formula": "x∈A∪B ⇔ (x∈A) ∨ (x∈B); x∈A∩B ⇔ (x∈A) ∧ (x∈B)\nA∖B = {x∈A : x∉B}; Aᶜ = U∖A\n(A∪B)ᶜ = Aᶜ∩Bᶜ; (A∩B)ᶜ = Aᶜ∪Bᶜ\nA∩(B∪C) = (A∩B)∪(A∩C)\nA∪(B∩C) = (A∪B)∩(A∪C)\nA⊆B ⇔ ∀x (x∈A ⇒ x∈B)\n|A∪B| = |A|+|B|−|A∩B|\nA×B = {(a,b): a∈A,b∈B}; |A×B| = |A||B|\n𝒫(A) = {S:S⊆A}; |𝒫(A)| = 2^|A|",
+      "assumptions": [
+        "All complements are relative to a fixed universe U containing the sets under discussion.",
+        "The displayed cardinality formulas use finite sets. |A| denotes cardinality, not a vector norm. Cartesian pairs are ordered; sets themselves are not.",
+        "A⊆B permits equality; proper containment additionally requires A≠B. The empty set is a subset of every set."
+      ],
+      "derivation": [
+        "Translate membership in a union, intersection or complement into OR, AND or NOT. Boolean identities then give the corresponding set identities.",
+        "Partition A∪B into disjoint A∖B, B∖A and A∩B; adding |A| and |B| counts the intersection twice, so subtract it once.",
+        "For every a∈A there are |B| choices for the second component of an ordered pair; multiplication gives |A×B|.",
+        "For each element of A choose independently whether it belongs to a subset. Two choices per element give 2^|A| subsets, including the empty subset."
+      ],
+      "example": "For U={1,2,3,4,5,6}, A={1,2,4}, B={2,3,4,6}, the intersection is {2,4} and union {1,2,3,4,6}. Thus |A∪B|=3+4−2=5. Also Aᶜ={3,5,6}, |A×B|=12, and A has 8 subsets.",
+      "pitfall": "Membership and containment differ: 2∈{1,2} but {2}⊆{1,2}. Complements are ambiguous without a universe. Finite subtraction formulas cannot be applied as ordinary subtraction of infinite cardinalities.",
+      "question": "If A is empty, what are A×B and 𝒫(A)?",
+      "answer": "A×B is empty. The power set is {∅}, which contains one element; 2^0=1.",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_set_theory. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "union",
+        "intersection",
+        "power set",
+        "inclusion exclusion"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "∪",
+        "∩",
+        "⊆",
+        "𝒫(A)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/set-theory/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "E"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "boolean-logic"
+        },
+        {
+          "type": "related",
+          "target": "combinatorics"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     },
     {
       "id": "combinatorics",
       "title": "Combinatorics",
       "category": "discrete-mathematics",
-      "secondary_categories": [],
-      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
-      "url": "/math/combinatorics/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Count ordered choices and subsets, expand binomials, and bound factorial growth.",
+      "tags": [
+        "permutations",
+        "combinations",
+        "binomial theorem",
+        "factorial"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "Counting distinguishes an ordered list of choices from an unordered selection. Permutations count ordered selections without replacement; combinations count subsets by removing the order of the selected elements.",
+      "formula": "0! = 1; n! = Π_(k=1)^n k\nP(n,k) = n!/(n−k)!; C(n,k) = n!/[k!(n−k)!]\nC(n,k) = C(n,n−k); Σ_(k=0)^n C(n,k) = 2^n\n(x+y)^n = Σ_(k=0)^n C(n,k) x^(n−k)y^k\nln(n!) = Σ_(k=1)^n ln k\nn ln n − n + 1 ≤ ln(n!) ≤ n ln n  (n ≥ 1)\nn! = Θ(√n (n/e)^n) as n → ∞  (Stirling order)",
+      "assumptions": [
+        "n and k are integers with n ≥ 0 and 0 ≤ k ≤ n; permutations and combinations here are without replacement from n distinct objects.",
+        "x,y are real (or complex) scalars. Polynomial endpoint terms use x^0 = 1, including evaluation at zero. ln is the natural logarithm.",
+        "The logarithmic bounds require integer n ≥ 1; Stirling order is asymptotic, not an exact finite-n identity. Bit complexity of calculating large factorials is separate from the counting formula."
+      ],
+      "derivation": [
+        "Build an ordered k-selection by n choices, then n−1, down to n−k+1; their product is n!/(n−k)!.",
+        "Each k-subset appears in k! orders. Divide by k!; complementing a subset gives C(n,k) = C(n,n−k).",
+        "In (x+y)^n choose which k factors contribute y. There are C(n,k) choices, giving the binomial theorem. Set x = y = 1 to count all subsets.",
+        "Take logarithms of the factorial product. Since ln t is increasing, ∫_1^n ln t dt ≤ Σ_(k=1)^n ln k ≤ n ln n; the integral is n ln n−n+1.",
+        "Stirling’s sharper asymptotic n!/(√(2πn)(n/e)^n) → 1 implies the stated Θ order. The elementary integral bounds already imply ln(n!) = Θ(n ln n)."
+      ],
+      "example": "From 7 distinct sensors, an ordered choice of 3 has 7·6·5 = 210 outcomes. An unordered group has 210/3! = 35 outcomes. For (2+3)^4 the expansion is 16 + 96 + 216 + 216 + 81 = 625.",
+      "pitfall": "Use permutations when roles or order matter and combinations when they do not. Sampling with replacement changes the count. Stirling order must not be used as exact equality.",
+      "question": "How many subsets of a 6-element set have size zero or six?",
+      "answer": "One of each: the empty set and the whole set. Both C(6,0) and C(6,6) equal 1.",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_combinatorics and test_factorial_growth. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "permutations",
+        "combinations",
+        "binomial theorem",
+        "factorial"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "n!",
+        "C(n,k)",
+        "P(n,k)"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/combinatorics/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "E"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "set-theory"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     },
     {
       "id": "recurrence-relations",
       "title": "Recurrence relations",
       "category": "differential-difference-equations",
-      "secondary_categories": [],
-      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
-      "url": "/math/recurrence-relations/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Expand recursive definitions with base cases, level costs, and inductive verification.",
+      "tags": [
+        "recursion tree",
+        "recursive sequence",
+        "divide and conquer"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "A recurrence defines a sequence using earlier values together with enough initial values to determine it. Algorithm recurrences additionally count subproblem work and the nonrecursive work at each call.",
+      "formula": "A_0 = s; A_n = r A_(n−1) + c\nA_n = r^n s + c Σ_(j=0)^(n−1) r^j\nFor r ≠ 1: A_n = r^n s + c(r^n−1)/(r−1)\nFor r = 1: A_n = s + nc\nFor n=b^m: T(n)=aT(n/b)+f(n)\nT(n)=a^m T(1)+Σ_(j=0)^(m−1) a^j f(n/b^j)\nT(1)=1, T(n)=2T(n/2)+n ⇒ T(n)=n(1+log₂ n), n=2^m",
+      "assumptions": [
+        "A_n uses integers n ≥ 0 and fixed real r,c,s. The empty sum at n = 0 is zero, including the case r = 0; r^0 is 1 in the recurrence solution.",
+        "For the recursion-tree identity, integers a ≥ 1, b ≥ 2, m ≥ 0 and n = b^m are used; T(1) is specified. Costs are nonnegative for algorithm interpretation.",
+        "Arbitrary integer sizes require explicit floor/ceiling subproblem sizes and base thresholds. Do not silently transfer an exact power-of-b formula to all integer inputs."
+      ],
+      "derivation": [
+        "Substitute repeatedly into A_n. Each expansion contributes another c multiplied by a power of r, while the initial value acquires r^n.",
+        "Sum the finite geometric progression, separating r = 1 to avoid division by zero.",
+        "In the recursion tree there are a^j nodes at level j, each with input n/b^j. The leaves at level m contribute a^m T(1).",
+        "For a = b = 2 and f(n) = n, every internal level costs n. There are log₂ n internal levels and n leaves costing one each.",
+        "Check the proposed expression at the base case and substitute it into the recurrence to prove it by induction. A formula satisfying only the recursive equation need not match the initial conditions."
+      ],
+      "example": "Let A_0 = 4 and A_n = 3A_(n−1)+2. Expansion gives A_n = 4·3^n + (3^n−1) = 5·3^n−1. Thus A_3 = 134. For T(n)=2T(n/2)+n with T(1)=1, T(8)=8(1+3)=32.",
+      "pitfall": "Leaving out the leaves loses an n term in the exact divide-and-conquer solution. A recurrence without its base values does not specify a unique sequence.",
+      "question": "If A_0 = 5 and A_n = A_(n−1)−2, what is A_4?",
+      "answer": "This is r = 1, c = −2: A_4 = 5−8 = −3.",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_recurrences. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [
+        "discrete-mathematics",
+        "graph-theory-algorithms"
+      ],
+      "alternative_names": [
+        "recursion tree",
+        "recursive sequence",
+        "divide and conquer"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "T(n)",
+        "A_n"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/recurrence-relations/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "E"
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "master-theorem"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms, Fall 2011",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     },
     {
       "id": "complexity-analysis",
       "title": "Complexity analysis",
       "category": "graph-theory-algorithms",
-      "secondary_categories": [],
-      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
-      "url": "/math/complexity-analysis/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Use quantified asymptotic bounds and identify the cost model before comparing algorithms.",
+      "tags": [
+        "big O",
+        "big Omega",
+        "big Theta",
+        "asymptotic bounds"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "Asymptotic notation compares growth beyond a finite threshold. An algorithm’s time bound refers to a stated input size, counted operation, and case such as worst-case; it is not automatically a measured wall-clock time.",
+      "formula": "f(n) ∈ O(g(n)) ⇔ ∃C>0,n₀: 0 ≤ f(n) ≤ Cg(n) for all n ≥ n₀\nf(n) ∈ Ω(g(n)) ⇔ ∃c>0,n₀: 0 ≤ cg(n) ≤ f(n) for all n ≥ n₀\nf(n) ∈ Θ(g(n)) ⇔ f(n) ∈ O(g(n)) and f(n) ∈ Ω(g(n))\nFor a_d > 0: Σ_(k=0)^d a_k n^k = Θ(n^d)\nFor fixed b,c > 1: log_b n = Θ(log_c n)\n1 ≺ log n ≺ n^α ≺ n^β ≺ c^n ≺ n!  (0 < α < β, c > 1)",
+      "assumptions": [
+        "n is a positive integer input size tending to infinity; functions are nonnegative for sufficiently large n and comparison g is positive there. Thresholds may be increased to reach that domain.",
+        "Polynomial degree d is a nonnegative integer with fixed real coefficients and positive leading coefficient. The growth chain uses ≺ to mean the ratio of the left side to the right tends to zero.",
+        "A unit-cost arithmetic model treats bounded-word primitive operations as constant cost; large-integer arithmetic requires a bit-cost analysis. Worst-case and average-case bounds are separate claims."
+      ],
+      "derivation": [
+        "Quantify the constants and threshold before calling an upper or lower bound tight; Θ requires both bounds.",
+        "For a polynomial at n ≥ 1, its absolute value is at most (Σ|a_k|)n^d. Lower terms divided by n^d tend to zero, leaving a positive leading coefficient and hence a matching lower bound.",
+        "Changing the logarithm base multiplies by a fixed nonzero constant. Powers dominate logarithms, and taking logarithms shows any fixed exponential dominates any fixed power.",
+        "For any fixed c > 1, the factors k/c in n!/c^n eventually exceed 2. Their product grows without bound, so n! dominates c^n.",
+        "Count actual loop iterations or recurrence work under the chosen model, then bound that count. Constants and lower-order terms can still matter at finite sizes."
+      ],
+      "example": "For nested loops i = 1,…,n and j = 1,…,i, the body executes n(n+1)/2 times. For n ≥ 1 this lies between n²/2 and n², proving Θ(n²). Separately, 4n²−3n+7 lies between n² and 11n² for n ≥ 1.",
+      "pitfall": "O is an upper bound, not a synonym for exact growth: n is O(n²) but not Θ(n²). An O(n) count of arithmetic operations does not imply O(n) bit operations on unbounded integers.",
+      "question": "Can an algorithm be both O(n²) and O(n³)?",
+      "answer": "Yes. An O(n²) upper bound implies O(n³) for n ≥ 1. A tight bound needs a matching lower bound.",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_complexity_bounds. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [
+        "discrete-mathematics"
+      ],
+      "alternative_names": [
+        "big O",
+        "big Omega",
+        "big Theta",
+        "asymptotic bounds"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "O",
+        "Ω",
+        "Θ"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/complexity-analysis/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "E"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "combinatorics"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms, Fall 2011",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     },
     {
       "id": "numerical-errors",
       "title": "Numerical approximation errors",
       "category": "numerical-analysis",
-      "secondary_categories": [],
-      "summary": "Planned Phase E concept; explanation and verification are not yet available.",
-      "url": "/math/numerical-errors/",
-      "alternative_names": [],
-      "abbreviations": [],
-      "notation": [],
-      "difficulty": "intermediate",
-      "tags": [],
-      "relationships": [],
-      "courses": [],
-      "engine": null,
+      "summary": "Separate approximation, rounding, conditioning, and stability when interpreting computed values.",
+      "tags": [
+        "roundoff",
+        "cancellation",
+        "conditioning",
+        "stability",
+        "truncation error"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
       "demo": null,
+      "definition": "Numerical error is the difference between a computed approximation and a specified exact target. Conditioning describes sensitivity of the mathematical problem; stability describes how an algorithm propagates rounding and other small perturbations.",
+      "formula": "Absolute error = |x̂−x|; relative error = |x̂−x|/|x|  (x ≠ 0)\n|x̂−x| ≤ atol + rtol |x|  (mixed acceptance criterion)\nfl(a ∘ b) = (a ∘ b)(1+δ), |δ| ≤ u  (normal-range rounded result)\nFor binary64 round-to-nearest: u = 2^(−53); spacing above 1 = 2^(−52)\nκ_rel(x) = |x f′(x)/f(x)|  (first-order scalar relative conditioning)\n√(1+x)−1 = x/[√(1+x)+1], x ≥ −1\n|(e^x) − Σ_(k=0)^n x^k/k!| ≤ e^|x| |x|^(n+1)/(n+1)!",
+      "assumptions": [
+        "x̂ is approximate and x exact; relative error is undefined at zero. atol,rtol are nonnegative, chosen from the application rather than a universal default.",
+        "The floating-point model uses round-to-nearest for basic +,−,×,÷ with valid operands, no overflow and a normal-range exact result; underflow and subnormal arithmetic need an absolute-error treatment. It is not a blanket accuracy promise for elementary library functions.",
+        "κ_rel assumes differentiable scalar f near a nonzero input x and f(x)≠0; its interpretation is local and first order. A small perturbation must remain in the domain.",
+        "The rationalized square-root identity uses real x ≥ −1; the denominator is positive. The exponential remainder uses real x and integer n ≥ 0.",
+        "Forward error measures output error. Backward error asks how much input must be changed for the computed answer to be exact. Neither is synonymous with discretization or series truncation error."
+      ],
+      "derivation": [
+        "Define the exact target first. Divide absolute error by |x| only when it is nonzero; mixed tolerances handle values near zero.",
+        "A finite floating-point significand rounds to a representable neighbor. Relative spacing yields the unit roundoff bound away from underflow and overflow.",
+        "Linearize f(x+Δx)−f(x)≈f′(x)Δx, then divide by f(x) and normalize by Δx/x to obtain the relative condition number.",
+        "For small x, √(1+x) and 1 are nearly equal, so subtracting them exposes errors already present in √(1+x). Multiply numerator and denominator by √(1+x)+1 to avoid that cancellation.",
+        "Taylor’s theorem bounds exponential truncation independently of floating-point evaluation. A stable algorithm still cannot remove sensitivity inherent in an ill-conditioned problem."
+      ],
+      "example": "At x=10^(−16), binary64 may round 1+x to 1, so √(1+x)−1 evaluates to 0. The rationalized formula gives approximately 5×10^(−17), close to the high-precision exact target. For f(x)=√(1+x)−1, κ_rel tends to 1 as x→0 through nonzero values: the cancellation is an algorithm issue, not large local relative conditioning.",
+      "pitfall": "Machine epsilon is not an absolute error bound for every computed quantity. Relative error cannot be reported at an exact target of zero. Overflow, underflow, and subtracting rounded nearly equal values require explicit treatment.",
+      "question": "For f(x)=x² at x=3, what is κ_rel?",
+      "answer": "It is |x·2x/x²|=2. A small relative input perturbation produces approximately twice as much relative output perturbation.",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_numerical_errors. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [],
+      "alternative_names": [
+        "roundoff",
+        "cancellation",
+        "conditioning",
+        "stability",
+        "truncation error"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "u",
+        "κ",
+        "atol",
+        "rtol"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/numerical-errors/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
       "demonstrations": [],
-      "publication_status": "planned",
-      "verification_status": "unverified",
-      "references": [],
-      "last_verified": null,
-      "phase": "E"
+      "relationships": [
+        {
+          "type": "recommended_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        }
+      ],
+      "references": [
+        {
+          "title": "Goldberg: What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Mathematics for Computer Science, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
     },
     {
       "id": "exponent-rules",
@@ -2208,6 +2534,81 @@
         {
           "title": "MIT OpenCourseWare: Mathematics for Computer Science",
           "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        }
+      ]
+    },
+    {
+      "id": "master-theorem",
+      "title": "Master theorem",
+      "category": "graph-theory-algorithms",
+      "summary": "Compare divide-and-conquer level costs with the leaf exponent and check applicability first.",
+      "tags": [
+        "Master method",
+        "divide-and-conquer complexity"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "demo": null,
+      "definition": "The classical Master theorem gives asymptotic bounds for a fixed number a of equal-sized recursive subproblems of size n/b. The critical exponent p = log_b a measures leaf growth.",
+      "formula": "T(n) = aT(n/b) + f(n), p = log_b a, n = b^m\nCase 1: f(n) = O(n^(p−ε)), ε > 0 ⇒ T(n) = Θ(n^p)\nCase 2: f(n) = Θ(n^p) ⇒ T(n) = Θ(n^p log n)\nCase 3: f(n) = Ω(n^(p+ε)), ε > 0, and a f(n/b) ≤ q f(n)\n        for some fixed 0 < q < 1 eventually ⇒ T(n) = Θ(f(n))",
+      "assumptions": [
+        "Use fixed integers a ≥ 1 and b ≥ 2, n = b^m, T(1) a fixed positive constant, and nonnegative f. Big-O/Ω/Θ constants and ε,q do not depend on n.",
+        "This page states the classical three cases, with only f(n)=Θ(n^p) in case 2. It does not assert a result for every polylogarithmic variant.",
+        "The regularity inequality in case 3 must hold at every sufficiently large recurrence input. A polynomial lower bound by itself is insufficient.",
+        "Unequal subproblem sizes, a or b varying with n, or missing polynomial gaps require a different analysis. Floor/ceiling recurrences need their own justified extension; exact inputs here are powers of b."
+      ],
+      "derivation": [
+        "Expand into levels: at level j the total nonrecursive cost is a^j f(n/b^j), and there are n^p leaves.",
+        "In case 1, a polynomial gap makes the sum of level costs at most a constant multiple of the leaf contribution; positive leaves give the matching lower bound.",
+        "In case 2, each of the log_b n internal levels contributes Θ(n^p), producing the logarithmic factor.",
+        "In case 3, regularity bounds each deeper level by q times the preceding one. The geometric sum is O(f(n)), and the root gives Ω(f(n)); the polynomial gap also bounds leaves.",
+        "When no case applies, return to the recursion-tree sum rather than forcing the recurrence into the nearest-looking case."
+      ],
+      "example": "With T(1)=1: 4T(n/2)+n is case 1 with p=2 and gives Θ(n²); 2T(n/2)+n is case 2 and gives Θ(n log n); 2T(n/2)+n² is case 3, since 2(n/2)² = n²/2, and gives Θ(n²).",
+      "pitfall": "For T(n)=2T(n/2)+n/log₂ n at n ≥ 2, the toll is smaller than n but not O(n^(1−ε)) for any fixed ε>0. It fits none of these cases. On n=2^m the level sum is nH_m, so T(n)=Θ(n log log n). Unequal splits such as T(n/3)+T(2n/3)+n are also outside this statement.",
+      "question": "Does T(n)=4T(n/2)+n³ satisfy case 3 regularity?",
+      "answer": "Yes. p=2, the polynomial gap is one, and 4(n/2)³ = n³/2, so q=1/2 works and T(n)=Θ(n³).",
+      "verification": "Independent deterministic fixtures in tests/test_math_batch_b.py: test_master_theorem. Exact enumeration, rational arithmetic, operation counts or high-precision references check the stated examples. Finite tests support the reasoning; they do not prove asymptotic statements for all inputs.",
+      "secondary_categories": [
+        "discrete-mathematics"
+      ],
+      "alternative_names": [
+        "Master method",
+        "divide-and-conquer complexity"
+      ],
+      "abbreviations": [],
+      "notation": [
+        "log_b a",
+        "regularity condition"
+      ],
+      "difficulty": "intermediate",
+      "engine": null,
+      "url": "/math/master-theorem/",
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-05",
+      "demonstrations": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "recurrence-relations"
+        }
+      ],
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Design and Analysis of Algorithms, Spring 2015",
+          "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+          "role": "Free public further reading; no material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms, Fall 2011",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
           "role": "Free public further reading; no material reproduced."
         }
       ]
