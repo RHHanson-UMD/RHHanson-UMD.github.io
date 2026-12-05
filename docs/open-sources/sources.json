@@ -1,6 +1,220 @@
 {
-  "schema_version": 1,
-  "description": "Index of open and freely readable sources for discovering material. See README.md (generated).",
+  "schema_version": 2,
+  "description": "Index of open and freely readable sources for discovering material, organised by math topic, engineering area and course. See README.md (generated).",
+  "engineering_areas": [
+    {
+      "id": "eng-sampling-quantization",
+      "title": "Sampling, quantization and data converters",
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "concepts": [
+        "sampling theorem and anti-alias filtering",
+        "uniform quantizers and quantization noise",
+        "SQNR of about 6 dB per bit",
+        "oversampling and noise shaping (sigma-delta converters)",
+        "dither"
+      ]
+    },
+    {
+      "id": "eng-multirate-audio",
+      "title": "Multirate systems, filter banks and audio coding",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "sample-rate conversion by L/M (e.g. 44.1 kHz to 48 kHz)",
+        "polyphase decimators and interpolators",
+        "multistage and IFIR designs",
+        "CIC filters in radio receivers",
+        "two-channel QMF and perfect-reconstruction filter banks",
+        "subband and perceptual audio coding",
+        "wavelet transforms and image compression"
+      ]
+    },
+    {
+      "id": "eng-speech-linear-prediction",
+      "title": "Speech processing and linear prediction",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "LPC speech coding (vocoders)",
+        "Levinson-Durbin recursion and reflection (lattice) coefficients",
+        "Wiener noise reduction",
+        "pitch and formant estimation"
+      ]
+    },
+    {
+      "id": "eng-estimation-tracking",
+      "title": "Estimation, tracking and navigation",
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "concepts": [
+        "MMSE and linear MMSE estimators in practice",
+        "channel estimation",
+        "sensor fusion",
+        "Kalman filtering for tracking and navigation (GPS/INS)",
+        "innovations and residual whiteness checks",
+        "smoothing"
+      ]
+    },
+    {
+      "id": "eng-adaptive-filtering",
+      "title": "Adaptive filtering",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "steepest descent on the Wiener error surface",
+        "LMS and normalized LMS",
+        "RLS",
+        "echo and noise cancellation",
+        "channel equalization"
+      ]
+    },
+    {
+      "id": "eng-spectral-analysis",
+      "title": "Spectral analysis in practice",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "windows, leakage and resolution",
+        "Welch and multitaper estimates",
+        "spectrograms (short-time Fourier transform)",
+        "AR spectra and model-order selection",
+        "vibration and machine-fault monitoring"
+      ]
+    },
+    {
+      "id": "eng-biomedical-signals",
+      "title": "Biomedical signals (EEG, ECG)",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "EEG rhythm bands",
+        "event-related spectral changes",
+        "seizure detection",
+        "ECG analysis",
+        "artifact handling"
+      ]
+    },
+    {
+      "id": "eng-arrays-frequency-estimation",
+      "title": "Frequency estimation, arrays and radar",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "harmonic-process signal models",
+        "Pisarenko and MUSIC subspace methods",
+        "direction-of-arrival estimation with sensor arrays",
+        "beamforming",
+        "radar and sonar Doppler processing"
+      ]
+    },
+    {
+      "id": "eng-sparsity-compressed-sensing",
+      "title": "Sparsity and compressed sensing",
+      "courses": [
+        "ENEE-630"
+      ],
+      "concepts": [
+        "sparse linear models y = X theta",
+        "lasso, l1 minimization and soft thresholding",
+        "greedy pursuit (OMP)",
+        "sub-Nyquist and compressive sampling",
+        "MRI reconstruction"
+      ]
+    },
+    {
+      "id": "eng-digital-communications",
+      "title": "Digital communications",
+      "courses": [
+        "ENEE-620"
+      ],
+      "concepts": [
+        "AWGN channel models",
+        "likelihood-ratio detection and the matched filter",
+        "error-probability bounds (union, Chernoff)",
+        "Gaussian vectors in MIMO channels",
+        "OFDM via the DFT",
+        "SNR and bit-error rate"
+      ]
+    },
+    {
+      "id": "eng-information-coding",
+      "title": "Information and coding",
+      "courses": [
+        "ENEE-620",
+        "ENEE-641"
+      ],
+      "concepts": [
+        "entropy and source coding",
+        "channel capacity",
+        "error-correcting codes (Hamming, Reed-Solomon, LDPC)"
+      ]
+    },
+    {
+      "id": "eng-control",
+      "title": "State-space control and stochastic control",
+      "courses": [
+        "ENEE-620"
+      ],
+      "concepts": [
+        "state-space models",
+        "controllability and observability",
+        "LQR, LQG and the separation principle",
+        "dynamic programming"
+      ]
+    },
+    {
+      "id": "eng-monte-carlo",
+      "title": "Monte Carlo simulation",
+      "courses": [
+        "ENEE-620"
+      ],
+      "concepts": [
+        "Monte Carlo performance and BER simulation",
+        "law of large numbers and convergence",
+        "confidence intervals for simulated estimates",
+        "random number generation"
+      ]
+    },
+    {
+      "id": "eng-networks-queueing",
+      "title": "Networks and queueing",
+      "courses": [
+        "ENEE-620",
+        "ENEE-641"
+      ],
+      "concepts": [
+        "Poisson arrivals",
+        "Markov chains",
+        "M/M/1 queues and Little's law",
+        "shortest-path routing",
+        "max-flow / min-cut"
+      ]
+    },
+    {
+      "id": "eng-computing-verification",
+      "title": "Computer engineering: design automation and verification",
+      "courses": [
+        "ENEE-641"
+      ],
+      "concepts": [
+        "SAT solvers in hardware and software verification",
+        "NP-hard problems in VLSI placement and scheduling",
+        "graph coloring for register allocation",
+        "approximation algorithms and heuristics"
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "openalex",
@@ -14,7 +228,8 @@
       "courses": [],
       "notes": "Open catalog of scholarly works with a free API; filter by open-access status and license. Metadata is CC0; each work keeps its own license.",
       "verified": "2026-12-05",
-      "verification": "Page states all data is CC0."
+      "verification": "Page states all data is CC0.",
+      "areas": []
     },
     {
       "id": "unpaywall",
@@ -28,7 +243,8 @@
       "courses": [],
       "notes": "Finds legal open-access copies of a paper by DOI.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "core-ac",
@@ -42,7 +258,8 @@
       "courses": [],
       "notes": "Aggregates open-access papers from institutional repositories.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "doaj",
@@ -56,7 +273,8 @@
       "courses": [],
       "notes": "Index of peer-reviewed open-access journals; each journal record lists its license.",
       "verified": null,
-      "verification": "Not checked: the site serves a bot-challenge page to automated tools. Open it in a normal browser."
+      "verification": "Not checked: the site serves a bot-challenge page to automated tools. Open it in a normal browser.",
+      "areas": []
     },
     {
       "id": "open-textbook-library",
@@ -70,7 +288,8 @@
       "courses": [],
       "notes": "Catalog of openly licensed textbooks, many with faculty reviews. Check each book's license.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "oer-commons",
@@ -84,7 +303,8 @@
       "courses": [],
       "notes": "Search engine for open educational resources with license filters.",
       "verified": "2026-12-05",
-      "verification": "Opened in a browser (scripted fetch returns 403)."
+      "verification": "Opened in a browser (scripted fetch returns 403).",
+      "areas": []
     },
     {
       "id": "libretexts",
@@ -98,7 +318,8 @@
       "courses": [],
       "notes": "Large OER library covering mathematics, engineering and statistics. The license varies by page; many pages are CC BY-NC-SA.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "wikimedia-commons",
@@ -112,7 +333,8 @@
       "courses": [],
       "notes": "Media library. The license is stated on each file page (CC0, CC BY, CC BY-SA, public domain); always check the specific file.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "openstax-calculus",
@@ -128,7 +350,8 @@
       "courses": [],
       "notes": "Introductory calculus. The license changed from CC BY; check the license line on each book's page.",
       "verified": "2026-12-05",
-      "verification": "Book page: CC BY-NC-SA 4.0."
+      "verification": "Book page: CC BY-NC-SA 4.0.",
+      "areas": []
     },
     {
       "id": "openstax-statistics",
@@ -145,7 +368,8 @@
       "courses": [],
       "notes": "Introductory statistics and probability.",
       "verified": "2026-12-05",
-      "verification": "Book page: CC BY-NC-SA 4.0."
+      "verification": "Book page: CC BY-NC-SA 4.0.",
+      "areas": []
     },
     {
       "id": "hefferon-linear-algebra",
@@ -161,7 +385,8 @@
       "courses": [],
       "notes": "Free text with worked answers; LaTeX source available.",
       "verified": "2026-12-05",
-      "verification": "License page hefferon.net/source.html: GFDL or CC BY-SA 3.0 US, at the user's choice."
+      "verification": "License page hefferon.net/source.html: GFDL or CC BY-SA 3.0 US, at the user's choice.",
+      "areas": []
     },
     {
       "id": "interactive-linear-algebra",
@@ -177,7 +402,8 @@
       "courses": [],
       "notes": "Contains interactive figures; a good model for interactive design.",
       "verified": "2026-12-05",
-      "verification": "Page states GNU Free Documentation License."
+      "verification": "Page states GNU Free Documentation License.",
+      "areas": []
     },
     {
       "id": "axler-ladr",
@@ -196,7 +422,8 @@
       ],
       "notes": "Open-access edition; already cited by Math Concepts.",
       "verified": "2026-12-05",
-      "verification": "Page states a Creative Commons BY-NC license (version not stated)."
+      "verification": "Page states a Creative Commons BY-NC license (version not stated).",
+      "areas": []
     },
     {
       "id": "active-calculus",
@@ -212,7 +439,8 @@
       "courses": [],
       "notes": "Activity-driven calculus texts with GitHub source.",
       "verified": "2026-12-05",
-      "verification": "Page states each text carries a Creative Commons BY-SA license (version not stated)."
+      "verification": "Page states each text carries a Creative Commons BY-SA license (version not stated).",
+      "areas": []
     },
     {
       "id": "erickson-algorithms",
@@ -231,7 +459,11 @@
       ],
       "notes": "The textbook is CC BY 4.0. The site's other lecture notes are CC BY-NC-SA 4.0.",
       "verified": "2026-12-05",
-      "verification": "Page states both licenses."
+      "verification": "Page states both licenses.",
+      "areas": [
+        "eng-computing-verification",
+        "eng-networks-queueing"
+      ]
     },
     {
       "id": "open-data-structures",
@@ -249,7 +481,8 @@
       ],
       "notes": "Data structures with analysis and source code.",
       "verified": "2026-12-05",
-      "verification": "Page states a Creative Commons Attribution License (links CC BY 2.5)."
+      "verification": "Page states a Creative Commons Attribution License (links CC BY 2.5).",
+      "areas": []
     },
     {
       "id": "mcs-lehman-leighton-meyer",
@@ -269,7 +502,10 @@
       ],
       "notes": "Distributed through MIT OCW 6.042J.",
       "verified": "2026-12-05",
-      "verification": "OCW page links CC BY-NC-SA 4.0."
+      "verification": "OCW page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-computing-verification"
+      ]
     },
     {
       "id": "think-dsp",
@@ -288,7 +524,11 @@
       ],
       "notes": "Python-based DSP with code.",
       "verified": "2026-12-05",
-      "verification": "Page links CC BY-NC 3.0."
+      "verification": "Page links CC BY-NC 3.0.",
+      "areas": [
+        "eng-spectral-analysis",
+        "eng-speech-linear-prediction"
+      ]
     },
     {
       "id": "wikibooks-signals",
@@ -307,7 +547,8 @@
       ],
       "notes": "Community-written; verify the mathematics before relying on it.",
       "verified": "2026-12-05",
-      "verification": "Page links CC BY-SA 4.0."
+      "verification": "Page links CC BY-SA 4.0.",
+      "areas": []
     },
     {
       "id": "grinstead-snell",
@@ -325,7 +566,8 @@
       ],
       "notes": "Widely reported to be under the GNU FDL; confirm in the book's front matter before adapting anything.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; license not machine-verified (PDF)."
+      "verification": "HTTP 200; license not machine-verified (PDF).",
+      "areas": []
     },
     {
       "id": "vmls",
@@ -345,7 +587,8 @@
       ],
       "notes": "Free PDF; not openly licensed.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "boyd-cvx",
@@ -365,7 +608,10 @@
       ],
       "notes": "Free PDF; not openly licensed.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": [
+        "eng-sparsity-compressed-sensing"
+      ]
     },
     {
       "id": "pishro-nik",
@@ -386,7 +632,8 @@
       ],
       "notes": "Free online. The site blocks scripted fetches, so verify links in a browser.",
       "verified": "2026-12-05",
-      "verification": "Opened in a browser."
+      "verification": "Opened in a browser.",
+      "areas": []
     },
     {
       "id": "fourier-wavelet-sp",
@@ -407,7 +654,11 @@
       ],
       "notes": "Free PDFs from the authors; no open license is stated on the site.",
       "verified": "2026-12-05",
-      "verification": "Opened in a browser; no license statement found."
+      "verification": "Opened in a browser; no license statement found.",
+      "areas": [
+        "eng-multirate-audio",
+        "eng-sampling-quantization"
+      ]
     },
     {
       "id": "jos-books",
@@ -426,7 +677,11 @@
       ],
       "notes": "Free online books.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": [
+        "eng-multirate-audio",
+        "eng-spectral-analysis"
+      ]
     },
     {
       "id": "dspguide",
@@ -445,7 +700,11 @@
       ],
       "notes": "Practical DSP text.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": [
+        "eng-spectral-analysis",
+        "eng-sampling-quantization"
+      ]
     },
     {
       "id": "mackay-itila",
@@ -465,7 +724,10 @@
       ],
       "notes": "Free to view on screen.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": [
+        "eng-information-coding"
+      ]
     },
     {
       "id": "matrix-cookbook",
@@ -484,7 +746,8 @@
       ],
       "notes": "Matrix identity reference; already cited by Math Concepts.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "pauls-notes",
@@ -502,7 +765,8 @@
       "courses": [],
       "notes": "Worked notes on calculus and algebra.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "dlmf",
@@ -520,7 +784,8 @@
       "courses": [],
       "notes": "Authoritative formula reference. Copyright is held by NIST, not public domain; only limited copying for research and teaching is allowed. Cite it, don't copy figures.",
       "verified": "2026-12-05",
-      "verification": "Notices page read: copyright assigned to NIST; limited copying permitted for research and teaching."
+      "verification": "Notices page read: copyright assigned to NIST; limited copying permitted for research and teaching.",
+      "areas": []
     },
     {
       "id": "nist-handbook",
@@ -539,7 +804,8 @@
       ],
       "notes": "Statistical methods reference. Rights are not stated on the main page, so treat it as link-only until checked.",
       "verified": "2026-12-05",
-      "verification": "Opened; no rights statement on the main page."
+      "verification": "Opened; no rights statement on the main page.",
+      "areas": []
     },
     {
       "id": "wikipedia",
@@ -553,7 +819,8 @@
       "courses": [],
       "notes": "Text is CC BY-SA; images are licensed per file on Commons. Verify the mathematics independently.",
       "verified": "2026-12-05",
-      "verification": "Page links CC BY-SA 4.0."
+      "verification": "Page links CC BY-SA 4.0.",
+      "areas": []
     },
     {
       "id": "mit-ocw",
@@ -571,7 +838,8 @@
       ],
       "notes": "Course materials are CC BY-NC-SA 4.0, but third-party content inside a course may be excluded; check the notice on the specific item.",
       "verified": "2026-12-05",
-      "verification": "Terms page links CC BY-NC-SA 4.0."
+      "verification": "Terms page links CC BY-NC-SA 4.0.",
+      "areas": []
     },
     {
       "id": "ocw-6-011",
@@ -591,7 +859,11 @@
       ],
       "notes": "Chapter PDFs on state space, Wiener filtering and Kalman filtering.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-estimation-tracking",
+        "eng-control"
+      ]
     },
     {
       "id": "ocw-6-041sc",
@@ -611,7 +883,10 @@
       ],
       "notes": "Lectures, recitations and tutorials.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-monte-carlo"
+      ]
     },
     {
       "id": "ocw-6-432",
@@ -631,7 +906,11 @@
       ],
       "notes": "Graduate detection and estimation.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-estimation-tracking",
+        "eng-digital-communications"
+      ]
     },
     {
       "id": "ocw-6-262",
@@ -650,7 +929,10 @@
       ],
       "notes": "Markov chains, renewal and Poisson processes.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-networks-queueing"
+      ]
     },
     {
       "id": "ocw-6-341",
@@ -669,7 +951,12 @@
       ],
       "notes": "Graduate DSP, including multirate and spectral topics.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-multirate-audio",
+        "eng-spectral-analysis",
+        "eng-sampling-quantization"
+      ]
     },
     {
       "id": "ocw-res-6-007",
@@ -688,7 +975,10 @@
       ],
       "notes": "Lecture videos and notes: Fourier, sampling, z-transform.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-sampling-quantization"
+      ]
     },
     {
       "id": "ocw-18-06",
@@ -707,7 +997,8 @@
       ],
       "notes": "Strang lectures.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": []
     },
     {
       "id": "ocw-18-065",
@@ -727,7 +1018,10 @@
       ],
       "notes": "SVD, least squares, low-rank methods.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-sparsity-compressed-sensing"
+      ]
     },
     {
       "id": "ocw-6-046j",
@@ -745,7 +1039,11 @@
       ],
       "notes": "Graduate-level algorithms.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-networks-queueing",
+        "eng-computing-verification"
+      ]
     },
     {
       "id": "ocw-6-441",
@@ -763,7 +1061,10 @@
       ],
       "notes": "Graduate information theory notes.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-information-coding"
+      ]
     },
     {
       "id": "ocw-18-650",
@@ -781,7 +1082,8 @@
       ],
       "notes": "Estimation and hypothesis testing.",
       "verified": "2026-12-05",
-      "verification": "Course page links CC BY-NC-SA 4.0."
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": []
     },
     {
       "id": "ieee-ojsp",
@@ -801,7 +1103,13 @@
       ],
       "notes": "Fully open-access, peer-reviewed signal processing journal. Check the license line on each article.",
       "verified": "2026-12-05",
-      "verification": "Page states the journal is fully open access."
+      "verification": "Page states the journal is fully open access.",
+      "areas": [
+        "eng-spectral-analysis",
+        "eng-estimation-tracking",
+        "eng-arrays-frequency-estimation",
+        "eng-sparsity-compressed-sensing"
+      ]
     },
     {
       "id": "eurasip-jasp",
@@ -820,7 +1128,12 @@
       ],
       "notes": "Open access since 2007 (Springer). Check each article's license.",
       "verified": "2026-12-05",
-      "verification": "Journal page states open access since 2007."
+      "verification": "Journal page states open access since 2007.",
+      "areas": [
+        "eng-spectral-analysis",
+        "eng-adaptive-filtering",
+        "eng-arrays-frequency-estimation"
+      ]
     },
     {
       "id": "ejp-ecp",
@@ -839,7 +1152,8 @@
       ],
       "notes": "Open-access research journals with no author fees.",
       "verified": "2026-12-05",
-      "verification": "IMS page states no author fees; open access."
+      "verification": "IMS page states no author fees; open access.",
+      "areas": []
     },
     {
       "id": "probability-surveys",
@@ -858,7 +1172,8 @@
       ],
       "notes": "Open-access survey articles; good starting point for a topic overview.",
       "verified": null,
-      "verification": "Not checked: page did not render for automated tools."
+      "verification": "Not checked: page did not render for automated tools.",
+      "areas": []
     },
     {
       "id": "statistics-surveys",
@@ -876,7 +1191,8 @@
       ],
       "notes": "Open-access survey articles.",
       "verified": null,
-      "verification": "Not checked: page did not render for automated tools."
+      "verification": "Not checked: page did not render for automated tools.",
+      "areas": []
     },
     {
       "id": "jmlr",
@@ -894,7 +1210,8 @@
       "courses": [],
       "notes": "Free open-access journal. Check each paper's license.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "theory-of-computing",
@@ -913,7 +1230,10 @@
       ],
       "notes": "Open-access theoretical computer science. Authors keep copyright and grant a Creative Commons license per article.",
       "verified": "2026-12-05",
-      "verification": "Copyright page read."
+      "verification": "Copyright page read.",
+      "areas": [
+        "eng-computing-verification"
+      ]
     },
     {
       "id": "lipics",
@@ -931,7 +1251,10 @@
       ],
       "notes": "Open proceedings of algorithms conferences (ESA, ICALP, STACS and others).",
       "verified": "2026-12-05",
-      "verification": "Page links CC BY 4.0."
+      "verification": "Page links CC BY 4.0.",
+      "areas": [
+        "eng-computing-verification"
+      ]
     },
     {
       "id": "dmtcs",
@@ -950,7 +1273,8 @@
       ],
       "notes": "Diamond open access. Licenses differ per article (some are only the arXiv non-exclusive license).",
       "verified": "2026-12-05",
-      "verification": "Site lists several per-article licenses."
+      "verification": "Site lists several per-article licenses.",
+      "areas": []
     },
     {
       "id": "distill",
@@ -968,7 +1292,8 @@
       "courses": [],
       "notes": "Peer-reviewed interactive explanations; an archive (publication paused 2021) and the best model for interactive figures. Figures reused from elsewhere are excluded and marked 'Figure from ...'.",
       "verified": "2026-12-05",
-      "verification": "Article footer: diagrams and text CC BY 2.0 unless noted otherwise."
+      "verification": "Article footer: diagrams and text CC BY 2.0 unless noted otherwise.",
+      "areas": []
     },
     {
       "id": "joss",
@@ -984,7 +1309,10 @@
       "courses": [],
       "notes": "Peer-reviewed software papers; useful for finding reference implementations.",
       "verified": "2026-12-05",
-      "verification": "Page links CC BY 4.0."
+      "verification": "Page links CC BY 4.0.",
+      "areas": [
+        "eng-computing-verification"
+      ]
     },
     {
       "id": "arxiv",
@@ -1003,7 +1331,11 @@
       "courses": [],
       "notes": "Preprints, not peer reviewed. Many carry only arXiv's non-exclusive distribution license, which means link only.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": [
+        "eng-sparsity-compressed-sensing",
+        "eng-digital-communications"
+      ]
     },
     {
       "id": "physionet",
@@ -1022,7 +1354,10 @@
       ],
       "notes": "Physiological signals (EEG, ECG) for spectral examples; the license is set per dataset.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": [
+        "eng-biomedical-signals"
+      ]
     },
     {
       "id": "uci-ml",
@@ -1038,7 +1373,8 @@
       "courses": [],
       "notes": "Datasets with a license stated per dataset.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "noaa-ncei",
@@ -1057,7 +1393,8 @@
       ],
       "notes": "US government climate and time-series data. Check each dataset's terms.",
       "verified": "2026-12-05",
-      "verification": "HTTP 200; no license statement checked"
+      "verification": "HTTP 200; no license statement checked",
+      "areas": []
     },
     {
       "id": "scipy-docs",
@@ -1075,7 +1412,831 @@
       "courses": [],
       "notes": "Reference algorithms (signal, linalg, optimize) for cross-checking engines. The license applies to the code; it was not re-checked on the docs page.",
       "verified": null,
-      "verification": "HTTP 200; license not re-checked on the page."
+      "verification": "HTTP 200; license not re-checked on the page.",
+      "areas": [
+        "eng-spectral-analysis",
+        "eng-multirate-audio"
+      ]
+    },
+    {
+      "id": "ocw-6-450",
+      "name": "MIT 6.450 Principles of Digital Communication I",
+      "url": "https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "probability",
+        "stochastic-processes"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Gallager's graduate course: modulation, AWGN detection, random processes in communication.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-digital-communications"
+      ]
+    },
+    {
+      "id": "ocw-6-02",
+      "name": "MIT 6.02 Digital Communication Systems",
+      "url": "https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "information-theory",
+        "signals-systems"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "notes": "Undergraduate systems view: coding, modulation, noise, networks.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-digital-communications",
+        "eng-information-coding",
+        "eng-networks-queueing"
+      ]
+    },
+    {
+      "id": "ocw-6-451",
+      "name": "MIT 6.451 Principles of Digital Communication II",
+      "url": "https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "information-theory"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Coding for the AWGN channel: algebraic and graph-based codes.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-information-coding"
+      ]
+    },
+    {
+      "id": "ocw-16-322",
+      "name": "MIT 16.322 Stochastic Estimation and Control",
+      "url": "https://ocw.mit.edu/courses/16-322-stochastic-estimation-and-control-fall-2004/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "stochastic-processes",
+        "statistics-estimation"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "notes": "Random processes, Wiener and Kalman filtering for estimation and control.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-estimation-tracking",
+        "eng-control"
+      ]
+    },
+    {
+      "id": "ocw-6-241j",
+      "name": "MIT 6.241J Dynamic Systems and Control",
+      "url": "https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "linear-algebra",
+        "differential-difference-equations"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "State-space systems, controllability, observability.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-control"
+      ]
+    },
+    {
+      "id": "ocw-6-231",
+      "name": "MIT 6.231 Dynamic Programming and Stochastic Control",
+      "url": "https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "optimization",
+        "stochastic-processes"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Bertsekas: dynamic programming, LQG, partially observed systems.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-control"
+      ]
+    },
+    {
+      "id": "ocw-6-436j",
+      "name": "MIT 6.436J Fundamentals of Probability",
+      "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "probability",
+        "stochastic-processes"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Measure-theoretic graduate probability: sigma-fields, integration, convergence, limit theorems.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-monte-carlo"
+      ]
+    },
+    {
+      "id": "ocw-6-345",
+      "name": "MIT 6.345 Automatic Speech Recognition",
+      "url": "https://ocw.mit.edu/courses/6-345-automatic-speech-recognition-spring-2003/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "signals-systems"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Speech signal analysis, including linear prediction.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-speech-linear-prediction"
+      ]
+    },
+    {
+      "id": "ocw-2-161",
+      "name": "MIT 2.161 Signal Processing: Continuous and Discrete",
+      "url": "https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "signals-systems",
+        "transforms-harmonic-analysis"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Engineering DSP: sampling, filters, spectral analysis, Wiener and adaptive filters.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-spectral-analysis",
+        "eng-adaptive-filtering",
+        "eng-sampling-quantization"
+      ]
+    },
+    {
+      "id": "ocw-6-006",
+      "name": "MIT 6.006 Introduction to Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "graph-theory-algorithms"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "Graph search, shortest paths, dynamic programming.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-networks-queueing"
+      ]
+    },
+    {
+      "id": "ocw-6-854j",
+      "name": "MIT 6.854J Advanced Algorithms",
+      "url": "https://ocw.mit.edu/courses/6-854j-advanced-algorithms-fall-2008/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "graph-theory-algorithms",
+        "optimization"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "Network flow, linear programming, approximation algorithms.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-networks-queueing",
+        "eng-computing-verification"
+      ]
+    },
+    {
+      "id": "ocw-18-404j",
+      "name": "MIT 18.404J Theory of Computation",
+      "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "discrete-mathematics",
+        "graph-theory-algorithms"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "Sipser: computability, NP-completeness, SAT.",
+      "verified": "2026-12-05",
+      "verification": "Course page links CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-computing-verification"
+      ]
+    },
+    {
+      "id": "labbe-kalman",
+      "name": "Labbe, Kalman and Bayesian Filters in Python",
+      "url": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "CC-BY-4.0",
+      "figure_reuse": "adapt",
+      "topics": [
+        "statistics-estimation",
+        "stochastic-processes"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "notes": "Interactive Jupyter book on Kalman, extended and unscented filters, and particle filters. The book text is CC BY 4.0; its software has its own license.",
+      "verified": "2026-12-05",
+      "verification": "README: book licensed CC BY 4.0.",
+      "areas": [
+        "eng-estimation-tracking"
+      ]
+    },
+    {
+      "id": "pysdr",
+      "name": "Lichtman, PySDR: A Guide to SDR and DSP using Python",
+      "url": "https://pysdr.org/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "signals-systems",
+        "transforms-harmonic-analysis"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Software-defined radio: IQ sampling, filters, multirate, synchronization, beamforming, with interactive examples.",
+      "verified": "2026-12-05",
+      "verification": "Footer: licensed under CC BY-NC-SA 4.0.",
+      "areas": [
+        "eng-digital-communications",
+        "eng-multirate-audio",
+        "eng-arrays-frequency-estimation"
+      ]
+    },
+    {
+      "id": "astrom-murray",
+      "name": "Astrom & Murray, Feedback Systems",
+      "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "differential-difference-equations",
+        "linear-algebra"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Control textbook. Princeton UP holds the book copyright and allows free online access. Only the wiki pages themselves are CC BY-NC-SA.",
+      "verified": "2026-12-05",
+      "verification": "Page read: book copyright Princeton UP; wiki content CC BY-NC-SA.",
+      "areas": [
+        "eng-control"
+      ]
+    },
+    {
+      "id": "sp4comm",
+      "name": "Prandoni & Vetterli, Signal Processing for Communications",
+      "url": "https://www.sp4comm.org/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "signals-systems",
+        "transforms-harmonic-analysis"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Free PDF; no open license is stated.",
+      "verified": "2026-12-05",
+      "verification": "Opened in a browser: 'PDF freely available online', no license.",
+      "areas": [
+        "eng-digital-communications",
+        "eng-sampling-quantization"
+      ]
+    },
+    {
+      "id": "wavelets-subband",
+      "name": "Vetterli & Kovacevic, Wavelets and Subband Coding",
+      "url": "https://waveletsandsubbandcoding.org/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "transforms-harmonic-analysis",
+        "signals-systems"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Classic filter-bank and wavelet text. The authors hold the copyright and distribute it free.",
+      "verified": "2026-12-05",
+      "verification": "Page read: authors bought back the copyright and distribute it freely.",
+      "areas": [
+        "eng-multirate-audio"
+      ]
+    },
+    {
+      "id": "tse-viswanath",
+      "name": "Tse & Viswanath, Fundamentals of Wireless Communication",
+      "url": "https://web.stanford.edu/~dntse/wireless_book.html",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "probability",
+        "information-theory"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Fading channels, diversity, MIMO, capacity. Copyright is held by Cambridge University Press.",
+      "verified": "2026-12-05",
+      "verification": "Page read: copyright Cambridge University Press.",
+      "areas": [
+        "eng-digital-communications"
+      ]
+    },
+    {
+      "id": "essential-coding-theory",
+      "name": "Guruswami, Rudra & Sudan, Essential Coding Theory",
+      "url": "https://cse.buffalo.edu/faculty/atri/courses/coding-theory/book/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "CC-BY-NC-ND-3.0",
+      "figure_reuse": "link-only",
+      "topics": [
+        "information-theory",
+        "discrete-mathematics"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-641"
+      ],
+      "notes": "Error-correcting codes. The no-derivatives license means link only.",
+      "verified": "2026-12-05",
+      "verification": "Page states CC BY-NC-ND 3.0.",
+      "areas": [
+        "eng-information-coding"
+      ]
+    },
+    {
+      "id": "arora-barak",
+      "name": "Arora & Barak, Computational Complexity: A Modern Approach (draft)",
+      "url": "https://theory.cs.princeton.edu/complexity/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "graph-theory-algorithms",
+        "discrete-mathematics"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "Free draft of the complexity textbook.",
+      "verified": "2026-12-05",
+      "verification": "HTTP 200; no license statement found.",
+      "areas": [
+        "eng-computing-verification"
+      ]
+    },
+    {
+      "id": "boneh-shoup",
+      "name": "Boneh & Shoup, A Graduate Course in Applied Cryptography",
+      "url": "https://toc.cryptobook.us/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "discrete-mathematics",
+        "algebra"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "Free graduate cryptography text.",
+      "verified": "2026-12-05",
+      "verification": "HTTP 200; no license statement found.",
+      "areas": [
+        "eng-information-coding"
+      ]
+    },
+    {
+      "id": "hastie-sparsity",
+      "name": "Hastie, Tibshirani & Wainwright, Statistical Learning with Sparsity",
+      "url": "https://hastie.su.domains/StatLearnSparsity/",
+      "kind": "textbook",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "statistics-estimation",
+        "optimization"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Free PDF on the lasso, l1 methods and sparse recovery.",
+      "verified": "2026-12-05",
+      "verification": "HTTP 200; no license statement found.",
+      "areas": [
+        "eng-sparsity-compressed-sensing"
+      ]
+    },
+    {
+      "id": "ieee-ojcoms",
+      "name": "IEEE Open Journal of the Communications Society",
+      "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms",
+      "kind": "journal",
+      "peer_reviewed": "yes",
+      "license": "per-article",
+      "figure_reuse": "per-item",
+      "topics": [
+        "probability",
+        "information-theory"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Open-access, peer-reviewed communications journal.",
+      "verified": "2026-12-05",
+      "verification": "Page states open access and peer review.",
+      "areas": [
+        "eng-digital-communications"
+      ]
+    },
+    {
+      "id": "ieee-ojcsys",
+      "name": "IEEE Open Journal of Control Systems",
+      "url": "https://ieeecss.org/publication/ieee-open-journal-control-systems",
+      "kind": "journal",
+      "peer_reviewed": "yes",
+      "license": "per-article",
+      "figure_reuse": "per-item",
+      "topics": [
+        "stochastic-processes",
+        "optimization"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Open-access control systems journal.",
+      "verified": "2026-12-05",
+      "verification": "Page states open access.",
+      "areas": [
+        "eng-control"
+      ]
+    },
+    {
+      "id": "eurasip-jwcn",
+      "name": "EURASIP Journal on Wireless Communications and Networking",
+      "url": "https://jwcn-eurasipjournals.springeropen.com/",
+      "kind": "journal",
+      "peer_reviewed": "yes",
+      "license": "per-article",
+      "figure_reuse": "per-item",
+      "topics": [
+        "probability",
+        "information-theory"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "Open-access wireless communications and networking.",
+      "verified": "2026-12-05",
+      "verification": "Journal page: publishing model open access.",
+      "areas": [
+        "eng-digital-communications",
+        "eng-networks-queueing"
+      ]
+    },
+    {
+      "id": "eurasip-jasmp",
+      "name": "EURASIP Journal on Audio, Speech, and Music Processing",
+      "url": "https://asmp-eurasipjournals.springeropen.com/",
+      "kind": "journal",
+      "peer_reviewed": "yes",
+      "license": "per-article",
+      "figure_reuse": "per-item",
+      "topics": [
+        "signals-systems"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Open-access audio and speech processing.",
+      "verified": "2026-12-05",
+      "verification": "Journal page: publishing model open access.",
+      "areas": [
+        "eng-speech-linear-prediction",
+        "eng-multirate-audio"
+      ]
+    },
+    {
+      "id": "ieee-access",
+      "name": "IEEE Access",
+      "url": "https://ieeeaccess.ieee.org/",
+      "kind": "journal",
+      "peer_reviewed": "yes",
+      "license": "per-article",
+      "figure_reuse": "per-item",
+      "topics": [],
+      "courses": [],
+      "notes": "Broad gold open-access engineering journal; quality varies, so prefer survey or tutorial papers.",
+      "verified": "2026-12-05",
+      "verification": "Page states gold fully open access.",
+      "areas": [
+        "eng-adaptive-filtering",
+        "eng-biomedical-signals"
+      ]
+    },
+    {
+      "id": "ipol",
+      "name": "Image Processing On Line (IPOL)",
+      "url": "https://www.ipol.im/",
+      "kind": "journal",
+      "peer_reviewed": "yes",
+      "license": "CC-BY-NC-SA",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [
+        "signals-systems",
+        "numerical-analysis"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Peer-reviewed algorithm descriptions with code and online demos; a model for reproducible interactive work. Articles are CC BY-NC-SA; code has free-software licenses.",
+      "verified": "2026-12-05",
+      "verification": "Editorial policy page read.",
+      "areas": [
+        "eng-sparsity-compressed-sensing"
+      ]
+    },
+    {
+      "id": "gnuradio",
+      "name": "GNU Radio",
+      "url": "https://github.com/gnuradio/gnuradio",
+      "kind": "software",
+      "peer_reviewed": "no",
+      "license": "GPL-3.0",
+      "figure_reuse": "link-only",
+      "topics": [
+        "signals-systems"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Open-source SDR framework: filters, polyphase channelizers, modulation blocks. GPL code is for reference only; copying it would make the site GPL.",
+      "verified": "2026-12-05",
+      "verification": "GitHub license: GPL-3.0.",
+      "areas": [
+        "eng-digital-communications",
+        "eng-multirate-audio"
+      ]
+    },
+    {
+      "id": "mne-python",
+      "name": "MNE-Python",
+      "url": "https://mne.tools/stable/index.html",
+      "kind": "software",
+      "peer_reviewed": "no",
+      "license": "BSD-3-Clause",
+      "figure_reuse": "adapt",
+      "topics": [
+        "signals-systems",
+        "statistics-estimation"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "EEG/MEG analysis: filtering, spectra, time-frequency.",
+      "verified": "2026-12-05",
+      "verification": "GitHub license: BSD-3-Clause.",
+      "areas": [
+        "eng-biomedical-signals",
+        "eng-spectral-analysis"
+      ]
+    },
+    {
+      "id": "filterpy",
+      "name": "FilterPy",
+      "url": "https://filterpy.readthedocs.io/",
+      "kind": "software",
+      "peer_reviewed": "no",
+      "license": "MIT",
+      "figure_reuse": "adapt",
+      "topics": [
+        "statistics-estimation"
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "notes": "Kalman and Bayesian filter implementations for cross-checking.",
+      "verified": "2026-12-05",
+      "verification": "GitHub license: MIT.",
+      "areas": [
+        "eng-estimation-tracking"
+      ]
+    },
+    {
+      "id": "python-control",
+      "name": "Python Control Systems Library",
+      "url": "https://python-control.readthedocs.io/",
+      "kind": "software",
+      "peer_reviewed": "no",
+      "license": "BSD-3-Clause",
+      "figure_reuse": "adapt",
+      "topics": [
+        "differential-difference-equations",
+        "linear-algebra"
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "notes": "State-space, LQR and Kalman design routines.",
+      "verified": "2026-12-05",
+      "verification": "GitHub license: BSD-3-Clause.",
+      "areas": [
+        "eng-control"
+      ]
+    },
+    {
+      "id": "networkx",
+      "name": "NetworkX",
+      "url": "https://networkx.org/",
+      "kind": "software",
+      "peer_reviewed": "no",
+      "license": "BSD-3-Clause",
+      "figure_reuse": "adapt",
+      "topics": [
+        "graph-theory-algorithms"
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "Graph algorithms (shortest paths, flows, cliques, coloring) for cross-checking.",
+      "verified": "2026-12-05",
+      "verification": "LICENSE.txt: 3-clause BSD.",
+      "areas": [
+        "eng-networks-queueing",
+        "eng-computing-verification"
+      ]
+    },
+    {
+      "id": "cvxpy",
+      "name": "CVXPY",
+      "url": "https://www.cvxpy.org/",
+      "kind": "software",
+      "peer_reviewed": "no",
+      "license": "Apache-2.0",
+      "figure_reuse": "adapt",
+      "topics": [
+        "optimization"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Convex optimization modeling (lasso, LP) for cross-checking.",
+      "verified": "2026-12-05",
+      "verification": "GitHub license: Apache-2.0.",
+      "areas": [
+        "eng-sparsity-compressed-sensing"
+      ]
+    },
+    {
+      "id": "librispeech",
+      "name": "LibriSpeech ASR corpus",
+      "url": "https://www.openslr.org/12/",
+      "kind": "dataset",
+      "peer_reviewed": "no",
+      "license": "CC-BY-4.0",
+      "figure_reuse": "adapt",
+      "topics": [
+        "signals-systems"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Read English speech; good for linear-prediction and spectrogram examples.",
+      "verified": "2026-12-05",
+      "verification": "Page states License: CC BY 4.0.",
+      "areas": [
+        "eng-speech-linear-prediction"
+      ]
+    },
+    {
+      "id": "physionet-chbmit",
+      "name": "CHB-MIT Scalp EEG Database",
+      "url": "https://physionet.org/content/chbmit/",
+      "kind": "dataset",
+      "peer_reviewed": "no",
+      "license": "ODC-By-1.0",
+      "figure_reuse": "adapt",
+      "topics": [
+        "signals-systems",
+        "stochastic-processes"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "Pediatric scalp EEG with seizure annotations.",
+      "verified": "2026-12-05",
+      "verification": "Page states Open Data Commons Attribution License v1.0.",
+      "areas": [
+        "eng-biomedical-signals"
+      ]
+    },
+    {
+      "id": "physionet-eegmmidb",
+      "name": "EEG Motor Movement/Imagery Dataset",
+      "url": "https://physionet.org/content/eegmmidb/",
+      "kind": "dataset",
+      "peer_reviewed": "no",
+      "license": "ODC-By-1.0",
+      "figure_reuse": "adapt",
+      "topics": [
+        "signals-systems",
+        "stochastic-processes"
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "notes": "64-channel EEG during motor tasks; shows mu and beta rhythm changes.",
+      "verified": "2026-12-05",
+      "verification": "Page states Open Data Commons Attribution License v1.0.",
+      "areas": [
+        "eng-biomedical-signals"
+      ]
     }
   ]
 }
