@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antiderivatives | Math Concepts | Learning Lab</title>
+<meta name="description" content="Recognize primitive functions and keep constants and domain intervals explicit.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/math.css">
+<script src="../../assets/app.js" defer></script>
+<script type="module" src="../../assets/math.js"></script>
+</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-row">
+   <a class="brand" href="../../" aria-label="Learning Lab home"><span class="brand-mark">RH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
+   <nav class="site-nav" aria-label="Primary"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../#resources">Learning Resources</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../#about">About</a></nav>
+   <div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button><a class="nav-github" href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></div>
+ </div></header>
+<main id="main" class="container math-main"><p class="math-breadcrumb"><a href="../">Math Concepts</a> / <a href="../categories/calculus/">Calculus</a></p>
+<article class="concept-article"><header class="math-intro"><p class="section-label">Calculus</p><h1>Antiderivatives</h1><p>Recognize primitive functions and keep constants and domain intervals explicit.</p></header>
+<nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
+<p class="concept-meta">Introductory · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../derivative-rules/">Derivative rules</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
+<section id="definition"><h2>Definition</h2><p>An antiderivative F of f on an interval satisfies F′ = f there. Every antiderivative on that interval differs by a constant C.</p><p class="math-formula">∫ x^p dx = x^(p+1)/(p+1) + C  (p ≠ −1)
+∫ dx/x = ln|x| + C
+∫ exp(ax+b) dx = exp(ax+b)/a + C  (a ≠ 0)
+∫ a^x dx = a^x/ln a + C  (a &gt; 0, a ≠ 1)
+∫ sin x dx = −cos x + C; ∫ cos x dx = sin x + C
+∫ sec² x dx = tan x + C
+∫ dx/(1+x²) = arctan x + C
+∫ dx/√(1−x²) = arcsin x + C
+∫ (ln x)/x dx = (ln x)²/2 + C
+∫ (ln x)/x² dx = −(ln x+1)/x + C
+∫ x exp(−ax²) dx = −exp(−ax²)/(2a) + C  (a ≠ 0)
+∫ exp(jux) dx = exp(jux)/(ju) + C  (u ≠ 0)</p><h3>Assumptions and conventions</h3><ul><li>Real p uses x &gt; 0; integer powers may extend to other valid intervals. The reciprocal excludes zero and may have different constants on the two half-lines.</li><li>ln x expressions require x &gt; 0; arcsin requires −1 &lt; x &lt; 1; sec² excludes poles. Use connected intervals without singularities.</li><li>a in exp(ax+b) and x exp(−ax²) is real and nonzero; the zero cases integrate as exp(b)x + C and x²/2 + C. For a^x at a = 1 the primitive is x + C.</li><li>u is a fixed real frequency, j² = −1, and C may be complex. At u = 0 the last primitive is x + C.</li></ul></section>
+<section id="reasoning"><h2>Reasoning</h2><details><summary>Study the derivation step by step</summary><ol><li>Reverse the derivative power rule; its division by p+1 explains the separate reciprocal case.</li><li>Reverse the chain rule for exponential, logarithmic and inverse-trigonometric entries.</li><li>For (ln x)/x use the substitution v = ln x; for (ln x)/x² apply integration by parts.</li><li>For x exp(−ax²) substitute v = −ax². For the complex kernel differentiate the candidate exp(jux)/(ju) directly.</li><li>Differentiate each candidate on its domain. The mean value theorem shows that any two real primitives differ by a constant on an interval (apply separately to complex components).</li></ol></details></section>
+<section id="example"><h2>Worked example</h2><p>On x &gt; 0, ∫ from 1 to e² of (ln x)/x dx = [(ln x)²/2]_1^(e²) = 2. The indefinite result is (ln x)²/2 + C.</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>Dropping +C loses the family of primitives. An expression containing 1/a or 1/u does not cover a zero parameter; use the separate cases.</p></aside></section>
+<section id="check"><h2>Check your understanding</h2><p>Evaluate ∫ from 0 to 1 of x exp(−3x²) dx.</p><details><summary>Show reasoning</summary><p>Using −exp(−3x²)/6 gives (1 − exp(−3))/6.</p></details></section>
+<section id="verification"><h2>Mathematical verification</h2><p>Independent deterministic checks: tests/test_math_batch_a.py, test_antiderivatives. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
+<section id="connections"><h2>Connections</h2><ul><li>Related: <a href="../integration-techniques/">Integration techniques</a></li></ul><h3>Course relevance</h3><p><a href="https://rhhanson-umd.github.io/ENEE-620/">ENEE 620</a>, <a href="https://rhhanson-umd.github.io/ENEE-630/">ENEE 630</a>, <a href="https://rhhanson-umd.github.io/ENEE-641/">ENEE 641</a></p><p>These are general mathematical connections. Consult each independent course site for its actual syllabus and covered material.</p><p><a href="../?course=ENEE-620">Browse concepts relevant to ENEE 620</a></p></section>
+<section id="references"><h2>References</h2><ul><li><a href="https://openstax.org/details/books/calculus-volume-1">OpenStax: Calculus Volume 1</a>. Free public further reading; no material reproduced.</li><li><a href="https://openstax.org/details/books/calculus-volume-2">OpenStax: Calculus Volume 2</a>. Free public further reading; no material reproduced.</li></ul></section></article></main>
+<footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../../#courses">Courses</a><a href="../../#resources">Resources</a><a href="../../quick-reference.html">Quick Reference</a><a href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><section class="container rights-notice" aria-labelledby="rights-title">
+<h2 id="rights-title">Copyright, attribution &amp; educational use</h2>
+<p>RHHanson-UMD Learning Lab is an independent, student-created educational resource, not affiliated with or endorsed by the University of Maryland, its instructors, publishers, or linked resource providers. Our teaching examples and visualizations are independently authored; third-party resources remain subject to their owners' rights and applicable licenses. We aim to credit sources and link to original materials. If you believe content requires attribution, correction, or removal, please <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> for review. Do not post confidential course material or personal data in public issues. <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" target="_blank" rel="noopener noreferrer">Read our rights-review process</a>.</p>
+</section>
+</footer></body></html>
