@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithm rules | Math Concepts | Learning Lab</title>
+<meta name="description" content="Convert multiplication into addition with explicit positive-argument domains.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/math.css">
+<script src="../../assets/app.js" defer></script>
+<script type="module" src="../../assets/math.js"></script>
+</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-row">
+   <a class="brand" href="../../" aria-label="Learning Lab home"><span class="brand-mark">RH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
+   <nav class="site-nav" aria-label="Primary"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../#resources">Learning Resources</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../#about">About</a></nav>
+   <div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button><a class="nav-github" href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></div>
+ </div></header>
+<main id="main" class="container math-main"><p class="math-breadcrumb"><a href="../">Math Concepts</a> / <a href="../categories/algebra/">Algebra</a></p>
+<article class="concept-article"><header class="math-intro"><p class="section-label">Algebra</p><h1>Logarithm rules</h1><p>Convert multiplication into addition with explicit positive-argument domains.</p></header>
+<nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
+<p class="concept-meta">Introductory · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../exponent-rules/">Exponent rules</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
+<section id="definition"><h2>Definition</h2><p>For b &gt; 0 and b ≠ 1, log_b x is the unique real exponent y satisfying b^y = x. Its argument must be positive.</p><p class="math-formula">log_b(xy) = log_b x + log_b y
+log_b(x/y) = log_b x − log_b y
+log_b(x^r) = r log_b x
+log_b x = ln x / ln b
+a^(log_b n) = n^(log_b a)</p><h3>Assumptions and conventions</h3><ul><li>x,y,a,n are positive reals; b &gt; 0 with b ≠ 1, and r is real.</li><li>ln is the natural logarithm. The formulas are real identities, not unqualified rules for complex logarithms.</li></ul></section>
+<section id="reasoning"><h2>Reasoning</h2><details><summary>Study the derivation step by step</summary><ol><li>Set x = b^u and y = b^v; multiply or divide the powers and invert with log_b.</li><li>Use x^r = b^(ru) to obtain the power rule.</li><li>Taking ln of b^u = x gives u ln b = ln x; ln b is nonzero.</li><li>Both a^(log_b n) and n^(log_b a) equal exp((ln a)(ln n)/ln b).</li></ol></details></section>
+<section id="example"><h2>Worked example</h2><p>For b = 3, x = 9 and y = 27, log_3(xy) = log_3 243 = 5 = 2 + 3. Also 9^(log_3 27) = 9³ = 729 = 27² = 27^(log_3 9).</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>log(x + y) does not split into log x + log y. For negative x, ln(x²) = 2 ln|x| is valid, whereas 2 ln x is not real.</p></aside></section>
+<section id="check"><h2>Check your understanding</h2><p>What is log_(1/2) 8, and is a base below one allowed?</p><details><summary>Show reasoning</summary><p>It is −3 because (1/2)^(−3) = 8. Bases between zero and one are allowed; base one is not.</p></details></section>
+<section id="verification"><h2>Mathematical verification</h2><p>Independent deterministic checks: tests/test_math_batch_a.py, test_logarithms. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
+<section id="connections"><h2>Connections</h2><p>Explore more ideas in the category directory.</p><h3>Course relevance</h3><p><a href="https://rhhanson-umd.github.io/ENEE-620/">ENEE 620</a>, <a href="https://rhhanson-umd.github.io/ENEE-630/">ENEE 630</a>, <a href="https://rhhanson-umd.github.io/ENEE-641/">ENEE 641</a></p><p>These are general mathematical connections. Consult each independent course site for its actual syllabus and covered material.</p><p><a href="../?course=ENEE-620">Browse concepts relevant to ENEE 620</a></p></section>
+<section id="references"><h2>References</h2><ul><li><a href="https://openstax.org/details/books/algebra-and-trigonometry-2e">OpenStax: Algebra and Trigonometry 2e</a>. Free public further reading; no material reproduced.</li></ul></section></article></main>
+<footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../../#courses">Courses</a><a href="../../#resources">Resources</a><a href="../../quick-reference.html">Quick Reference</a><a href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><section class="container rights-notice" aria-labelledby="rights-title">
+<h2 id="rights-title">Copyright, attribution &amp; educational use</h2>
+<p>RHHanson-UMD Learning Lab is an independent, student-created educational resource, not affiliated with or endorsed by the University of Maryland, its instructors, publishers, or linked resource providers. Our teaching examples and visualizations are independently authored; third-party resources remain subject to their owners' rights and applicable licenses. We aim to credit sources and link to original materials. If you believe content requires attribution, correction, or removal, please <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> for review. Do not post confidential course material or personal data in public issues. <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" target="_blank" rel="noopener noreferrer">Read our rights-review process</a>.</p>
+</section>
+</footer></body></html>

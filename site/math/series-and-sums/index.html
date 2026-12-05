@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series and sums | Math Concepts | Learning Lab</title>
+<meta name="description" content="Evaluate finite sums exactly and state convergence conditions for infinite series.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/math.css">
+<script src="../../assets/app.js" defer></script>
+<script type="module" src="../../assets/math.js"></script>
+</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-row">
+   <a class="brand" href="../../" aria-label="Learning Lab home"><span class="brand-mark">RH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
+   <nav class="site-nav" aria-label="Primary"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../#resources">Learning Resources</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../#about">About</a></nav>
+   <div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button><a class="nav-github" href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></div>
+ </div></header>
+<main id="main" class="container math-main"><p class="math-breadcrumb"><a href="../">Math Concepts</a> / <a href="../categories/algebra/">Algebra</a></p>
+<article class="concept-article"><header class="math-intro"><p class="section-label">Algebra</p><h1>Series and sums</h1><p>Evaluate finite sums exactly and state convergence conditions for infinite series.</p></header>
+<nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
+<p class="concept-meta">Introductory · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="math-prerequisites"><strong>Prerequisites:</strong> No prerequisite concept pages required.</p><p><a href="../conventions/">Shared mathematical conventions</a></p>
+<section id="definition"><h2>Definition</h2><p>A finite sum adds a specified set of terms; an infinite series is the limit of its partial sums. Telescoping works by cancellation, and geometric convergence depends on the ratio.</p><p class="math-formula">Σ_(k=1)^n k = n(n+1)/2
+Σ_(k=N)^M k = M(M+1)/2 − (N−1)N/2
+Σ_(k=0)^n r^k = (1−r^(n+1))/(1−r) for r ≠ 1; = n+1 for r = 1
+Σ_(k=0)^∞ r^k = 1/(1−r), |r| &lt; 1
+Σ_(k=1)^∞ k r^k = r/(1−r)², |r| &lt; 1
+H_n = Σ_(k=1)^n 1/k; ln(n+1) ≤ H_n ≤ 1+ln n
+Σ_(k=N)^M (1/k − 1/(k+1)) = 1/N − 1/(M+1)
+Π_(k=N)^M k/(k+1) = N/(M+1)
+e^x = Σ_(k=0)^∞ x^k/k!</p><h3>Assumptions and conventions</h3><ul><li>n is a nonnegative integer for arithmetic and geometric sums; H_n requires n ≥ 1. Partial ranges and telescoping use integers 1 ≤ N ≤ M.</li><li>r is real (the geometric identities also extend to complex r); infinite geometric and weighted series need |r| &lt; 1. At |r| ≥ 1 their terms fail the necessary zero-term test.</li><li>The exponential series converges absolutely for every real x (also every complex x). Empty sums/products use zero/one when explicitly needed.</li></ul></section>
+<section id="reasoning"><h2>Reasoning</h2><details><summary>Study the derivation step by step</summary><ol><li>Pair k with n+1−k to obtain the arithmetic sum; subtract prefixes for partial ranges.</li><li>Subtract r times a finite geometric sum from itself. For |r| &lt; 1, its last-power remainder tends to zero; at r = 1 count terms instead.</li><li>On each |r| ≤ ρ &lt; 1 the differentiated geometric series converges uniformly. Differentiate and multiply by r to obtain Σ k r^k.</li><li>Bound the decreasing function 1/x by left and right rectangle sums to obtain the harmonic inequalities; write out adjacent terms to telescope sums and products.</li><li>Taylor expansion of exp at zero gives the factorial coefficients. For fixed real x, the remainder is bounded by exp(|x|)|x|^(n+1)/(n+1)!, which tends to zero.</li></ol></details></section>
+<section id="example"><h2>Worked example</h2><p>The integers 6 through 14 sum to 105 − 15 = 90. At r = 1/3, Σ_(k=1)^∞ k/3^k = (1/3)/(2/3)² = 3/4. For N = 3, M = 8 the telescoping product is 3/9 = 1/3.</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>The finite geometric quotient is 0/0 at r = 1; use n+1. The harmonic series diverges even though 1/n → 0, as its logarithmic lower bound shows.</p></aside></section>
+<section id="check"><h2>Check your understanding</h2><p>What is Σ_(k=4)^9 (1/k − 1/(k+1))?</p><details><summary>Show reasoning</summary><p>It is 1/4 − 1/10 = 3/20.</p></details></section>
+<section id="verification"><h2>Mathematical verification</h2><p>Independent deterministic checks: tests/test_math_batch_a.py, test_series_and_sums. Quadrature, finite differences and exact sums test bounded fixtures; convergence and domain hypotheses are justified in the reasoning, not inferred from finite tests.</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
+<section id="connections"><h2>Connections</h2><ul><li>Related: <a href="../exponent-rules/">Exponent rules</a></li><li>Related: Complexity analysis (planned)</li></ul><h3>Course relevance</h3><p><a href="https://rhhanson-umd.github.io/ENEE-620/">ENEE 620</a>, <a href="https://rhhanson-umd.github.io/ENEE-630/">ENEE 630</a>, <a href="https://rhhanson-umd.github.io/ENEE-641/">ENEE 641</a></p><p>These are general mathematical connections. Consult each independent course site for its actual syllabus and covered material.</p><p><a href="../?course=ENEE-620">Browse concepts relevant to ENEE 620</a></p></section>
+<section id="references"><h2>References</h2><ul><li><a href="https://openstax.org/details/books/calculus-volume-2">OpenStax: Calculus Volume 2</a>. Free public further reading; no material reproduced.</li><li><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/">MIT OpenCourseWare: Mathematics for Computer Science</a>. Free public further reading; no material reproduced.</li></ul></section></article></main>
+<footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../../#courses">Courses</a><a href="../../#resources">Resources</a><a href="../../quick-reference.html">Quick Reference</a><a href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><section class="container rights-notice" aria-labelledby="rights-title">
+<h2 id="rights-title">Copyright, attribution &amp; educational use</h2>
+<p>RHHanson-UMD Learning Lab is an independent, student-created educational resource, not affiliated with or endorsed by the University of Maryland, its instructors, publishers, or linked resource providers. Our teaching examples and visualizations are independently authored; third-party resources remain subject to their owners' rights and applicable licenses. We aim to credit sources and link to original materials. If you believe content requires attribution, correction, or removal, please <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> for review. Do not post confidential course material or personal data in public issues. <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" target="_blank" rel="noopener noreferrer">Read our rights-review process</a>.</p>
+</section>
+</footer></body></html>
