@@ -17,3 +17,5 @@ jobs:
       - run: python scripts/validate_sources.py examples/source-record.example.json
       - run: python -m unittest discover -s tests -p 'test_figure_provenance.py'
       - run: python scripts/validate_figures.py examples/figure-record.example.json
+      - run: python scripts/validate_figures.py content/figures.json
+      - run: python -m unittest discover -s tests -p 'test_figure_inventory.py'

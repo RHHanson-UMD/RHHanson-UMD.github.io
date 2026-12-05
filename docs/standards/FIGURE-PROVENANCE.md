@@ -79,3 +79,10 @@ Records never contain private storage URLs, course-material excerpts or images.
 - PR authors confirm, in the PR checklist, that no figure was traced, digitized or copied, and that each figure has a record.
 - Reviewers spot-check one figure per PR against its stated basis.
 - Existing interactive figures get records when each course adopts this standard. A figure without an allowed basis is redrawn as `original-computed` or removed.
+
+This portal's real-figure records live in `content/figures.json`; CI validates
+them and checks inventory completeness with `tests/test_figure_inventory.py`
+(image assets outside vendor, inline SVG/img/canvas and named runtime demos).
+That test documents the stable page/figure matching keys; multiple generator
+paths are separated by `; `. Metadata completeness does not grant publication
+rights, and records marked owner confirmation pending still require that review.
