@@ -71,6 +71,9 @@ For example, `tests/test_math_linear_algebra.py` covers the complex-number and
 linear-algebra batch (#33, batch C). It uses only the standard library, exact
 `Fraction` arithmetic where possible and fixed seeds elsewhere. Each worked
 example and counterexample stated in a record is reproduced there.
+`tests/test_math_probability.py` does the same for the probability batch
+(#33, batch D), adding Simpson quadrature and fixed-seed Monte Carlo where
+exact enumeration is not possible.
 
 Pure computations belong in the existing `learning-core` repository. Local
 copies under `site/assets/vendor/learning-core/` are pinned artifacts, not a
