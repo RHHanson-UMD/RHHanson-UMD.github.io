@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "figure_id": "example-computed-sine",
+      "page": "examples/computed-sine.html",
+      "basis": "original-computed",
+      "generator": "examples/generators/sine.js",
+      "illustrates": "Fictional example of an independently computed sine curve.",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Fictional Example Reviewer"
+      }
+    },
+    {
+      "figure_id": "example-open-adaptation",
+      "page": "examples/open-adaptation.html",
+      "basis": "open-license",
+      "source_url": "https://example.org/fictional-figures/triangle.svg",
+      "author": "Fictional Example Author",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Fictional example only: recoloured an openly licensed triangle; adapted figure retains the same license.",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Fictional Example Reviewer"
+      }
+    },
+    {
+      "figure_id": "example-public-domain",
+      "page": "examples/public-domain.html",
+      "basis": "public-domain",
+      "source_url": "https://example.org/fictional-figures/grid.svg",
+      "license": "public-domain; fictional example of a work with expired copyright, not an actual rights determination.",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Fictional Example Reviewer"
+      }
+    }
+  ]
+}

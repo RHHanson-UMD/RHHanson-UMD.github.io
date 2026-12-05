@@ -56,7 +56,7 @@ Required:
 
 ## Provenance record
 
-Every published figure has one record. The validator follows in a separate PR. The fields are:
+Every published figure has one record. Validate files against `schemas/figure-record.schema.json` with `python scripts/validate_figures.py FILE [FILE ...]`. The fields are:
 
 | Field | Required | Notes |
 | --- | --- | --- |
