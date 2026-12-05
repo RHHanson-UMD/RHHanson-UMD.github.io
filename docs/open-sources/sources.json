@@ -2237,6 +2237,77 @@
       "areas": [
         "eng-biomedical-signals"
       ]
+    },
+    {
+      "id": "openstax",
+      "name": "OpenStax library",
+      "url": "https://openstax.org/subjects",
+      "kind": "catalog",
+      "peer_reviewed": "yes",
+      "license": "varies",
+      "figure_reuse": "per-item",
+      "topics": [
+        "algebra",
+        "trigonometry-geometry",
+        "calculus",
+        "probability",
+        "statistics-estimation"
+      ],
+      "areas": [],
+      "courses": [],
+      "notes": "Rice University's free, peer-reviewed textbook library (successor to OpenStax CNX). Older titles are CC BY; new and updated editions are CC BY-NC-SA. Check the license on each book.",
+      "verified": "2026-12-05",
+      "verification": "OpenStax licensing update (2026-04-22) states the library is moving from mixed CC BY and CC BY-NC-SA to CC BY-NC-SA for new and updated versions; cnx.org now redirects to openstax.org."
+    },
+    {
+      "id": "wikiversity",
+      "name": "Wikiversity",
+      "url": "https://en.wikiversity.org/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-SA-4.0",
+      "figure_reuse": "adapt-share-alike",
+      "topics": [],
+      "areas": [],
+      "courses": [],
+      "notes": "Wikimedia's open learning project: community-written lessons and courses. Quality varies by page; images can carry their own licenses.",
+      "verified": "2026-12-05",
+      "verification": "Site footer states text is CC BY-SA; additional terms may apply."
+    },
+    {
+      "id": "open-course-library",
+      "name": "Open Course Library",
+      "url": "https://opencourselibrary.org/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "CC-BY-3.0",
+      "figure_reuse": "adapt",
+      "topics": [],
+      "areas": [],
+      "courses": [],
+      "notes": "Complete introductory college courses from the Washington State community and technical colleges, downloadable for teaching. Material is hosted in Google Docs; some items are licensed differently.",
+      "verified": "2026-12-05",
+      "verification": "Homepage states content is CC BY 3.0 unless otherwise specified."
+    },
+    {
+      "id": "craie-programming",
+      "name": "Jason James, Harper College course pages",
+      "url": "https://craieprogramming.org/",
+      "kind": "course",
+      "peer_reviewed": "no",
+      "license": "free-to-read",
+      "figure_reuse": "link-only",
+      "topics": [
+        "discrete-mathematics",
+        "graph-theory-algorithms"
+      ],
+      "areas": [],
+      "courses": [
+        "ENEE-641"
+      ],
+      "notes": "An instructor's course notes and exercises for C++, data structures, assembly language and discrete mathematics. All rights reserved; link and cite only.",
+      "verified": "2026-12-05",
+      "verification": "Homepage shows a copyright notice with no license; reuse needs the author's permission."
     }
   ]
 }

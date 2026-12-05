@@ -84,7 +84,7 @@ def main():
                 f'{page}: shared theme missing')
 
     require((SITE / ".nojekyll").is_file(), "Missing .nojekyll for Pages")
-    for marker in ("COURSES", "FILTERS", "RESOURCES"):
+    for marker in ("COURSES", "FILTERS", "RESOURCES", "LIBRARY_FILTERS", "LIBRARY"):
         require(home.count(f"<!-- {marker}_BEGIN -->") == 1,
                 f"{marker}: missing/duplicate BEGIN marker")
         require(home.count(f"<!-- {marker}_END -->") == 1,
@@ -117,8 +117,19 @@ def main():
         require(escape(resource["url"], quote=True) in home,
                 f"Missing toolbox link: {resource['name']}")
 
+    library = json.loads((ROOT / "docs/open-sources/sources.json").read_text(encoding="utf-8"))
+    require('id="library-search"' in home, "Missing searchable open library")
+    require('href="#open-library"' in home and 'href="./#open-library"' in quick,
+            "Homepage and Quick Reference must link to the open library")
+    for source in library["sources"]:
+        require(escape(source["url"], quote=True) in home,
+                f"Missing open-library link: {source['name']}")
+    require(home.count('class="library-item"') == len(library["sources"]),
+            "Open library entry count does not match sources.json")
+
     print(f"Static Pages checks passed: {len(courses)} courses, "
           f"{len(urls)} resources, {len(categories)} categories, "
+          f"{len(library['sources'])} open sources, "
           "two dark-first pages and all local linked files.")
 
 
