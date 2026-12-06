@@ -1817,6 +1817,12 @@
       "why": ""
     },
     {
+      "from": "floor-ceiling-modulo",
+      "to": "modular-arithmetic-congruences",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "fourier-transform",
       "to": "field-communications",
       "type": "application",
@@ -1915,6 +1921,18 @@
     {
       "from": "functions-domain-range",
       "to": "linear-equations-inequalities",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "functions-injective-surjective",
+      "to": "set-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "functions-injective-surjective",
+      "to": "function-composition-inverses",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2029,6 +2047,12 @@
     {
       "from": "gaussian-moments",
       "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gcd-euclidean-algorithm",
+      "to": "floor-ceiling-modulo",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2172,6 +2196,12 @@
     },
     {
       "from": "graph-traversal",
+      "to": "trees-graph-basics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "graph-traversal",
       "to": "complexity-analysis",
       "type": "strict_prerequisite",
       "why": ""
@@ -2281,6 +2311,18 @@
     {
       "from": "improper-integrals",
       "to": "fundamental-theorem-of-calculus",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "inclusion-exclusion",
+      "to": "set-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "inclusion-exclusion",
+      "to": "combinatorics",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3149,6 +3191,18 @@
       "why": ""
     },
     {
+      "from": "mathematical-induction",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "mathematical-induction",
+      "to": "proof-techniques",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "matrix-decompositions",
       "to": "eigenvalues-eigenvectors",
       "type": "related",
@@ -3337,6 +3391,18 @@
     {
       "from": "minimum-spanning-trees",
       "to": "graph-traversal",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "modular-arithmetic-congruences",
+      "to": "floor-ceiling-modulo",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "modular-arithmetic-congruences",
+      "to": "gcd-euclidean-algorithm",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3875,6 +3941,12 @@
       "why": ""
     },
     {
+      "from": "pigeonhole-principle",
+      "to": "combinatorics",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "poisson-process",
       "to": "independence",
       "type": "related",
@@ -4049,6 +4121,18 @@
       "why": ""
     },
     {
+      "from": "predicate-logic-quantifiers",
+      "to": "set-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "predicate-logic-quantifiers",
+      "to": "boolean-logic",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "probability-axioms",
       "to": "field-information-theory",
       "type": "application",
@@ -4141,6 +4225,12 @@
     {
       "from": "probability-inequalities",
       "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "proof-techniques",
+      "to": "predicate-logic-quantifiers",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -4326,6 +4416,12 @@
     },
     {
       "from": "recurrence-relations",
+      "to": "mathematical-induction",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
       "to": "parallel-work-depth",
       "type": "related",
       "why": ""
@@ -4345,6 +4441,12 @@
     {
       "from": "related-rates",
       "to": "implicit-differentiation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "relations-equivalence-orders",
+      "to": "set-theory",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -4615,6 +4717,24 @@
     {
       "from": "set-theory",
       "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "set-theory",
+      "to": "functions-injective-surjective",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "set-theory",
+      "to": "inclusion-exclusion",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "set-theory",
+      "to": "predicate-logic-quantifiers",
       "type": "related",
       "why": ""
     },
@@ -5143,6 +5263,18 @@
     {
       "from": "toeplitz-matrices",
       "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "trees-graph-basics",
+      "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trees-graph-basics",
+      "to": "set-theory",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -5844,6 +5976,13 @@
       "linear-equations-inequalities",
       "functions-domain-range"
     ],
+    "functions-injective-surjective": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-composition-inverses",
+      "functions-injective-surjective"
+    ],
     "fundamental-subspaces-rank-nullity": [
       "real-numbers-absolute-value",
       "vectors-matrices",
@@ -5871,6 +6010,10 @@
       "expectation",
       "variance",
       "gaussian-moments"
+    ],
+    "gcd-euclidean-algorithm": [
+      "floor-ceiling-modulo",
+      "gcd-euclidean-algorithm"
     ],
     "gradient": [
       "gradient"
@@ -5918,6 +6061,10 @@
       "riemann-sums-definite-integral",
       "fundamental-theorem-of-calculus",
       "improper-integrals"
+    ],
+    "inclusion-exclusion": [
+      "combinatorics",
+      "inclusion-exclusion"
     ],
     "independence": [
       "set-theory",
@@ -6118,6 +6265,12 @@
       "discrete-convolution",
       "matched-filter"
     ],
+    "mathematical-induction": [
+      "boolean-logic",
+      "predicate-logic-quantifiers",
+      "proof-techniques",
+      "mathematical-induction"
+    ],
     "matrix-decompositions": [
       "determinants-inverses",
       "vectors-matrices",
@@ -6152,6 +6305,11 @@
       "complexity-analysis",
       "graph-traversal",
       "minimum-spanning-trees"
+    ],
+    "modular-arithmetic-congruences": [
+      "floor-ceiling-modulo",
+      "gcd-euclidean-algorithm",
+      "modular-arithmetic-congruences"
     ],
     "moment-generating-functions": [
       "expectation",
@@ -6265,6 +6423,10 @@
       "power-spectral-density",
       "periodogram-welch"
     ],
+    "pigeonhole-principle": [
+      "combinatorics",
+      "pigeonhole-principle"
+    ],
     "poisson-process": [
       "expectation",
       "set-theory",
@@ -6307,6 +6469,10 @@
       "autocorrelation",
       "power-spectral-density"
     ],
+    "predicate-logic-quantifiers": [
+      "boolean-logic",
+      "predicate-logic-quantifiers"
+    ],
     "probability-axioms": [
       "set-theory",
       "probability-axioms"
@@ -6320,6 +6486,11 @@
       "expectation",
       "variance",
       "probability-inequalities"
+    ],
+    "proof-techniques": [
+      "boolean-logic",
+      "predicate-logic-quantifiers",
+      "proof-techniques"
     ],
     "quadratic-forms": [
       "quadratic-forms"
@@ -6375,6 +6546,10 @@
       "derivative-rules",
       "implicit-differentiation",
       "related-rates"
+    ],
+    "relations-equivalence-orders": [
+      "set-theory",
+      "relations-equivalence-orders"
     ],
     "residue-theorem": [
       "complex-arithmetic",
@@ -6523,6 +6698,10 @@
     "toeplitz-matrices": [
       "vectors-matrices",
       "toeplitz-matrices"
+    ],
+    "trees-graph-basics": [
+      "set-theory",
+      "trees-graph-basics"
     ],
     "trig-equations": [
       "real-numbers-absolute-value",
@@ -7308,6 +7487,14 @@
       "url": "../functions-domain-range/"
     },
     {
+      "category": "discrete-mathematics",
+      "id": "functions-injective-surjective",
+      "kind": "concept",
+      "summary": "Injectivity distinguishes inputs by outputs, surjectivity reaches every codomain element, and a bijection has both properties.",
+      "title": "Injective and surjective functions",
+      "url": "../functions-injective-surjective/"
+    },
+    {
       "category": "linear-algebra",
       "id": "fundamental-subspaces-rank-nullity",
       "kind": "concept",
@@ -7346,6 +7533,14 @@
       "summary": "Every moment of a Gaussian in closed form, and the fourth-moment rule for jointly Gaussian variables.",
       "title": "Gaussian moments and Isserlis’ theorem",
       "url": "../gaussian-moments/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "gcd-euclidean-algorithm",
+      "kind": "concept",
+      "summary": "The Euclidean algorithm repeatedly replaces a pair by divisor and remainder, while its extended form tracks an integer combination for the gcd.",
+      "title": "GCD and the Euclidean algorithm",
+      "url": "../gcd-euclidean-algorithm/"
     },
     {
       "category": "calculus",
@@ -7418,6 +7613,14 @@
       "summary": "An improper integral is defined by separate limits at infinite endpoints or singular interior/boundary points.",
       "title": "Improper integrals",
       "url": "../improper-integrals/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "inclusion-exclusion",
+      "kind": "concept",
+      "summary": "Inclusion–exclusion corrects repeated counting by alternating sums of intersection sizes.",
+      "title": "Inclusion–exclusion",
+      "url": "../inclusion-exclusion/"
     },
     {
       "category": "probability",
@@ -7700,6 +7903,14 @@
       "url": "../matched-filter/"
     },
     {
+      "category": "discrete-mathematics",
+      "id": "mathematical-induction",
+      "kind": "concept",
+      "summary": "Induction proves a statement for all integers in a range by a valid starting case and a propagation step.",
+      "title": "Mathematical induction",
+      "url": "../mathematical-induction/"
+    },
+    {
       "category": "linear-algebra",
       "id": "matrix-decompositions",
       "kind": "concept",
@@ -7754,6 +7965,14 @@
       "summary": "An MST connects all vertices of a connected weighted undirected graph with minimum total edge weight.",
       "title": "Minimum spanning trees",
       "url": "../minimum-spanning-trees/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "modular-arithmetic-congruences",
+      "kind": "concept",
+      "summary": "Congruence compares integers by their remainders; invertibility and compatibility determine which modular equations have solutions.",
+      "title": "Modular arithmetic and congruences",
+      "url": "../modular-arithmetic-congruences/"
     },
     {
       "category": "probability",
@@ -7916,6 +8135,14 @@
       "url": "../periodogram-welch/"
     },
     {
+      "category": "discrete-mathematics",
+      "id": "pigeonhole-principle",
+      "kind": "concept",
+      "summary": "Distributing more objects than available capacity forces at least one group to exceed that capacity.",
+      "title": "The pigeonhole principle",
+      "url": "../pigeonhole-principle/"
+    },
+    {
       "category": "stochastic-processes",
       "id": "poisson-process",
       "kind": "concept",
@@ -7972,6 +8199,14 @@
       "url": "../power-spectral-density/"
     },
     {
+      "category": "discrete-mathematics",
+      "id": "predicate-logic-quantifiers",
+      "kind": "concept",
+      "summary": "A predicate becomes a truth-valued statement after its variables are assigned; quantifiers state whether it holds for every or at least one element of a domain.",
+      "title": "Predicates and quantifiers",
+      "url": "../predicate-logic-quantifiers/"
+    },
+    {
       "category": "probability",
       "id": "probability-axioms",
       "kind": "concept",
@@ -7994,6 +8229,14 @@
       "summary": "Probability inequalities bound tails or expectations without determining the whole law.",
       "title": "Probability inequalities",
       "url": "../probability-inequalities/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "proof-techniques",
+      "kind": "concept",
+      "summary": "A proof derives a claim from stated assumptions; a counterexample refutes a universal claim with one valid failing instance.",
+      "title": "Direct, contrapositive and contradiction arguments",
+      "url": "../proof-techniques/"
     },
     {
       "category": "linear-algebra",
@@ -8066,6 +8309,14 @@
       "summary": "Related-rate problems link time derivatives through a geometric or physical constraint.",
       "title": "Related rates",
       "url": "../related-rates/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "relations-equivalence-orders",
+      "kind": "concept",
+      "summary": "A binary relation selects ordered pairs; its properties determine whether it groups elements into equivalence classes or orders them partially.",
+      "title": "Relations, equivalence and partial orders",
+      "url": "../relations-equivalence-orders/"
     },
     {
       "category": "abstract-advanced",
@@ -8298,6 +8549,14 @@
       "summary": "A Toeplitz matrix is constant along each diagonal; a circulant also wraps those diagonals periodically.",
       "title": "Toeplitz and circulant matrices",
       "url": "../toeplitz-matrices/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "trees-graph-basics",
+      "kind": "concept",
+      "summary": "Graph structure describes connectivity, cycles and traversability; a tree is connected and acyclic.",
+      "title": "Trees and basic graph structure",
+      "url": "../trees-graph-basics/"
     },
     {
       "category": "trigonometry-geometry",
