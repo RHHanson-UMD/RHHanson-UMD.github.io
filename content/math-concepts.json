@@ -431,6 +431,10 @@
         {
           "type": "related",
           "target": "laplace-step-impulse-convolution"
+        },
+        {
+          "type": "related",
+          "target": "sums-of-random-variables"
         }
       ],
       "references": [
@@ -687,6 +691,10 @@
         {
           "type": "related",
           "target": "subgradients-proximal"
+        },
+        {
+          "type": "related",
+          "target": "linear-discriminants-perceptron"
         }
       ],
       "references": [
@@ -1371,6 +1379,10 @@
         {
           "type": "related",
           "target": "toeplitz-matrices"
+        },
+        {
+          "type": "related",
+          "target": "principal-component-analysis"
         }
       ],
       "references": [
@@ -2066,6 +2078,14 @@
         {
           "type": "related",
           "target": "independence"
+        },
+        {
+          "type": "related",
+          "target": "joint-marginal-distributions"
+        },
+        {
+          "type": "related",
+          "target": "principal-component-analysis"
         }
       ],
       "references": [
@@ -2419,6 +2439,10 @@
         {
           "type": "related",
           "target": "probability-inequalities"
+        },
+        {
+          "type": "related",
+          "target": "sums-of-random-variables"
         }
       ],
       "references": [
@@ -3307,6 +3331,10 @@
         {
           "type": "related",
           "target": "gram-schmidt-qr"
+        },
+        {
+          "type": "related",
+          "target": "linear-discriminants-perceptron"
         }
       ],
       "references": [
@@ -3474,6 +3502,10 @@
         {
           "type": "related",
           "target": "vector-norms-lp"
+        },
+        {
+          "type": "related",
+          "target": "principal-component-analysis"
         }
       ],
       "courses": [
@@ -5219,6 +5251,10 @@
         {
           "type": "related",
           "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "continuous-distributions-family"
         }
       ],
       "references": [
@@ -5315,6 +5351,10 @@
         {
           "type": "related",
           "target": "multivariable-chain-rule"
+        },
+        {
+          "type": "related",
+          "target": "functions-of-random-variables"
         }
       ],
       "references": [
@@ -5718,6 +5758,10 @@
         {
           "type": "related",
           "target": "universal-hashing"
+        },
+        {
+          "type": "related",
+          "target": "random-variables-pmf-pdf-cdf"
         }
       ],
       "courses": [
@@ -5802,6 +5846,10 @@
         {
           "type": "related",
           "target": "poisson-process"
+        },
+        {
+          "type": "related",
+          "target": "joint-marginal-distributions"
         }
       ],
       "courses": [
@@ -5878,6 +5926,10 @@
         {
           "type": "related",
           "target": "lebesgue-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "random-variables-pmf-pdf-cdf"
         }
       ],
       "courses": [
@@ -8272,6 +8324,10 @@
         {
           "type": "related",
           "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "k-nearest-neighbors"
         }
       ],
       "courses": [
@@ -9159,6 +9215,14 @@
         {
           "type": "related",
           "target": "matched-filter"
+        },
+        {
+          "type": "related",
+          "target": "bayes-decision-theory"
+        },
+        {
+          "type": "related",
+          "target": "classifier-evaluation"
         }
       ],
       "courses": [
@@ -11367,6 +11431,10 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "discrete-distributions-family"
         }
       ],
       "courses": [],
@@ -15670,6 +15738,662 @@
       "question": "Can a tree contain a triangle?",
       "answer": "No. A triangle is a cycle.",
       "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_graphs. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "random-variables-pmf-pdf-cdf",
+      "title": "PMFs, PDFs, CDFs and quantiles",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "A random variable’s law may contain atoms, a density, or both; its CDF accumulates probability below a threshold.",
+      "url": "/math/random-variables-pmf-pdf-cdf/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "probability-distributions"
+        },
+        {
+          "type": "related",
+          "target": "probability-axioms"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Probability with Engineering Applications (free notes)",
+          "url": "https://hajek.ece.illinois.edu/ECE313Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A random variable’s law may contain atoms, a density, or both; its CDF accumulates probability below a threshold.",
+      "formula": "p_X(x)=P(X=x); density f integrates probabilities\nF(x)=P(X<x); atom at a has mass F(a+)−F(a)\nContinuous density part: F′=f almost everywhere\nFor 0<p<1, lower quantile q_p=inf{x:F(x)≥p}",
+      "assumptions": [
+        "Use the left-continuous convention F(x)=P(X<x); many texts use P(X≤x) instead. A density value is not a point probability. The quantile infimum need not itself satisfy the left-CDF inequality at an atom."
+      ],
+      "derivation": [
+        "Separate atomic masses from a continuous density.",
+        "Accumulate each component with the stated endpoint convention.",
+        "Invert an appropriate probability level, checking jumps and flat intervals."
+      ],
+      "example": "Put mass .3 at −1 and weight .7 uniform on [0,2]. Then F(x)=.3·1{x>−1}+.7·clip(x/2,0,1), E[X]=.4 and P(X<1)=.65. Quantiles at p=.2 and .5 are −1 and 4/7. Seed 2101 generates the independent mixture simulation used to check these values.",
+      "pitfall": "A continuous component does not remove an atom elsewhere; differentiating the CDF alone misses jump masses.",
+      "question": "What is P(X=−1) in the example?",
+      "answer": "The right jump is .3.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_random_variables. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "discrete-distributions-family",
+      "title": "Common discrete distribution families",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Discrete families model binary outcomes, counts in fixed trials, waiting trials, event counts and uniformly chosen integers under different assumptions.",
+      "url": "/math/discrete-distributions-family/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "random-variables-pmf-pdf-cdf"
+        },
+        {
+          "type": "related",
+          "target": "binomial-theorem"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Probability with Engineering Applications (free notes)",
+          "url": "https://hajek.ece.illinois.edu/ECE313Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Discrete families model binary outcomes, counts in fixed trials, waiting trials, event counts and uniformly chosen integers under different assumptions.",
+      "formula": "Bernoulli(p): P(1)=p, mean p, variance p(1−p)\nBinomial(n,p): binom(n,k)p^k(1−p)^(n−k), mean np, variance np(1−p)\nGeometric(p), k≥1: p(1−p)^(k−1), mean 1/p, variance (1−p)/p²\nPoisson(λ): e^−λ λ^k/k!, mean=variance=λ\nUniform integers a,…,b: m=b−a+1, mean (a+b)/2, variance (m²−1)/12",
+      "assumptions": [
+        "0≤p≤1 for Bernoulli/binomial, 0<p≤1 for geometric, λ>0 and nonnegative integer counts for Poisson. Binomial trials are independent with constant p; the geometric count includes the successful trial."
+      ],
+      "derivation": [
+        "Match the support and independence assumptions to the situation.",
+        "Compute a PMF and distinguish a population moment from a sample summary.",
+        "Normalize and check moments by direct summation or enumeration."
+      ],
+      "example": "For five independent trials with p=.4, P(K=2)=.3456, E[K]=2 and Var K=1.2. A geometric waiting count with p=.4 has mean 2.5. A Poisson count with λ=1.7 has mean and variance 1.7. Seed 2102 generates the trial/count fixtures, distinct from these theoretical moments.",
+      "pitfall": "Geometric distributions use two common indexing conventions; counting failures instead shifts the support and mean by one.",
+      "question": "Does a fixed-trial binomial require independent trials?",
+      "answer": "Yes, for the stated PMF; dependence can change the count law.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_discrete. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "continuous-distributions-family",
+      "title": "Common continuous distribution families",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Continuous families describe bounded uncertainty, waiting times, additive fluctuations and radial magnitudes, with different supports and tail behavior.",
+      "url": "/math/continuous-distributions-family/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "random-variables-pmf-pdf-cdf"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-integrals"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Probability with Engineering Applications (free notes)",
+          "url": "https://hajek.ece.illinois.edu/ECE313Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Continuous families describe bounded uncertainty, waiting times, additive fluctuations and radial magnitudes, with different supports and tail behavior.",
+      "formula": "Uniform[a,b]: f=1/(b−a), F=clip((x−a)/(b−a),0,1); mean (a+b)/2, variance (b−a)²/12\nExp(λ), x≥0: f=λe^−λx, F=1−e^−λx; mean 1/λ, variance 1/λ²\nNormal(μ,σ²): f=e^(−(x−μ)²/(2σ²))/(σ√(2π)), F=Φ((x−μ)/σ)\nLaplace(μ,b): f=e^(−|x−μ|/b)/(2b), mean μ, variance 2b²; F=½e^((x−μ)/b) below μ, 1−½e^(−(x−μ)/b) above\nRayleigh(s), x≥0: f=(x/s²)e^−x²/(2s²), F=1−e^−x²/(2s²); mean s√(π/2), variance (2−π/2)s²",
+      "assumptions": [
+        "a<b, λ>0, σ>0,b>0,s>0. Exponential/Rayleigh CDFs are zero below support. Here F=P(X<x), equal to P(X≤x) because the laws are continuous; many texts use the latter convention. The Gaussian mean/variance are μ and σ²."
+      ],
+      "derivation": [
+        "Identify support and scale parameters with consistent units.",
+        "Use the family CDF or standardization for interval probabilities.",
+        "Check density normalization and moments independently before simulating."
+      ],
+      "example": "Use Uniform[−2,3], Exp(.7), Normal(1.2,1.8²), Laplace(.4,.8) and Rayleigh(1.3). Their means are .5,10/7,1.2,.4 and 1.3√(π/2). For the normal law, P(X<3)=Φ(1). Seed 2103 generates the independent sample fixtures.",
+      "pitfall": "Gaussian σ is a standard deviation, not a variance. Exponential and Rayleigh distributions cannot assign mass to negative values in these formulations.",
+      "question": "Can a PDF exceed one?",
+      "answer": "Yes. It is an area density, and only its integral over the support must equal one.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_continuous. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "functions-of-random-variables",
+      "title": "Functions of random variables",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "The law of Y=g(X) can be found by transforming sublevel events or adding change-of-variable contributions over monotone branches.",
+      "url": "/math/functions-of-random-variables/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "continuous-distributions-family"
+        },
+        {
+          "type": "related",
+          "target": "jacobian-change-of-variables"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Probability with Engineering Applications (free notes)",
+          "url": "https://hajek.ece.illinois.edu/ECE313Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The law of Y=g(X) can be found by transforming sublevel events or adding change-of-variable contributions over monotone branches.",
+      "formula": "F_Y(y)=P(g(X)<y)\nf_Y(y)=Σ_(x:g(x)=y) f_X(x)/|g′(x)| under regular finite-branch hypotheses",
+      "assumptions": [
+        "Use the left CDF F=P(X<x); many texts use P(X≤x). The density formula requires differentiable inverse branches with nonzero derivative at relevant preimages; critical values need separate limiting treatment."
+      ],
+      "derivation": [
+        "Solve the event g(X)<y within the original support.",
+        "Split nonmonotone transformations into valid branches.",
+        "Differentiate the CDF where permitted and compare with independent transformed samples."
+      ],
+      "example": "For X uniform on [−1,3] and Y=X², F_Y(y)=√y/2 on 0≤y≤1 and (1+√y)/4 on 1≤y≤9. Thus f_Y=1/(4√y) on (0,1), and 1/(8√y) on (1,9). Bins [0,.25,1,4,9] each have probability .25; seed 2104 checks them by simulation. E[Y]=7/3.",
+      "pitfall": "Using only the positive square root misses the negative preimage when it lies in the support.",
+      "question": "Why does the density formula have an absolute derivative?",
+      "answer": "Probability mass is nonnegative even on a decreasing transformation branch.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_transform. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "joint-marginal-distributions",
+      "title": "Joint, marginal and conditional distributions",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "A joint law describes simultaneous variables; marginalization sums or integrates out coordinates and conditioning renormalizes the remaining slice.",
+      "url": "/math/joint-marginal-distributions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "independence"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Probability with Engineering Applications (free notes)",
+          "url": "https://hajek.ece.illinois.edu/ECE313Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A joint law describes simultaneous variables; marginalization sums or integrates out coordinates and conditioning renormalizes the remaining slice.",
+      "formula": "p_X(x)=Σ_y p(x,y); f_X(x)=∫f(x,y)dy\nf_(Y|X)(y|x)=f(x,y)/f_X(x), f_X(x)>0\nIndependence iff joint law factors into marginals\nCov(X,Y)=E[XY]−E[X]E[Y]; correlation=Cov/(σ_Xσ_Y)",
+      "assumptions": [
+        "Condition only on a valid positive marginal density or positive-mass event using the appropriate formulation. Correlation requires positive finite variances and is weaker than independence."
+      ],
+      "derivation": [
+        "Normalize the complete table or density.",
+        "Compute marginals and then conditional slices.",
+        "Compare the full joint law with the product of marginals before claiming independence."
+      ],
+      "example": "Seed 2105 generates row-major weights [3, 7, 1, 7, 8, 2], normalized by 28, on X=(−1,2),Y=(0,3,5). Summation gives its marginals and covariance. Separately f(x,y)=(2/3)(x+2y) on [0,1]² has f_X=(2/3)(x+1), f_Y=(1+4y)/3 and f_(Y|X)=(x+2y)/(x+1). For the table E[X]=23/28, E[Y]=15/7 and covariance=-51/196.",
+      "pitfall": "A conditional density is not obtained by merely restricting the support; it needs the correct normalizing marginal.",
+      "question": "Does zero covariance establish independence?",
+      "answer": "No, except under additional model assumptions such as an appropriate joint Gaussian law.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_joint. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "sums-of-random-variables",
+      "title": "Sums of random variables",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Independent sums combine laws by convolution and multiply moment-generating functions where those functions exist.",
+      "url": "/math/sums-of-random-variables/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "joint-marginal-distributions"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Probability with Engineering Applications (free notes)",
+          "url": "https://hajek.ece.illinois.edu/ECE313Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Independent sums combine laws by convolution and multiply moment-generating functions where those functions exist.",
+      "formula": "Independent sum density f_(X+Y)(z)=∫f_X(x)f_Y(z−x)dx\nM_(X+Y)(t)=M_X(t)M_Y(t)\nIndependent normal means/variances add; independent Poisson rates add",
+      "assumptions": [
+        "Independence is essential to the displayed product/convolution forms. MGFs must be finite on a common neighbourhood for the usual distribution-identification use. Variances of dependent sums additionally include covariances."
+      ],
+      "derivation": [
+        "Check independence and the intersecting supports in a convolution.",
+        "Integrate over the overlap and split where its endpoints change.",
+        "Compare normalization, moments and seeded samples with the resulting density."
+      ],
+      "example": "For independent X uniform on [0,2] and Y uniform on [0,3], Z=X+Y has density z/6 on (0,2), 1/3 on (2,3), (5−z)/6 on (3,5), and zero elsewhere. Its mean is 2.5 and variance 13/12; seed 2106 generates the sample check. Normal(−.4,.7²)+Normal(1.3,1.1²) is Normal(.9,1.7), and Poisson(.8)+Poisson(1.6) is Poisson(2.4).",
+      "pitfall": "Adding density values pointwise is a mixture operation, not the law of an independent sum.",
+      "question": "What changes when the summands are dependent?",
+      "answer": "Their joint law is required; multiplying marginals generally gives the wrong sum law.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_sums. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "bayes-decision-theory",
+      "title": "Bayes classification and risk",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Bayes decision rules minimize conditional expected loss; minimum-error classification is the special case of equal unit misclassification costs.",
+      "url": "/math/bayes-decision-theory/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "bayes-rule"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "hypothesis-testing-neyman-pearson"
+        },
+        {
+          "type": "related",
+          "target": "linear-discriminants-perceptron"
+        },
+        {
+          "type": "related",
+          "target": "k-nearest-neighbors"
+        },
+        {
+          "type": "related",
+          "target": "classifier-evaluation"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Machine Learning",
+          "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+          "role": "Free public further reading; original exposition and seeded examples."
+        }
+      ],
+      "definition": "Bayes decision rules minimize conditional expected loss; minimum-error classification is the special case of equal unit misclassification costs.",
+      "formula": "Choose action a minimizing Σ_k C_(a,k)P(class k|x)\nGaussian score δ_k=−½logdetΣ_k−½(x−μ_k)ᵀΣ_k⁻¹(x−μ_k)+logπ_k\nCommon covariance gives linear boundaries; unequal covariances generally give quadratic boundaries",
+      "assumptions": [
+        "Class densities, prior probabilities and losses are specified, with valid nonsingular covariance matrices in the displayed Gaussian form. Estimated parameters introduce training uncertainty; a Bayes-optimal rule is relative to its assumed model and loss."
+      ],
+      "derivation": [
+        "Compute class posterior probabilities from likelihoods and priors.",
+        "Compare conditional risks rather than only the largest likelihood.",
+        "Check the resulting boundary against direct posterior/risk calculations."
+      ],
+      "example": "Use class means −1.1 and 1.7, common standard deviation .9 and priors .6,.4. Minimum-error classification chooses class 1 above γ=.3+(.81/2.8)ln(1.5). With false-positive cost 3 and false-negative cost 1, γ=.3+(.81/2.8)ln(4.5). Seed 2107 generates original class samples for the fixture.",
+      "pitfall": "Equal likelihoods need not give equal posterior probabilities when priors differ, and minimum error need not minimize a different loss.",
+      "question": "What causes the quadratic terms to cancel in common-covariance Gaussian comparison?",
+      "answer": "They have the same x-dependent quadratic form in every class.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_bayes. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-discriminants-perceptron",
+      "title": "Linear discriminants and the perceptron",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "A linear discriminant separates inputs by a hyperplane; the perceptron updates its normal using misclassified labelled examples.",
+      "url": "/math/linear-discriminants-perceptron/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "bayes-decision-theory"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Machine Learning",
+          "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+          "role": "Free public further reading; original exposition and seeded examples."
+        }
+      ],
+      "definition": "A linear discriminant separates inputs by a hyperplane; the perceptron updates its normal using misclassified labelled examples.",
+      "formula": "Predict sign(wᵀx+b)\nIf y(wᵀx+b)≤0: w←w+ηyx, b←b+ηy, η>0\nOn finite bounded linearly separable data with positive margin, perceptron converges (stated)\nLeast-squares classification fits numeric labels then thresholds its fitted score",
+      "assumptions": [
+        "Labels are ±1 with a deterministic zero-score rule. Separable-data convergence does not imply convergence for overlapping or contradictory labels, nor a calibrated posterior probability."
+      ],
+      "derivation": [
+        "Include a bias term and choose the label convention.",
+        "Cycle through samples, updating on nonpositive signed margins.",
+        "Verify all final signs and compare with a separate least-squares fit."
+      ],
+      "example": "Seed 2108 makes four points near (−2,−1) with label −1 and four near (1,2) with label +1, independently jittering each coordinate uniformly by at most .3. Starting from zero weights and unit step, the perceptron separates this original fixture in finitely many passes; the least-squares label fit also separates it. It takes one update, ending at w≈(1.826470,.812281), b=−1.",
+      "pitfall": "A converged separating line is not generally unique or a maximum-margin solution. On nonseparable data repeated updates need not stop.",
+      "question": "Why is the bias needed?",
+      "answer": "It permits a separating hyperplane that does not pass through the origin.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_perceptron. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "k-nearest-neighbors",
+      "title": "k-nearest-neighbour classification",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "k-NN predicts a class from nearby labelled observations under an explicitly chosen distance and voting rule.",
+      "url": "/math/k-nearest-neighbors/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "bayes-decision-theory"
+        },
+        {
+          "type": "related",
+          "target": "vector-norms-lp"
+        },
+        {
+          "type": "related",
+          "target": "k-means-clustering"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Machine Learning",
+          "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+          "role": "Free public further reading; original exposition and seeded examples."
+        }
+      ],
+      "definition": "k-NN predicts a class from nearby labelled observations under an explicitly chosen distance and voting rule.",
+      "formula": "Find k minimum-distance training samples; vote their labels\nEuclidean d(x,z)=√Σ_i(x_i−z_i)²\nSmall k: more local variability; larger k: more smoothing and possible bias",
+      "assumptions": [
+        "Use 1≤k≤training size, an explicit tie rule and training-only fitted scaling. Distance and feature units are part of the model. Increasing k is not guaranteed to improve any particular dataset’s error."
+      ],
+      "derivation": [
+        "Choose a distance and fit any feature scaling on training data.",
+        "Find the nearest indices without using test labels.",
+        "Vote with a stated tie rule and evaluate on held-out data."
+      ],
+      "example": "Seed 2109 draws nine points uniformly from [−2,2]×[−1,3], labelled 1 when x+y>.5 and 0 otherwise. For query (0,.7), the fixture uses k=3 Euclidean neighbours with ties broken by sample index. Exhaustive three-point subset comparison checks the selected neighbour set. The nearest zero-based sample indices are (0,6,7), with labels (0,1,0), so the predicted class is 0.",
+      "pitfall": "A feature measured on a numerically large scale can dominate distance. Fitting scaling with held-out data leaks information.",
+      "question": "Why can very large k blur a boundary?",
+      "answer": "The vote pools points from a wider region, potentially mixing distinct classes.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_knn. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "principal-component-analysis",
+      "title": "Principal component analysis",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "PCA finds orthogonal directions of maximum centered sample variance through covariance eigenvectors or a centered-data SVD.",
+      "url": "/math/principal-component-analysis/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Machine Learning",
+          "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+          "role": "Free public further reading; original exposition and seeded examples."
+        }
+      ],
+      "definition": "PCA finds orthogonal directions of maximum centered sample variance through covariance eigenvectors or a centered-data SVD.",
+      "formula": "Centered data X_c; S=X_cᵀX_c/(n−1)\nS v_i=λ_i v_i, λ₁≥λ₂≥…≥0\nExplained fraction for first k=Σ_(i≤k)λ_i/Σ_i λ_i\nX_c=UΣVᵀ ⇒ covariance eigenvectors are columns of V",
+      "assumptions": [
+        "Use at least two observations and a consistent covariance divisor. Scaling features changes the variance criterion. Directions have an arbitrary overall sign; zero total variance makes the explained fraction undefined."
+      ],
+      "derivation": [
+        "Center each feature using the fitted training mean.",
+        "Compute covariance eigenpairs or a centered-data SVD.",
+        "Order variances and compare reconstructed/projected variance with the eigenvalues."
+      ],
+      "example": "Seed 2110 generates twenty independent latent pairs, first coordinate uniform on [−3,3] and second on [−.6,.6], then rotates each by .6 radians. Centering and a 2×2 covariance eigen-solve give the first component; power iteration independently verifies its direction and explained variance. A first unit direction is approximately (.849227,.528028), with explained fraction .978584.",
+      "pitfall": "PCA without centering can follow the mean offset rather than variation. A high-variance direction is not automatically the most useful classification direction.",
+      "question": "Why may two correct implementations return opposite signs?",
+      "answer": "An eigenvector and its negative define the same principal axis.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_pca. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "k-means-clustering",
+      "title": "k-means clustering",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "k-means partitions observations around fitted centers by minimizing within-cluster squared Euclidean distances.",
+      "url": "/math/k-means-clustering/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "k-nearest-neighbors"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Machine Learning",
+          "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+          "role": "Free public further reading; original exposition and seeded examples."
+        }
+      ],
+      "definition": "k-means partitions observations around fitted centers by minimizing within-cluster squared Euclidean distances.",
+      "formula": "J=Σ_i ||x_i−μ_(c_i)||²\nLloyd: assign each point to a nearest center; replace nonempty-cluster centers by their means\nEach exact assignment/update step does not increase J",
+      "assumptions": [
+        "Fix k and deterministic ties/empty-cluster handling. Euclidean squared distance yields the arithmetic mean update. Lloyd’s method can converge to a local solution and depends on initialization; selecting k requires an external criterion."
+      ],
+      "derivation": [
+        "Initialize centers without using outcome labels.",
+        "Alternate nearest-center assignments and centroid updates.",
+        "Track the objective and compare small fixtures with an exhaustive assignment search."
+      ],
+      "example": "Seed 2111 makes four points near (−2,1) and four near (2,−1), with independent coordinate jitter uniform in [−.4,.4]. For k=2 initialized at samples 0 and 4, Lloyd’s method recovers the two four-point groups. On this tiny fixture, enumerating every binary assignment confirms the attained minimum. The final centers are approximately (−2.145321,1.006438),(1.953249,−.968401), with objective .496854.",
+      "pitfall": "Objective decrease does not guarantee a globally optimal clustering on arbitrary data. Poor scaling or an empty cluster needs an explicit policy.",
+      "question": "What center minimizes squared distance within a fixed nonempty cluster?",
+      "answer": "Its arithmetic mean.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_kmeans. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "classifier-evaluation",
+      "title": "Classifier evaluation and validation",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Classifier evaluation separates predictions from held-out labels and reports metrics appropriate to class balance and decision costs.",
+      "url": "/math/classifier-evaluation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "bayes-decision-theory"
+        },
+        {
+          "type": "related",
+          "target": "hypothesis-testing-neyman-pearson"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Machine Learning",
+          "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+          "role": "Free public further reading; original exposition and seeded examples."
+        }
+      ],
+      "definition": "Classifier evaluation separates predictions from held-out labels and reports metrics appropriate to class balance and decision costs.",
+      "formula": "Error=(FP+FN)/N; precision=TP/(TP+FP); recall=TP/(TP+FN)\nROC: (FP/negative count,TP/positive count) as threshold varies\nAUC=P(score_positive>score_negative)+½P(tie)\nCross-validation fits every preprocessing/training step inside each training fold",
+      "assumptions": [
+        "State which label is positive and handle zero denominators explicitly. Use a held-out split independent of fitting and tuning; stratification or time-aware splits may be needed for the data-generating process."
+      ],
+      "derivation": [
+        "Construct the confusion counts for a stated threshold.",
+        "Compute rates with the correct conditioning denominator.",
+        "Compare ROC integration with pairwise ranking and keep evaluation data out of model fitting."
+      ],
+      "example": "Seed 2112 generates twelve scores uniformly on [0,1] with independently drawn binary labels. Threshold .55 yields the fixture’s confusion matrix; its ROC AUC is checked both by trapezoids and all positive–negative score pairs. A seeded index shuffle separates eight training indices from four test indices without overlap. Draw scores first, then labels; the counts are TP=1,FP=1,FN=3,TN=7, precision .5, recall .25, error 1/3 and AUC=.40625.",
+      "pitfall": "Accuracy alone can hide minority-class failure. Tuning a threshold or scaling on the test set makes its reported performance optimistic.",
+      "question": "Do false-positive rate and recall use the same denominator?",
+      "answer": "No. They condition on negative and positive true classes respectively.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_evaluation. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }

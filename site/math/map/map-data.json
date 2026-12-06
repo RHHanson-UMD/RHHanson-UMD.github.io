@@ -305,6 +305,42 @@
       "why": ""
     },
     {
+      "from": "bayes-decision-theory",
+      "to": "classifier-evaluation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayes-decision-theory",
+      "to": "hypothesis-testing-neyman-pearson",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayes-decision-theory",
+      "to": "k-nearest-neighbors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayes-decision-theory",
+      "to": "linear-discriminants-perceptron",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayes-decision-theory",
+      "to": "bayes-rule",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "bayes-decision-theory",
+      "to": "multivariate-gaussian",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "bayes-rule",
       "to": "field-information-theory",
       "type": "application",
@@ -379,6 +415,12 @@
     {
       "from": "binomial-theorem",
       "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "binomial-theorem",
+      "to": "discrete-distributions-family",
       "type": "related",
       "why": ""
     },
@@ -584,6 +626,18 @@
       "from": "characteristic-functions",
       "to": "independence",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "classifier-evaluation",
+      "to": "bayes-decision-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "classifier-evaluation",
+      "to": "hypothesis-testing-neyman-pearson",
+      "type": "related",
       "why": ""
     },
     {
@@ -923,6 +977,18 @@
       "why": ""
     },
     {
+      "from": "continuous-distributions-family",
+      "to": "gaussian-integrals",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "continuous-distributions-family",
+      "to": "random-variables-pmf-pdf-cdf",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "convergence-of-random-variables",
       "to": "borel-cantelli",
       "type": "related",
@@ -1074,6 +1140,12 @@
     },
     {
       "from": "covariance",
+      "to": "joint-marginal-distributions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
       "to": "multivariate-gaussian",
       "type": "related",
       "why": ""
@@ -1081,6 +1153,12 @@
     {
       "from": "covariance",
       "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "principal-component-analysis",
       "type": "related",
       "why": ""
     },
@@ -1374,8 +1452,26 @@
     },
     {
       "from": "discrete-convolution",
+      "to": "sums-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
       "to": "z-transform",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-distributions-family",
+      "to": "binomial-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-distributions-family",
+      "to": "random-variables-pmf-pdf-cdf",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -1483,6 +1579,12 @@
     {
       "from": "eigenvalues-eigenvectors",
       "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "principal-component-analysis",
       "type": "related",
       "why": ""
     },
@@ -1937,6 +2039,18 @@
       "why": ""
     },
     {
+      "from": "functions-of-random-variables",
+      "to": "jacobian-change-of-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "functions-of-random-variables",
+      "to": "continuous-distributions-family",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "fundamental-subspaces-rank-nullity",
       "to": "gaussian-elimination-rref",
       "type": "strict_prerequisite",
@@ -1988,6 +2102,12 @@
       "from": "gaussian-integrals",
       "to": "integration-techniques",
       "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gaussian-integrals",
+      "to": "continuous-distributions-family",
+      "type": "related",
       "why": ""
     },
     {
@@ -2107,6 +2227,12 @@
     {
       "from": "gradient-descent",
       "to": "iterative-shrinkage-ista",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "linear-discriminants-perceptron",
       "type": "related",
       "why": ""
     },
@@ -2268,7 +2394,19 @@
     },
     {
       "from": "hypothesis-testing-neyman-pearson",
+      "to": "bayes-decision-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
       "to": "bayes-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "classifier-evaluation",
       "type": "related",
       "why": ""
     },
@@ -2359,6 +2497,12 @@
     {
       "from": "independence",
       "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "joint-marginal-distributions",
       "type": "related",
       "why": ""
     },
@@ -2526,6 +2670,12 @@
     },
     {
       "from": "jacobian-change-of-variables",
+      "to": "functions-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "jacobian-change-of-variables",
       "to": "gaussian-integrals",
       "type": "related",
       "why": ""
@@ -2545,6 +2695,48 @@
     {
       "from": "jacobian-change-of-variables",
       "to": "probability-distributions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "joint-marginal-distributions",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "joint-marginal-distributions",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "joint-marginal-distributions",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "k-means-clustering",
+      "to": "k-nearest-neighbors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "k-nearest-neighbors",
+      "to": "bayes-decision-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "k-nearest-neighbors",
+      "to": "k-means-clustering",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "k-nearest-neighbors",
+      "to": "vector-norms-lp",
       "type": "related",
       "why": ""
     },
@@ -2778,6 +2970,12 @@
     },
     {
       "from": "least-squares",
+      "to": "linear-discriminants-perceptron",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
       "to": "matrix-decompositions",
       "type": "related",
       "why": ""
@@ -2894,6 +3092,24 @@
       "from": "linear-approximation",
       "to": "derivative-definition",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-discriminants-perceptron",
+      "to": "bayes-decision-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-discriminants-perceptron",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-discriminants-perceptron",
+      "to": "least-squares",
+      "type": "related",
       "why": ""
     },
     {
@@ -3433,6 +3649,12 @@
     {
       "from": "moment-generating-functions",
       "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "sums-of-random-variables",
       "type": "related",
       "why": ""
     },
@@ -4133,6 +4355,24 @@
       "why": ""
     },
     {
+      "from": "principal-component-analysis",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "principal-component-analysis",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "principal-component-analysis",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "probability-axioms",
       "to": "field-information-theory",
       "type": "application",
@@ -4147,6 +4387,12 @@
     {
       "from": "probability-axioms",
       "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
+      "to": "random-variables-pmf-pdf-cdf",
       "type": "related",
       "why": ""
     },
@@ -4189,6 +4435,12 @@
     {
       "from": "probability-distributions",
       "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-distributions",
+      "to": "random-variables-pmf-pdf-cdf",
       "type": "related",
       "why": ""
     },
@@ -4334,6 +4586,18 @@
       "from": "random-processes",
       "to": "covariance",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "random-variables-pmf-pdf-cdf",
+      "to": "probability-axioms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-variables-pmf-pdf-cdf",
+      "to": "probability-distributions",
+      "type": "related",
       "why": ""
     },
     {
@@ -4794,6 +5058,12 @@
     },
     {
       "from": "singular-value-decomposition",
+      "to": "principal-component-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
       "to": "restricted-isometry-compressed-sensing",
       "type": "related",
       "why": ""
@@ -5129,6 +5399,24 @@
       "why": ""
     },
     {
+      "from": "sums-of-random-variables",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sums-of-random-variables",
+      "to": "moment-generating-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sums-of-random-variables",
+      "to": "joint-marginal-distributions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "symmetric-matrices-principal-axes",
       "to": "conic-sections",
       "type": "related",
@@ -5424,6 +5712,12 @@
     },
     {
       "from": "vector-norms-lp",
+      "to": "k-nearest-neighbors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
       "to": "linear-programming",
       "type": "related",
       "why": ""
@@ -5698,6 +5992,14 @@
       "complexity-analysis",
       "balanced-search-trees"
     ],
+    "bayes-decision-theory": [
+      "bayes-rule",
+      "expectation",
+      "variance",
+      "covariance",
+      "multivariate-gaussian",
+      "bayes-decision-theory"
+    ],
     "bayes-rule": [
       "bayes-rule"
     ],
@@ -5759,6 +6061,9 @@
       "independence",
       "characteristic-functions"
     ],
+    "classifier-evaluation": [
+      "classifier-evaluation"
+    ],
     "clique": [
       "clique"
     ],
@@ -5808,6 +6113,10 @@
     "continuity-ivt": [
       "limits-of-functions",
       "continuity-ivt"
+    ],
+    "continuous-distributions-family": [
+      "random-variables-pmf-pdf-cdf",
+      "continuous-distributions-family"
     ],
     "convergence-of-random-variables": [
       "series-and-sums",
@@ -5872,6 +6181,10 @@
     ],
     "discrete-convolution": [
       "discrete-convolution"
+    ],
+    "discrete-distributions-family": [
+      "random-variables-pmf-pdf-cdf",
+      "discrete-distributions-family"
     ],
     "divergence-stokes-theorems": [
       "gradient",
@@ -5982,6 +6295,11 @@
       "functions-domain-range",
       "function-composition-inverses",
       "functions-injective-surjective"
+    ],
+    "functions-of-random-variables": [
+      "random-variables-pmf-pdf-cdf",
+      "continuous-distributions-family",
+      "functions-of-random-variables"
     ],
     "fundamental-subspaces-rank-nullity": [
       "real-numbers-absolute-value",
@@ -6103,6 +6421,16 @@
     "jacobian-change-of-variables": [
       "jacobian-change-of-variables"
     ],
+    "joint-marginal-distributions": [
+      "conditional-probability",
+      "joint-marginal-distributions"
+    ],
+    "k-means-clustering": [
+      "k-means-clustering"
+    ],
+    "k-nearest-neighbors": [
+      "k-nearest-neighbors"
+    ],
     "kalman-filter": [
       "expectation",
       "orthogonal-projection",
@@ -6184,6 +6512,9 @@
       "limits-of-functions",
       "derivative-definition",
       "linear-approximation"
+    ],
+    "linear-discriminants-perceptron": [
+      "linear-discriminants-perceptron"
     ],
     "linear-equations-inequalities": [
       "real-numbers-absolute-value",
@@ -6473,6 +6804,9 @@
       "boolean-logic",
       "predicate-logic-quantifiers"
     ],
+    "principal-component-analysis": [
+      "principal-component-analysis"
+    ],
     "probability-axioms": [
       "set-theory",
       "probability-axioms"
@@ -6511,6 +6845,9 @@
       "variance",
       "covariance",
       "random-processes"
+    ],
+    "random-variables-pmf-pdf-cdf": [
+      "random-variables-pmf-pdf-cdf"
     ],
     "random-walks": [
       "conditional-probability",
@@ -6675,6 +7012,11 @@
       "gradient",
       "convexity",
       "subgradients-proximal"
+    ],
+    "sums-of-random-variables": [
+      "conditional-probability",
+      "joint-marginal-distributions",
+      "sums-of-random-variables"
     ],
     "symmetric-matrices-principal-axes": [
       "eigenvalues-eigenvectors",
@@ -6891,6 +7233,14 @@
       "url": "../balanced-search-trees/"
     },
     {
+      "category": "statistics-estimation",
+      "id": "bayes-decision-theory",
+      "kind": "concept",
+      "summary": "Bayes decision rules minimize conditional expected loss; minimum-error classification is the special case of equal unit misclassification costs.",
+      "title": "Bayes classification and risk",
+      "url": "../bayes-decision-theory/"
+    },
+    {
       "category": "probability",
       "id": "bayes-rule",
       "kind": "concept",
@@ -6987,6 +7337,14 @@
       "url": "../characteristic-functions/"
     },
     {
+      "category": "statistics-estimation",
+      "id": "classifier-evaluation",
+      "kind": "concept",
+      "summary": "Classifier evaluation separates predictions from held-out labels and reports metrics appropriate to class balance and decision costs.",
+      "title": "Classifier evaluation and validation",
+      "url": "../classifier-evaluation/"
+    },
+    {
       "category": "graph-theory-algorithms",
       "id": "clique",
       "kind": "concept",
@@ -7081,6 +7439,14 @@
       "summary": "Continuity makes the limiting output equal to the actual output; the intermediate value theorem guarantees intermediate outputs on a continuous interval.",
       "title": "Continuity and the intermediate value theorem",
       "url": "../continuity-ivt/"
+    },
+    {
+      "category": "probability",
+      "id": "continuous-distributions-family",
+      "kind": "concept",
+      "summary": "Continuous families describe bounded uncertainty, waiting times, additive fluctuations and radial magnitudes, with different supports and tail behavior.",
+      "title": "Common continuous distribution families",
+      "url": "../continuous-distributions-family/"
     },
     {
       "category": "probability",
@@ -7193,6 +7559,14 @@
       "summary": "Combine shifted, weighted copies of a finite sequence.",
       "title": "Discrete convolution",
       "url": "../discrete-convolution/"
+    },
+    {
+      "category": "probability",
+      "id": "discrete-distributions-family",
+      "kind": "concept",
+      "summary": "Discrete families model binary outcomes, counts in fixed trials, waiting trials, event counts and uniformly chosen integers under different assumptions.",
+      "title": "Common discrete distribution families",
+      "url": "../discrete-distributions-family/"
     },
     {
       "category": "calculus",
@@ -7495,6 +7869,14 @@
       "url": "../functions-injective-surjective/"
     },
     {
+      "category": "probability",
+      "id": "functions-of-random-variables",
+      "kind": "concept",
+      "summary": "The law of Y=g(X) can be found by transforming sublevel events or adding change-of-variable contributions over monotone branches.",
+      "title": "Functions of random variables",
+      "url": "../functions-of-random-variables/"
+    },
+    {
       "category": "linear-algebra",
       "id": "fundamental-subspaces-rank-nullity",
       "kind": "concept",
@@ -7687,6 +8069,30 @@
       "url": "../jacobian-change-of-variables/"
     },
     {
+      "category": "probability",
+      "id": "joint-marginal-distributions",
+      "kind": "concept",
+      "summary": "A joint law describes simultaneous variables; marginalization sums or integrates out coordinates and conditioning renormalizes the remaining slice.",
+      "title": "Joint, marginal and conditional distributions",
+      "url": "../joint-marginal-distributions/"
+    },
+    {
+      "category": "optimization",
+      "id": "k-means-clustering",
+      "kind": "concept",
+      "summary": "k-means partitions observations around fitted centers by minimizing within-cluster squared Euclidean distances.",
+      "title": "k-means clustering",
+      "url": "../k-means-clustering/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "k-nearest-neighbors",
+      "kind": "concept",
+      "summary": "k-NN predicts a class from nearby labelled observations under an explicitly chosen distance and voting rule.",
+      "title": "k-nearest-neighbour classification",
+      "url": "../k-nearest-neighbors/"
+    },
+    {
       "category": "statistics-estimation",
       "id": "kalman-filter",
       "kind": "concept",
@@ -7797,6 +8203,14 @@
       "summary": "A tangent line approximates a differentiable function locally; a second-derivative bound controls the remainder.",
       "title": "Linear approximation and differentials",
       "url": "../linear-approximation/"
+    },
+    {
+      "category": "optimization",
+      "id": "linear-discriminants-perceptron",
+      "kind": "concept",
+      "summary": "A linear discriminant separates inputs by a hyperplane; the perceptron updates its normal using misclassified labelled examples.",
+      "title": "Linear discriminants and the perceptron",
+      "url": "../linear-discriminants-perceptron/"
     },
     {
       "category": "algebra",
@@ -8207,6 +8621,14 @@
       "url": "../predicate-logic-quantifiers/"
     },
     {
+      "category": "linear-algebra",
+      "id": "principal-component-analysis",
+      "kind": "concept",
+      "summary": "PCA finds orthogonal directions of maximum centered sample variance through covariance eigenvectors or a centered-data SVD.",
+      "title": "Principal component analysis",
+      "url": "../principal-component-analysis/"
+    },
+    {
       "category": "probability",
       "id": "probability-axioms",
       "kind": "concept",
@@ -8269,6 +8691,14 @@
       "summary": "A random process is an indexed family of random variables; stationarity says its statistics do not depend on time.",
       "title": "Random processes and stationarity",
       "url": "../random-processes/"
+    },
+    {
+      "category": "probability",
+      "id": "random-variables-pmf-pdf-cdf",
+      "kind": "concept",
+      "summary": "A random variable’s law may contain atoms, a density, or both; its CDF accumulates probability below a threshold.",
+      "title": "PMFs, PDFs, CDFs and quantiles",
+      "url": "../random-variables-pmf-pdf-cdf/"
     },
     {
       "category": "stochastic-processes",
@@ -8509,6 +8939,14 @@
       "summary": "A subgradient supports a convex function from below.",
       "title": "Subgradients and proximal steps",
       "url": "../subgradients-proximal/"
+    },
+    {
+      "category": "probability",
+      "id": "sums-of-random-variables",
+      "kind": "concept",
+      "summary": "Independent sums combine laws by convolution and multiply moment-generating functions where those functions exist.",
+      "title": "Sums of random variables",
+      "url": "../sums-of-random-variables/"
     },
     {
       "category": "linear-algebra",
