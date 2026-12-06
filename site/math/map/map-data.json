@@ -216,6 +216,12 @@
     },
     {
       "from": "arc-length-surface-area",
+      "to": "vector-valued-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "arc-length-surface-area",
       "to": "volumes-of-revolution",
       "type": "strict_prerequisite",
       "why": ""
@@ -1181,6 +1187,12 @@
       "why": ""
     },
     {
+      "from": "determinants-inverses",
+      "to": "vectors-3d-dot-cross",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "dft-fft",
       "to": "field-digital-signal-processing",
       "type": "application",
@@ -1241,6 +1253,18 @@
       "why": ""
     },
     {
+      "from": "directional-derivatives-tangent-planes",
+      "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "directional-derivatives-tangent-planes",
+      "to": "partial-derivatives",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "discrete-convolution",
       "to": "complex-exponential",
       "type": "related",
@@ -1280,6 +1304,30 @@
       "from": "discrete-convolution",
       "to": "z-transform",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "divergence-stokes-theorems",
+      "to": "greens-theorem",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "divergence-stokes-theorems",
+      "to": "triple-integrals-cylindrical-spherical",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "double-integrals",
+      "to": "polar-coordinates",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "double-integrals",
+      "to": "riemann-sums-definite-integral",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -1865,6 +1913,12 @@
       "why": ""
     },
     {
+      "from": "gradient",
+      "to": "partial-derivatives",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "gradient-descent",
       "to": "field-machine-learning",
       "type": "application",
@@ -1963,6 +2017,18 @@
     {
       "from": "graph-traversal",
       "to": "complexity-analysis",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "greens-theorem",
+      "to": "double-integrals",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "greens-theorem",
+      "to": "line-integrals-conservative-fields",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2262,6 +2328,12 @@
     },
     {
       "from": "jacobian-change-of-variables",
+      "to": "multivariable-chain-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "jacobian-change-of-variables",
       "to": "probability-distributions",
       "type": "related",
       "why": ""
@@ -2323,6 +2395,12 @@
     {
       "from": "lagrange-multipliers",
       "to": "linear-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "multivariable-extrema",
       "type": "related",
       "why": ""
     },
@@ -2561,6 +2639,18 @@
       "why": ""
     },
     {
+      "from": "line-integrals-conservative-fields",
+      "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "line-integrals-conservative-fields",
+      "to": "vector-valued-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "linear-approximation",
       "to": "taylor-series",
       "type": "related",
@@ -2665,6 +2755,12 @@
     {
       "from": "linear-programming",
       "to": "lagrange-multipliers",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "lines-planes-space",
+      "to": "vectors-3d-dot-cross",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3065,6 +3161,30 @@
       "why": ""
     },
     {
+      "from": "multivariable-chain-rule",
+      "to": "jacobian-change-of-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariable-chain-rule",
+      "to": "partial-derivatives",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "multivariable-extrema",
+      "to": "lagrange-multipliers",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariable-extrema",
+      "to": "hessian",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "multivariate-gaussian",
       "to": "block-inverse-woodbury",
       "type": "related",
@@ -3413,6 +3533,18 @@
       "why": ""
     },
     {
+      "from": "partial-derivatives",
+      "to": "gradient",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "partial-derivatives",
+      "to": "derivative-definition",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "partial-fraction-integration",
       "to": "integration-techniques",
       "type": "related",
@@ -3482,6 +3614,12 @@
       "from": "poisson-process",
       "to": "random-processes",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "polar-coordinates",
+      "to": "double-integrals",
+      "type": "related",
       "why": ""
     },
     {
@@ -4691,6 +4829,18 @@
       "why": ""
     },
     {
+      "from": "triple-integrals-cylindrical-spherical",
+      "to": "double-integrals",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "triple-integrals-cylindrical-spherical",
+      "to": "jacobian-change-of-variables",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "unit-circle-radian-measure",
       "to": "trig-identities",
       "type": "related",
@@ -4771,6 +4921,30 @@
     {
       "from": "vector-norms-lp",
       "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "vector-valued-functions",
+      "to": "arc-length-surface-area",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-valued-functions",
+      "to": "vectors-3d-dot-cross",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "vectors-3d-dot-cross",
+      "to": "determinants-inverses",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-3d-dot-cross",
+      "to": "vectors-in-the-plane",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -5112,8 +5286,33 @@
       "roots-of-unity",
       "dft-fft"
     ],
+    "directional-derivatives-tangent-planes": [
+      "gradient",
+      "limits-of-functions",
+      "derivative-definition",
+      "partial-derivatives",
+      "directional-derivatives-tangent-planes"
+    ],
     "discrete-convolution": [
       "discrete-convolution"
+    ],
+    "divergence-stokes-theorems": [
+      "gradient",
+      "jacobian-change-of-variables",
+      "real-numbers-absolute-value",
+      "riemann-sums-definite-integral",
+      "double-integrals",
+      "vectors-in-the-plane",
+      "triple-integrals-cylindrical-spherical",
+      "vectors-3d-dot-cross",
+      "vector-valued-functions",
+      "line-integrals-conservative-fields",
+      "greens-theorem",
+      "divergence-stokes-theorems"
+    ],
+    "double-integrals": [
+      "riemann-sums-definite-integral",
+      "double-integrals"
     ],
     "dynamic-programming": [
       "series-and-sums",
@@ -5200,6 +5399,17 @@
     "graph-traversal": [
       "complexity-analysis",
       "graph-traversal"
+    ],
+    "greens-theorem": [
+      "gradient",
+      "real-numbers-absolute-value",
+      "riemann-sums-definite-integral",
+      "double-integrals",
+      "vectors-in-the-plane",
+      "vectors-3d-dot-cross",
+      "vector-valued-functions",
+      "line-integrals-conservative-fields",
+      "greens-theorem"
     ],
     "hessian": [
       "gradient",
@@ -5318,6 +5528,14 @@
     "limits-of-functions": [
       "limits-of-functions"
     ],
+    "line-integrals-conservative-fields": [
+      "gradient",
+      "real-numbers-absolute-value",
+      "vectors-in-the-plane",
+      "vectors-3d-dot-cross",
+      "vector-valued-functions",
+      "line-integrals-conservative-fields"
+    ],
     "linear-approximation": [
       "limits-of-functions",
       "derivative-definition",
@@ -5346,6 +5564,12 @@
       "convexity",
       "lagrange-multipliers",
       "linear-programming"
+    ],
+    "lines-planes-space": [
+      "real-numbers-absolute-value",
+      "vectors-in-the-plane",
+      "vectors-3d-dot-cross",
+      "lines-planes-space"
     ],
     "logarithm-rules": [
       "exponent-rules",
@@ -5422,6 +5646,17 @@
       "z-transform",
       "multirate-polyphase"
     ],
+    "multivariable-chain-rule": [
+      "limits-of-functions",
+      "derivative-definition",
+      "partial-derivatives",
+      "multivariable-chain-rule"
+    ],
+    "multivariable-extrema": [
+      "gradient",
+      "hessian",
+      "multivariable-extrema"
+    ],
     "multivariate-gaussian": [
       "expectation",
       "variance",
@@ -5483,6 +5718,11 @@
     "parseval-theorem": [
       "fourier-transform",
       "parseval-theorem"
+    ],
+    "partial-derivatives": [
+      "limits-of-functions",
+      "derivative-definition",
+      "partial-derivatives"
     ],
     "partial-fraction-integration": [
       "real-numbers-absolute-value",
@@ -5757,6 +5997,12 @@
     "trig-integrals-substitution": [
       "trig-integrals-substitution"
     ],
+    "triple-integrals-cylindrical-spherical": [
+      "jacobian-change-of-variables",
+      "riemann-sums-definite-integral",
+      "double-integrals",
+      "triple-integrals-cylindrical-spherical"
+    ],
     "unit-circle-radian-measure": [
       "real-numbers-absolute-value",
       "unit-circle-radian-measure"
@@ -5773,6 +6019,17 @@
       "cauchy-schwarz",
       "vectors-matrices",
       "vector-norms-lp"
+    ],
+    "vector-valued-functions": [
+      "real-numbers-absolute-value",
+      "vectors-in-the-plane",
+      "vectors-3d-dot-cross",
+      "vector-valued-functions"
+    ],
+    "vectors-3d-dot-cross": [
+      "real-numbers-absolute-value",
+      "vectors-in-the-plane",
+      "vectors-3d-dot-cross"
     ],
     "vectors-in-the-plane": [
       "real-numbers-absolute-value",
@@ -6148,12 +6405,36 @@
       "url": "../dft-fft/"
     },
     {
+      "category": "calculus",
+      "id": "directional-derivatives-tangent-planes",
+      "kind": "concept",
+      "summary": "A directional derivative measures change along a unit direction; the gradient determines steepest ascent and level-set normals.",
+      "title": "Directional derivatives and level-set tangents",
+      "url": "../directional-derivatives-tangent-planes/"
+    },
+    {
       "category": "signals-systems",
       "id": "discrete-convolution",
       "kind": "concept",
       "summary": "Combine shifted, weighted copies of a finite sequence.",
       "title": "Discrete convolution",
       "url": "../discrete-convolution/"
+    },
+    {
+      "category": "calculus",
+      "id": "divergence-stokes-theorems",
+      "kind": "concept",
+      "summary": "The divergence theorem converts closed-surface flux into a volume integral; Stokes converts boundary circulation into oriented surface curl flux.",
+      "title": "Divergence and Stokes theorems",
+      "url": "../divergence-stokes-theorems/"
+    },
+    {
+      "category": "calculus",
+      "id": "double-integrals",
+      "kind": "concept",
+      "summary": "Double integrals accumulate a density over a planar region; iterated bounds describe that region in a chosen slicing order.",
+      "title": "Double and iterated integrals",
+      "url": "../double-integrals/"
     },
     {
       "category": "graph-theory-algorithms",
@@ -6449,6 +6730,14 @@
     },
     {
       "category": "calculus",
+      "id": "greens-theorem",
+      "kind": "concept",
+      "summary": "Green’s theorem relates an oriented planar boundary integral to a double integral of a derivative over the enclosed region.",
+      "title": "Green’s theorem",
+      "url": "../greens-theorem/"
+    },
+    {
+      "category": "calculus",
       "id": "hessian",
       "kind": "concept",
       "summary": "Read second-order curvature without confusing a semidefinite test with a conclusion.",
@@ -6625,6 +6914,14 @@
     },
     {
       "category": "calculus",
+      "id": "line-integrals-conservative-fields",
+      "kind": "concept",
+      "summary": "Line integrals accumulate scalar density along length or vector work along an oriented path; a potential makes work depend only on endpoints.",
+      "title": "Line integrals and conservative fields",
+      "url": "../line-integrals-conservative-fields/"
+    },
+    {
+      "category": "calculus",
       "id": "linear-approximation",
       "kind": "concept",
       "summary": "A tangent line approximates a differentiable function locally; a second-derivative bound controls the remainder.",
@@ -6662,6 +6959,14 @@
       "summary": "A linear program optimizes a linear objective over a polyhedron.",
       "title": "Linear programming and duality",
       "url": "../linear-programming/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "lines-planes-space",
+      "kind": "concept",
+      "summary": "Lines use a point and direction; planes use a point and a nonzero normal, with distances determined by orthogonal projections.",
+      "title": "Lines and planes in space",
+      "url": "../lines-planes-space/"
     },
     {
       "category": "algebra",
@@ -6776,6 +7081,22 @@
       "url": "../multirate-polyphase/"
     },
     {
+      "category": "calculus",
+      "id": "multivariable-chain-rule",
+      "kind": "concept",
+      "summary": "The multivariable chain rule sums contributions through all dependency paths.",
+      "title": "Multivariable chain rule",
+      "url": "../multivariable-chain-rule/"
+    },
+    {
+      "category": "calculus",
+      "id": "multivariable-extrema",
+      "kind": "concept",
+      "summary": "Multivariable extrema require interior stationary-point classification plus boundary analysis for a closed region.",
+      "title": "Extrema of multivariable functions",
+      "url": "../multivariable-extrema/"
+    },
+    {
       "category": "probability",
       "id": "multivariate-gaussian",
       "kind": "concept",
@@ -6870,6 +7191,14 @@
       "summary": "Energy computed in time equals energy computed in frequency, with the right constant for each transform.",
       "title": "Parseval’s theorem",
       "url": "../parseval-theorem/"
+    },
+    {
+      "category": "calculus",
+      "id": "partial-derivatives",
+      "kind": "concept",
+      "summary": "A partial derivative changes one input while holding the others fixed; differentiability requires a joint linear approximation.",
+      "title": "Partial derivatives and linearization",
+      "url": "../partial-derivatives/"
     },
     {
       "category": "calculus",
@@ -7256,6 +7585,14 @@
       "url": "../trig-integrals-substitution/"
     },
     {
+      "category": "calculus",
+      "id": "triple-integrals-cylindrical-spherical",
+      "kind": "concept",
+      "summary": "Triple integrals accumulate volume density; cylindrical and spherical coordinates simplify rotational geometry through their volume factors.",
+      "title": "Triple integrals in cylindrical and spherical coordinates",
+      "url": "../triple-integrals-cylindrical-spherical/"
+    },
+    {
       "category": "trigonometry-geometry",
       "id": "unit-circle-radian-measure",
       "kind": "concept",
@@ -7286,6 +7623,22 @@
       "summary": "A norm measures size with positivity, absolute homogeneity and the triangle inequality.",
       "title": "Vector norms and dual norms",
       "url": "../vector-norms-lp/"
+    },
+    {
+      "category": "calculus",
+      "id": "vector-valued-functions",
+      "kind": "concept",
+      "summary": "A vector-valued function describes a spatial curve; derivatives give velocity, acceleration and the rate of turning.",
+      "title": "Vector-valued curves and curvature",
+      "url": "../vector-valued-functions/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "vectors-3d-dot-cross",
+      "kind": "concept",
+      "summary": "Three-dimensional vectors use dot products for alignment and cross products for oriented area.",
+      "title": "Three-dimensional dot and cross products",
+      "url": "../vectors-3d-dot-cross/"
     },
     {
       "category": "linear-algebra",
