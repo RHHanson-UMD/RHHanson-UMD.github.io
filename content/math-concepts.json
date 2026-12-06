@@ -154,6 +154,22 @@
         {
           "type": "related",
           "target": "quadratic-forms"
+        },
+        {
+          "type": "related",
+          "target": "conditional-expectation"
+        },
+        {
+          "type": "related",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-matching-pursuit"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
         }
       ],
       "references": [
@@ -228,6 +244,10 @@
         {
           "type": "related",
           "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
         }
       ],
       "references": [
@@ -294,6 +314,14 @@
         {
           "type": "related",
           "target": "hypothesis-testing-neyman-pearson"
+        },
+        {
+          "type": "related",
+          "target": "conditional-independence"
+        },
+        {
+          "type": "related",
+          "target": "conditional-probability"
         }
       ],
       "references": [
@@ -383,6 +411,10 @@
         {
           "type": "related",
           "target": "matched-filter"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
         }
       ],
       "references": [
@@ -450,6 +482,10 @@
         {
           "type": "related",
           "target": "sat-subset-sum"
+        },
+        {
+          "type": "related",
+          "target": "graph-traversal"
         }
       ],
       "references": [
@@ -524,6 +560,10 @@
         {
           "type": "related",
           "target": "clique"
+        },
+        {
+          "type": "related",
+          "target": "boolean-logic"
         }
       ],
       "references": [
@@ -603,6 +643,30 @@
         {
           "type": "related",
           "target": "newton-method"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "iterative-shrinkage-ista"
+        },
+        {
+          "type": "related",
+          "target": "sparse-recovery"
+        },
+        {
+          "type": "related",
+          "target": "subgradients-proximal"
         }
       ],
       "references": [
@@ -680,6 +744,22 @@
         {
           "type": "related",
           "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "allpass-minimum-phase"
+        },
+        {
+          "type": "related",
+          "target": "complex-arithmetic"
+        },
+        {
+          "type": "related",
+          "target": "exponent-rules"
+        },
+        {
+          "type": "related",
+          "target": "trig-identities"
         }
       ],
       "references": [
@@ -853,6 +933,18 @@
         {
           "type": "application",
           "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "complex-arithmetic"
+        },
+        {
+          "type": "related",
+          "target": "multirate-polyphase"
+        },
+        {
+          "type": "related",
+          "target": "parseval-theorem"
         }
       ],
       "references": [
@@ -1021,6 +1113,14 @@
         {
           "type": "recommended_prerequisite",
           "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "matrix-transformations"
         }
       ],
       "references": [
@@ -1101,6 +1201,10 @@
         {
           "type": "related",
           "target": "determinants-inverses"
+        },
+        {
+          "type": "related",
+          "target": "jacobian-change-of-variables"
         }
       ],
       "references": [
@@ -1187,6 +1291,26 @@
         {
           "type": "related",
           "target": "matrix-exponential"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "related",
+          "target": "markov-chains"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        },
+        {
+          "type": "related",
+          "target": "restricted-isometry-compressed-sensing"
+        },
+        {
+          "type": "related",
+          "target": "toeplitz-matrices"
         }
       ],
       "references": [
@@ -1264,6 +1388,14 @@
         {
           "type": "related",
           "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "kalman-filter"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
         }
       ],
       "references": [
@@ -1346,6 +1478,14 @@
         {
           "type": "related",
           "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "correlation"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
         }
       ],
       "references": [
@@ -1429,6 +1569,18 @@
         {
           "type": "application",
           "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
         }
       ],
       "references": [
@@ -1512,6 +1664,38 @@
         {
           "type": "application",
           "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "block-inverse-woodbury"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "toeplitz-matrices"
         }
       ],
       "references": [
@@ -1607,6 +1791,30 @@
         {
           "type": "related",
           "target": "characteristic-functions"
+        },
+        {
+          "type": "related",
+          "target": "convergence-of-random-variables"
+        },
+        {
+          "type": "related",
+          "target": "cramer-rao-bound"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        },
+        {
+          "type": "related",
+          "target": "law-of-total-variance"
+        },
+        {
+          "type": "related",
+          "target": "random-processes"
         }
       ],
       "references": [
@@ -1678,6 +1886,14 @@
         {
           "type": "strict_prerequisite",
           "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "entropy-mutual-information"
+        },
+        {
+          "type": "related",
+          "target": "random-walks"
         }
       ],
       "references": [
@@ -1770,6 +1986,14 @@
         {
           "type": "related",
           "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-moments"
+        },
+        {
+          "type": "related",
+          "target": "independence"
         }
       ],
       "references": [
@@ -1847,6 +2071,10 @@
         {
           "type": "related",
           "target": "independence"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
         }
       ],
       "references": [
@@ -2020,6 +2248,14 @@
         {
           "type": "related",
           "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "laws-of-large-numbers-clt"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
         }
       ],
       "references": [
@@ -2071,7 +2307,6 @@
         "transforms-harmonic-analysis"
       ],
       "alternative_names": [
-        "MGF",
         "Laplace transform of the distribution"
       ],
       "abbreviations": [
@@ -2100,6 +2335,18 @@
         {
           "type": "related",
           "target": "gaussian-moments"
+        },
+        {
+          "type": "related",
+          "target": "characteristic-functions"
+        },
+        {
+          "type": "related",
+          "target": "laws-of-large-numbers-clt"
+        },
+        {
+          "type": "related",
+          "target": "probability-inequalities"
         }
       ],
       "references": [
@@ -2180,6 +2427,14 @@
         {
           "type": "related",
           "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "independence"
         }
       ],
       "references": [
@@ -2240,8 +2495,7 @@
       ],
       "alternative_names": [
         "Fourier analysis",
-        "spectrum",
-        "FFT"
+        "spectrum"
       ],
       "abbreviations": [
         "CTFT",
@@ -2282,6 +2536,26 @@
         {
           "type": "related",
           "target": "window-functions"
+        },
+        {
+          "type": "related",
+          "target": "characteristic-functions"
+        },
+        {
+          "type": "related",
+          "target": "correlation"
+        },
+        {
+          "type": "related",
+          "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "stft-spectrogram"
+        },
+        {
+          "type": "related",
+          "target": "z-transform"
         }
       ],
       "references": [
@@ -2369,6 +2643,18 @@
         {
           "type": "related",
           "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "lti-filtering-random-processes"
+        },
+        {
+          "type": "related",
+          "target": "residue-theorem"
+        },
+        {
+          "type": "related",
+          "target": "spectral-factorization"
         }
       ],
       "references": [
@@ -2441,6 +2727,14 @@
         {
           "type": "related",
           "target": "roots-of-unity"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "power-spectral-density"
         }
       ],
       "references": [
@@ -2514,6 +2808,14 @@
         {
           "type": "strict_prerequisite",
           "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "multirate-polyphase"
+        },
+        {
+          "type": "related",
+          "target": "window-functions"
         }
       ],
       "references": [
@@ -2612,6 +2914,10 @@
         {
           "type": "related",
           "target": "poisson-process"
+        },
+        {
+          "type": "related",
+          "target": "random-walks"
         }
       ],
       "references": [
@@ -2672,8 +2978,7 @@
       ],
       "alternative_names": [
         "autocorrelation function",
-        "autocorrelation sequence",
-        "ACF"
+        "autocorrelation sequence"
       ],
       "abbreviations": [
         "ACF"
@@ -2701,6 +3006,26 @@
         {
           "type": "related",
           "target": "correlation"
+        },
+        {
+          "type": "related",
+          "target": "lti-filtering-random-processes"
+        },
+        {
+          "type": "related",
+          "target": "matched-filter"
+        },
+        {
+          "type": "related",
+          "target": "periodogram-welch"
+        },
+        {
+          "type": "related",
+          "target": "stationarity-ergodicity"
+        },
+        {
+          "type": "related",
+          "target": "toeplitz-matrices"
         }
       ],
       "references": [
@@ -2792,6 +3117,14 @@
         {
           "type": "related",
           "target": "periodogram-welch"
+        },
+        {
+          "type": "related",
+          "target": "music-subspace-methods"
+        },
+        {
+          "type": "related",
+          "target": "window-functions"
         }
       ],
       "references": [
@@ -2878,6 +3211,26 @@
         {
           "type": "related",
           "target": "orthogonality-principle"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "lagrange-multipliers"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        },
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
         }
       ],
       "references": [
@@ -2935,6 +3288,18 @@
         {
           "type": "related",
           "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
         }
       ],
       "courses": [
@@ -3021,6 +3386,14 @@
         {
           "type": "related",
           "target": "restricted-isometry-compressed-sensing"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
+        },
+        {
+          "type": "related",
+          "target": "vector-norms-lp"
         }
       ],
       "courses": [
@@ -3097,6 +3470,18 @@
         {
           "type": "related",
           "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "lagrange-multipliers"
+        },
+        {
+          "type": "related",
+          "target": "taylor-series"
         }
       ],
       "courses": [
@@ -3191,6 +3576,18 @@
         {
           "type": "related",
           "target": "subgradients-proximal"
+        },
+        {
+          "type": "related",
+          "target": "bayesian-estimation"
+        },
+        {
+          "type": "related",
+          "target": "maximum-likelihood"
+        },
+        {
+          "type": "related",
+          "target": "probability-inequalities"
         }
       ],
       "courses": [
@@ -3274,6 +3671,10 @@
         {
           "type": "related",
           "target": "cramer-rao-bound"
+        },
+        {
+          "type": "related",
+          "target": "hypothesis-testing-neyman-pearson"
         }
       ],
       "courses": [
@@ -3359,6 +3760,14 @@
         {
           "type": "related",
           "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "entropy-mutual-information"
+        },
+        {
+          "type": "related",
+          "target": "kalman-filter"
         }
       ],
       "courses": [
@@ -3624,6 +4033,10 @@
         {
           "type": "related",
           "target": "combinatorics"
+        },
+        {
+          "type": "related",
+          "target": "boolean-logic"
         }
       ],
       "references": [
@@ -3700,6 +4113,10 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "set-theory"
         }
       ],
       "references": [
@@ -3776,6 +4193,14 @@
         {
           "type": "related",
           "target": "dynamic-programming"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "graph-traversal"
         }
       ],
       "references": [
@@ -3863,6 +4288,18 @@
         {
           "type": "related",
           "target": "graph-traversal"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "dynamic-programming"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
         }
       ],
       "references": [
@@ -3945,6 +4382,14 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "taylor-series"
         }
       ],
       "references": [
@@ -4020,6 +4465,10 @@
         {
           "type": "related",
           "target": "floor-ceiling-modulo"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
         }
       ],
       "references": [
@@ -4327,6 +4776,14 @@
         {
           "type": "strict_prerequisite",
           "target": "antiderivatives"
+        },
+        {
+          "type": "related",
+          "target": "antiderivatives"
+        },
+        {
+          "type": "related",
+          "target": "lebesgue-decomposition"
         }
       ],
       "references": [
@@ -4478,6 +4935,22 @@
         {
           "type": "related",
           "target": "sequences-limits"
+        },
+        {
+          "type": "related",
+          "target": "convergence-of-random-variables"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "related",
+          "target": "leibniz-integral-rule"
         }
       ],
       "references": [
@@ -4558,6 +5031,10 @@
         {
           "type": "related",
           "target": "interchanging-limits"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
         }
       ],
       "references": [
@@ -4642,6 +5119,14 @@
         {
           "type": "related",
           "target": "matrix-transformations"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "related",
+          "target": "probability-distributions"
         }
       ],
       "references": [
@@ -4721,6 +5206,22 @@
         {
           "type": "related",
           "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "combinatorics"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "numerical-errors"
+        },
+        {
+          "type": "related",
+          "target": "probability-axioms"
         }
       ],
       "references": [
@@ -4938,6 +5439,10 @@
         {
           "type": "strict_prerequisite",
           "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
         }
       ],
       "references": [
@@ -4989,6 +5494,10 @@
         {
           "type": "related",
           "target": "sigma-fields-measurability"
+        },
+        {
+          "type": "related",
+          "target": "lebesgue-decomposition"
         }
       ],
       "courses": [
@@ -5065,6 +5574,14 @@
         {
           "type": "related",
           "target": "conditional-independence"
+        },
+        {
+          "type": "related",
+          "target": "borel-cantelli"
+        },
+        {
+          "type": "related",
+          "target": "poisson-process"
         }
       ],
       "courses": [
@@ -5213,6 +5730,14 @@
         {
           "type": "related",
           "target": "law-of-total-variance"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "orthogonality-principle"
         }
       ],
       "courses": [
@@ -5306,6 +5831,14 @@
         {
           "type": "related",
           "target": "block-inverse-woodbury"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "orthogonality-principle"
         }
       ],
       "courses": [
@@ -5385,6 +5918,14 @@
         {
           "type": "related",
           "target": "borel-cantelli"
+        },
+        {
+          "type": "related",
+          "target": "characteristic-functions"
+        },
+        {
+          "type": "related",
+          "target": "stationarity-ergodicity"
         }
       ],
       "courses": [
@@ -5543,6 +6084,10 @@
         {
           "type": "related",
           "target": "random-walks"
+        },
+        {
+          "type": "related",
+          "target": "conditional-independence"
         }
       ],
       "courses": [
@@ -5688,6 +6233,18 @@
         {
           "type": "related",
           "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "sparse-recovery"
+        },
+        {
+          "type": "related",
+          "target": "state-space-models"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
         }
       ],
       "courses": [
@@ -5762,6 +6319,14 @@
         {
           "type": "related",
           "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "newton-method"
         }
       ],
       "courses": [
@@ -5844,6 +6409,18 @@
         {
           "type": "related",
           "target": "stft-spectrogram"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "periodogram-welch"
+        },
+        {
+          "type": "related",
+          "target": "toeplitz-matrices"
         }
       ],
       "courses": [
@@ -6003,6 +6580,10 @@
         {
           "type": "related",
           "target": "filter-banks-perfect-reconstruction"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
         }
       ],
       "courses": [
@@ -6084,6 +6665,10 @@
         {
           "type": "related",
           "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
         }
       ],
       "courses": [
@@ -6155,6 +6740,10 @@
         {
           "type": "related",
           "target": "convergence-of-random-variables"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
         }
       ],
       "courses": [
@@ -6227,6 +6816,14 @@
         {
           "type": "related",
           "target": "convergence-of-random-variables"
+        },
+        {
+          "type": "related",
+          "target": "lti-filtering-random-processes"
+        },
+        {
+          "type": "related",
+          "target": "random-processes"
         }
       ],
       "courses": [
@@ -6303,6 +6900,10 @@
         {
           "type": "related",
           "target": "stationarity-ergodicity"
+        },
+        {
+          "type": "related",
+          "target": "random-processes"
         }
       ],
       "courses": [
@@ -6375,6 +6976,18 @@
         {
           "type": "related",
           "target": "toeplitz-matrices"
+        },
+        {
+          "type": "related",
+          "target": "allpass-minimum-phase"
+        },
+        {
+          "type": "related",
+          "target": "linear-prediction-levinson"
+        },
+        {
+          "type": "related",
+          "target": "spectral-factorization"
         }
       ],
       "courses": [
@@ -6682,6 +7295,14 @@
         {
           "type": "related",
           "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "ar-ma-arma-models"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
         }
       ],
       "courses": [
@@ -6757,6 +7378,10 @@
         {
           "type": "related",
           "target": "linear-programming"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
         }
       ],
       "courses": [
@@ -6839,6 +7464,14 @@
         {
           "type": "related",
           "target": "orthogonal-matching-pursuit"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "iterative-shrinkage-ista"
         }
       ],
       "courses": [
@@ -6913,6 +7546,10 @@
         {
           "type": "related",
           "target": "allpass-minimum-phase"
+        },
+        {
+          "type": "related",
+          "target": "multirate-polyphase"
         }
       ],
       "courses": [
@@ -6990,6 +7627,10 @@
         {
           "type": "related",
           "target": "spectral-factorization"
+        },
+        {
+          "type": "related",
+          "target": "filter-banks-perfect-reconstruction"
         }
       ],
       "courses": [
@@ -7058,6 +7699,10 @@
         },
         {
           "type": "strict_prerequisite",
+          "target": "probability-axioms"
+        },
+        {
+          "type": "related",
           "target": "probability-axioms"
         }
       ],
@@ -7206,6 +7851,10 @@
         {
           "type": "related",
           "target": "cantor-function"
+        },
+        {
+          "type": "related",
+          "target": "probability-distributions"
         }
       ],
       "courses": [
@@ -7283,6 +7932,10 @@
         {
           "type": "related",
           "target": "markov-chains"
+        },
+        {
+          "type": "related",
+          "target": "independence"
         }
       ],
       "courses": [
@@ -7355,6 +8008,22 @@
         {
           "type": "related",
           "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "iterative-shrinkage-ista"
+        },
+        {
+          "type": "related",
+          "target": "linear-programming"
+        },
+        {
+          "type": "related",
+          "target": "subgradients-proximal"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
         }
       ],
       "courses": [
@@ -7436,6 +8105,10 @@
         {
           "type": "related",
           "target": "iterative-shrinkage-ista"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
         }
       ],
       "courses": [
@@ -7503,6 +8176,10 @@
         {
           "type": "related",
           "target": "vector-norms-lp"
+        },
+        {
+          "type": "related",
+          "target": "lagrange-multipliers"
         }
       ],
       "courses": [
@@ -7571,6 +8248,10 @@
         {
           "type": "related",
           "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
         }
       ],
       "courses": [
@@ -7652,6 +8333,10 @@
         {
           "type": "related",
           "target": "music-subspace-methods"
+        },
+        {
+          "type": "related",
+          "target": "power-spectral-density"
         }
       ],
       "courses": [
@@ -7725,6 +8410,10 @@
         {
           "type": "related",
           "target": "lebesgue-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "sequences-limits"
         }
       ],
       "courses": [
@@ -7794,6 +8483,10 @@
         {
           "type": "related",
           "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "sparse-recovery"
         }
       ],
       "courses": [
@@ -7865,6 +8558,10 @@
         {
           "type": "related",
           "target": "vector-norms-lp"
+        },
+        {
+          "type": "related",
+          "target": "subgradients-proximal"
         }
       ],
       "courses": [
@@ -8061,6 +8758,10 @@
         {
           "type": "related",
           "target": "ar-ma-arma-models"
+        },
+        {
+          "type": "related",
+          "target": "allpass-minimum-phase"
         }
       ],
       "courses": [
@@ -8130,6 +8831,10 @@
         {
           "type": "related",
           "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "maximum-likelihood"
         }
       ],
       "courses": [
@@ -8194,6 +8899,14 @@
         {
           "type": "related",
           "target": "maximum-likelihood"
+        },
+        {
+          "type": "related",
+          "target": "bayes-rule"
+        },
+        {
+          "type": "related",
+          "target": "matched-filter"
         }
       ],
       "courses": [
@@ -8260,6 +8973,10 @@
         {
           "type": "related",
           "target": "hypothesis-testing-neyman-pearson"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
         }
       ],
       "courses": [
@@ -8322,6 +9039,10 @@
         {
           "type": "related",
           "target": "independence"
+        },
+        {
+          "type": "related",
+          "target": "random-processes"
         }
       ],
       "courses": [
@@ -8388,6 +9109,10 @@
         {
           "type": "related",
           "target": "random-processes"
+        },
+        {
+          "type": "related",
+          "target": "markov-chains"
         }
       ],
       "courses": [
@@ -8456,6 +9181,14 @@
         {
           "type": "related",
           "target": "feedback-stability"
+        },
+        {
+          "type": "related",
+          "target": "bode-plots"
+        },
+        {
+          "type": "related",
+          "target": "linear-odes"
         }
       ],
       "courses": [],
@@ -8517,6 +9250,14 @@
         {
           "type": "related",
           "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "matrix-exponential"
         }
       ],
       "courses": [],
@@ -8577,6 +9318,10 @@
         {
           "type": "related",
           "target": "linear-odes"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
         }
       ],
       "courses": [],
@@ -8648,6 +9393,10 @@
         {
           "type": "related",
           "target": "span-basis-rank"
+        },
+        {
+          "type": "related",
+          "target": "feedback-stability"
         }
       ],
       "courses": [],
@@ -8711,6 +9460,14 @@
         {
           "type": "related",
           "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "feedback-stability"
+        },
+        {
+          "type": "related",
+          "target": "logarithm-rules"
         }
       ],
       "courses": [],
@@ -8775,6 +9532,10 @@
         {
           "type": "related",
           "target": "state-space-models"
+        },
+        {
+          "type": "related",
+          "target": "laplace-transform"
         }
       ],
       "courses": [],
@@ -8838,6 +9599,10 @@
         {
           "type": "related",
           "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "complex-arithmetic"
         }
       ],
       "courses": [],
@@ -8971,6 +9736,14 @@
         {
           "type": "related",
           "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "dynamic-programming"
         }
       ],
       "courses": [
@@ -9035,6 +9808,10 @@
         {
           "type": "related",
           "target": "graph-traversal"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
         }
       ],
       "courses": [
