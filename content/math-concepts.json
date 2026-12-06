@@ -922,6 +922,10 @@
         {
           "type": "related",
           "target": "toeplitz-matrices"
+        },
+        {
+          "type": "related",
+          "target": "vector-norms-lp"
         }
       ],
       "references": [
@@ -2755,6 +2759,10 @@
         {
           "type": "related",
           "target": "ar-ma-arma-models"
+        },
+        {
+          "type": "related",
+          "target": "periodogram-welch"
         }
       ],
       "references": [
@@ -3146,6 +3154,10 @@
         {
           "type": "related",
           "target": "sparse-recovery"
+        },
+        {
+          "type": "related",
+          "target": "subgradients-proximal"
         }
       ],
       "courses": [
@@ -4920,6 +4932,10 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "sigma-fields-measurability"
         }
       ],
       "courses": [
@@ -4992,6 +5008,10 @@
         {
           "type": "related",
           "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "conditional-independence"
         }
       ],
       "courses": [
@@ -5064,6 +5084,10 @@
         {
           "type": "related",
           "target": "jacobian-change-of-variables"
+        },
+        {
+          "type": "related",
+          "target": "lebesgue-decomposition"
         }
       ],
       "courses": [
@@ -5304,6 +5328,10 @@
         {
           "type": "related",
           "target": "interchanging-limits"
+        },
+        {
+          "type": "related",
+          "target": "borel-cantelli"
         }
       ],
       "courses": [
@@ -5525,6 +5553,10 @@
         {
           "type": "related",
           "target": "interchanging-limits"
+        },
+        {
+          "type": "related",
+          "target": "cantor-function"
         }
       ],
       "courses": [
@@ -5751,6 +5783,10 @@
         {
           "type": "related",
           "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "stft-spectrogram"
         }
       ],
       "courses": [
@@ -6656,6 +6692,10 @@
         {
           "type": "related",
           "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "linear-programming"
         }
       ],
       "courses": [
@@ -6921,6 +6961,733 @@
       "question": "Can a pure causal delay be all-pass?",
       "answer": "Yes. z^−d has unit magnitude on the unit circle for integer d≥0 and adds d samples of group delay.",
       "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_allpass_minimum_phase. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "sigma-fields-measurability",
+      "title": "Sigma-fields and measurability",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "A sigma-field is a collection of events closed under complement and countable union; measurability makes a map compatible with the events that can be observed.",
+      "url": "/math/sigma-fields-measurability/",
+      "alternative_names": [
+        "sigma algebra",
+        "Borel sets",
+        "measurable map"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "sigma algebra",
+        "Borel sets",
+        "measurable map"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "set-theory"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-axioms"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Fundamentals of Probability",
+          "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A sigma-field is a collection of events closed under complement and countable union; measurability makes a map compatible with the events that can be observed.",
+      "formula": "Field: Ω∈F, A∈F ⇒ Aᶜ∈F, A,B∈F ⇒ A∪B∈F\nSigma-field: additionally ⋃_(n≥1) A_n∈F for every sequence A_n∈F\nσ(C)=intersection of all sigma-fields containing C\nFinite partition {B_i}: σ({B_i})={⋃_(i∈J) B_i : J any subset}\nX measurable ⇔ {ω:X(ω)<a}∈F for every a∈ℝ ⇔ X⁻¹(B)∈F for every Borel B",
+      "assumptions": [
+        "A probability space is (Ω,F,P); X is a real-valued map and the target uses the Borel sigma-field. The Borel sigma-field of ℝ is generated by half-lines (−∞,a); in ℝⁿ it is generated by rectangles (rational endpoints suffice).",
+        "A finite partition consists of nonempty disjoint blocks covering Ω. On a finite Ω, every sigma-field comes from its atoms and a map is measurable exactly when constant on each atom. No probability weights are needed for measurability."
+      ],
+      "derivation": [
+        "Specify the event collection before assigning probabilities or calling a map a random variable.",
+        "For a finite partition enumerate unions of blocks, or compute closure under complement and unions independently.",
+        "Test the sublevel sets at thresholds separating distinct map values. One failing threshold rules out measurability."
+      ],
+      "example": "Let Ω={a,b,c,d,e,f} carry weights (1,2,3,4,5,7)/22. F has partition {a,b},{c},{d,e},{f}; G has partition {a,c,e},{b,d,f}. Assign X=(−1,−1,2,4,4,7) in outcome order. X is F-measurable, and P(X<3)=6/22=3/11. It is not G-measurable: {X<0}={a,b} is not a union of G blocks.",
+      "pitfall": "On ℕ the finite/cofinite sets form a field but not a sigma-field: the countable union of the singleton squares {1},{4},{9},… is neither finite nor cofinite. Finite closure is weaker than countable closure.",
+      "question": "Can unequal outcome probabilities make a nonmeasurable map measurable for the same F?",
+      "answer": "No. Measurability concerns inverse images and F. Completing a measure can enlarge F, but merely changing weights without changing F does not.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_sigma_fields_measurability. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "borel-cantelli",
+      "title": "Borel–Cantelli lemmas and limits of events",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "The limits of a sequence of events distinguish occurrence infinitely often from occurrence eventually at every index.",
+      "url": "/math/borel-cantelli/",
+      "alternative_names": [
+        "infinitely often",
+        "event limits",
+        "almost sure convergence"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "infinitely often",
+        "event limits",
+        "almost sure convergence"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "sequences-limits"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "independence"
+        },
+        {
+          "type": "related",
+          "target": "convergence-of-random-variables"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Fundamentals of Probability",
+          "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The limits of a sequence of events distinguish occurrence infinitely often from occurrence eventually at every index. Borel–Cantelli connects the infinitely-often event to a probability series.",
+      "formula": "limsup A_n=⋂_(m≥1) ⋃_(n≥m) A_n = {infinitely many occurrences}\nliminf A_n=⋃_(m≥1) ⋂_(n≥m) A_n = {eventually always}; liminf⊆limsup\nΣ P(A_n)<∞ ⇒ P(limsup A_n)=0 (first lemma, stated)\nIndependent A_n and Σ P(A_n)=∞ ⇒ P(limsup A_n)=1 (second lemma, stated)\nFor every ε>0, Σ_n P(|X_n−X|>ε)<∞ ⇒ X_n→X almost surely",
+      "assumptions": [
+        "All events live on one probability space and n≥1. Independence is sufficient for the second stated lemma; the first needs none.",
+        "The almost-sure convergence implication is stated, not proved. It suffices to check positive rational ε, or ε=1/k for all positive integers k. A finite partial sum or product cannot establish an infinite limit by itself."
+      ],
+      "derivation": [
+        "Write the unions/intersections in the correct order to identify the pathwise event.",
+        "Determine whether the infinite probability series converges, then check independence if using the second lemma.",
+        "Use exact finite products or simulations only to illustrate the stated lemmas; distinguish a finite horizon from the limiting conclusion."
+      ],
+      "example": "Take probabilities p_n=2/(5n²): their series converges, so occurrences are almost surely finite without an independence assumption. For independent events with q_n=3/(10√n), the series diverges and infinitely many occur almost surely. For a dependent counterexample, let U have mass 3/20 at −1/5 and weight 17/20 uniform on [0,1). The nested events A_n={U<3/(10√n)} have probabilities 3/20+51/(200√n), a divergent series. Their limsup is {U≤0}, of probability 3/20 rather than one.",
+      "pitfall": "A divergent probability series alone does not establish infinitely many occurrences. For finite independent blocks P(no events)=Π(1−p_n); the infinite-tail version is the limit of these finite products, not an unexamined numerical underflow.",
+      "question": "If P(|X_n−X|>ε)≤7/(n+2)² for every ε>0 and all n, what follows?",
+      "answer": "Each error series is summable, so the stated convergence corollary gives X_n→X almost surely; independence is unnecessary.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_borel_cantelli. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "lebesgue-decomposition",
+      "title": "Lebesgue decomposition of a probability law",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "A probability law splits uniquely into discrete, absolutely continuous and singular-continuous submeasures.",
+      "url": "/math/lebesgue-decomposition/",
+      "alternative_names": [
+        "atomic measure",
+        "singular continuous",
+        "density decomposition"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "atomic measure",
+        "singular continuous",
+        "density decomposition"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-distributions"
+        },
+        {
+          "type": "related",
+          "target": "probability-axioms"
+        },
+        {
+          "type": "related",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "cantor-function"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Fundamentals of Probability",
+          "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Cantor function: construction and properties",
+          "url": "https://en.wikipedia.org/wiki/Cantor_function",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A probability law splits uniquely into discrete, absolutely continuous and singular-continuous submeasures. Their total masses weight normalized component laws whenever those masses are nonzero.",
+      "formula": "F(x)=P(X<x)=aF_d(x)+bF_ac(x)+cF_sc(x); a,b,c≥0; a+b+c=1\nAtom mass at t: P(X=t)=F(t+)−F(t)\na=Σ_t [F(t+)−F(t)]; F_ac(x)=∫_(−∞)^x f_ac(t)dt\nSingular-continuous part: no atoms, supported on a Lebesgue-null set",
+      "assumptions": [
+        "The decomposition is stated, not proved. Component probability CDFs with zero weights need not be specified; the component submeasures and weights are unique.",
+        "Use F(x)=P(X<x), a left-continuous convention. Many texts use P(X≤x) instead. Thus atom sizes here are right-hand jumps. There are at most countably many positive atom masses.",
+        "The Cantor law is singular continuous: its CDF is continuous with derivative zero almost everywhere but has total increase one. Derivatives only recover the absolutely continuous density almost everywhere."
+      ],
+      "derivation": [
+        "Locate the right-hand jumps and sum their masses to recover the discrete component.",
+        "Subtract those jumps. Integrating the remaining almost-everywhere derivative recovers the absolutely continuous submeasure.",
+        "Any residual continuous increase is singular continuous. State the decomposition rather than treating a finite grid as evidence that no other atoms exist."
+      ],
+      "example": "Place masses 9/50 at −13/10 and 27/100 at 11/5, plus weight 11/20 uniform on [0,7/5]. Then F(x)=(9/50)1{x>−13/10}+(27/100)1{x>11/5}+(11/20)clip(5x/7,0,1). The jump total is a=9/20, with normalized atomic weights 2/5 and 3/5; b=11/20, c=0. The density submeasure is 11/28 on (0,7/5).",
+      "pitfall": "A continuous CDF need not possess a density: the Cantor law is the counterexample. A grid detects only atoms resolved by that grid; arbitrarily small or closely spaced atoms can be missed.",
+      "question": "If F is continuous and F′=0 almost everywhere, must the law have zero mass?",
+      "answer": "No. A purely singular-continuous probability law can have these properties and total mass one.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_lebesgue_decomposition. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "conditional-independence",
+      "title": "Conditional independence",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Conditional independence factors a joint conditional law after the conditioning information is fixed.",
+      "url": "/math/conditional-independence/",
+      "alternative_names": [
+        "common cause",
+        "common effect",
+        "conditional factorization"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "common cause",
+        "common effect",
+        "conditional factorization"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "independence"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "bayes-rule"
+        },
+        {
+          "type": "related",
+          "target": "markov-chains"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Fundamentals of Probability",
+          "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Conditional independence factors a joint conditional law after the conditioning information is fixed. It need not agree with independence before conditioning.",
+      "formula": "P(C)>0: A ⟂ B | C ⇔ P(A∩B|C)=P(A|C)P(B|C)\nIf P(B∩C)>0: equivalently P(A|B∩C)=P(A|C)\nDiscrete: X ⟂ Z | Y ⇔ p(x,z|y)=p(x|y)p(z|y) for all x,z and every positive-mass y\nDensity form: f_(X,Z|Y)(x,z|y)=f_(X|Y)(x|y) f_(Z|Y)(z|y) almost everywhere",
+      "assumptions": [
+        "All probability statements require the indicated conditioning probabilities to be positive. Density factorization applies where conditional densities exist, for almost every y under its law, not necessarily every real y.",
+        "Random-variable conditional independence tests every measurable event pair (or every table cell in a finite space). One triple of events is insufficient. The examples use three-valued variables with values 0,1,2."
+      ],
+      "derivation": [
+        "Build the complete joint table and retain the conditioning variable rather than averaging it out first.",
+        "For each positive-mass slice normalize and compare every joint cell with the product of its marginals.",
+        "Also compare the unconditional table. A mixture of independent slices may be dependent, and conditioning a common effect may create dependence."
+      ],
+      "example": "Common cause: let P(Y)=(.2,.3,.5), with rows P(X|Y)=(.6,.3,.1),(.2,.5,.3),(.1,.2,.7) and P(Z|Y)=(.5,.2,.3),(.1,.7,.2),(.2,.3,.5). Set each slice to the product: X ⟂ Z | Y, but P(X=0,Z=0)=.076 differs from .23². Common effect: independent X,Z have masses (.2,.5,.3) and (.4,.35,.25). Define Y=0 for X+Z≤1, Y=1 for X+Z=2, and Y=2 for X+Z≥3. Given Y=1, P(X=0,Z=2)=10/69 while both corresponding marginals are 10/69, so conditional independence fails.",
+      "pitfall": "Neither implication holds in general: independence does not imply conditional independence, and conditional independence does not imply independence. Zero-mass slices cannot be normalized as ordinary conditional tables.",
+      "question": "Does factorization just for X=0 and Z=0 in one Y slice prove X ⟂ Z | Y?",
+      "answer": "No. Check every cell in every positive-probability slice, or an equivalent full-law criterion.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_conditional_independence. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "vector-norms-lp",
+      "title": "Vector norms and dual norms",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A norm measures size with positivity, absolute homogeneity and the triangle inequality.",
+      "url": "/math/vector-norms-lp/",
+      "alternative_names": [
+        "lp norm",
+        "Holder inequality",
+        "induced matrix norm"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "lp norm",
+        "Holder inequality",
+        "induced matrix norm"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A norm measures size with positivity, absolute homogeneity and the triangle inequality. Different vector norms define different unit-ball geometries and induce different matrix gains.",
+      "formula": "||x||_p=(Σ_i |x_i|^p)^(1/p), 1≤p<∞; ||x||_∞=max_i |x_i|\n||x||₀=number of nonzero coordinates (not a norm)\n||x||∞≤||x||₂≤||x||₁≤√n||x||₂≤n||x||∞\nHölder: |uᵀv|≤||u||_p ||v||_q, 1/p+1/q=1\nDual: ||y||_*=sup_(||x||≤1) |yᵀx|; ℓp dual is ℓq\nInduced ||A||=sup_(x≠0) ||Ax||/||x||\n||A||₁=max_j Σ_i |A_ij|; ||A||∞=max_i Σ_j |A_ij|; ||A||₂=σ_max(A)",
+      "assumptions": [
+        "Use real vectors in ℝⁿ with n≥1 and real compatible matrices; complex versions use the Hermitian inner product. Endpoint exponents are (1,∞) and (∞,1).",
+        "Norm equivalence constants depend on dimension. ℓ1, ℓ2, ℓ∞ unit balls are respectively a cross-polytope, Euclidean ball and cube. The induced matrix norm uses the same vector norm on input and output."
+      ],
+      "derivation": [
+        "Choose the norm from the geometry or error criterion and verify the domain and dimension.",
+        "Use Hölder with conjugate exponents, or the dual-norm definition, to bound linear functionals.",
+        "For a matrix compute column sums, row sums or the largest eigenvalue of AᵀA, according to the selected norm."
+      ],
+      "example": "For x=(−1.2,2.7,.4,−.9), ||x||₁=5.2, ||x||₂=√9.7 and ||x||∞=2.7. For A=[[2,1],[0,3]], the induced norms are ||A||₁=4, ||A||∞=3 and ||A||₂=√(7+√13), since AᵀA=[[4,2],[2,10]].",
+      "pitfall": "For 0<p<1 the displayed ℓp expression is not a norm: at p=1/2 the sum of (1,0) and (0,1) has size 4, larger than 1+1. ℓ0 fails absolute homogeneity and is a count, not a small-p norm.",
+      "question": "What is the dual of the ℓ∞ norm?",
+      "answer": "The ℓ1 norm: the supremum over the coordinate-wise unit cube sums the absolute values of the functional coefficients.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_vector_norms_lp. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "subgradients-proximal",
+      "title": "Subgradients and proximal steps",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "A subgradient supports a convex function from below.",
+      "url": "/math/subgradients-proximal/",
+      "alternative_names": [
+        "subdifferential",
+        "soft threshold",
+        "proximal gradient"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "subdifferential",
+        "soft threshold",
+        "proximal gradient"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "convexity"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "vector-norms-lp"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A subgradient supports a convex function from below. A proximal step balances function value with squared distance, handling nonsmooth penalties without choosing a derivative at a corner.",
+      "formula": "g∈∂f(x) ⇔ f(y)≥f(x)+gᵀ(y−x) for every y\n∂|x|={sign(x)} for x≠0; ∂|x| at 0=[−1,1]\nConvex optimality (stated): x* minimizes f ⇔ 0∈∂f(x*)\nprox_(t g)(v)=argmin_z {g(z)+(1/(2t))||z−v||₂²}, t>0\nprox_(t λ||·||₁)(v)=soft_(tλ)(v)\nIndicator δ_C: prox_(t δ_C)(v)=projection_C(v)\nx⁺=prox_(t g)(x−t∇f(x)) for smooth f + nonsmooth g",
+      "assumptions": [
+        "Use proper lower-semicontinuous convex functions in finite dimensions, a nonempty closed convex C for projection, and a point in the subdifferential domain. Convex optimality is stated and checked on fixtures, not proved.",
+        "For the usual descent guarantee in proximal gradient, f has L-Lipschitz gradient and use 0<t≤1/L; g is proper closed convex. Stronger convergence statements require their own hypotheses. The prox is unique under these convex assumptions."
+      ],
+      "derivation": [
+        "Find the subdifferential, including its interval at a kink, instead of arbitrarily assigning a derivative.",
+        "Check whether zero lies in the objective subdifferential to identify a convex minimizer.",
+        "Use the proximal minimization or a known prox formula, then compare objective values and stationarity independently."
+      ],
+      "example": "Minimize J(x,y)=½(x−1.8)²+(y+.4)²+.3(|x|+|y|). At (1.5,−.25), the smooth gradient is (−.3,.3), cancelled by the penalty subgradient (.3,−.3). The strictly convex objective has this unique minimizer, with value .5925. A separate example is prox_(.35|·|)(.9)=.55.",
+      "pitfall": "A subgradient update need not decrease f: for f(x)=|x|, x=.1 and step .4 give x⁺=−.3 and a larger value. Diminishing steps with suitable boundedness and summability conditions can give convergence, but do not guarantee monotonic decrease; proximal steps need their own step-size assumptions.",
+      "question": "What is prox for the indicator of the interval [−.7,1.1]?",
+      "answer": "Clip the input to [−.7,1.1]. The positive parameter t does not change that projection.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_subgradients_proximal. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-programming",
+      "title": "Linear programming and duality",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "A linear program optimizes a linear objective over a polyhedron.",
+      "url": "/math/linear-programming/",
+      "alternative_names": [
+        "LP",
+        "weak duality",
+        "complementary slackness"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "LP",
+        "weak duality",
+        "complementary slackness"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "convexity"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "lagrange-multipliers"
+        },
+        {
+          "type": "related",
+          "target": "vector-norms-lp"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A linear program optimizes a linear objective over a polyhedron. Primal and dual feasible points bound one another; matching values certify an optimum.",
+      "formula": "Standard primal: min cᵀx subject to Ax=b, x≥0\nStandard dual: max bᵀy subject to Aᵀy≤c, y free\nAlternative: min cᵀx subject to Bx≥d, x≥0; dual max dᵀu, Bᵀu≤c, u≥0\nWeak duality: dᵀu≤cᵀx for feasible x,u\nComplementary slackness: u_i(Bx−d)_i=0; x_j(c−Bᵀu)_j=0\nBasis pursuit LP: min 1ᵀ(u+v), A(u−v)=b, u,v≥0",
+      "assumptions": [
+        "All coefficients are finite real numbers. Inequality and standard forms interconvert by slack variables and splitting free variables. Their feasible sets may be empty or unbounded.",
+        "Strong duality is stated, not proved: a feasible LP with a finite optimal value has an attained dual optimum with the same value (and an attained primal optimum).",
+        "If a nonempty feasible polyhedron has vertices and the finite minimum is attained, an optimum can be chosen at a vertex. Polyhedra containing lines can have no vertices: the constant objective on ℝ has optima but no vertex."
+      ],
+      "derivation": [
+        "Choose and preserve the primal/dual sign convention before writing multiplier constraints.",
+        "Enumerate feasible vertices for a small pointed problem and evaluate the objective.",
+        "Find a feasible dual point with equal value and check both complementary-slackness products. Separately diagnose infeasibility or unboundedness."
+      ],
+      "example": "Minimize 3x+2y with 2x+y≥5, x+3y≥6, x,y≥0. Feasible vertices are (0,5),(9/5,7/5),(6,0), with values 10,41/5,18. The middle vertex is optimal. The dual maximizes 5u+6v with 2u+v≤3,u+3v≤2,u,v≥0; (u,v)=(7/5,1/5) attains 41/5. Both primal constraints and dual slacks vanish there.",
+      "pitfall": "Feasibility is not boundedness: x≥2 and x≤1 is infeasible, whereas minimizing −x over x≥0 is unbounded below. Splitting x=u−v represents ℓ1 minimization because the minimizing split uses no unnecessary cancellation, not because every split has ||x||₁=1ᵀ(u+v).",
+      "question": "Can a feasible primal and dual pair have primal objective smaller than dual objective?",
+      "answer": "No, by weak duality under a consistent min/max convention. Such a result signals a feasibility or sign error.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_linear_programming. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "stft-spectrogram",
+      "title": "Short-time Fourier transform and spectrogram",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "The short-time Fourier transform analyzes overlapping windowed pieces of a signal.",
+      "url": "/math/stft-spectrogram/",
+      "alternative_names": [
+        "STFT",
+        "overlap add",
+        "time frequency"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "STFT",
+        "overlap add",
+        "time frequency"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "dft-fft"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "window-functions"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Discrete-Time Signal Processing",
+          "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The short-time Fourier transform analyzes overlapping windowed pieces of a signal. Its squared magnitude is a spectrogram, which displays local frequency content while discarding phase.",
+      "formula": "X(m,ω)=Σ_n x[n]w[n−mR]e^(−jωn); spectrogram=|X(m,ω)|²\nω_k=2πk/L, k=0,…,L−1; forward DFT has no scale, inverse has 1/L\nUnit synthesis window: Σ_m w[n−mR]=C≠0 ⇒ x[n]=(1/C)Σ_m inverse_frame_m[n]\nGeneral window pair: Σ_m w[n−mR]g[n−mR]=C≠0\nPeriodic Hann: w[r]=½−½cos(2πr/L), r=0,…,L−1; R=L/2 ⇒ shifted sum=1",
+      "assumptions": [
+        "The window is real and has L samples of support; R is a positive integer hop and ω is rad/sample. Frames use the displayed global phase e^−jωn; a local frame DFT differs by the known phase e^−jωmR.",
+        "The characteristic frequency scale is 2π/L, not a universal first-null-to-first-null main-lobe width. That width is 4π/L for a rectangular window and 8π/L for a periodic Hann (away from small/degenerate lengths). Longer windows sharpen frequency localization and spread time support.",
+        "Overlap-add assumes full complex coefficients, matched transform scaling, and boundary padding or every frame meeting the signal. With separate analysis/synthesis windows use their product sum; applying Hann twice does not inherit the single-Hann sum automatically."
+      ],
+      "derivation": [
+        "Choose L, the window and hop according to the time/frequency tradeoff, then document transform phase and normalization.",
+        "Compute each windowed transform and its magnitude squared, preserving complex coefficients if reconstruction is needed.",
+        "Inverse-transform and overlap-add with the actual window-pair normalization, including boundary frames. Compare with the original samples."
+      ],
+      "example": "Use x[n]=cos(2π·5n/36)+.6·1{n≥29}cos(2π·7n/36), supported at 0≤n<90. Compare periodic-Hann lengths 18 and 36, with hops 9 and 18. The tones are separated by π/9 rad/sample; doubling L halves the window-dependent frequency scale but doubles time support around the second tone’s onset. Single-Hann analysis with unit synthesis reconstructs the padded signal because adjacent shifted windows sum to one.",
+      "pitfall": "Zero-padding refines sampled frequencies without narrowing the window transform. A magnitude-only spectrogram cannot generally be inverse-transformed into the original signal. State which main-lobe width convention is being compared.",
+      "question": "Does halving the hop while holding the window fixed double frequency resolution?",
+      "answer": "No. It increases the sampling density in time and overlap; the window length and shape still set the frequency smoothing.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_stft_spectrogram. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "periodogram-welch",
+      "title": "Periodogram, Bartlett and Welch estimation",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "A periodogram estimates a stationary process spectrum from one finite segment.",
+      "url": "/math/periodogram-welch/",
+      "alternative_names": [
+        "spectral estimation",
+        "Fejer kernel",
+        "Welch averaging"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "spectral estimation",
+        "Fejer kernel",
+        "Welch averaging"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "power-spectral-density"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "window-functions"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Discrete-Time Signal Processing",
+          "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A periodogram estimates a stationary process spectrum from one finite segment. Segment averaging trades frequency resolution for lower variance, while tapering changes the leakage kernel.",
+      "formula": "I_N(ω)=(1/N)|Σ_(n=0)^(N−1) x[n]e^(−jωn)|²\nE I_N(ω)=Σ_(|k|<N)(1−|k|/N)r[k]e^(−jωk)\n=(1/2π)∫_(−π)^π S(λ)F_N(ω−λ)dλ\nF_N(θ)=(1/N)|Σ_(n=0)^(N−1)e^(−jθn)|², F_N(0)=N\nTapered I_w=|Σ_n w[n]x[n]e^(−jωn)|²/Σ_n |w[n]|²\nWelch: average K tapered segment periodograms; Bartlett uses nonoverlapping rectangular segments",
+      "assumptions": [
+        "Use a zero-mean WSS discrete-time process and the correlation convention r[k]=E[x[n+k]x*[n]], with ω in rad/sample. The ordinary PSD and asymptotic unbiasedness here assume absolutely summable r, hence continuous S.",
+        "The raw periodogram is generally inconsistent: for Gaussian white noise at a fixed ordinary frequency away from DC and Nyquist, variance remains of order S² as N grows. Special frequencies and non-Gaussian assumptions can change constants.",
+        "Variance falls by 1/K for independent equal-variance segment estimates. Overlap or process dependence correlates segments, reducing effective K. Tapers reduce sidelobe leakage but broaden the main lobe; bias need not decrease at every frequency for every spectrum. Consistency needs an appropriate growing-data/growing-segment regime."
+      ],
+      "derivation": [
+        "Derive the finite-record expectation from the covariance pairs and compare it with the lag-weighted expression or Fejér convolution.",
+        "Select segment length, overlap and taper, normalize by window energy, and average the estimates.",
+        "Compare bias and variance against a known PSD with seeded independent realizations; distinguish a single noisy estimate from its ensemble mean."
+      ],
+      "example": "Let x[n]=e[n]−.34e[n−1], with real independent Gaussian e of variance .9. Its exact PSD is S(ω)=.9(1+.34²−.68cosω); r[0]=1.00404 and r[±1]=−.306. For N≥2, E I_N(ω)=1.00404−.612(1−1/N)cosω. Four independent nonoverlapping white-noise segments illustrate the separate 1/4 variance reduction of averaging; colored or overlapping segments need a correlation correction.",
+      "pitfall": "Zero-padding interpolates a finite transform, not new resolution. A taper’s lower sidelobes do not guarantee lower bias everywhere. Using K overlapping estimates as though they were independent overstates the variance reduction.",
+      "question": "If the segment length stays fixed while K grows, does averaging remove finite-window bias?",
+      "answer": "No. Variance may fall, but the fixed spectral-window smoothing bias remains.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_periodogram_welch. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "cantor-function",
+      "title": "Cantor set and Cantor function",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "The Cantor function is a continuous nondecreasing function that increases by one while having derivative zero almost everywhere.",
+      "url": "/math/cantor-function/",
+      "alternative_names": [
+        "middle thirds",
+        "singular CDF",
+        "Cantor set"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "middle thirds",
+        "singular CDF",
+        "Cantor set"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "sequences-limits"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "lebesgue-decomposition"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Cantor function: construction and properties",
+          "url": "https://en.wikipedia.org/wiki/Cantor_function",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Fundamentals of Probability",
+          "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The Cantor function is a continuous nondecreasing function that increases by one while having derivative zero almost everywhere. It is the CDF of a singular-continuous law supported on the middle-thirds Cantor set.",
+      "formula": "C₀(x)=x on [0,1]\nC_(n+1)(x)=½C_n(3x) for 0≤x≤1/3; =½ for 1/3≤x≤2/3; =½+½C_n(3x−2) for 2/3≤x≤1\n||C_n−C||∞≤2^−n (stated uniform convergence bound)\nx=Σ_(k≥1) 2b_k/3^k, b_k∈{0,1} ⇒ C(x)=Σ_(k≥1) b_k/2^k\nLevel n: remaining length (2/3)^n; removed length 1−(2/3)^n\nC′=0 almost everywhere, but C(1)−C(0)=1",
+      "assumptions": [
+        "The construction is on [0,1], extended by 0 to its left and 1 to its right for a CDF. Use F(x)=P(X<x), left-continuous; many texts use P(X≤x) instead. They coincide for this continuous law.",
+        "At each level remove the open middle third of every remaining interval. The limiting closed set has length zero and is uncountable. C is constant on each removed interval and continuous everywhere.",
+        "For Cantor-set points choose a ternary expansion using only 0 and 2, including an infinite trailing expansion when needed at endpoints. Different binary expansions at dyadic values represent the same C value. Uniform convergence and the stated properties are not inferred solely from a grid."
+      ],
+      "derivation": [
+        "Build the continuous piecewise-linear level approximations from the displayed recursion, retaining the horizontal pieces.",
+        "For a Cantor-set point convert its 0/2 ternary digits into 0/1 binary digits to evaluate the limit.",
+        "Compare finite levels and removed lengths, then distinguish continuous increase from absolute continuity."
+      ],
+      "example": "The point 20/81 has ternary expansion 0.0202₃, so C(20/81)=0.0101₂=5/16. The point 20/27 has expansion 0.202₃, so C(20/27)=0.101₂=5/8. At level 4 the removed length is 1−16/81=65/81; it tends to one although an uncountable closed set remains.",
+      "pitfall": "Derivative zero almost everywhere does not imply a continuous function is constant unless stronger hypotheses apply. Here integrating C′ gives zero, not C(1)−C(0); C is not absolutely continuous.",
+      "question": "Is the Cantor function the integral of an ordinary probability density?",
+      "answer": "No. Its increase is singular continuous, supported on a length-zero set, and cannot be recovered by integrating its almost-everywhere derivative.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_cantor_function. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
