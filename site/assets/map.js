@@ -87,7 +87,7 @@ if (typeof document !== 'undefined') {
       }
       function renderResults() {
         const nodes = filterNodes(data, search.value, filter.value); results.replaceChildren(...nodes.map(n => item(n.id)));
-        status.textContent = `${nodes.length} matching ideas. ${selected && byId.has(selected) ? `Selected: ${byId.get(selected).title}.` : 'Choose an idea to explore.'}`;
+        status.textContent = `${nodes.length} matching ${nodes.length === 1 ? 'idea' : 'ideas'}. ${selected && byId.has(selected) ? `Selected: ${byId.get(selected).title}.` : 'Choose an idea to explore.'}`;
       }
       function save() {
         const url = new URL(location.href); url.searchParams.delete('c'); url.searchParams.delete('q'); url.searchParams.delete('f');
