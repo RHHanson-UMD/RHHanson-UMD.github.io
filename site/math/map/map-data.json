@@ -126,13 +126,31 @@
     },
     {
       "from": "antiderivatives",
+      "to": "fundamental-theorem-of-calculus",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "antiderivatives",
       "to": "integration-techniques",
       "type": "related",
       "why": ""
     },
     {
       "from": "antiderivatives",
+      "to": "riemann-sums-definite-integral",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "antiderivatives",
       "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "applied-optimization",
+      "to": "curve-sketching-extrema",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -827,6 +845,12 @@
       "why": ""
     },
     {
+      "from": "continuity-ivt",
+      "to": "limits-of-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "convergence-of-random-variables",
       "to": "borel-cantelli",
       "type": "related",
@@ -1031,6 +1055,30 @@
       "why": ""
     },
     {
+      "from": "curve-sketching-extrema",
+      "to": "mean-value-theorem",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "derivative-definition",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-definition",
+      "to": "mean-value-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-definition",
+      "to": "limits-of-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "derivative-rules",
       "to": "moment-generating-functions",
       "type": "application",
@@ -1040,6 +1088,12 @@
       "from": "derivative-rules",
       "to": "logarithm-rules",
       "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "derivative-definition",
+      "type": "related",
       "why": ""
     },
     {
@@ -1057,6 +1111,12 @@
     {
       "from": "derivative-rules",
       "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "lhopital-rule",
       "type": "related",
       "why": ""
     },
@@ -1667,6 +1727,30 @@
       "why": ""
     },
     {
+      "from": "fundamental-theorem-of-calculus",
+      "to": "antiderivatives",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fundamental-theorem-of-calculus",
+      "to": "leibniz-integral-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fundamental-theorem-of-calculus",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "fundamental-theorem-of-calculus",
+      "to": "riemann-sums-definite-integral",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "gaussian-integrals",
       "to": "integration-techniques",
       "type": "recommended_prerequisite",
@@ -1927,6 +2011,12 @@
     {
       "from": "hypothesis-testing-neyman-pearson",
       "to": "probability-distributions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "implicit-differentiation",
+      "to": "derivative-rules",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2364,6 +2454,12 @@
     },
     {
       "from": "leibniz-integral-rule",
+      "to": "fundamental-theorem-of-calculus",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "leibniz-integral-rule",
       "to": "interchanging-limits",
       "type": "related",
       "why": ""
@@ -2371,6 +2467,36 @@
     {
       "from": "leibniz-integral-rule",
       "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "lhopital-rule",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lhopital-rule",
+      "to": "limits-of-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "limits-of-functions",
+      "to": "sequences-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-approximation",
+      "to": "taylor-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-approximation",
+      "to": "derivative-definition",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2761,6 +2887,18 @@
     {
       "from": "maximum-likelihood",
       "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "mean-value-theorem",
+      "to": "derivative-definition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "mean-value-theorem",
+      "to": "continuity-ivt",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3641,6 +3779,12 @@
       "why": ""
     },
     {
+      "from": "related-rates",
+      "to": "implicit-differentiation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "residue-theorem",
       "to": "field-physics-waves",
       "type": "application",
@@ -3686,6 +3830,12 @@
       "from": "restricted-isometry-compressed-sensing",
       "to": "sparse-recovery",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "riemann-sums-definite-integral",
+      "to": "antiderivatives",
+      "type": "related",
       "why": ""
     },
     {
@@ -3787,6 +3937,12 @@
     {
       "from": "sequences-limits",
       "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sequences-limits",
+      "to": "limits-of-functions",
       "type": "related",
       "why": ""
     },
@@ -4248,6 +4404,12 @@
     },
     {
       "from": "taylor-series",
+      "to": "linear-approximation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
       "to": "newton-method",
       "type": "related",
       "why": ""
@@ -4578,6 +4740,13 @@
       "derivative-rules",
       "antiderivatives"
     ],
+    "applied-optimization": [
+      "limits-of-functions",
+      "continuity-ivt",
+      "mean-value-theorem",
+      "curve-sketching-extrema",
+      "applied-optimization"
+    ],
     "ar-ma-arma-models": [
       "discrete-convolution",
       "expectation",
@@ -4695,6 +4864,10 @@
       "quadratic-functions",
       "conic-sections"
     ],
+    "continuity-ivt": [
+      "limits-of-functions",
+      "continuity-ivt"
+    ],
     "convergence-of-random-variables": [
       "series-and-sums",
       "set-theory",
@@ -4719,6 +4892,16 @@
       "variance",
       "maximum-likelihood",
       "cramer-rao-bound"
+    ],
+    "curve-sketching-extrema": [
+      "limits-of-functions",
+      "continuity-ivt",
+      "mean-value-theorem",
+      "curve-sketching-extrema"
+    ],
+    "derivative-definition": [
+      "limits-of-functions",
+      "derivative-definition"
     ],
     "derivative-rules": [
       "derivative-rules"
@@ -4796,6 +4979,11 @@
       "linear-equations-inequalities",
       "functions-domain-range"
     ],
+    "fundamental-theorem-of-calculus": [
+      "derivative-rules",
+      "riemann-sums-definite-integral",
+      "fundamental-theorem-of-calculus"
+    ],
     "gaussian-integrals": [
       "gaussian-integrals"
     ],
@@ -4825,6 +5013,10 @@
       "probability-axioms",
       "probability-distributions",
       "hypothesis-testing-neyman-pearson"
+    ],
+    "implicit-differentiation": [
+      "derivative-rules",
+      "implicit-differentiation"
     ],
     "independence": [
       "set-theory",
@@ -4912,6 +5104,18 @@
       "derivative-rules",
       "leibniz-integral-rule"
     ],
+    "lhopital-rule": [
+      "limits-of-functions",
+      "lhopital-rule"
+    ],
+    "limits-of-functions": [
+      "limits-of-functions"
+    ],
+    "linear-approximation": [
+      "limits-of-functions",
+      "derivative-definition",
+      "linear-approximation"
+    ],
     "linear-equations-inequalities": [
       "real-numbers-absolute-value",
       "linear-equations-inequalities"
@@ -4991,6 +5195,11 @@
       "expectation",
       "variance",
       "maximum-likelihood"
+    ],
+    "mean-value-theorem": [
+      "limits-of-functions",
+      "continuity-ivt",
+      "mean-value-theorem"
     ],
     "minimum-spanning-trees": [
       "complexity-analysis",
@@ -5176,6 +5385,11 @@
       "series-and-sums",
       "recurrence-relations"
     ],
+    "related-rates": [
+      "derivative-rules",
+      "implicit-differentiation",
+      "related-rates"
+    ],
     "residue-theorem": [
       "complex-arithmetic",
       "series-and-sums",
@@ -5187,6 +5401,9 @@
       "convexity",
       "sparse-recovery",
       "restricted-isometry-compressed-sensing"
+    ],
+    "riemann-sums-definite-integral": [
+      "riemann-sums-definite-integral"
     ],
     "roots-of-unity": [
       "roots-of-unity"
@@ -5369,6 +5586,14 @@
       "summary": "Recognize primitive functions and keep constants and domain intervals explicit.",
       "title": "Antiderivatives",
       "url": "../antiderivatives/"
+    },
+    {
+      "category": "calculus",
+      "id": "applied-optimization",
+      "kind": "concept",
+      "summary": "Applied optimization turns a constrained model into an objective over a justified domain, then compares all candidates.",
+      "title": "Single-variable applied optimization",
+      "url": "../applied-optimization/"
     },
     {
       "category": "stochastic-processes",
@@ -5571,6 +5796,14 @@
       "url": "../conic-sections/"
     },
     {
+      "category": "calculus",
+      "id": "continuity-ivt",
+      "kind": "concept",
+      "summary": "Continuity makes the limiting output equal to the actual output; the intermediate value theorem guarantees intermediate outputs on a continuous interval.",
+      "title": "Continuity and the intermediate value theorem",
+      "url": "../continuity-ivt/"
+    },
+    {
       "category": "probability",
       "id": "convergence-of-random-variables",
       "kind": "concept",
@@ -5609,6 +5842,22 @@
       "summary": "Fisher information measures the squared score under a parameterized law; under regularity it bounds the variance of unbiased estimators.",
       "title": "Fisher information and the Cramér–Rao bound",
       "url": "../cramer-rao-bound/"
+    },
+    {
+      "category": "calculus",
+      "id": "curve-sketching-extrema",
+      "kind": "concept",
+      "summary": "Derivative signs identify increasing/decreasing regions and curvature; absolute extrema on a compact interval require endpoint comparisons.",
+      "title": "Curve sketching and extrema",
+      "url": "../curve-sketching-extrema/"
+    },
+    {
+      "category": "calculus",
+      "id": "derivative-definition",
+      "kind": "concept",
+      "summary": "A derivative is the limiting local rate of change, represented by the slope of a tangent when the finite limit exists.",
+      "title": "The derivative from a limit",
+      "url": "../derivative-definition/"
     },
     {
       "category": "calculus",
@@ -5888,6 +6137,14 @@
     },
     {
       "category": "calculus",
+      "id": "fundamental-theorem-of-calculus",
+      "kind": "concept",
+      "summary": "The fundamental theorem links accumulated area with differentiation and evaluates definite integrals through antiderivatives.",
+      "title": "Fundamental theorem of calculus",
+      "url": "../fundamental-theorem-of-calculus/"
+    },
+    {
+      "category": "calculus",
       "id": "gaussian-integrals",
       "kind": "concept",
       "summary": "Normalize exponential tails and Gaussian kernels by parts and completing the square.",
@@ -5941,6 +6198,14 @@
       "summary": "A likelihood-ratio test compares two simple hypotheses by thresholding their density ratio; its operating characteristics are conditional under each hypothesis.",
       "title": "Neyman–Pearson tests and ROC curves",
       "url": "../hypothesis-testing-neyman-pearson/"
+    },
+    {
+      "category": "calculus",
+      "id": "implicit-differentiation",
+      "kind": "concept",
+      "summary": "Implicit differentiation obtains a local slope from a relation between variables by treating one variable as a function of the other.",
+      "title": "Implicit differentiation",
+      "url": "../implicit-differentiation/"
     },
     {
       "category": "probability",
@@ -6063,6 +6328,30 @@
       "url": "../leibniz-integral-rule/"
     },
     {
+      "category": "calculus",
+      "id": "lhopital-rule",
+      "kind": "concept",
+      "summary": "L’Hôpital’s rule can replace a quotient limit in an indeterminate form with a derivative quotient under specific local hypotheses.",
+      "title": "L’Hôpital’s rule",
+      "url": "../lhopital-rule/"
+    },
+    {
+      "category": "calculus",
+      "id": "limits-of-functions",
+      "kind": "concept",
+      "summary": "A limit describes outputs approached near an input, without requiring the function to be defined at that input.",
+      "title": "Limits of functions",
+      "url": "../limits-of-functions/"
+    },
+    {
+      "category": "calculus",
+      "id": "linear-approximation",
+      "kind": "concept",
+      "summary": "A tangent line approximates a differentiable function locally; a second-derivative bound controls the remainder.",
+      "title": "Linear approximation and differentials",
+      "url": "../linear-approximation/"
+    },
+    {
       "category": "algebra",
       "id": "linear-equations-inequalities",
       "kind": "concept",
@@ -6173,6 +6462,14 @@
       "summary": "Fit a probability model while checking boundaries, existence and the limits of information bounds.",
       "title": "Maximum likelihood estimation",
       "url": "../maximum-likelihood/"
+    },
+    {
+      "category": "calculus",
+      "id": "mean-value-theorem",
+      "kind": "concept",
+      "summary": "The mean value theorem matches a secant slope with an interior derivative under continuity and differentiability assumptions.",
+      "title": "Rolle and mean value theorems",
+      "url": "../mean-value-theorem/"
     },
     {
       "category": "graph-theory-algorithms",
@@ -6423,6 +6720,14 @@
       "url": "../recurrence-relations/"
     },
     {
+      "category": "calculus",
+      "id": "related-rates",
+      "kind": "concept",
+      "summary": "Related-rate problems link time derivatives through a geometric or physical constraint.",
+      "title": "Related rates",
+      "url": "../related-rates/"
+    },
+    {
       "category": "abstract-advanced",
       "id": "residue-theorem",
       "kind": "concept",
@@ -6437,6 +6742,14 @@
       "summary": "RIP bounds the distortion of every sparse vector by a matrix, equivalently the eigenvalue deviations of small column Gram matrices.",
       "title": "Restricted isometry and compressed sensing",
       "url": "../restricted-isometry-compressed-sensing/"
+    },
+    {
+      "category": "calculus",
+      "id": "riemann-sums-definite-integral",
+      "kind": "concept",
+      "summary": "A definite integral is a limit of weighted sample sums and measures signed accumulation rather than automatically total geometric area.",
+      "title": "Riemann sums and definite integrals",
+      "url": "../riemann-sums-definite-integral/"
     },
     {
       "category": "transforms-harmonic-analysis",

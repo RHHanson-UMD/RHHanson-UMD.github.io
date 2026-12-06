@@ -4690,6 +4690,14 @@
         {
           "type": "related",
           "target": "linear-odes"
+        },
+        {
+          "type": "related",
+          "target": "derivative-definition"
+        },
+        {
+          "type": "related",
+          "target": "lhopital-rule"
         }
       ],
       "references": [
@@ -4765,6 +4773,14 @@
         {
           "type": "related",
           "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "riemann-sums-definite-integral"
+        },
+        {
+          "type": "related",
+          "target": "fundamental-theorem-of-calculus"
         }
       ],
       "references": [
@@ -4911,6 +4927,10 @@
         {
           "type": "related",
           "target": "interchanging-limits"
+        },
+        {
+          "type": "related",
+          "target": "fundamental-theorem-of-calculus"
         }
       ],
       "references": [
@@ -6239,6 +6259,10 @@
         {
           "type": "related",
           "target": "cantor-function"
+        },
+        {
+          "type": "related",
+          "target": "limits-of-functions"
         }
       ],
       "courses": [
@@ -6407,6 +6431,10 @@
         {
           "type": "related",
           "target": "newton-method"
+        },
+        {
+          "type": "related",
+          "target": "linear-approximation"
         }
       ],
       "courses": [
@@ -11790,6 +11818,614 @@
       "question": "What happens to a nonzero geometric series with r=−1?",
       "answer": "Its partial sums oscillate rather than converge.",
       "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_sequences. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "limits-of-functions",
+      "title": "Limits of functions",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A limit describes outputs approached near an input, without requiring the function to be defined at that input.",
+      "url": "/math/limits-of-functions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "sequences-limits"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A limit describes outputs approached near an input, without requiring the function to be defined at that input.",
+      "formula": "lim_(x→a) f(x)=L: for every ε>0 there is δ>0 such that 0<|x−a|<δ ⇒ |f(x)−L|<ε\nTwo-sided limit exists iff both finite one-sided limits agree\nlim_(x→0) sin x/x=1 (radians, squeeze theorem)",
+      "assumptions": [
+        "Use real functions on a punctured neighbourhood and state one-sided domains when needed. Limit laws require the component limits and nonzero limiting denominators for quotient rules."
+      ],
+      "derivation": [
+        "Determine which nearby inputs are allowed.",
+        "Simplify an expression only on that punctured domain.",
+        "Compare both sides or bound the error by a chosen δ."
+      ],
+      "example": "For f(x)=(x²−10x+21)/(x−3), x≠3, cancellation gives f(x)=x−7. Thus the limit at 3 is −4. Since |f(x)+4|=|x−3|, choosing δ=ε verifies the limit directly, despite the missing value at 3.",
+      "pitfall": "A function value and a limit are different. A graph with a jump can have two one-sided limits but no two-sided limit.",
+      "question": "Does changing only f(a) change the limit as x approaches a?",
+      "answer": "No. The punctured-neighbourhood condition excludes x=a.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_limits. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "continuity-ivt",
+      "title": "Continuity and the intermediate value theorem",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Continuity makes the limiting output equal to the actual output; the intermediate value theorem guarantees intermediate outputs on a continuous interval.",
+      "url": "/math/continuity-ivt/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "limits-of-functions"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Continuity makes the limiting output equal to the actual output; the intermediate value theorem guarantees intermediate outputs on a continuous interval.",
+      "formula": "Continuous at a ⇔ lim_(x→a) f(x)=f(a)\nf continuous on [a,b], y between f(a),f(b) ⇒ some c∈[a,b] has f(c)=y",
+      "assumptions": [
+        "Use one-sided continuity at interval endpoints. Removable discontinuities have a finite limiting value; jumps have unequal finite side limits; infinite behavior is a different failure. The IVT requires continuity on the entire interval."
+      ],
+      "derivation": [
+        "Check the function value, limit and their equality.",
+        "For a root bracket verify continuity and opposite endpoint signs.",
+        "Refine the bracket without claiming uniqueness unless additional information justifies it."
+      ],
+      "example": "f(x)=x³−4x−2 has f(2)=−2 and f(3)=13, so it has a root in (2,3). Bisection locates that root. The derivative 3x²−4 is positive on this interval, so this particular bracket contains only one root.",
+      "pitfall": "An endpoint sign change alone is insufficient when a pole lies between the endpoints. The IVT guarantees existence, not uniqueness in general.",
+      "question": "Can a removable discontinuity be repaired by one value?",
+      "answer": "Yes, when the finite two-sided limit exists, define the point value to equal it.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_continuity. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "derivative-definition",
+      "title": "The derivative from a limit",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A derivative is the limiting local rate of change, represented by the slope of a tangent when the finite limit exists.",
+      "url": "/math/derivative-definition/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "limits-of-functions"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "mean-value-theorem"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A derivative is the limiting local rate of change, represented by the slope of a tangent when the finite limit exists.",
+      "formula": "f′(a)=lim_(h→0)(f(a+h)−f(a))/h\nTangent: y=f(a)+f′(a)(x−a)\nDifferentiability at a ⇒ continuity at a",
+      "assumptions": [
+        "Use an interior point for a two-sided derivative. Continuity alone does not guarantee differentiability: |x| has unequal one-sided slopes at zero."
+      ],
+      "derivation": [
+        "Form the difference quotient for nonzero h.",
+        "Simplify and take the limit, checking both sides.",
+        "Use the result with the actual point value to write the tangent."
+      ],
+      "example": "For f(x)=x³−2x at a=2, the difference quotient is 10+6h+h². Thus f′(2)=10 and f(2)=4, giving tangent y=4+10(x−2).",
+      "pitfall": "A small secant slope approximation is not the definition’s exact limit; cancellation and roundoff can spoil very small finite differences.",
+      "question": "Why is |x| not differentiable at zero?",
+      "answer": "Its left slope is −1 and right slope is 1.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_derivative. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "implicit-differentiation",
+      "title": "Implicit differentiation",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Implicit differentiation obtains a local slope from a relation between variables by treating one variable as a function of the other.",
+      "url": "/math/implicit-differentiation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Implicit differentiation obtains a local slope from a relation between variables by treating one variable as a function of the other.",
+      "formula": "F(x,y)=c ⇒ F_x+F_y y′=0, y′=−F_x/F_y when F_y≠0\n(f⁻¹)′(y)=1/f′(f⁻¹(y)) when f′≠0",
+      "assumptions": [
+        "Assume a differentiable local branch and a nonzero partial F_y for the displayed slope. A vertical tangent may fail this representation without making the curve invalid."
+      ],
+      "derivation": [
+        "Differentiate every occurrence of y with the chain rule.",
+        "Collect y′ terms before substituting a specific point.",
+        "Check the original relation and the denominator at that point."
+      ],
+      "example": "On 3x²+2y²=35, the point (3,2) satisfies the relation. Differentiation gives 6x+4y y′=0, so y′=−3x/(2y) and the slope there is −9/4. The inverse of f(x)=3x−7 has derivative 1/3.",
+      "pitfall": "Dropping the y′ factor when differentiating y² treats a changing variable as constant.",
+      "question": "Does F_y=0 automatically prove no tangent exists?",
+      "answer": "No. It invalidates this y-as-a-function slope formula; another local parameterization may work.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_implicit. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "related-rates",
+      "title": "Related rates",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Related-rate problems link time derivatives through a geometric or physical constraint.",
+      "url": "/math/related-rates/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "implicit-differentiation"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Related-rate problems link time derivatives through a geometric or physical constraint.",
+      "formula": "F(x(t),y(t))=0 ⇒ F_x x′+F_y y′=0\nCylinder V=πr²h ⇒ V′=π(2rr′h+r²h′)",
+      "assumptions": [
+        "All changing quantities are differentiable functions of the same time variable. State units and evaluate all instantaneous values at the same time."
+      ],
+      "derivation": [
+        "Write a relation that holds over the motion.",
+        "Differentiate before inserting the particular instant.",
+        "Substitute values, solve for the requested rate and check units and sign."
+      ],
+      "example": "A cylinder has r=2, h=5, r′=.3 and h′=−.4 at the instant of interest. Its volume rate is π(2·2·.3·5+2²(−.4))=4.4π volume units per time unit. The volume grows despite decreasing height.",
+      "pitfall": "Substituting an instantaneous radius into the volume formula before differentiation incorrectly makes that changing radius constant.",
+      "question": "Can one increasing dimension coexist with a decreasing total volume?",
+      "answer": "Yes. The competing derivative contributions determine the total rate.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_rates. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-approximation",
+      "title": "Linear approximation and differentials",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A tangent line approximates a differentiable function locally; a second-derivative bound controls the remainder.",
+      "url": "/math/linear-approximation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-definition"
+        },
+        {
+          "type": "related",
+          "target": "taylor-series"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A tangent line approximates a differentiable function locally; a second-derivative bound controls the remainder.",
+      "formula": "L(a+h)=f(a)+f′(a)h; df=f′(a)dx\n|f(a+h)−L(a+h)|≤M h²/2 if |f″|≤M along the interval",
+      "assumptions": [
+        "The remainder estimate assumes two derivatives with the usual Taylor remainder hypotheses on the connecting interval. A differential is a linear prediction, not generally the exact finite change."
+      ],
+      "derivation": [
+        "Choose a nearby point with an easy value and derivative.",
+        "Insert the input change into the tangent-line expression.",
+        "Estimate the omitted curvature contribution and compare with direct evaluation."
+      ],
+      "example": "Approximate √16.3 around a=16: L=4+.3/8=4.0375. On [16,16.3], |f″|≤1/256, so the absolute error is at most .09/512. Concavity makes this tangent approximation an overestimate.",
+      "pitfall": "A linearization can be poor far from its base point or near a derivative singularity.",
+      "question": "What happens to the error bound when h is halved?",
+      "answer": "The quadratic bound is divided by four when the same curvature bound applies.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_approximation. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "mean-value-theorem",
+      "title": "Rolle and mean value theorems",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "The mean value theorem matches a secant slope with an interior derivative under continuity and differentiability assumptions.",
+      "url": "/math/mean-value-theorem/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "continuity-ivt"
+        },
+        {
+          "type": "related",
+          "target": "derivative-definition"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The mean value theorem matches a secant slope with an interior derivative under continuity and differentiability assumptions.",
+      "formula": "f continuous on [a,b], differentiable on (a,b) ⇒ f′(c)=(f(b)−f(a))/(b−a) for some c∈(a,b)\nf(a)=f(b) ⇒ f′(c)=0 (Rolle)\nf′=0 on an interval ⇒ f is constant there",
+      "assumptions": [
+        "Require a<b, closed-interval continuity and open-interval differentiability. A derivative sign controls monotonicity on an interval; disconnected domains need separate consideration."
+      ],
+      "derivation": [
+        "Verify the hypotheses including endpoints.",
+        "Compute the secant slope.",
+        "Solve the derivative equation and retain only points strictly inside the interval."
+      ],
+      "example": "For f(x)=x³−x on [1,3], the secant slope is 12. Solving 3c²−1=12 gives c=√(13/3), which lies inside (1,3). For g(x)=(x−1)(x−4) on [1,4], Rolle gives c=5/2.",
+      "pitfall": "A continuous corner such as |x| on [−1,1] fails the differentiability hypothesis and need not have a derivative equal to its secant slope.",
+      "question": "Does f′=0 at one point imply a constant function?",
+      "answer": "No. The constant conclusion requires zero derivative throughout the interval.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_mvt. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "curve-sketching-extrema",
+      "title": "Curve sketching and extrema",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Derivative signs identify increasing/decreasing regions and curvature; absolute extrema on a compact interval require endpoint comparisons.",
+      "url": "/math/curve-sketching-extrema/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "mean-value-theorem"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Derivative signs identify increasing/decreasing regions and curvature; absolute extrema on a compact interval require endpoint comparisons.",
+      "formula": "Critical point: interior f′=0 or f′ undefined while f exists\nf′ sign changes + to −: local maximum; − to +: local minimum\nf″>0: concave up; f″<0: concave down\nContinuous on [a,b]: compare all critical values and endpoints",
+      "assumptions": [
+        "Differentiability/second differentiability is required where the corresponding tests are used. An inflection requires a change in concavity; f″=0 alone is insufficient."
+      ],
+      "derivation": [
+        "Find critical points and excluded domain points separately.",
+        "Use interval sign tests to classify changes.",
+        "Evaluate candidates and endpoints for an absolute-extremum problem."
+      ],
+      "example": "f(x)=x³−6x²+9x+1 on [0,4] has f′=3(x−1)(x−3) and inflection at x=2. Values at 0,1,3,4 are 1,5,1,5, so the absolute maximum is 5 at 1 and 4, and minimum is 1 at 0 and 3.",
+      "pitfall": "A stationary point may be neither a maximum nor a minimum. A closed-interval endpoint can be an absolute extremum without derivative zero.",
+      "question": "Is f″=0 sufficient for an inflection?",
+      "answer": "No. Check the sign of the curvature on both sides.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_extrema. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "applied-optimization",
+      "title": "Single-variable applied optimization",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Applied optimization turns a constrained model into an objective over a justified domain, then compares all candidates.",
+      "url": "/math/applied-optimization/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "curve-sketching-extrema"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Applied optimization turns a constrained model into an objective over a justified domain, then compares all candidates.",
+      "formula": "Optimize f(x), x∈D\nInterior differentiable optimum: f′(x)=0 (necessary, not sufficient)\nClosed interval: compare feasible critical points and endpoints",
+      "assumptions": [
+        "The chosen model and domain must represent the original constraints. Continuity on a compact interval ensures an attained optimum; unbounded/open domains need separate boundary-limit analysis."
+      ],
+      "derivation": [
+        "Choose a variable and eliminate dependent quantities using constraints.",
+        "Find feasible stationary points without forgetting the domain.",
+        "Compare objective values and translate the best point back into physical dimensions."
+      ],
+      "example": "A rectangular enclosure uses 72 length units of fencing on three sides against a straight wall. If depth is x, width is 72−2x and 0≤x≤36. Area A=x(72−2x) is maximized at x=18, width 36, area 648; endpoint areas are zero.",
+      "pitfall": "A stationary solution outside the physical domain is not a feasible design. A local optimum need not be global.",
+      "question": "Why check endpoints after differentiating?",
+      "answer": "Absolute extrema can occur there even when the derivative is nonzero.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_optimization. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "lhopital-rule",
+      "title": "L’Hôpital’s rule",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "L’Hôpital’s rule can replace a quotient limit in an indeterminate form with a derivative quotient under specific local hypotheses.",
+      "url": "/math/lhopital-rule/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "limits-of-functions"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "L’Hôpital’s rule can replace a quotient limit in an indeterminate form with a derivative quotient under specific local hypotheses.",
+      "formula": "For 0/0 or ∞/∞ under the stated hypotheses:\nlim f/g=lim f′/g′ when the latter limit exists in the extended reals\nConvert products, differences or powers into quotient/logarithm forms first",
+      "assumptions": [
+        "Use differentiable functions on a punctured one-sided or two-sided interval, g′≠0 there, the required indeterminate form and the usual quotient-limit hypotheses. Each repeated use must satisfy them again. Failure of the derivative-quotient limit does not prove the original limit fails."
+      ],
+      "derivation": [
+        "Identify the indeterminate form rather than differentiating immediately.",
+        "Convert the expression if necessary and check the derivative quotient’s assumptions.",
+        "Evaluate that limit and, for logarithmic powers, exponentiate back."
+      ],
+      "example": "As x→0, (e^(3x)−1)/x tends to 3. As x→0+, x ln x=ln x/(1/x) tends to 0 via derivative quotient −x. Also (1+2x)^(3/x) tends to e^6 after taking logarithms.",
+      "pitfall": "A quotient approaching 1/0 is not a 0/0 form. L’Hôpital is a limit theorem, not an identity f/g=f′/g′ at ordinary points.",
+      "question": "Does the rule permit differentiating only the numerator?",
+      "answer": "No. Both numerator and denominator are differentiated in the quotient-limit step.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_lhopital. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "riemann-sums-definite-integral",
+      "title": "Riemann sums and definite integrals",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A definite integral is a limit of weighted sample sums and measures signed accumulation rather than automatically total geometric area.",
+      "url": "/math/riemann-sums-definite-integral/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "antiderivatives"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A definite integral is a limit of weighted sample sums and measures signed accumulation rather than automatically total geometric area.",
+      "formula": "Σ_i f(ξ_i)Δx_i → ∫_a^b f(x)dx as partition mesh→0 for Riemann-integrable f\nUniform left/right/midpoint samples use ξ_i at the corresponding subinterval positions\nTotal area=∫_a^b |f(x)|dx",
+      "assumptions": [
+        "Use a bounded Riemann-integrable function on a finite interval; continuity is sufficient. Reversing limits reverses sign, and splitting intervals adds integrals."
+      ],
+      "derivation": [
+        "Choose the partition and sample convention explicitly.",
+        "Multiply each height by its interval width and sum.",
+        "Refine the partition and separate positive/negative regions when computing total area."
+      ],
+      "example": "For f(x)=x²−2 on [0,3], the signed integral is 3. Since the sign changes at √2, total area is 3+8√2/3. Midpoint sums converge to 3 even though part of the graph lies below zero.",
+      "pitfall": "Integrating a negative part subtracts from net area. Adding unsigned pieces is a different calculation.",
+      "question": "Can a nonzero function have integral zero?",
+      "answer": "Yes. Positive and negative signed contributions can cancel.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_riemann. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "fundamental-theorem-of-calculus",
+      "title": "Fundamental theorem of calculus",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "The fundamental theorem links accumulated area with differentiation and evaluates definite integrals through antiderivatives.",
+      "url": "/math/fundamental-theorem-of-calculus/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "riemann-sums-definite-integral"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "antiderivatives"
+        },
+        {
+          "type": "related",
+          "target": "leibniz-integral-rule"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 1 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The fundamental theorem links accumulated area with differentiation and evaluates definite integrals through antiderivatives.",
+      "formula": "F(x)=∫_a^x f(t)dt, f continuous ⇒ F′(x)=f(x)\nG′=f ⇒ ∫_a^b f(x)dx=G(b)−G(a)\nd/dx ∫_a^(g(x)) f(t)dt=f(g(x))g′(x)",
+      "assumptions": [
+        "Continuity suffices for the first derivative statement; the upper limit must be differentiable for the chain-rule version. For the evaluation statement use an antiderivative on the interval with the usual integrability assumptions."
+      ],
+      "derivation": [
+        "Identify whether differentiating accumulation or evaluating a definite integral.",
+        "For a variable upper limit substitute it into the integrand and multiply by its derivative.",
+        "For evaluation subtract lower endpoint value from upper endpoint value."
+      ],
+      "example": "F(x)=∫_1^(x²) (t³+2)dt has derivative 2x((x²)³+2)=2x⁷+4x. Direct integration gives F(x)=(x⁸−1)/4+2(x²−1), confirming that derivative.",
+      "pitfall": "Forgetting the upper-limit derivative loses the chain-rule factor. A dummy integration variable is not the external differentiation variable.",
+      "question": "What changes if the lower limit moves instead?",
+      "answer": "Its contribution has the negative sign: −f(a(x))a′(x).",
+      "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_ftc. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
