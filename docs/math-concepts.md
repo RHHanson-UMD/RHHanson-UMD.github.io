@@ -316,3 +316,16 @@ implemented draft records.
 Batch K adds 10 text-only systems, control, complex-analysis, numerical and
 algorithm records, checked in `tests/test_math_batch_k.py`; the registry now has
 117 implemented draft records.
+
+## Catalog consistency rules
+
+`tests/test_math_catalog_consistency.py` supplements generator validation with
+record/field diagnostics: canonical IDs/URLs/categories; valid distinct typed
+relationships and acyclic strict prerequisites; reciprocal related links and no
+orphans; current status values and nonfuture ISO verification dates; named tests
+for verified records; unique HTTPS references; unique aliases within a record;
+known course tags; and exact concept-page coverage without stale pages.
+Shared aliases across records are reported for editorial review, not rejected.
+Related links are symmetric topic associations, never prerequisite assertions.
+Status sets describe this audited catalog and require an explicit editorial
+update before a new publication or verification status is adopted.
