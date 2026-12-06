@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Stochastic Processes</p><h1>Autocorrelation of a WSS process</h1><p>R_X[k] = E[X[n + k] X*[n]]: its symmetry, its bound at lag 0, its positive semidefiniteness, and how to estimate it.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Intermediate · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/probability-for-engineers/#step-autocorrelation">Probability for engineers</a> · <a href="../random-processes/" aria-label="Previous in Probability for engineers">previous</a> · <a href="../stationarity-ergodicity/" aria-label="Next in Probability for engineers">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../random-processes/">Random processes and stationarity</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>For a wide-sense stationary process, the autocorrelation R_X[k] is the correlation between samples k apart. It is Hermitian symmetric, largest in magnitude at lag 0 (the average power), and every Toeplitz matrix built from it is positive semidefinite.</p><p class="math-formula">R_X[k] = E[X[n + k] X*[n]]
 R_X[−k] = R_X*[k],   |R_X[k]| ≤ R_X[0] = E|X[n]|²

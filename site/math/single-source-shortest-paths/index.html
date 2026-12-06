@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Graph Theory and Algorithms</p><h1>Single-source shortest paths</h1><p>Shortest-path methods repeatedly improve distance labels by relaxing edges, with algorithms chosen according to graph structure and edge signs.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Intermediate · Draft · Mathematics: cross checked · Last checked 2026-12-06</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/algorithms-and-complexity/#step-single-source-shortest-paths">Algorithms and complexity</a> · <a href="../minimum-spanning-trees/" aria-label="Previous in Algorithms and complexity">previous</a> · <a href="../max-flow-min-cut/" aria-label="Next in Algorithms and complexity">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../graph-traversal/">Graph traversal and shortest paths</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>Shortest-path methods repeatedly improve distance labels by relaxing edges, with algorithms chosen according to graph structure and edge signs.</p><p class="math-formula">Relax u→v: d[v]←min(d[v],d[u]+w(u,v))
 Shortest distances: δ(v)≤δ(u)+w(u,v) when finite

@@ -1,0 +1,872 @@
+{
+  "tracks": [
+    {
+      "id": "college-algebra",
+      "title": "College algebra",
+      "stage": "foundations",
+      "summary": "Build fluency with equations, functions, polynomials, and exponential models.",
+      "steps": [
+        {
+          "id": "real-numbers-absolute-value"
+        },
+        {
+          "id": "linear-equations-inequalities"
+        },
+        {
+          "id": "exponent-rules"
+        },
+        {
+          "id": "radical-rational-exponent-equations"
+        },
+        {
+          "id": "functions-domain-range"
+        },
+        {
+          "id": "function-transformations"
+        },
+        {
+          "id": "function-composition-inverses"
+        },
+        {
+          "id": "quadratic-functions"
+        },
+        {
+          "id": "complex-arithmetic"
+        },
+        {
+          "id": "polynomial-division-roots"
+        },
+        {
+          "id": "rational-functions-asymptotes"
+        },
+        {
+          "id": "logarithm-rules"
+        },
+        {
+          "id": "exponential-logarithmic-models"
+        },
+        {
+          "id": "systems-of-equations-elimination"
+        },
+        {
+          "id": "binomial-theorem"
+        }
+      ]
+    },
+    {
+      "id": "precalculus-trigonometry",
+      "title": "Precalculus trigonometry",
+      "stage": "foundations",
+      "summary": "Connect angles, trigonometric functions, geometry, vectors, and sequences.",
+      "steps": [
+        {
+          "id": "unit-circle-radian-measure"
+        },
+        {
+          "id": "trig-function-graphs"
+        },
+        {
+          "id": "trig-identities"
+        },
+        {
+          "id": "inverse-trig-functions"
+        },
+        {
+          "id": "trig-equations"
+        },
+        {
+          "id": "law-of-sines-cosines"
+        },
+        {
+          "id": "polar-coordinates"
+        },
+        {
+          "id": "parametric-equations"
+        },
+        {
+          "id": "conic-sections"
+        },
+        {
+          "id": "vectors-in-the-plane"
+        },
+        {
+          "id": "complex-polar-de-moivre"
+        },
+        {
+          "id": "arithmetic-geometric-sequences"
+        },
+        {
+          "id": "series-and-sums"
+        },
+        {
+          "id": "complex-exponential"
+        },
+        {
+          "id": "roots-of-unity"
+        }
+      ]
+    },
+    {
+      "id": "calculus-1",
+      "title": "Calculus I",
+      "stage": "core undergraduate",
+      "summary": "Develop limits, derivatives, applications, and the definite integral.",
+      "steps": [
+        {
+          "id": "limits-of-functions"
+        },
+        {
+          "id": "continuity-ivt"
+        },
+        {
+          "id": "derivative-definition"
+        },
+        {
+          "id": "derivative-rules"
+        },
+        {
+          "id": "implicit-differentiation"
+        },
+        {
+          "id": "related-rates"
+        },
+        {
+          "id": "linear-approximation"
+        },
+        {
+          "id": "mean-value-theorem"
+        },
+        {
+          "id": "curve-sketching-extrema"
+        },
+        {
+          "id": "applied-optimization"
+        },
+        {
+          "id": "lhopital-rule"
+        },
+        {
+          "id": "antiderivatives"
+        },
+        {
+          "id": "riemann-sums-definite-integral"
+        },
+        {
+          "id": "fundamental-theorem-of-calculus"
+        }
+      ]
+    },
+    {
+      "id": "calculus-2",
+      "title": "Calculus II",
+      "stage": "core undergraduate",
+      "summary": "Extend integration and study infinite sequences and series.",
+      "steps": [
+        {
+          "id": "integration-techniques"
+        },
+        {
+          "id": "integration-by-parts"
+        },
+        {
+          "id": "trig-integrals-substitution"
+        },
+        {
+          "id": "partial-fraction-integration"
+        },
+        {
+          "id": "improper-integrals"
+        },
+        {
+          "id": "numerical-integration"
+        },
+        {
+          "id": "area-between-curves"
+        },
+        {
+          "id": "volumes-of-revolution"
+        },
+        {
+          "id": "arc-length-surface-area"
+        },
+        {
+          "id": "work-fluid-force"
+        },
+        {
+          "id": "sequences-limits"
+        },
+        {
+          "id": "series-convergence-tests"
+        },
+        {
+          "id": "alternating-absolute-convergence"
+        },
+        {
+          "id": "power-series"
+        },
+        {
+          "id": "taylor-series"
+        },
+        {
+          "id": "gaussian-integrals"
+        },
+        {
+          "id": "interchanging-limits"
+        },
+        {
+          "id": "cantor-function"
+        }
+      ]
+    },
+    {
+      "id": "calculus-3",
+      "title": "Calculus III",
+      "stage": "core undergraduate",
+      "summary": "Study functions and integration in several dimensions.",
+      "steps": [
+        {
+          "id": "vectors-3d-dot-cross"
+        },
+        {
+          "id": "lines-planes-space"
+        },
+        {
+          "id": "vector-valued-functions"
+        },
+        {
+          "id": "partial-derivatives"
+        },
+        {
+          "id": "multivariable-chain-rule"
+        },
+        {
+          "id": "gradient"
+        },
+        {
+          "id": "directional-derivatives-tangent-planes"
+        },
+        {
+          "id": "hessian"
+        },
+        {
+          "id": "multivariable-extrema"
+        },
+        {
+          "id": "lagrange-multipliers"
+        },
+        {
+          "id": "double-integrals"
+        },
+        {
+          "id": "jacobian-change-of-variables"
+        },
+        {
+          "id": "triple-integrals-cylindrical-spherical"
+        },
+        {
+          "id": "line-integrals-conservative-fields"
+        },
+        {
+          "id": "greens-theorem"
+        },
+        {
+          "id": "divergence-stokes-theorems"
+        },
+        {
+          "id": "leibniz-integral-rule"
+        }
+      ]
+    },
+    {
+      "id": "differential-equations",
+      "title": "Differential equations",
+      "stage": "core undergraduate",
+      "summary": "Model change with first-order equations, linear systems, and transforms.",
+      "steps": [
+        {
+          "id": "ode-classification-solutions"
+        },
+        {
+          "id": "separable-equations"
+        },
+        {
+          "id": "first-order-linear-equations"
+        },
+        {
+          "id": "exact-equations"
+        },
+        {
+          "id": "slope-fields-euler-method"
+        },
+        {
+          "id": "first-order-models"
+        },
+        {
+          "id": "linear-odes"
+        },
+        {
+          "id": "undetermined-coefficients"
+        },
+        {
+          "id": "variation-of-parameters"
+        },
+        {
+          "id": "spring-mass-vibrations"
+        },
+        {
+          "id": "cauchy-euler-equations"
+        },
+        {
+          "id": "power-series-solutions"
+        },
+        {
+          "id": "laplace-transform"
+        },
+        {
+          "id": "laplace-step-impulse-convolution"
+        },
+        {
+          "id": "systems-of-linear-odes"
+        },
+        {
+          "id": "matrix-exponential"
+        },
+        {
+          "id": "state-space-models"
+        },
+        {
+          "id": "bode-plots"
+        },
+        {
+          "id": "feedback-stability"
+        }
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear algebra",
+      "stage": "core undergraduate",
+      "summary": "Move from linear systems to vector spaces, projections, and matrix decompositions.",
+      "steps": [
+        {
+          "id": "vectors-matrices"
+        },
+        {
+          "id": "gaussian-elimination-rref"
+        },
+        {
+          "id": "elementary-matrices-lu"
+        },
+        {
+          "id": "determinants-inverses"
+        },
+        {
+          "id": "cramers-rule-adjugate"
+        },
+        {
+          "id": "vector-spaces-subspaces"
+        },
+        {
+          "id": "linear-independence"
+        },
+        {
+          "id": "span-basis-rank"
+        },
+        {
+          "id": "fundamental-subspaces-rank-nullity"
+        },
+        {
+          "id": "linear-transformations-kernel-range"
+        },
+        {
+          "id": "matrix-transformations"
+        },
+        {
+          "id": "change-of-basis"
+        },
+        {
+          "id": "inner-product-spaces"
+        },
+        {
+          "id": "orthogonal-projection"
+        },
+        {
+          "id": "gram-schmidt-qr"
+        },
+        {
+          "id": "least-squares"
+        },
+        {
+          "id": "eigenvalues-eigenvectors"
+        },
+        {
+          "id": "diagonalization"
+        },
+        {
+          "id": "symmetric-matrices-principal-axes"
+        },
+        {
+          "id": "quadratic-forms"
+        },
+        {
+          "id": "markov-matrices-steady-state"
+        },
+        {
+          "id": "singular-value-decomposition"
+        },
+        {
+          "id": "cauchy-schwarz"
+        },
+        {
+          "id": "positive-semidefinite-matrices"
+        },
+        {
+          "id": "matrix-decompositions"
+        },
+        {
+          "id": "block-inverse-woodbury"
+        },
+        {
+          "id": "vector-norms-lp"
+        }
+      ]
+    },
+    {
+      "id": "discrete-mathematics",
+      "title": "Discrete mathematics",
+      "stage": "core undergraduate",
+      "summary": "Develop logical reasoning, counting, number theory, and graph structures.",
+      "steps": [
+        {
+          "id": "boolean-logic"
+        },
+        {
+          "id": "predicate-logic-quantifiers"
+        },
+        {
+          "id": "proof-techniques"
+        },
+        {
+          "id": "mathematical-induction"
+        },
+        {
+          "id": "set-theory"
+        },
+        {
+          "id": "relations-equivalence-orders"
+        },
+        {
+          "id": "functions-injective-surjective"
+        },
+        {
+          "id": "combinatorics"
+        },
+        {
+          "id": "pigeonhole-principle"
+        },
+        {
+          "id": "inclusion-exclusion"
+        },
+        {
+          "id": "floor-ceiling-modulo"
+        },
+        {
+          "id": "gcd-euclidean-algorithm"
+        },
+        {
+          "id": "modular-arithmetic-congruences"
+        },
+        {
+          "id": "recurrence-relations"
+        },
+        {
+          "id": "trees-graph-basics"
+        }
+      ]
+    },
+    {
+      "id": "probability-for-engineers",
+      "title": "Probability for engineers",
+      "stage": "advanced undergraduate",
+      "summary": "Connect probability models, random variables, and random processes.",
+      "steps": [
+        {
+          "id": "probability-axioms"
+        },
+        {
+          "id": "conditional-probability"
+        },
+        {
+          "id": "bayes-rule"
+        },
+        {
+          "id": "independence"
+        },
+        {
+          "id": "random-variables-pmf-pdf-cdf"
+        },
+        {
+          "id": "discrete-distributions-family"
+        },
+        {
+          "id": "continuous-distributions-family"
+        },
+        {
+          "id": "expectation"
+        },
+        {
+          "id": "variance"
+        },
+        {
+          "id": "functions-of-random-variables"
+        },
+        {
+          "id": "joint-marginal-distributions"
+        },
+        {
+          "id": "covariance"
+        },
+        {
+          "id": "sums-of-random-variables"
+        },
+        {
+          "id": "moment-generating-functions"
+        },
+        {
+          "id": "laws-of-large-numbers-clt"
+        },
+        {
+          "id": "random-processes"
+        },
+        {
+          "id": "autocorrelation"
+        },
+        {
+          "id": "stationarity-ergodicity"
+        },
+        {
+          "id": "power-spectral-density"
+        },
+        {
+          "id": "law-of-total-variance"
+        },
+        {
+          "id": "correlation"
+        },
+        {
+          "id": "probability-distributions"
+        },
+        {
+          "id": "entropy-mutual-information"
+        }
+      ]
+    },
+    {
+      "id": "pattern-recognition",
+      "title": "Pattern recognition",
+      "stage": "advanced undergraduate",
+      "summary": "Study statistical decisions, classification, dimensionality reduction, and clustering.",
+      "steps": [
+        {
+          "id": "multivariate-gaussian"
+        },
+        {
+          "id": "bayes-decision-theory"
+        },
+        {
+          "id": "linear-discriminants-perceptron"
+        },
+        {
+          "id": "k-nearest-neighbors"
+        },
+        {
+          "id": "principal-component-analysis"
+        },
+        {
+          "id": "k-means-clustering"
+        },
+        {
+          "id": "classifier-evaluation"
+        },
+        {
+          "id": "maximum-likelihood"
+        },
+        {
+          "id": "convexity"
+        },
+        {
+          "id": "gradient-descent"
+        },
+        {
+          "id": "subgradients-proximal"
+        },
+        {
+          "id": "linear-programming"
+        },
+        {
+          "id": "bayesian-estimation"
+        },
+        {
+          "id": "sparse-recovery"
+        },
+        {
+          "id": "iterative-shrinkage-ista"
+        },
+        {
+          "id": "restricted-isometry-compressed-sensing"
+        }
+      ]
+    },
+    {
+      "id": "symbolic-numerical-computation",
+      "title": "Symbolic numerical computation",
+      "stage": "advanced undergraduate",
+      "summary": "Connect symbolic representations with reliable numerical algorithms.",
+      "steps": [
+        {
+          "id": "numerical-errors"
+        },
+        {
+          "id": "horner-polynomial-evaluation"
+        },
+        {
+          "id": "continued-fractions"
+        },
+        {
+          "id": "finite-fields"
+        },
+        {
+          "id": "expression-trees-canonical-forms"
+        },
+        {
+          "id": "symbolic-differentiation-algorithm"
+        },
+        {
+          "id": "root-finding-bracketing"
+        },
+        {
+          "id": "newton-method"
+        },
+        {
+          "id": "polynomial-interpolation"
+        },
+        {
+          "id": "numerical-ode-solvers"
+        }
+      ]
+    },
+    {
+      "id": "graduate-probability-random-processes",
+      "title": "Graduate probability and random processes",
+      "stage": "graduate",
+      "summary": "Study measurable models, convergence, dependence, and random processes.",
+      "steps": [
+        {
+          "id": "gaussian-moments"
+        },
+        {
+          "id": "moment-generating-functions"
+        },
+        {
+          "id": "random-processes"
+        },
+        {
+          "id": "conditional-expectation"
+        },
+        {
+          "id": "multivariate-gaussian"
+        },
+        {
+          "id": "convergence-of-random-variables"
+        },
+        {
+          "id": "laws-of-large-numbers-clt"
+        },
+        {
+          "id": "markov-chains"
+        },
+        {
+          "id": "probability-inequalities"
+        },
+        {
+          "id": "characteristic-functions"
+        },
+        {
+          "id": "stationarity-ergodicity"
+        },
+        {
+          "id": "sigma-fields-measurability"
+        },
+        {
+          "id": "borel-cantelli"
+        },
+        {
+          "id": "lebesgue-decomposition"
+        },
+        {
+          "id": "conditional-independence"
+        },
+        {
+          "id": "cramer-rao-bound"
+        },
+        {
+          "id": "poisson-process"
+        },
+        {
+          "id": "random-walks"
+        }
+      ]
+    },
+    {
+      "id": "statistical-signal-processing",
+      "title": "Statistical signal processing",
+      "stage": "graduate",
+      "summary": "Connect spectral representations, estimation, prediction, and sparse methods.",
+      "steps": [
+        {
+          "id": "discrete-convolution"
+        },
+        {
+          "id": "fourier-transform"
+        },
+        {
+          "id": "z-transform"
+        },
+        {
+          "id": "parseval-theorem"
+        },
+        {
+          "id": "sampling-aliasing"
+        },
+        {
+          "id": "power-spectral-density"
+        },
+        {
+          "id": "dft-fft"
+        },
+        {
+          "id": "window-functions"
+        },
+        {
+          "id": "multirate-polyphase"
+        },
+        {
+          "id": "lti-filtering-random-processes"
+        },
+        {
+          "id": "ar-ma-arma-models"
+        },
+        {
+          "id": "orthogonality-principle"
+        },
+        {
+          "id": "kalman-filter"
+        },
+        {
+          "id": "toeplitz-matrices"
+        },
+        {
+          "id": "linear-prediction-levinson"
+        },
+        {
+          "id": "sparse-recovery"
+        },
+        {
+          "id": "filter-banks-perfect-reconstruction"
+        },
+        {
+          "id": "allpass-minimum-phase"
+        },
+        {
+          "id": "stft-spectrogram"
+        },
+        {
+          "id": "periodogram-welch"
+        },
+        {
+          "id": "orthogonal-matching-pursuit"
+        },
+        {
+          "id": "music-subspace-methods"
+        },
+        {
+          "id": "spectral-factorization"
+        },
+        {
+          "id": "hypothesis-testing-neyman-pearson"
+        },
+        {
+          "id": "matched-filter"
+        }
+      ]
+    },
+    {
+      "id": "algorithms-and-complexity",
+      "title": "Algorithms and complexity",
+      "stage": "graduate",
+      "summary": "Study efficient algorithms, lower bounds, and computational complexity.",
+      "steps": [
+        {
+          "id": "clique"
+        },
+        {
+          "id": "sat-subset-sum"
+        },
+        {
+          "id": "boolean-logic"
+        },
+        {
+          "id": "set-theory"
+        },
+        {
+          "id": "combinatorics"
+        },
+        {
+          "id": "recurrence-relations"
+        },
+        {
+          "id": "complexity-analysis"
+        },
+        {
+          "id": "master-theorem"
+        },
+        {
+          "id": "graph-traversal"
+        },
+        {
+          "id": "dynamic-programming"
+        },
+        {
+          "id": "comparison-sorting-lower-bound"
+        },
+        {
+          "id": "selection-median-of-medians"
+        },
+        {
+          "id": "universal-hashing"
+        },
+        {
+          "id": "balanced-search-trees"
+        },
+        {
+          "id": "amortized-analysis"
+        },
+        {
+          "id": "minimum-spanning-trees"
+        },
+        {
+          "id": "single-source-shortest-paths"
+        },
+        {
+          "id": "max-flow-min-cut"
+        },
+        {
+          "id": "np-completeness-reductions"
+        },
+        {
+          "id": "parallel-work-depth"
+        }
+      ]
+    }
+  ]
+}

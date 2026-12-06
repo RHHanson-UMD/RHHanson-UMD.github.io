@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Linear Algebra</p><h1>Block inverses, Schur complements and Woodbury</h1><p>Invert a 2×2 block matrix through the Schur complement, and update an inverse after a low-rank change without recomputing it.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Advanced · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/linear-algebra/#step-block-inverse-woodbury">Linear algebra</a> · <a href="../matrix-decompositions/" aria-label="Previous in Linear algebra">previous</a> · <a href="../vector-norms-lp/" aria-label="Next in Linear algebra">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> No prerequisite concept pages required.</p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>For a block matrix M = [[A, B], [C, D]] with D invertible, the Schur complement of D is S = A − BD⁻¹C. When S is also invertible, M is invertible and its inverse can be written blockwise in terms of S⁻¹ and D⁻¹.</p><p class="math-formula">M = [[A, B], [C, D]],   S = A − BD⁻¹C
 M⁻¹ = [[S⁻¹, −S⁻¹BD⁻¹], [−D⁻¹CS⁻¹, D⁻¹ + D⁻¹CS⁻¹BD⁻¹]];   det M = det D · det S
