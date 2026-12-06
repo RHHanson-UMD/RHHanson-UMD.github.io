@@ -67,7 +67,8 @@
           "enum": [
             "original-computed",
             "open-license",
-            "public-domain"
+            "public-domain",
+            "owner-created"
           ]
         },
         "generator": {
@@ -187,6 +188,33 @@
               "source_url",
               "license"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "owner-created"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "author",
+              "generator"
+            ],
+            "properties": {
+              "reviewed": {
+                "properties": {
+                  "by": {
+                    "pattern": "^(?![\\s\\S]*[pP][eE][nN][dD][iI][nN][gG])[\\s\\S]*$"
+                  }
+                }
+              }
+            }
           }
         }
       ]

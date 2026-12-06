@@ -35,6 +35,18 @@
         "date": "2026-12-05",
         "by": "Fictional Example Reviewer"
       }
+    },
+    {
+      "figure_id": "example-owner-artwork",
+      "page": "examples/owner-artwork.html",
+      "basis": "owner-created",
+      "author": "Fictional Example Owner",
+      "generator": "Fictional example: owner-made cover art, drafted with an AI image tool and edited by the owner.",
+      "illustrates": "Fictional example of a decorative course cover; displayed formulas reviewed for correctness.",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Fictional Example Owner"
+      }
     }
   ]
 }

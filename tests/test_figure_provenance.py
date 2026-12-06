@@ -27,7 +27,7 @@ class FigureProvenanceTests(unittest.TestCase):
     def test_example_valid(self):
         self.assertEqual(validate(EXAMPLE), [])
         self.assertEqual({r['basis'] for r in EXAMPLE['records']},
-                         {'original-computed', 'open-license', 'public-domain'})
+                         {'original-computed', 'open-license', 'public-domain', 'owner-created'})
         self.assertEqual(validate({'records': []}), [])
 
     def test_file_structure(self):
@@ -80,13 +80,26 @@ class FigureProvenanceTests(unittest.TestCase):
 
     def test_conditional_fields(self):
         required = {0: ('generator',), 1: ('source_url', 'author', 'license', 'license_url', 'changes'),
-                    2: ('source_url', 'license')}
+                    2: ('source_url', 'license'), 3: ('author', 'generator')}
         for index, fields in required.items():
             for field in fields:
                 item = copy.deepcopy(EXAMPLE)
                 record = item['records'][index]
                 del record[field]
                 self.assertError(item, f'missing {field} for {record["basis"]}')
+
+    def test_owner_created_needs_owner_confirmation(self):
+        # The basis rests on the owner's own statement, so an unconfirmed
+        # inventory placeholder is rejected in any letter case.
+        for by in ('Inventory; owner confirmation pending', 'PENDING owner review'):
+            with self.subTest(by=by):
+                self.assertError(self.changed('reviewed', {'date': '2026-12-05', 'by': by}, 3),
+                                 'owner-created needs recorded owner confirmation')
+        self.assertEqual(validate(self.changed('reviewed', {'date': '2026-12-05', 'by': 'Owner'}, 3)), [])
+        # Other bases keep accepting the inventory placeholder wording.
+        self.assertEqual(validate(self.changed('reviewed', {'date': '2026-12-05', 'by': 'Inventory; owner confirmation pending'}, 0)), [])
+        # The ND guard still applies when an owner-created record names a license.
+        self.assertError(self.changed('license', 'CC-BY-ND-4.0', 3), 'no-derivatives license is forbidden')
 
     def test_https_urls(self):
         for field in ('source_url', 'license_url'):
@@ -100,7 +113,7 @@ class FigureProvenanceTests(unittest.TestCase):
 
     def test_no_derivatives_license(self):
         # Applies to optional licenses too, on all three bases, in any case.
-        for index in range(3):
+        for index in range(4):
             for license_id in ('CC-BY-ND-4.0', 'CC-BY-NC-ND-4.0', 'cc-by-nd-3.0', 'Custom-nD-license'):
                 self.assertError(self.changed('license', license_id, index), 'no-derivatives license is forbidden')
 

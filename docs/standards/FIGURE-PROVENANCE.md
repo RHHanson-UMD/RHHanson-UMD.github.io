@@ -1,6 +1,6 @@
 # Figure provenance standard
 
-Version: 1.0 (2026-12-05)
+Version: 1.1 (2026-12-05): adds the `owner-created` basis.
 
 The Learning Lab turns textbook-style figures into interactive ones. This standard sets the **only** allowed bases for a published figure, and what each figure must record. It applies to:
 - static images;
@@ -54,6 +54,21 @@ Required:
 - The recorded basis for public-domain status. Third-party content inside a government publication is excluded.
 - A source citation on the page anyway.
 
+### 4. `owner-created`
+
+Artwork the repository owner made, alone or with an AI image or drawing tool. The main use is decorative material such as course cover art. It is not a route for course figures: a figure that teaches course content is `original-computed`.
+
+Required:
+- The owner made it, or directed an AI tool to make it, and edited it at their discretion. The record names any AI tool in `generator`.
+- It is not derived from course materials (slides, notes, board photos, handouts or exams), and it does not use third-party images as input or reference.
+- Any formulas, plots or labels shown in it are reviewed for mathematical correctness before publication, and corrected or removed if wrong.
+- The owner confirms the basis personally. `reviewed.by` records the owner, never an inventory placeholder, and the validator rejects "pending" there.
+- When the tool's terms of service limit how its output may be used, the owner checks them before publication. The record does not grant or claim any license.
+
+Not allowed:
+- Prompts that ask for a copy or close imitation of a textbook figure, a course slide or another identifiable work.
+- Uploading course images to an AI tool to restyle them.
+
 ## Provenance record
 
 Every published figure has one record. Validate files against `schemas/figure-record.schema.json` with `python scripts/validate_figures.py FILE [FILE ...]`. The fields are:
@@ -62,15 +77,15 @@ Every published figure has one record. Validate files against `schemas/figure-re
 | --- | --- | --- |
 | `figure_id` | yes | Stable kebab-case ID, unique per repository |
 | `page` | yes | Site-relative path of the page that shows it |
-| `basis` | yes | `original-computed`, `open-license` or `public-domain` |
-| `generator` | `original-computed` | Code module or script that computes it |
+| `basis` | yes | `original-computed`, `open-license`, `public-domain` or `owner-created` |
+| `generator` | `original-computed`, `owner-created` | Code module or script that computes it; for `owner-created`, how it was made, naming any AI tool |
 | `illustrates` | optional | Neutral citation of the inspiring figure, e.g. "[Textbook], Fig. 7.3" |
 | `source_url` | `open-license`, `public-domain` | Public https URL of the specific file |
-| `author` | `open-license` | As the source credits it |
+| `author` | `open-license`, `owner-created` | As the source credits it; for `owner-created`, the owner |
 | `license` | `open-license`, `public-domain` | SPDX-style ID (e.g. `CC-BY-4.0`) or `public-domain` with basis |
 | `license_url` | `open-license` | Link to the license text |
 | `changes` | `open-license` | What was adapted |
-| `reviewed` | yes | Date and who confirmed the basis |
+| `reviewed` | yes | Date and who confirmed the basis; for `owner-created`, the owner's own confirmation |
 
 Records never contain private storage URLs, course-material excerpts or images.
 
