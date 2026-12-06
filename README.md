@@ -42,3 +42,12 @@ This is an independent learning project, not an official UMD website.
 Credit external references. Do not publish unreleased homework solutions or
 non-redistributable class materials. Publication of any released solution is
 subject to sharing permission, not merely the date of release.
+
+### Checks
+
+Run `python scripts/build.py`, `python scripts/verify_site.py`,
+`python scripts/check_publication.py` and `python -m unittest discover -s tests -v`.
+The verifier checks local anchors, unique IDs, script literal-ID lookups and form
+labels, plus non-vendor JavaScript syntax using Node on stdin. Missing Node emits
+a visible syntax-check skip. Shared-script optional features are documented in
+`scripts/static_checks.py`; these checks do not replace browser review.
