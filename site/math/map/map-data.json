@@ -311,6 +311,24 @@
       "why": ""
     },
     {
+      "from": "binomial-theorem",
+      "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "binomial-theorem",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "binomial-theorem",
+      "to": "exponent-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "block-inverse-woodbury",
       "to": "determinants-inverses",
       "type": "recommended_prerequisite",
@@ -498,6 +516,12 @@
     },
     {
       "from": "combinatorics",
+      "to": "binomial-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "combinatorics",
       "to": "comparison-sorting-lower-bound",
       "type": "related",
       "why": ""
@@ -547,6 +571,12 @@
     {
       "from": "complex-arithmetic",
       "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-arithmetic",
+      "to": "quadratic-functions",
       "type": "related",
       "why": ""
     },
@@ -1344,8 +1374,26 @@
     },
     {
       "from": "exponent-rules",
+      "to": "real-numbers-absolute-value",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "exponent-rules",
       "to": "series-and-sums",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "exponential-logarithmic-models",
+      "to": "exponent-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "exponential-logarithmic-models",
+      "to": "logarithm-rules",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -1544,6 +1592,30 @@
       "from": "fourier-transform",
       "to": "z-transform",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "function-composition-inverses",
+      "to": "logarithm-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "function-composition-inverses",
+      "to": "functions-domain-range",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "function-transformations",
+      "to": "functions-domain-range",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "functions-domain-range",
+      "to": "linear-equations-inequalities",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -2237,6 +2309,12 @@
       "why": ""
     },
     {
+      "from": "linear-equations-inequalities",
+      "to": "real-numbers-absolute-value",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "linear-odes",
       "to": "field-circuits",
       "type": "application",
@@ -2329,6 +2407,12 @@
     {
       "from": "logarithm-rules",
       "to": "bode-plots",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "logarithm-rules",
+      "to": "function-composition-inverses",
       "type": "related",
       "why": ""
     },
@@ -3077,6 +3161,12 @@
       "why": ""
     },
     {
+      "from": "polynomial-division-roots",
+      "to": "quadratic-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "positive-semidefinite-matrices",
       "to": "covariance",
       "type": "application",
@@ -3311,6 +3401,24 @@
       "why": ""
     },
     {
+      "from": "quadratic-functions",
+      "to": "complex-arithmetic",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "quadratic-functions",
+      "to": "function-transformations",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "radical-rational-exponent-equations",
+      "to": "exponent-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "random-processes",
       "to": "expectation",
       "type": "related",
@@ -3380,6 +3488,18 @@
       "from": "random-walks",
       "to": "markov-chains",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "rational-functions-asymptotes",
+      "to": "polynomial-division-roots",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "real-numbers-absolute-value",
+      "to": "exponent-rules",
+      "type": "related",
       "why": ""
     },
     {
@@ -3578,6 +3698,12 @@
       "from": "sequences-limits",
       "to": "series-and-sums",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "binomial-theorem",
+      "type": "related",
       "why": ""
     },
     {
@@ -3989,6 +4115,18 @@
       "why": ""
     },
     {
+      "from": "systems-of-equations-elimination",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "systems-of-equations-elimination",
+      "to": "linear-equations-inequalities",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "taylor-series",
       "to": "field-numerical-computing",
       "type": "application",
@@ -4170,6 +4308,12 @@
     },
     {
       "from": "vectors-matrices",
+      "to": "systems-of-equations-elimination",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
       "to": "toeplitz-matrices",
       "type": "related",
       "why": ""
@@ -4292,6 +4436,10 @@
       "conditional-probability",
       "expectation",
       "bayesian-estimation"
+    ],
+    "binomial-theorem": [
+      "exponent-rules",
+      "binomial-theorem"
     ],
     "block-inverse-woodbury": [
       "block-inverse-woodbury"
@@ -4418,6 +4566,11 @@
     "exponent-rules": [
       "exponent-rules"
     ],
+    "exponential-logarithmic-models": [
+      "exponent-rules",
+      "logarithm-rules",
+      "exponential-logarithmic-models"
+    ],
     "feedback-stability": [
       "derivative-rules",
       "antiderivatives",
@@ -4436,6 +4589,23 @@
     ],
     "fourier-transform": [
       "fourier-transform"
+    ],
+    "function-composition-inverses": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-composition-inverses"
+    ],
+    "function-transformations": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations"
+    ],
+    "functions-domain-range": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range"
     ],
     "gaussian-integrals": [
       "gaussian-integrals"
@@ -4539,6 +4709,10 @@
     "leibniz-integral-rule": [
       "derivative-rules",
       "leibniz-integral-rule"
+    ],
+    "linear-equations-inequalities": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities"
     ],
     "linear-odes": [
       "complex-exponential",
@@ -4705,6 +4879,14 @@
       "random-processes",
       "poisson-process"
     ],
+    "polynomial-division-roots": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots"
+    ],
     "positive-semidefinite-matrices": [
       "positive-semidefinite-matrices"
     ],
@@ -4734,6 +4916,17 @@
     "quadratic-forms": [
       "quadratic-forms"
     ],
+    "quadratic-functions": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions"
+    ],
+    "radical-rational-exponent-equations": [
+      "exponent-rules",
+      "radical-rational-exponent-equations"
+    ],
     "random-processes": [
       "expectation",
       "variance",
@@ -4753,6 +4946,18 @@
       "convergence-of-random-variables",
       "laws-of-large-numbers-clt",
       "random-walks"
+    ],
+    "rational-functions-asymptotes": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "rational-functions-asymptotes"
+    ],
+    "real-numbers-absolute-value": [
+      "real-numbers-absolute-value"
     ],
     "recurrence-relations": [
       "series-and-sums",
@@ -4862,6 +5067,11 @@
       "convexity",
       "subgradients-proximal"
     ],
+    "systems-of-equations-elimination": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "systems-of-equations-elimination"
+    ],
     "taylor-series": [
       "derivative-rules",
       "series-and-sums",
@@ -4964,6 +5174,14 @@
       "summary": "Combine evidence with a prior, then choose an estimator by its loss function.",
       "title": "Bayesian estimation",
       "url": "../bayesian-estimation/"
+    },
+    {
+      "category": "algebra",
+      "id": "binomial-theorem",
+      "kind": "concept",
+      "summary": "The binomial theorem expands a nonnegative integer power by counting the choices of which factors contribute each term.",
+      "title": "The binomial theorem",
+      "url": "../binomial-theorem/"
     },
     {
       "category": "linear-algebra",
@@ -5206,6 +5424,14 @@
       "url": "../exponent-rules/"
     },
     {
+      "category": "algebra",
+      "id": "exponential-logarithmic-models",
+      "kind": "concept",
+      "summary": "Exponential models describe multiplicative growth or decay; logarithms solve for an exponent and impose positive argument domains.",
+      "title": "Exponential and logarithmic models",
+      "url": "../exponential-logarithmic-models/"
+    },
+    {
       "category": "signals-systems",
       "id": "feedback-stability",
       "kind": "concept",
@@ -5378,6 +5604,30 @@
       "url": "../fourier-transform/"
     },
     {
+      "category": "algebra",
+      "id": "function-composition-inverses",
+      "kind": "concept",
+      "summary": "Composition feeds one function into another; an inverse reverses a one-to-one function between its domain and range.",
+      "title": "Function composition and inverses",
+      "url": "../function-composition-inverses/"
+    },
+    {
+      "category": "algebra",
+      "id": "function-transformations",
+      "kind": "concept",
+      "summary": "Input and output transformations shift, scale and reflect the graph of a known function.",
+      "title": "Transforming function graphs",
+      "url": "../function-transformations/"
+    },
+    {
+      "category": "algebra",
+      "id": "functions-domain-range",
+      "kind": "concept",
+      "summary": "A function assigns exactly one output to each input in its domain; its range is the set of outputs actually attained.",
+      "title": "Functions, domain and range",
+      "url": "../functions-domain-range/"
+    },
+    {
       "category": "calculus",
       "id": "gaussian-integrals",
       "kind": "concept",
@@ -5536,6 +5786,14 @@
       "summary": "Separate moving-boundary contributions from changes inside an integral.",
       "title": "Leibniz integral rule",
       "url": "../leibniz-integral-rule/"
+    },
+    {
+      "category": "algebra",
+      "id": "linear-equations-inequalities",
+      "kind": "concept",
+      "summary": "Linear equations and inequalities constrain an affine expression; reversible algebra preserves their solution sets.",
+      "title": "Linear equations and inequalities",
+      "url": "../linear-equations-inequalities/"
     },
     {
       "category": "differential-difference-equations",
@@ -5762,6 +6020,14 @@
       "url": "../poisson-process/"
     },
     {
+      "category": "algebra",
+      "id": "polynomial-division-roots",
+      "kind": "concept",
+      "summary": "Polynomial division separates a dividend into divisor times quotient plus a lower-degree remainder; roots correspond to linear factors.",
+      "title": "Polynomial division and roots",
+      "url": "../polynomial-division-roots/"
+    },
+    {
       "category": "linear-algebra",
       "id": "positive-semidefinite-matrices",
       "kind": "concept",
@@ -5810,6 +6076,22 @@
       "url": "../quadratic-forms/"
     },
     {
+      "category": "algebra",
+      "id": "quadratic-functions",
+      "kind": "concept",
+      "summary": "A quadratic has a parabolic graph whose vertex, roots and extremum follow from completing the square.",
+      "title": "Quadratic functions",
+      "url": "../quadratic-functions/"
+    },
+    {
+      "category": "algebra",
+      "id": "radical-rational-exponent-equations",
+      "kind": "concept",
+      "summary": "Radical equations involve roots or rational powers; domain checks and substitution are essential because raising powers may introduce solutions.",
+      "title": "Radicals and rational-exponent equations",
+      "url": "../radical-rational-exponent-equations/"
+    },
+    {
       "category": "stochastic-processes",
       "id": "random-processes",
       "kind": "concept",
@@ -5824,6 +6106,22 @@
       "summary": "A random walk accumulates independent identically distributed increments.",
       "title": "Random walks and ruin probabilities",
       "url": "../random-walks/"
+    },
+    {
+      "category": "algebra",
+      "id": "rational-functions-asymptotes",
+      "kind": "concept",
+      "summary": "A rational function is a polynomial quotient on a domain excluding every zero of its original denominator.",
+      "title": "Rational functions and asymptotes",
+      "url": "../rational-functions-asymptotes/"
+    },
+    {
+      "category": "algebra",
+      "id": "real-numbers-absolute-value",
+      "kind": "concept",
+      "summary": "Real numbers represent points on a line; absolute value is distance from zero, so |x−a| is distance from a.",
+      "title": "Real numbers and absolute value",
+      "url": "../real-numbers-absolute-value/"
     },
     {
       "category": "differential-difference-equations",
@@ -5984,6 +6282,14 @@
       "summary": "A subgradient supports a convex function from below.",
       "title": "Subgradients and proximal steps",
       "url": "../subgradients-proximal/"
+    },
+    {
+      "category": "algebra",
+      "id": "systems-of-equations-elimination",
+      "kind": "concept",
+      "summary": "A system requires all equations to hold at the same point; elimination combines equations to reveal compatible constraints.",
+      "title": "Systems of equations and elimination",
+      "url": "../systems-of-equations-elimination/"
     },
     {
       "category": "calculus",
