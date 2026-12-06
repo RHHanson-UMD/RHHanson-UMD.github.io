@@ -6345,7 +6345,8 @@
       "formula": "A(z)x=B(z)w; A(z)=1+Σ_(i=1)^p a_i z^−i; B(z)=1+Σ_(i=1)^q b_i z^−i\nS_x(ω)=σ_w²|B(e^jω)|²/|A(e^jω)|²\nAR Yule–Walker: r[k]+Σ_(i=1)^p a_i r[k−i]=0, k≥1\nr[0]+Σ_i a_i r[−i]=σ_w²\nMA(q): r[k]=σ_w²Σ_j b[j+k]b*[j], and r[k]=0 for |k|>q",
       "assumptions": [
         "Use real zero-mean white innovations of variance σ_w²>0 and monic, coprime real A,B. In a minimal model, a stable causal WSS solution exists exactly when all poles (zeros of A in the z-plane) are strictly inside the unit circle.",
-        "Stable causal invertibility similarly requires zeros of B inside the unit circle. Cancelled factors do not establish pole constraints on the actual process. The AR equations shown assume a pure AR model (B=1); general ARMA forcing terms differ. ω is rad/sample."
+        "Stable causal invertibility similarly requires zeros of B inside the unit circle. Cancelled factors do not establish pole constraints on the actual process. The AR equations shown assume a pure AR model (B=1); general ARMA forcing terms differ. ω is rad/sample.",
+        "Another common AR sign convention writes x[n]=Σ_i c_i x[n−i]+w[n]. For the same model, c_i=−a_i under the denominator convention A(z)=1+Σ_i a_i z^−i used here."
       ],
       "derivation": [
         "Identify p,q, the sign convention for A and any cancellations before classifying the model.",
