@@ -173,11 +173,13 @@ separate states; issue/PR checkpoints carry the latest evidence.
 
 ## Mathematical Toolbox coverage (issue #33)
 
-Audited 2026-12-05 against portal commit `a069995` (including merged batches A–F).
+Originally audited 2026-12-05 at portal commit `a069995` (including batches A–F);
+the five M11/M12 gaps are filled below against base commit `fcabc31`.
 Evidence is the public topic inventory and section-to-record map in issue #33
 and its comments, checked against the actual registry fields and built pages;
-no private source document was used. This is a coverage audit, not a new
-mathematical verification or a claim about instructor coverage.
+no private source document was used. The original audit checked coverage; the
+gap-fill independently checks the added formulas, without re-verifying the
+entire catalog or making claims about instructor coverage.
 
 The table separates named topic groups so a partially covered sheet row cannot
 hide an individual missing topic. Field names identify the exact authored
@@ -188,7 +190,8 @@ different transform does not establish coverage. Trig families are represented
 by the explicitly listed sin/cos/tan and arcsin/arctan entries; no exhaustive
 list of every trig function is claimed.
 
-Topic-group totals: **70 covered, 2 partial, 3 missing** (75 groups). At the sheet-row level, 15 rows are covered and M11/M12 remain partial.
+Topic-group totals: **75 covered, 0 partial, 0 missing** (75 groups). All 17
+sheet rows are covered after the five M11/M12 additions.
 All cited record IDs exist, are draft/cross_checked rather than planned, and
 have `site/math/<id>/index.html` pages. The mapping test checks these structural
 facts, not whether prose is mathematically complete.
@@ -239,18 +242,18 @@ facts, not whether prose is mathematically complete.
 | M10 | Roots-of-unity orthogonality | `roots-of-unity`: definition, formula, assumptions, derivation, example | Covered |
 | M10 | Finite complex exponential sums and removable singularities | `roots-of-unity`: formula, assumptions, derivation, example, pitfall | Covered |
 | M11 | DTFT forward/inverse pair, sign and normalization | `fourier-transform`: formula, assumptions, derivation | Covered |
-| M11 | Radians/sample versus cycles/sample | `fourier-transform`: formula, assumptions; angular-frequency units are stated, but the explicit normalized cycles/sample variable and conversion are absent | Partial — add explicit cycles/sample convention and conversion |
+| M11 | Radians/sample versus cycles/sample | `fourier-transform`: definition, formula, assumptions, derivation (normalized-frequency pair, conversion and periods) | Covered |
 | M11 | Transform existence | `fourier-transform`: assumptions (absolute convergence versus mean-square finite-energy interpretation) | Covered |
-| M11 | DTFT convolution/product duality | `discrete-convolution`: formula, example, pitfall; `z-transform`: formula, derivation; DFT/z convolution products exist, but DTFT convolution-to-product and pointwise-product-to-periodic-convolution rules are not stated | Partial — DTFT properties and hypotheses absent |
-| M11 | DTFT time-shift property | `fourier-transform`: no definition/formula/derivation/example for the DTFT time-shift rule; the DFT circular-shift warning in pitfall is not the rule | Missing — DTFT time-shift rule |
-| M11 | DTFT modulation property | `fourier-transform`: no definition/formula/derivation/example for modulation | Missing — DTFT modulation rule |
+| M11 | DTFT convolution/product duality | `fourier-transform`: formula, assumptions, derivation (both DTFT properties); `discrete-convolution`: formula, example, pitfall; `z-transform`: formula, derivation | Covered |
+| M11 | DTFT time-shift property | `fourier-transform`: formula, assumptions, derivation, example, pitfall | Covered |
+| M11 | DTFT modulation property | `fourier-transform`: formula, assumptions, derivation, example, pitfall, question, answer (exponential and cosine modulation) | Covered |
 | M11 | Parseval identity | `parseval-theorem`: definition, formula, assumptions, derivation, example | Covered |
 | M11 | Z-transform ROC and unit-circle condition | `z-transform`: definition, formula, assumptions, derivation, example, pitfall | Covered |
 | M11 | Linear versus periodic convolution (extension check) | `discrete-convolution`: formula, example, pitfall (wrapped tail and zero-padding example) | Covered |
 | M12 | Matrix products and identity | `vectors-matrices`: definition, formula, assumptions, example | Covered |
 | M12 | Transpose/Hermitian-transpose/inverse order | `vectors-matrices`: formula, assumptions, derivation, example, pitfall | Covered |
 | M12 | Determinants and 2×2 inverse | `determinants-inverses`: definition, formula, assumptions, derivation, example, pitfall | Covered |
-| M12 | Outer products | `vectors-matrices`: generic matrix product only; `singular-value-decomposition`: outer-product notation in formula without an outer-product definition or worked construction | Missing — explicit outer-product explanation |
+| M12 | Outer products | `vectors-matrices`: definition, formula, assumptions, derivation, example, pitfall, question, answer; `singular-value-decomposition`: formula, derivation | Covered |
 | M12 | Rank and rank(BBᴴ) | `singular-value-decomposition`: formula, assumptions (rank via real singular values); `determinants-inverses`: formula, assumptions, derivation, example (complex Gram rank identity) | Covered |
 | M13 | Block inverse and Schur complement | `block-inverse-woodbury`: definition, formula, assumptions, derivation, example | Covered |
 | M13 | Woodbury identity | `block-inverse-woodbury`: formula, assumptions, derivation, question, answer | Covered |
@@ -278,14 +281,17 @@ covered on `exponent-rules`, `complex-arithmetic`, `roots-of-unity` and
 `trig-identities` instead of all being repeated on that page. Its core Euler
 content is covered; this is not a claim that every M00/M10 topic was added to
 that single record. `discrete-convolution` includes linear/circular wrapping
-and zero-padding in its formula, example and pitfall, but does not complete the
-M11 DTFT property gaps above. `orthogonal-projection` includes the full-rank
+and zero-padding in its formula, example and pitfall; the additional DTFT
+properties are now stated with hypotheses on `fourier-transform`.
+`orthogonal-projection` includes the full-rank
 subspace matrix projector and normal-equation derivation; `least-squares` and
 `singular-value-decomposition` supply the rank-deficient contrast.
 
-No catalog text, status, verification metadata, aliases or relationships were
-changed by this audit. M11 needs a coherent DTFT-properties explanation with
-explicit conventions, convergence hypotheses and independent formula checks;
-M12 needs an explicit outer-product definition/example and independent check.
-These remain follow-up work. Issue #33 should stay open. The separate suggested
-additions and issue #31 are not completed by this audit.
+The original audit changed no catalog text. The gap-fill follow-up adds the
+normalized-frequency pair, DTFT convolution/product, shift and modulation
+rules to `fourier-transform` and explicit outer-product construction to
+`vectors-matrices`; publication/verification fields, aliases and relationships
+remain unchanged. Independent finite-sum, quadrature and matrix checks live in
+`tests/test_math_toolbox_gaps.py`. This completes the named topic inventory for
+issue #33, subject to owner review and merge. The separate suggested additions
+and issue #31 are not completed by this work.

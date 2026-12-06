@@ -866,23 +866,26 @@
         "ENEE-641"
       ],
       "demo": null,
-      "definition": "An m×n matrix A has entries A_ij in row i and column j. A vector is a matrix with one column. The product AB is defined when A has as many columns as B has rows, and its (i, j) entry is the sum of products of row i of A with column j of B.",
-      "formula": "(AB)_ij = Σ_k A_ik B_kj   (A is m×n, B is n×p, AB is m×p)\nAI = IA = A,   I = diag(1, …, 1)\n(AB)ᵀ = BᵀAᵀ;   (AB)ᴴ = BᴴAᴴ;   (AB)⁻¹ = B⁻¹A⁻¹\nIn general AB ≠ BA",
+      "definition": "An m×n matrix A has entries A_ij in row i and column j. A vector is a matrix with one column. The product AB is defined when A has as many columns as B has rows, and its (i, j) entry is the sum of products of row i of A with column j of B. An outer product combines a column u of length M and the conjugate-transpose row vᴴ of a length-N column v: uvᴴ is an M×N matrix whose (i,j) entry is u_i times the conjugate of v_j. Its columns are scalar multiples of u, so its rank is at most one and is exactly one when both vectors are nonzero.",
+      "formula": "(AB)_ij = Σ_k A_ik B_kj   (A is m×n, B is n×p, AB is m×p)\nAI = IA = A,   I = diag(1, …, 1)\n(AB)ᵀ = BᵀAᵀ;   (AB)ᴴ = BᴴAᴴ;   (AB)⁻¹ = B⁻¹A⁻¹\nIn general AB ≠ BA\nOuter product: u∈ℂ^M, v∈ℂ^N ⇒ uvᴴ∈ℂ^{M×N}, (uvᴴ)_ij=u_i conjugate(v_j)\nrank(uvᴴ)≤1; rank=1 iff u≠0 and v≠0\nSVD outer-product sum: A = Σ_{k=1}^r σ_k u_k v_kᴴ, r=rank(A)",
       "assumptions": [
         "Dimensions must be compatible for every product written.",
         "ᵀ is the ordinary transpose and ᴴ the conjugate transpose; they coincide for real matrices.",
-        "The inverse rule needs both A and B square and invertible."
+        "The inverse rule needs both A and B square and invertible.",
+        "Outer products need not use equal-length vectors; dimensions M,N are positive integers. For real vectors, vᴴ=vᵀ; for complex vectors the conjugation is essential. A scalar inner product uᴴv requires equal lengths.",
+        "For the SVD sum, A is a real or complex M×N matrix with decomposition A=UΣVᴴ; u_k and v_k are corresponding orthonormal left/right singular vectors and σ_k>0 are its nonzero singular values. At rank zero the empty sum is the M×N zero matrix."
       ],
       "derivation": [
         "Entry (i, j) of (AB)ᵀ is entry (j, i) of AB, which is Σ_k A_jk B_ki.",
         "Entry (i, j) of BᵀAᵀ is Σ_k (Bᵀ)_ik (Aᵀ)_kj = Σ_k B_ki A_jk, the same sum.",
         "Conjugating every entry gives the ᴴ version.",
-        "For inverses, (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AA⁻¹ = I, so B⁻¹A⁻¹ is the inverse of AB."
+        "For inverses, (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AA⁻¹ = I, so B⁻¹A⁻¹ is the inverse of AB.",
+        "Entrywise multiplication of the M×1 column u and 1×N row vᴴ gives u_i conjugate(v_j). Every column is in span(u), so rank is at most one; if both vectors are nonzero, a nonzero column exists and rank is one. Distributing UΣVᴴ over the diagonal entries of Σ yields the sum of scaled rank-one outer products."
       ],
-      "example": "Let A = [[1, 2], [0, 1]] and B = [[0, 1], [1, 0]]. Then AB = [[2, 1], [1, 0]] but BA = [[0, 1], [1, 2]], so the order matters. Check the transpose rule: Bᵀ = B and Aᵀ = [[1, 0], [2, 1]], so BᵀAᵀ = [[2, 1], [1, 0]], which equals (AB)ᵀ here because AB happens to be symmetric.",
-      "pitfall": "Writing (AB)ᵀ = AᵀBᵀ: with the matrices above, AᵀBᵀ = [[0, 1], [1, 2]] ≠ (AB)ᵀ. For complex data, using ᵀ where ᴴ is meant drops the conjugation and breaks norms and inner products.",
-      "question": "If A is 2×3 and B is 3×4, what are the sizes of AB and (AB)ᵀ, and is BA defined?",
-      "answer": "AB is 2×4 and (AB)ᵀ is 4×2. BA is not defined, because B has 4 columns and A has 2 rows.",
+      "example": "Let A = [[1, 2], [0, 1]] and B = [[0, 1], [1, 0]]. Then AB = [[2, 1], [1, 0]] but BA = [[0, 1], [1, 2]], so the order matters. Check the transpose rule: Bᵀ = B and Aᵀ = [[1, 0], [2, 1]], so BᵀAᵀ = [[2, 1], [1, 0]], which equals (AB)ᵀ here because AB happens to be symmetric. For an original 3×2 complex construction take u=(1,j,−2)ᵀ and v=(2,1−j)ᵀ. Then vᴴ=(2,1+j), and uvᴴ=[[2,1+j],[2j,−1+j],[−4,−2−2j]]. Both columns are multiples of u and at least one is nonzero, so the matrix has rank one.",
+      "pitfall": "Writing (AB)ᵀ = AᵀBᵀ: with the matrices above, AᵀBᵀ = [[0, 1], [1, 2]] ≠ (AB)ᵀ. For complex data, using ᵀ where ᴴ is meant drops the conjugation and breaks norms and inner products. For same-length real vectors, uᵀv is a scalar while uvᵀ is a matrix; if lengths differ the former is not defined but the latter still is. For complex vectors uvᵀ omits the conjugation in uvᴴ and generally gives a different matrix.",
+      "question": "If A is 2×3 and B is 3×4, what are the sizes of AB and (AB)ᵀ, and is BA defined? For real u=(1,−1)ᵀ and v=(2,3)ᵀ, compare uᵀv with uvᵀ.",
+      "answer": "AB is 2×4 and (AB)ᵀ is 4×2. BA is not defined, because B has 4 columns and A has 2 rows. The inner product is the scalar −1. The outer product is [[2,3],[−2,−3]], a rank-one 2×2 matrix.",
       "verification": "Tests multiply the fixtures above and random integer matrices, and check the transpose, conjugate-transpose and inverse reverse-order rules exactly with rational arithmetic.",
       "secondary_categories": [],
       "alternative_names": [
@@ -2142,21 +2145,26 @@
         "ENEE-630"
       ],
       "demo": null,
-      "definition": "A Fourier transform writes a signal as a combination of complex exponentials. The continuous-time transform (CTFT) acts on functions of t, the discrete-time transform (DTFT) on sequences and gives a 2π-periodic function of ω, and the discrete Fourier transform (DFT) on N samples and gives N numbers. The FFT is a fast algorithm for the DFT, not a different transform.",
-      "formula": "CTFT:  X(Ω) = ∫ x(t) e^{−jΩt} dt,          x(t) = (1/2π) ∫ X(Ω) e^{jΩt} dΩ\nDTFT:  X(ω) = Σₙ x[n] e^{−jωn},           x[n] = (1/2π) ∫_{−π}^{π} X(ω) e^{jωn} dω\nDFT:   X[k] = Σ_{n=0}^{N−1} x[n] W_N^{kn},  x[n] = (1/N) Σ_{k=0}^{N−1} X[k] W_N^{−kn},   W_N = e^{−j2π/N}\nIf x[n] = 0 outside 0 ≤ n ≤ N − 1:   X[k] = X(ω) at ω = 2πk/N\nUnits: Ω in rad/s, ω = Ω/f_s in rad/sample",
+      "definition": "A Fourier transform writes a signal as a combination of complex exponentials. The continuous-time transform (CTFT) acts on functions of t, the discrete-time transform (DTFT) on sequences and gives a 2π-periodic function of ω, and the discrete Fourier transform (DFT) on N samples and gives N numbers. The FFT is a fast algorithm for the DFT, not a different transform. For discrete time, normalized frequency f is measured in cycles/sample: ω = 2πf, and X_c(f) means X(2πf). Thus the DTFT has period 1 in f and 2π in ω. This normalized f differs from physical frequency in hertz; at sample rate f_s, physical frequency is f_s f.",
+      "formula": "CTFT:  X(Ω) = ∫ x(t) e^{−jΩt} dt,          x(t) = (1/2π) ∫ X(Ω) e^{jΩt} dΩ\nDTFT:  X(ω) = Σₙ x[n] e^{−jωn},           x[n] = (1/2π) ∫_{−π}^{π} X(ω) e^{jωn} dω\nDFT:   X[k] = Σ_{n=0}^{N−1} x[n] W_N^{kn},  x[n] = (1/N) Σ_{k=0}^{N−1} X[k] W_N^{−kn},   W_N = e^{−j2π/N}\nIf x[n] = 0 outside 0 ≤ n ≤ N − 1:   X[k] = X(ω) at ω = 2πk/N\nUnits: Ω in rad/s, ω = Ω/f_s in rad/sample\nNormalized DTFT: X_c(f) = Σₙ x[n] e^{−j2πfn}; x[n] = ∫_{−1/2}^{1/2} X_c(f)e^{j2πfn} df\nX_c(f+1)=X_c(f); X(ω+2π)=X(ω); ω=2πf\nConvolution: (x*h)[n]=Σ_k x[k]h[n−k] ↔ X(ω)H(ω)\nPointwise product: x[n]h[n] ↔ (1/2π)∫_{−π}^{π} X(θ)H(ω−θ) dθ (periodic convolution)\nTime shift: x[n−n₀] ↔ e^{−jωn₀}X(ω)\nModulation: e^{jω₀n}x[n] ↔ X(ω−ω₀)\nCosine modulation: cos(ω₀n)x[n] ↔ ½[X(ω−ω₀)+X(ω+ω₀)]",
       "assumptions": [
         "The CTFT and DTFT need convergence: absolute summability or integrability gives continuous transforms; finite energy gives them in the mean-square sense.",
-        "Conventions differ between books: the sign of the exponent, where the 1/2π or 1/N goes, and whether frequency is in hertz (then no 1/2π). This page follows the site conventions page."
+        "Conventions differ between books: the sign of the exponent, where the 1/2π or 1/N goes, and whether frequency is in hertz (then no 1/2π). This page follows the site conventions page.",
+        "For the DTFT properties here, x and h are complex-valued absolutely summable sequences on the integers: Σ|x[n]| and Σ|h[n]| are finite. Their DTFTs are continuous and 2π-periodic, and absolute convergence justifies sum rearrangement and integration term by term. The pointwise product also satisfies these hypotheses. Finite sequences, extended by zero, are included.",
+        "The shift n₀ is an integer; ω,ω₀ and normalized f are real. Time shifts are bilateral integer shifts with zero extension for finite data, not circular DFT shifts. The periodic convolution integral may use any interval of length 2π, and H is evaluated with periodic extension.",
+        "Substitute ω=2πf and dω=2π df in the inverse DTFT: the normalized f-domain inverse has no 1/(2π) factor. Here f is cycles/sample; reserve Ω for radians/second and f_s for samples/second."
       ],
       "derivation": [
         "The inverse DFT works because Σ_{k=0}^{N−1} W_N^{k(n−m)} equals N when n ≡ m (mod N) and 0 otherwise (a sum of roots of unity).",
-        "The inverse DTFT works because (1/2π)∫_{−π}^{π} e^{jω(n−m)} dω equals 1 when n = m and 0 otherwise.",
-        "For a sequence supported on 0..N−1, evaluating the DTFT sum at ω = 2πk/N gives exactly the DFT sum, so the DFT samples one period of the DTFT at N equally spaced frequencies."
+        "The inverse DTFT works because (1/2π)∫_{−π}^{π} e^{jω(n−m)} dω equals 1 when n = m and 0 otherwise. Changing variables ω=2πf gives the normalized-frequency pair. Integer n makes exp(−j2πn)=1, proving period 1 in f.",
+        "For a sequence supported on 0..N−1, evaluating the DTFT sum at ω = 2πk/N gives exactly the DFT sum, so the DFT samples one period of the DTFT at N equally spaced frequencies.",
+        "To transform a convolution, put n=k+m in its absolutely convergent double sum; the factors separate into X(ω)H(ω). Expand X(θ)H(ω−θ) inside the one-period integral. Orthogonality of exp(jθ(m−k)) makes the normalized integral zero unless m=k, leaving Σ_k x[k]h[k]exp(−jωk), the DTFT of the pointwise product.",
+        "For a time shift let m=n−n₀, giving the phase exp(−jωn₀). Modulation combines exponents into exp(−j(ω−ω₀)n); writing cosine as two exponentials gives the two shifted spectra."
       ],
-      "example": "For x = [1, 1, 0, 0], X[k] = 1 + e^{−jπk/2}, so X = [2, 1 − j, 0, 1 + j]. These are the DTFT X(ω) = 1 + e^{−jω} at ω = 0, π/2, π and 3π/2. In continuous time, the Gaussian e^{−t²/2} has CTFT √(2π) e^{−Ω²/2}: it is its own transform up to a constant.",
-      "pitfall": "The DFT treats its N samples as one period of a periodic sequence. Shifts are circular, products of DFTs give circular convolution, and zero-padding only samples the same DTFT more densely; it does not add resolution or information.",
-      "question": "What is the N-point DFT of the constant sequence x[n] = 1?",
-      "answer": "X[0] = N and X[k] = 0 for k ≠ 0, because Σ_{n=0}^{N−1} W_N^{kn} is a sum of all N-th roots of unity (raised to the k) when k ≠ 0.",
+      "example": "For x = [1, 1, 0, 0], X[k] = 1 + e^{−jπk/2}, so X = [2, 1 − j, 0, 1 + j]. These are the DTFT X(ω) = 1 + e^{−jω} at ω = 0, π/2, π and 3π/2. In continuous time, the Gaussian e^{−t²/2} has CTFT √(2π) e^{−Ω²/2}: it is its own transform up to a constant. For a combined shift and modulation, take x[0]=2, x[1]=−1 and zero elsewhere, so X(ω)=2−exp(−jω). Let y[n]=exp(jπn/3)x[n−2]. The only samples are y[2]=2exp(j2π/3)=−1+j√3 and y[3]=−exp(jπ)=1. Applying modulation after the shift gives Y(ω)=exp(−j2(ω−π/3))[2−exp(−j(ω−π/3))]. At ω=π/3 this is 1, matching the direct sum; at ω=0 it is j√3.",
+      "pitfall": "The DFT treats its N samples as one period of a periodic sequence. Shifts are circular, products of DFTs give circular convolution, and zero-padding only samples the same DTFT more densely; it does not add resolution or information. The pointwise-product rule uses a periodic frequency convolution and its 1/(2π) factor, not an ordinary unnormalized convolution on the real line. Shift and modulation order matters: exp(jω₀n)x[n−n₀] has phase exp(−j(ω−ω₀)n₀), whereas shifting exp(jω₀n)x[n] afterward gives phase exp(−jωn₀). Dropping that constant phase changes the signal.",
+      "question": "What is the N-point DFT of the constant sequence x[n] = 1? For y[n]=cos(πn/2)x[n], how is Y expressed in terms of the DTFT X?",
+      "answer": "X[0] = N and X[k] = 0 for k ≠ 0, because Σ_{n=0}^{N−1} W_N^{kn} is a sum of all N-th roots of unity (raised to the k) when k ≠ 0. It is Y(ω)=½[X(ω−π/2)+X(ω+π/2)], with both spectra interpreted periodically. The 1/2 comes from the two-exponential representation of cosine.",
       "verification": "Tests compute the example DFT exactly in complex arithmetic, check DFT round trips and the DFT-as-DTFT-samples identity on fixed-seed random sequences, evaluate the Gaussian CTFT by quadrature at several Ω, and confirm that zero-padding reproduces DTFT samples.",
       "secondary_categories": [
         "signals-systems"
