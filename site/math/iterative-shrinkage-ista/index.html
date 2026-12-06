@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Optimization</p><h1>ISTA and FISTA</h1><p>ISTA combines a smooth least-squares gradient with the proximal operator of an ℓ1 penalty; FISTA adds a specific extrapolation sequence.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Intermediate · Draft · Mathematics: cross checked · Last checked 2026-12-06</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/pattern-recognition/#step-iterative-shrinkage-ista">Pattern recognition</a> · <a href="../sparse-recovery/" aria-label="Previous in Pattern recognition">previous</a> · <a href="../restricted-isometry-compressed-sensing/" aria-label="Next in Pattern recognition">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../subgradients-proximal/">Subgradients and proximal steps</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>ISTA combines a smooth least-squares gradient with the proximal operator of an ℓ1 penalty; FISTA adds a specific extrapolation sequence.</p><p class="math-formula">J(x)=½||Ax−y||₂²+λ||x||₁; L=||A||₂²&gt;0
 ISTA: x_(k+1)=soft_(λ/L)(x_k−Aᵀ(Ax_k−y)/L)

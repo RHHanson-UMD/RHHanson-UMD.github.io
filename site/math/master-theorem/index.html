@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Graph Theory and Algorithms</p><h1>Master theorem</h1><p>Compare divide-and-conquer level costs with the leaf exponent and check applicability first.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Intermediate · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/algorithms-and-complexity/#step-master-theorem">Algorithms and complexity</a> · <a href="../complexity-analysis/" aria-label="Previous in Algorithms and complexity">previous</a> · <a href="../graph-traversal/" aria-label="Next in Algorithms and complexity">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../complexity-analysis/">Complexity analysis</a>, <a href="../recurrence-relations/">Recurrence relations</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>The classical Master theorem gives asymptotic bounds for a fixed number a of equal-sized recursive subproblems of size n/b. The critical exponent p = log_b a measures leaf growth.</p><p class="math-formula">T(n) = aT(n/b) + f(n), p = log_b a, n = b^m
 Case 1: f(n) = O(n^(p−ε)), ε &gt; 0 ⇒ T(n) = Θ(n^p)

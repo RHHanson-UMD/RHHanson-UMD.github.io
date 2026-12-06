@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Numerical Analysis</p><h1>Horner polynomial evaluation</h1><p>Horner’s scheme evaluates a polynomial by nested multiplication, reusing partial results instead of computing each power independently.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Introductory · Draft · Mathematics: cross checked · Last checked 2026-12-06</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/symbolic-numerical-computation/#step-horner-polynomial-evaluation">Symbolic numerical computation</a> · <a href="../numerical-errors/" aria-label="Previous in Symbolic numerical computation">previous</a> · <a href="../continued-fractions/" aria-label="Next in Symbolic numerical computation">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../polynomial-division-roots/">Polynomial division and roots</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>Horner’s scheme evaluates a polynomial by nested multiplication, reusing partial results instead of computing each power independently.</p><p class="math-formula">P(x)=a_nx^n+…+a₀
 b←a_n; for k=n−1,…,0: b←xb+a_k

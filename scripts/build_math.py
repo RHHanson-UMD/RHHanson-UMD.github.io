@@ -78,6 +78,8 @@ def load_catalog():
 
 def build_math(home):
     data = load_catalog()
+    from build_tracks import load_tracks, concept_tracks, build_tracks
+    tracks = load_tracks(data)
     all_concepts = {c['id']: c for c in data['concepts']}
     concepts = {slug:c for slug,c in all_concepts.items() if c['publication_status'] != 'planned'}
     categories = {c['id']: c for c in data['categories']}
@@ -119,7 +121,7 @@ def build_math(home):
     planned = ''.join(f'<li>{e(c["title"])} — Phase {e(c["phase"])}, planned</li>' for c in all_concepts.values() if c['publication_status'] == 'planned')
     body = f'''<div class="math-intro"><p class="section-label">MATHEMATICAL REFERENCE LIBRARY</p><h1>Math Concepts<span class="period">.</span></h1>
 <p>Follow the reasoning. Change an input. Check what holds.</p><p>Original explanations with assumptions, worked examples, counterexamples, and experiments. Course relevance is a general topic connection, not a claim about lecture coverage or examination scope.</p></div>
-<p><a href="./map/">Knowledge map →</a></p>
+<p><a href="./map/">Knowledge map →</a> · <a href="./tracks/">Learning tracks →</a></p>
 <p><a href="./conventions/">Mathematical conventions</a> · <a href="./relationships/">Concept relationships</a></p>
 <nav class="math-taxonomy" aria-label="Mathematical categories">{category_links}</nav>
 <form class="math-filters" id="concept-filters" role="search"><label>Search concepts<input type="search" id="concept-search" placeholder="Try orthogonality, Bayes, or SAT" autocomplete="off"></label>
@@ -156,6 +158,7 @@ def build_math(home):
 <article class="concept-article"><header class="math-intro"><p class="section-label">{e(categories[c['category']]['name'])}</p><h1>{e(c['title'])}</h1><p>{e(c['summary'])}</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a>{'<a href="#explore">Experiment</a>' if c['demo'] else ''}<a href="#check">Self-check</a></nav>
 <p class="concept-meta">{e(c['difficulty'].title())} · {e(c['publication_status'].title())} · Mathematics: {e(c['verification_status'].replace('_',' '))} · Last checked {c['last_verified']}</p>
+{concept_tracks(c["id"], tracks)}
 <p class="math-prerequisites"><strong>Prerequisites:</strong> {links(prerequisites(c))}</p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>{e(c['definition'])}</p><p class="math-formula">{e(c['formula'])}</p><h3>Assumptions and conventions</h3><ul>{assumptions}</ul></section>
 <section id="reasoning"><h2>Reasoning</h2><details><summary>Study the derivation step by step</summary><ol>{steps}</ol></details></section>
@@ -171,4 +174,5 @@ def build_math(home):
     page('math/relationships/index.html', 'Concept relationships', 'Explore typed mathematical connections.', f'<div class="math-intro"><h1>Concept relationships</h1><p>A strict prerequisite is required background. Recommended prerequisites are helpful background. Related ideas are connections, not requirements. Generalization, special case, equivalent, application, and computational method describe distinct mathematical relationships.</p></div><p><a href="../">Math Concepts directory</a></p><label>Find a connection <input type="search" id="relationship-search"></label><ul id="relationship-list">{relation_rows}</ul><p id="relationship-empty" hidden>No matching connections.</p>')
     from build_map import build_map
     build_map(data, page)
+    build_tracks(data, tracks, page)
     print(f'Built Math Concepts: {len(categories)} categories, {len(concepts)} implemented concepts, {len(all_concepts)-len(concepts)} planned.')

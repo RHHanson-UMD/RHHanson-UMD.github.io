@@ -358,3 +358,21 @@ Batch T adds 10 discrete-mathematics records (`tests/test_math_batch_t.py`); 222
 Batch U adds 12 probability/pattern-recognition records (`tests/test_math_batch_u.py`); 234 implemented draft records.
 
 Batch V adds 8 symbolic/numerical-computation records (`tests/test_math_batch_v.py`); 242 implemented draft records.
+
+## Learning tracks
+
+Edit `content/math-tracks.json` to curate ordered paths through existing concept
+IDs. Each track has a unique kebab-case `id`, `title`, `summary`, `stage`
+(foundations, core undergraduate, advanced undergraduate, or graduate), and
+`steps`. A step contains an `id` and optionally a plain-text `note` of at most
+120 characters. Keep strict prerequisites before the steps that need them when
+both appear in the track. Include every introductory concept in at least one
+track. Graduate tracks also follow recommended prerequisite edges, with ties
+broken by catalog order.
+
+`scripts/build_tracks.py` uses the shared Math Concepts page wrapper. Run the
+normal build to regenerate `/math/tracks/`, each track page, and the concept
+pages' track and previous/next links. The index groups tracks by stage; step
+notes link strict prerequisites from earlier tracks. No completion state or
+additional JavaScript is required. Run `tests/test_math_tracks.py` through
+unittest discovery along with the full suite before committing generated pages.

@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Transforms and Harmonic Analysis</p><h1>Window functions and time-frequency analysis</h1><p>Measure leakage and resolution under an explicit window convention.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Intermediate · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/statistical-signal-processing/#step-window-functions">Statistical signal processing</a> · <a href="../dft-fft/" aria-label="Previous in Statistical signal processing">previous</a> · <a href="../multirate-polyphase/" aria-label="Next in Statistical signal processing">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../dft-fft/">DFT, FFT and convolution</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>A window multiplies a finite segment before spectral analysis. Its DTFT spreads each spectral component into a main lobe and sidelobes. A sliding window forms the short-time Fourier transform (STFT). Longer windows improve frequency localization while shortening windows improves temporal localization.</p><p class="math-formula">Periodic length N, n=0,…,N−1: rectangular w[n]=1
 Hann: ½−½cos(2πn/N); Hamming: 0.54−0.46cos(2πn/N)

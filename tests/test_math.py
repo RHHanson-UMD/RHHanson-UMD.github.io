@@ -19,6 +19,9 @@ class MathTests(unittest.TestCase):
         expected = {'math/index.html', 'math/conventions/index.html', 'math/relationships/index.html', 'math/map/index.html'}
         expected.update(f'math/{c["id"]}/index.html' for c in data['concepts'] if c['publication_status'] != 'planned')
         expected.update(f'math/categories/{c["id"]}/index.html' for c in data['categories'])
+        tracks = json.loads((ROOT / 'content/math-tracks.json').read_text(encoding='utf-8'))['tracks']
+        expected.add('math/tracks/index.html')
+        expected.update(f'math/tracks/{t["id"]}/index.html' for t in tracks)
         actual = {p.relative_to(ROOT / 'site').as_posix() for p in (ROOT / 'site/math').rglob('*.html')}
         self.assertEqual(actual, expected)
         for name in sorted(expected):

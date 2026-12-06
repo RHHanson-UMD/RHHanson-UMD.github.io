@@ -18,6 +18,7 @@
 <article class="concept-article"><header class="math-intro"><p class="section-label">Transforms and Harmonic Analysis</p><h1>Parseval’s theorem</h1><p>Energy computed in time equals energy computed in frequency, with the right constant for each transform.</p></header>
 <nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
 <p class="concept-meta">Intermediate · Draft · Mathematics: cross checked · Last checked 2026-12-05</p>
+<p class="concept-tracks"><strong>In tracks:</strong> <a href="../tracks/statistical-signal-processing/#step-parseval-theorem">Statistical signal processing</a> · <a href="../z-transform/" aria-label="Previous in Statistical signal processing">previous</a> · <a href="../sampling-aliasing/" aria-label="Next in Statistical signal processing">next</a></p>
 <p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../fourier-transform/">Fourier transforms: CTFT, DTFT and DFT</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
 <section id="definition"><h2>Definition</h2><p>Parseval’s theorem says a Fourier transform preserves energy up to a convention-dependent constant: summing |x|² over time gives the same number as integrating or summing |X|² over frequency, suitably scaled. The general inner-product form also holds.</p><p class="math-formula">DFT:   Σ_{n=0}^{N−1} |x[n]|² = (1/N) Σ_{k=0}^{N−1} |X[k]|²
 DTFT:  Σₙ |x[n]|² = (1/2π) ∫_{−π}^{π} |X(ω)|² dω
