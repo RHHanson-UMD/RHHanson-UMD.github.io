@@ -323,9 +323,15 @@ algorithm records, checked in `tests/test_math_batch_k.py`; the registry now has
 record/field diagnostics: canonical IDs/URLs/categories; valid distinct typed
 relationships and acyclic strict prerequisites; reciprocal related links and no
 orphans; current status values and nonfuture ISO verification dates; named tests
-for verified records; unique HTTPS references; unique aliases within a record;
+for verified records; unique HTTPS references; unique aliases within and across the two alias fields of a record;
 known course tags; and exact concept-page coverage without stale pages.
 Shared aliases across records are reported for editorial review, not rejected.
 Related links are symmetric topic associations, never prerequisite assertions.
 Status sets describe this audited catalog and require an explicit editorial
 update before a new publication or verification status is adopted.
+
+The 2026-12-06 audit of 117 records found no strict-prerequisite cycles or
+orphans. It added 195 missing reverse related links and removed three redundant
+alternative-name entries (MGF, FFT, ACF), retaining them as searchable
+abbreviations. Fourteen aliases shared by different records remain valid
+editorial reports, including the distinct meanings of PSD and ROC.
