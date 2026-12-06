@@ -18,7 +18,7 @@ framework, package installation, or mathematical library is introduced.
 - The Shared Mathematics Library Development Directive was supplied and read
   during implementation. The latest repository/deployment constraints override
   any earlier separate-site plan. The registry establishes all 16 requested
-  categories. After batches F, G, H, I, J and K, the current registry has 117 implemented draft
+  categories. After batches F, G, H, I, J and K, the current registry has 127 implemented draft
   concepts and zero planned records; this count does not imply completion of
   future additions or independent review of every phase in the directive.
 
@@ -314,7 +314,7 @@ records, checked in `tests/test_math_batch_j.py`; the registry then had 107
 implemented draft records.
 
 Batch K adds 10 text-only systems, control, complex-analysis, numerical and
-algorithm records, checked in `tests/test_math_batch_k.py`; the registry now has
+algorithm records, checked in `tests/test_math_batch_k.py`; the registry then had
 117 implemented draft records.
 
 ## Catalog consistency rules
@@ -335,3 +335,6 @@ orphans. It added 195 missing reverse related links and removed three redundant
 alternative-name entries (MGF, FFT, ACF), retaining them as searchable
 abbreviations. Fourteen aliases shared by different records remain valid
 editorial reports, including the distinct meanings of PSD and ROC.
+
+Batch L adds 10 core algorithm records, checked in `tests/test_math_batch_l.py`;
+the registry now has 127 implemented draft records.
