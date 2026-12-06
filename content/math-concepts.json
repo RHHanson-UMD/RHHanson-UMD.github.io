@@ -853,6 +853,10 @@
         {
           "type": "related",
           "target": "residue-theorem"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-functions"
         }
       ],
       "references": [
@@ -1039,6 +1043,10 @@
         {
           "type": "related",
           "target": "vector-norms-lp"
+        },
+        {
+          "type": "related",
+          "target": "systems-of-equations-elimination"
         }
       ],
       "references": [
@@ -4125,6 +4133,10 @@
         {
           "type": "related",
           "target": "comparison-sorting-lower-bound"
+        },
+        {
+          "type": "related",
+          "target": "binomial-theorem"
         }
       ],
       "references": [
@@ -4493,6 +4505,10 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "real-numbers-absolute-value"
         }
       ],
       "references": [
@@ -4560,6 +4576,10 @@
         {
           "type": "related",
           "target": "bode-plots"
+        },
+        {
+          "type": "related",
+          "target": "function-composition-inverses"
         }
       ],
       "references": [
@@ -5246,6 +5266,10 @@
         {
           "type": "related",
           "target": "probability-axioms"
+        },
+        {
+          "type": "related",
+          "target": "binomial-theorem"
         }
       ],
       "references": [
@@ -10510,6 +10534,662 @@
       "question": "Can more than W/D processors keep improving ideal asymptotic speedup?",
       "answer": "Beyond that scale the depth lower bound dominates; additional processors cannot shorten the dependency chain.",
       "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_parallel. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "real-numbers-absolute-value",
+      "title": "Real numbers and absolute value",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Real numbers represent points on a line; absolute value is distance from zero, so |x−a| is distance from a.",
+      "url": "/math/real-numbers-absolute-value/",
+      "alternative_names": [
+        "interval notation"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "interval notation"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "exponent-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Real numbers represent points on a line; absolute value is distance from zero, so |x−a| is distance from a.",
+      "formula": "|x|=x if x≥0, −x otherwise\n|ax+b|<c ⇔ −c<ax+b<c, c>0\n|ax+b|>c ⇔ ax+b<−c or ax+b>c\n(a,b),[a,b],(a,b],[a,b) specify endpoint inclusion",
+      "assumptions": [
+        "All variables are real. The displayed inequalities assume c>0. Infinite endpoints always use parentheses; division by a negative coefficient reverses inequality signs."
+      ],
+      "derivation": [
+        "Interpret the absolute value as distance.",
+        "Replace a strict inside-distance condition by a compound inequality, or an outside condition by two alternatives.",
+        "Solve each linear condition and mark endpoint inclusion."
+      ],
+      "example": "For |3x−5|<7, −7<3x−5<7 gives −2/3<x<4, the interval (−2/3,4). The condition |3x−5|>7 instead gives x<−2/3 or x>4. Neither strict condition includes the boundary points.",
+      "pitfall": "|x+y| is not generally |x|+|y|: opposite signs can cancel. The triangle inequality only gives an upper bound.",
+      "question": "Can |x−a| be negative?",
+      "answer": "No. It is a distance, and equals zero exactly when x=a.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_absolute. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-equations-inequalities",
+      "title": "Linear equations and inequalities",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Linear equations and inequalities constrain an affine expression; reversible algebra preserves their solution sets.",
+      "url": "/math/linear-equations-inequalities/",
+      "alternative_names": [
+        "compound inequalities"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "compound inequalities"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "real-numbers-absolute-value"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Linear equations and inequalities constrain an affine expression; reversible algebra preserves their solution sets.",
+      "formula": "ax+b=c ⇒ x=(c−b)/a when a≠0\na<b and c<0 ⇒ ac>bc\nCompound conditions joined by “and” mean intersection; “or” means union",
+      "assumptions": [
+        "Variables and coefficients are real. If a=0, an equation may have every real solution or none. Multiplication/division by zero is not a reversible step."
+      ],
+      "derivation": [
+        "Collect variable terms and constants using the same operation on both sides.",
+        "When dividing an inequality, inspect the divisor sign.",
+        "Intersect or unite compound solution sets and substitute boundary checks."
+      ],
+      "example": "−4x+9≥21 becomes −4x≥12, so x≤−3. The compound inequality 1<2x+5≤9 gives −2<x≤2. In contrast 0x=5 has no solution, while 0x=0 has every real solution.",
+      "pitfall": "Dividing by a negative number reverses the order. Multiplying by an expression of unknown sign requires cases.",
+      "question": "Does adding the same real number reverse an inequality?",
+      "answer": "No. Translation preserves order.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_linear. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "functions-domain-range",
+      "title": "Functions, domain and range",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "A function assigns exactly one output to each input in its domain; its range is the set of outputs actually attained.",
+      "url": "/math/functions-domain-range/",
+      "alternative_names": [
+        "vertical line test"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "vertical line test"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-equations-inequalities"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A function assigns exactly one output to each input in its domain; its range is the set of outputs actually attained.",
+      "formula": "f:D→Y; range(f)={f(x):x∈D}\nA graph is a function of x when every vertical line meets it at most once\nFor real formulas: denominators ≠0, even-root radicands ≥0",
+      "assumptions": [
+        "Use real-valued functions unless otherwise stated. A formula and its specified domain together define a function. A declared codomain need not equal the range."
+      ],
+      "derivation": [
+        "Find all input restrictions before evaluating.",
+        "Determine which output values can be attained, not merely which expressions are defined.",
+        "For a piecewise function choose the branch using the input condition, including endpoint rules."
+      ],
+      "example": "f(x)=√(2x−6) has domain [3,∞) and range [0,∞), with f(7)=2√2. The function g(x)=1/(x−5) excludes x=5 and cannot output zero. For p(x)=x+2 if x<1 and p(x)=x²−1 if x≥1, p(0)=2 and p(1)=0.",
+      "pitfall": "A denominator restriction cannot be restored by later simplification. A relation may pass the horizontal-line test while failing the vertical-line test.",
+      "question": "Is the range always the entire codomain?",
+      "answer": "No. Surjectivity onto that codomain is an additional property.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_functions. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "function-transformations",
+      "title": "Transforming function graphs",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Input and output transformations shift, scale and reflect the graph of a known function.",
+      "url": "/math/function-transformations/",
+      "alternative_names": [
+        "graph shifts"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "graph shifts"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "functions-domain-range"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Input and output transformations shift, scale and reflect the graph of a known function.",
+      "formula": "g(x)=a f(b(x−h))+k\nPoint (u,v) on f maps to (h+u/b,k+av), b≠0\nf even: f(−x)=f(x); f odd: f(−x)=−f(x)",
+      "assumptions": [
+        "Parameters are real and b≠0. Domain points must satisfy b(x−h)∈domain(f). Negative a reflects vertically; negative b reflects horizontally."
+      ],
+      "derivation": [
+        "Map an original input u to x=h+u/b.",
+        "Scale the corresponding output by a, then shift by k.",
+        "Check a few mapped points and the transformed domain before sketching."
+      ],
+      "example": "For f(u)=u², g(x)=−3f(2(x−4))+5 has vertex (4,5). The point (2,4) maps to (5,−7). The graph is symmetric about x=4, although g is not even about zero.",
+      "pitfall": "The horizontal scale is 1/|b|, not |b|. Reading f(bx−h) as a shift by h without factoring b gives the wrong location.",
+      "question": "What does f(x−h) do for h>0?",
+      "answer": "It shifts the graph to the right by h.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_transformations. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "function-composition-inverses",
+      "title": "Function composition and inverses",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Composition feeds one function into another; an inverse reverses a one-to-one function between its domain and range.",
+      "url": "/math/function-composition-inverses/",
+      "alternative_names": [
+        "inverse function"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "inverse function"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "functions-domain-range"
+        },
+        {
+          "type": "related",
+          "target": "logarithm-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Composition feeds one function into another; an inverse reverses a one-to-one function between its domain and range.",
+      "formula": "(f∘g)(x)=f(g(x)); domain={x∈domain(g):g(x)∈domain(f)}\nf⁻¹(f(x))=x; f(f⁻¹(y))=y on their respective domains\nOne-to-one ⇔ distinct inputs have distinct outputs",
+      "assumptions": [
+        "Specify domains and ranges. An inverse function exists on the range only for a one-to-one map; otherwise restrict the domain. Inverse notation is not a reciprocal."
+      ],
+      "derivation": [
+        "Determine both domain restrictions for a composition.",
+        "For an inverse write y=f(x), exchange input/output roles and solve.",
+        "Verify both compositions with the correct restricted domains."
+      ],
+      "example": "For f(x)=3x−7, f⁻¹(y)=(y+7)/3. With g(x)=√(x+2), the composition f(g(x))=3√(x+2)−7 has domain x≥−2. The inverse of g is y²−2 on y≥0; extending it to negative y would break g(g⁻¹(y))=y.",
+      "pitfall": "f⁻¹(x) and 1/f(x) are different operations. Inverses require range restrictions even if the algebraic expression has a larger domain.",
+      "question": "Why does x² need a domain restriction for an inverse?",
+      "answer": "Opposite nonzero inputs have the same square. Restricting to x≥0 yields the square-root inverse.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_inverses. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "quadratic-functions",
+      "title": "Quadratic functions",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "A quadratic has a parabolic graph whose vertex, roots and extremum follow from completing the square.",
+      "url": "/math/quadratic-functions/",
+      "alternative_names": [
+        "completing square"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "completing square"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "function-transformations"
+        },
+        {
+          "type": "related",
+          "target": "complex-arithmetic"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A quadratic has a parabolic graph whose vertex, roots and extremum follow from completing the square.",
+      "formula": "ax²+bx+c=a(x+b/(2a))²+c−b²/(4a), a≠0\nx=(−b±√(b²−4ac))/(2a); Δ=b²−4ac",
+      "assumptions": [
+        "Real coefficients and a≠0. Negative discriminant means no real roots, but two complex conjugate roots. The unconstrained extremum is a minimum for a>0 and maximum for a<0."
+      ],
+      "derivation": [
+        "Complete the square to expose the vertex.",
+        "Use the discriminant to classify real roots.",
+        "If optimizing over a restricted interval, compare the vertex when feasible and the endpoints."
+      ],
+      "example": "2x²−12x+11=2(x−3)²−7, so its minimum is −7 at x=3. Its discriminant is 56 and its real roots are 3±√14/2. Substituting either root returns zero.",
+      "pitfall": "The vertex is not generally the midpoint of the intercepts on the vertical axis; when there are no real roots it still exists.",
+      "question": "Can a nonzero quadratic have three distinct roots?",
+      "answer": "No. Its degree limits it to two roots over the complex numbers, counting multiplicity.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_quadratic. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "polynomial-division-roots",
+      "title": "Polynomial division and roots",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Polynomial division separates a dividend into divisor times quotient plus a lower-degree remainder; roots correspond to linear factors.",
+      "url": "/math/polynomial-division-roots/",
+      "alternative_names": [
+        "synthetic division",
+        "factor theorem"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "synthetic division",
+        "factor theorem"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "quadratic-functions"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Polynomial division separates a dividend into divisor times quotient plus a lower-degree remainder; roots correspond to linear factors.",
+      "formula": "P=DQ+R, degree R<degree D\nP divided by x−r has remainder P(r)\nRational root p/q in lowest terms: p divides constant, q divides leading coefficient\nRoot multiplicity m: factor (x−r)^m",
+      "assumptions": [
+        "Work over real or complex coefficients, with nonzero divisor. The rational-root candidate rule assumes integer coefficients. Degree/end behavior uses the leading nonzero coefficient."
+      ],
+      "derivation": [
+        "Divide highest-degree terms successively and subtract.",
+        "Evaluate the remainder at a candidate root to test a factor.",
+        "Factor further and distinguish odd crossing from even touching multiplicity on a real graph."
+      ],
+      "example": "P(x)=x³−4x²−7x+10=(x−1)(x−5)(x+2). Dividing by x−1 yields x²−3x−10 with remainder zero. Dividing by x−3 instead has remainder P(3)=−20. The positive leading cubic term gives opposite end directions.",
+      "pitfall": "The rational-root test lists candidates, not guaranteed roots, and does not claim every root is rational.",
+      "question": "What does remainder zero for division by x−r imply?",
+      "answer": "It means r is a root and x−r is a factor.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_polynomials. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "rational-functions-asymptotes",
+      "title": "Rational functions and asymptotes",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "A rational function is a polynomial quotient on a domain excluding every zero of its original denominator.",
+      "url": "/math/rational-functions-asymptotes/",
+      "alternative_names": [
+        "holes",
+        "slant asymptote"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "holes",
+        "slant asymptote"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "polynomial-division-roots"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A rational function is a polynomial quotient on a domain excluding every zero of its original denominator.",
+      "formula": "R=P/Q, Q(x)≠0\nUncancelled denominator zeros may give vertical asymptotes\nPolynomial division: R=S+remainder/Q; remainder/Q→0 at infinity\nSign changes are checked between zeros and excluded points",
+      "assumptions": [
+        "Use real polynomials with nonzero denominator polynomial. A cancelled factor creates an excluded point rather than restoring it to the original domain. Horizontal/slant asymptotes describe limiting behavior, not bounds that cannot be crossed."
+      ],
+      "derivation": [
+        "Record denominator exclusions before cancellation.",
+        "Factor to distinguish holes from poles, then divide for the behavior at infinity.",
+        "Build a sign chart on intervals separated by roots and poles."
+      ],
+      "example": "(x²−3x−10)/(x−5)=x+2 for x≠5, giving a hole at (5,7). Separately r(x)=(2x²+x+4)/(x−2)=2x+5+14/(x−2), so x=2 is vertical and y=2x+5 is slant. Its numerator is positive everywhere, hence r(x)>0 exactly when x>2.",
+      "pitfall": "Cancelling a factor does not turn a hole into an allowed input. A slant asymptote need not describe the graph near its pole.",
+      "question": "What happens when numerator degree is less than denominator degree?",
+      "answer": "The horizontal asymptote is y=0.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_rational. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "radical-rational-exponent-equations",
+      "title": "Radicals and rational-exponent equations",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Radical equations involve roots or rational powers; domain checks and substitution are essential because raising powers may introduce solutions.",
+      "url": "/math/radical-rational-exponent-equations/",
+      "alternative_names": [
+        "extraneous roots"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "extraneous roots"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "exponent-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Radical equations involve roots or rational powers; domain checks and substitution are essential because raising powers may introduce solutions.",
+      "formula": "a^(m/n)=(ⁿ√a)^m for a>0 and integers n>0\nEven real root requires radicand ≥0; principal square root ≥0\nU=V ⇒ U²=V², but the converse permits U=−V",
+      "assumptions": [
+        "Use real principal even roots and reduce rational exponents before discussing negative bases. Odd roots allow negative arguments. Negative exponents require nonzero bases. Squaring is not reversible without sign constraints."
+      ],
+      "derivation": [
+        "Write domain and sign constraints first.",
+        "Isolate a radical and apply the required power.",
+        "Solve the resulting equation and substitute every candidate into the original."
+      ],
+      "example": "For √(3x+4)=x, require x≥0. Squaring gives x²−3x−4=0, with candidates 4 and −1. The value 4 works since √16=4; −1 fails since √1=1, not −1.",
+      "pitfall": "An extraneous candidate can satisfy every squared equation while failing the original sign requirement.",
+      "question": "Is √(x²)=x for every real x?",
+      "answer": "No. The principal root is |x|.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_radicals. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "exponential-logarithmic-models",
+      "title": "Exponential and logarithmic models",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Exponential models describe multiplicative growth or decay; logarithms solve for an exponent and impose positive argument domains.",
+      "url": "/math/exponential-logarithmic-models/",
+      "alternative_names": [
+        "half life",
+        "compound interest"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "half life",
+        "compound interest"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "logarithm-rules"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "exponent-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Exponential models describe multiplicative growth or decay; logarithms solve for an exponent and impose positive argument domains.",
+      "formula": "A(t)=A₀e^(kt); half-life=ln2/|k| for k<0\nPeriodic compounding: A=P(1+r/m)^(mt); continuous: A=Pe^(rt)\nln u+ln v=ln(uv) only for u,v>0",
+      "assumptions": [
+        "Time units and the rate unit must match. Continuous rates differ from effective annual rates; periodic compounding requires its stated frequency. Real log arguments must be positive."
+      ],
+      "derivation": [
+        "Choose the model and match parameter units.",
+        "Isolate an exponential and take logarithms, retaining domain conditions.",
+        "Substitute the solution and interpret it within the model assumptions."
+      ],
+      "example": "A(t)=140e^(−.08t) halves after ln2/.08 time units. Investing 1800 at nominal annual rate .045 for 3 years gives 1800(1+.045/12)^36 with monthly compounding, compared with 1800e^.135 continuously. Also ln(x−1)+ln(x+2)=ln18 gives x=4; the algebraic root −5 is excluded by x>1.",
+      "pitfall": "Adding logarithms does not permit negative original arguments even if their product is positive.",
+      "question": "What does k=0 give in the continuous model?",
+      "answer": "A constant amount A(t)=A₀.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_exponentials. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "systems-of-equations-elimination",
+      "title": "Systems of equations and elimination",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "A system requires all equations to hold at the same point; elimination combines equations to reveal compatible constraints.",
+      "url": "/math/systems-of-equations-elimination/",
+      "alternative_names": [
+        "substitution",
+        "elimination"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "substitution",
+        "elimination"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-equations-inequalities"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A system requires all equations to hold at the same point; elimination combines equations to reveal compatible constraints.",
+      "formula": "Linear system Ax=b\nUnique solution: full column rank and consistency\nA zero row with nonzero right side is inconsistent\nDependent equations may leave free variables",
+      "assumptions": [
+        "Coefficients and unknowns are real here. Row swaps, nonzero row scaling and adding a multiple of another row preserve linear-system solutions. Nonlinear substitutions can introduce candidates requiring verification."
+      ],
+      "derivation": [
+        "Eliminate a variable or solve one equation for substitution.",
+        "Classify contradictory or dependent equations before claiming uniqueness.",
+        "Substitute the final candidates into every original equation."
+      ],
+      "example": "2x−y=7 and x+3y=0 give (x,y)=(3,−1). The system x+y+z=4, 2x−y+z=8, x+2y−z=−3 gives (2,−1,3). For x²+y²=13 with y=x−1, substitution gives (3,2) and (−2,−3).",
+      "pitfall": "A solution to one equation alone need not solve the system. A zero equation 0=0 means redundancy, whereas 0=1 means contradiction.",
+      "question": "Can two identical linear equations in two unknowns give a unique solution?",
+      "answer": "No. If consistent they leave an entire line of solutions.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_systems. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "binomial-theorem",
+      "title": "The binomial theorem",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "The binomial theorem expands a nonnegative integer power by counting the choices of which factors contribute each term.",
+      "url": "/math/binomial-theorem/",
+      "alternative_names": [
+        "Pascal identity"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [
+        "Pascal identity"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "exponent-rules"
+        },
+        {
+          "type": "related",
+          "target": "combinatorics"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "College Algebra 2e (free textbook)",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The binomial theorem expands a nonnegative integer power by counting the choices of which factors contribute each term.",
+      "formula": "(a+b)^n=Σ_(k=0)^n binom(n,k)a^(n−k)b^k\nbinom(n,k)=n!/(k!(n−k)!); binom(n,k)=binom(n−1,k−1)+binom(n−1,k)",
+      "assumptions": [
+        "n is a nonnegative integer and a,b commute, as real or complex numbers do. Terms outside 0≤k≤n have coefficient zero under the usual convention. Noninteger powers need a different, generally infinite expansion with convergence conditions."
+      ],
+      "derivation": [
+        "Choose the number of b factors to identify a term.",
+        "Multiply the corresponding powers by their binomial coefficient.",
+        "Check by repeated multiplication on a small exponent."
+      ],
+      "example": "In (2x−3)^5, the x³ term chooses three factors of 2x and two of −3, giving binom(5,3)·2³·(−3)² x³=720x³. The constant term is (−3)^5=−243.",
+      "pitfall": "The powers must sum to n. Omitting the sign of a negative term changes alternating coefficients.",
+      "question": "What is the sum of the coefficients in (a+b)^n?",
+      "answer": "Set a=b=1 to get 2^n.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_binomial. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }

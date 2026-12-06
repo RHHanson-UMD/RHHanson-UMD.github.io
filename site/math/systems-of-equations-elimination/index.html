@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems of equations and elimination | Math Concepts | Learning Lab</title>
+<meta name="description" content="A system requires all equations to hold at the same point; elimination combines equations to reveal compatible constraints.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/math.css">
+<script src="../../assets/app.js" defer></script>
+<script type="module" src="../../assets/math.js"></script>
+</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-row">
+   <a class="brand" href="../../" aria-label="Learning Lab home"><span class="brand-mark">RH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
+   <nav class="site-nav" aria-label="Primary"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../resources.html">Learning Resources</a><a href="../../open-library.html">Open Library</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../about.html">About</a></nav>
+   <div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button><a class="nav-github" href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></div>
+ </div></header>
+<main id="main" class="container math-main"><p class="math-breadcrumb"><a href="../">Math Concepts</a> / <a href="../categories/algebra/">Algebra</a></p>
+<article class="concept-article"><header class="math-intro"><p class="section-label">Algebra</p><h1>Systems of equations and elimination</h1><p>A system requires all equations to hold at the same point; elimination combines equations to reveal compatible constraints.</p></header>
+<nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
+<p class="concept-meta">Introductory · Draft · Mathematics: cross checked · Last checked 2026-12-06</p>
+<p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../linear-equations-inequalities/">Linear equations and inequalities</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
+<section id="definition"><h2>Definition</h2><p>A system requires all equations to hold at the same point; elimination combines equations to reveal compatible constraints.</p><p class="math-formula">Linear system Ax=b
+Unique solution: full column rank and consistency
+A zero row with nonzero right side is inconsistent
+Dependent equations may leave free variables</p><h3>Assumptions and conventions</h3><ul><li>Coefficients and unknowns are real here. Row swaps, nonzero row scaling and adding a multiple of another row preserve linear-system solutions. Nonlinear substitutions can introduce candidates requiring verification.</li></ul></section>
+<section id="reasoning"><h2>Reasoning</h2><details><summary>Study the derivation step by step</summary><ol><li>Eliminate a variable or solve one equation for substitution.</li><li>Classify contradictory or dependent equations before claiming uniqueness.</li><li>Substitute the final candidates into every original equation.</li></ol></details></section>
+<section id="example"><h2>Worked example</h2><p>2x−y=7 and x+3y=0 give (x,y)=(3,−1). The system x+y+z=4, 2x−y+z=8, x+2y−z=−3 gives (2,−1,3). For x²+y²=13 with y=x−1, substitution gives (3,2) and (−2,−3).</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>A solution to one equation alone need not solve the system. A zero equation 0=0 means redundancy, whereas 0=1 means contradiction.</p></aside></section>
+<section id="check"><h2>Check your understanding</h2><p>Can two identical linear equations in two unknowns give a unique solution?</p><details><summary>Show reasoning</summary><p>No. If consistent they leave an entire line of solutions.</p></details></section>
+<section id="verification"><h2>Mathematical verification</h2><p>Independent standard-library checks in tests/test_math_batch_m.py: test_systems. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments.</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
+<section id="connections"><h2>Connections</h2><ul><li>Related: <a href="../vectors-matrices/">Vectors and matrices</a></li></ul></section>
+<section id="references"><h2>References</h2><ul><li><a href="https://openstax.org/details/books/college-algebra-2e">College Algebra 2e (free textbook)</a>. Free public further reading; original exposition and examples, no source material reproduced.</li></ul></section></article></main>
+<footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../resources.html">Resources</a><a href="../../open-library.html">Open Library</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../about.html">About</a><a href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><section class="container rights-notice" aria-labelledby="rights-title">
+<h2 id="rights-title">Copyright, attribution &amp; educational use</h2>
+<p>RHHanson-UMD Learning Lab is an independent, student-created educational resource, not affiliated with or endorsed by the University of Maryland, its instructors, publishers, or linked resource providers. Our teaching examples and visualizations are independently authored; third-party resources remain subject to their owners' rights and applicable licenses. We aim to credit sources and link to original materials. If you believe content requires attribution, correction, or removal, please <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> for review. Do not post confidential course material or personal data in public issues. <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" target="_blank" rel="noopener noreferrer">Read our rights-review process</a>.</p>
+</section>
+</footer></body></html>
