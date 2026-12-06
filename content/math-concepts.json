@@ -290,7 +290,12 @@
       "demonstrations": [
         "bayes"
       ],
-      "relationships": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "hypothesis-testing-neyman-pearson"
+        }
+      ],
       "references": [
         {
           "title": "Hossein Pishro-Nik: Introduction to Probability, Bayes rule",
@@ -374,6 +379,10 @@
         {
           "type": "related",
           "target": "multirate-polyphase"
+        },
+        {
+          "type": "related",
+          "target": "matched-filter"
         }
       ],
       "references": [
@@ -2583,6 +2592,10 @@
         {
           "type": "related",
           "target": "lti-filtering-random-processes"
+        },
+        {
+          "type": "related",
+          "target": "poisson-process"
         }
       ],
       "references": [
@@ -2988,6 +3001,10 @@
         {
           "type": "related",
           "target": "numerical-errors"
+        },
+        {
+          "type": "related",
+          "target": "restricted-isometry-compressed-sensing"
         }
       ],
       "courses": [
@@ -3237,6 +3254,10 @@
         {
           "type": "related",
           "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "cramer-rao-bound"
         }
       ],
       "courses": [
@@ -5486,6 +5507,10 @@
         {
           "type": "related",
           "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "random-walks"
         }
       ],
       "courses": [
@@ -6774,6 +6799,10 @@
         {
           "type": "related",
           "target": "span-basis-rank"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-matching-pursuit"
         }
       ],
       "courses": [
@@ -6921,6 +6950,10 @@
         {
           "type": "related",
           "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "spectral-factorization"
         }
       ],
       "courses": [
@@ -7363,6 +7396,10 @@
         {
           "type": "related",
           "target": "vector-norms-lp"
+        },
+        {
+          "type": "related",
+          "target": "iterative-shrinkage-ista"
         }
       ],
       "courses": [
@@ -7575,6 +7612,10 @@
         {
           "type": "related",
           "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "music-subspace-methods"
         }
       ],
       "courses": [
@@ -7688,6 +7729,662 @@
       "question": "Is the Cantor function the integral of an ordinary probability density?",
       "answer": "No. Its increase is singular continuous, supported on a length-zero set, and cannot be recovered by integrating its almost-everywhere derivative.",
       "verification": "Independent standard-library checks in tests/test_math_batch_i.py: test_cantor_function. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "orthogonal-matching-pursuit",
+      "title": "Orthogonal matching pursuit",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "OMP greedily selects residual-correlated columns and reprojects the observations onto the entire selected span.",
+      "url": "/math/orthogonal-matching-pursuit/",
+      "alternative_names": [
+        "greedy pursuit"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "greedy pursuit"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "sparse-recovery"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Compressed sensing: definitions and recovery conditions",
+          "url": "https://en.wikipedia.org/wiki/Compressed_sensing",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "OMP greedily selects residual-correlated columns and reprojects the observations onto the entire selected span.",
+      "formula": "j=argmax_(j∉S) |a_jᴴr|; S←S∪{j}\nx_S=argmin_z ||A_S z−y||₂; r=y−A_Sx_S\nk<(1+1/μ(A))/2 ⇒ exact noiseless recovery (stated)",
+      "assumptions": [
+        "Use nonzero unit-norm columns and exact noiseless data for the coherence guarantee. Stop at a prescribed sparsity or residual tolerance; ties need a deterministic rule. A rank-deficient selected set requires a rank-aware least-squares solve."
+      ],
+      "derivation": [
+        "Normalize the dictionary and compute all residual correlations.",
+        "Add a maximizing unused column, refit every selected coefficient and update the residual.",
+        "Check residual orthogonality and a stopping condition. Matching pursuit updates one coefficient without this complete reprojection."
+      ],
+      "example": "Take A=[e₁,e₂,e₃,e₄,(1,1,1,1)/2,(1,1,−1,−1)/2] in ℝ⁴ and x=(1.4,0,−.9,0,0,0). Initially y=(1.4,0,−.9,0); the largest correlation is 1.4 at column 1. The first residual is (0,0,−.9,0). Column 3 is next; refitting gives (1.4,−.9) and zero residual. Here μ=1/2, so the sufficient coherence bound does not certify k=2; the explicit instance is verified independently.",
+      "pitfall": "A wrong early choice remains in ordinary OMP. The sufficient bound is not necessary; success on one fixture does not establish recovery for all sparse signals.",
+      "question": "Why refit all active coefficients?",
+      "answer": "It makes the residual orthogonal to the selected span, rather than only subtracting one current atom.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_omp. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "iterative-shrinkage-ista",
+      "title": "ISTA and FISTA",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "ISTA combines a smooth least-squares gradient with the proximal operator of an ℓ1 penalty; FISTA adds a specific extrapolation sequence.",
+      "url": "/math/iterative-shrinkage-ista/",
+      "alternative_names": [
+        "accelerated shrinkage"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "accelerated shrinkage"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "subgradients-proximal"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "sparse-recovery"
+        },
+        {
+          "type": "related",
+          "target": "vector-norms-lp"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "ISTA combines a smooth least-squares gradient with the proximal operator of an ℓ1 penalty; FISTA adds a specific extrapolation sequence.",
+      "formula": "J(x)=½||Ax−y||₂²+λ||x||₁; L=||A||₂²>0\nISTA: x_(k+1)=soft_(λ/L)(x_k−Aᵀ(Ax_k−y)/L)\nt₀=1; t_(k+1)=(1+√(1+4t_k²))/2\nFISTA: x_(k+1)=prox-step(z_k); z_(k+1)=x_(k+1)+(t_k−1)/t_(k+1)(x_(k+1)−x_k)\nλ≥||Aᵀy||∞ ⇒ x=0 is optimal\nObjective gaps: ISTA O(1/k), FISTA O(1/k²) (stated)",
+      "assumptions": [
+        "Real finite matrices, λ>0, convex objective with a minimizer, and Lipschitz gradient with step 1/L. Rates refer to objective gaps, not support identification or per-iterate error. A minimizer need not be unique."
+      ],
+      "derivation": [
+        "Compute L or a certified upper bound and apply soft thresholding after each gradient step.",
+        "For FISTA initialize z₀=x₀ and use the stated momentum; its objective need not decrease monotonically.",
+        "Check the limiting point by componentwise subgradient stationarity and compare ISTA with FISTA."
+      ],
+      "example": "Use A=[[1,0,0,.3,−.4],[0,1,0,.4,.3],[0,0,1,0,0]], y=(1.3,−.8,.1), λ=.2. AAᵀ=diag(1.25,1.25,1), so L=1.25. Starting at zero, ISTA gives (.88,−.48,0,0,−.448) and then (.91264,−.46848,0,0,−.4096). Both methods converge to (1.1,−.6,0,0,0), support {1,2}. At λ≥1.3 the zero vector is optimal.",
+      "pitfall": "A step above 1/L loses the standard majorization guarantee and sufficiently large steps diverge. Increasing λ raises shrinkage, but support need not vary monotonically along every correlated-dictionary solution path.",
+      "question": "Does FISTA require a new prox formula?",
+      "answer": "No. It uses the same proximal-gradient step at an extrapolated point.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_ista. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "restricted-isometry-compressed-sensing",
+      "title": "Restricted isometry and compressed sensing",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "RIP bounds the distortion of every sparse vector by a matrix, equivalently the eigenvalue deviations of small column Gram matrices.",
+      "url": "/math/restricted-isometry-compressed-sensing/",
+      "alternative_names": [
+        "RIP"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "RIP"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "sparse-recovery"
+        },
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Compressed sensing: definitions and recovery conditions",
+          "url": "https://en.wikipedia.org/wiki/Compressed_sensing",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "RIP bounds the distortion of every sparse vector by a matrix, equivalently the eigenvalue deviations of small column Gram matrices.",
+      "formula": "(1−δ_k)||x||₂²≤||Ax||₂²≤(1+δ_k)||x||₂² for every ||x||₀≤k\nδ_k=max_(|S|≤k) ||A_SᴴA_S−I||₂\nδ_(2k)<√2−1 ⇒ exact basis-pursuit recovery of every k-sparse vector (stated)\nNormalized Gaussian designs: m of order k log(n/k), with suitable constants/probability, can satisfy RIP (stated)",
+      "assumptions": [
+        "The displayed δ is the least nonnegative constant; a useful RIP requires δ<1. Gaussian entries are normalized with variance 1/m; high-probability statements require specified target δ and failure probability, not merely the order estimate."
+      ],
+      "derivation": [
+        "Enumerate tiny supports and compute Gram eigenvalues to determine the worst distortion.",
+        "Compare the measured constant with the sufficient recovery threshold without treating failure of that threshold as proof of recovery failure.",
+        "Distinguish spark (exact column dependence), coherence (largest normalized pair correlation), and RIP (all sparse subspace distortions). Spark and exact RIP are combinatorial; coherence is easy to calculate."
+      ],
+      "example": "Let A=[e₁,e₂,e₃,(2,1,2)/3,(1,−2,2)/3] in ℝ³. Every column has unit norm, giving δ₁=0. The maximum absolute column correlation is 2/3, hence the two-column eigenvalues yield δ₂=2/3. This fails the δ₂<√2−1 sufficient test for k=1 even though no two columns are proportional.",
+      "pitfall": "A few sampled sparse vectors cannot establish RIP. Enumerating all supports grows combinatorially, and an underdetermined matrix cannot preserve every dense vector.",
+      "question": "Can δ₁=0 ensure δ₂ is small?",
+      "answer": "No. Unit columns can be nearly parallel or identical.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_rip. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "music-subspace-methods",
+      "title": "MUSIC and subspace frequency estimation",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "MUSIC separates signal and noise covariance eigenspaces and searches for steering vectors orthogonal to the noise subspace.",
+      "url": "/math/music-subspace-methods/",
+      "alternative_names": [
+        "noise subspace",
+        "Pisarenko"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "noise subspace",
+        "Pisarenko"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "power-spectral-density"
+        },
+        {
+          "type": "related",
+          "target": "periodogram-welch"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Discrete-Time Signal Processing",
+          "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "MUSIC separates signal and noise covariance eigenspaces and searches for steering vectors orthogonal to the noise subspace.",
+      "formula": "e(ω)=(1,e^jω,…,e^j(M−1)ω)ᵀ; S=[e(ω₁),…,e(ω_p)]\nR=SPSᴴ+σ²I; P≻0, p<M\nP_MUSIC(ω)=1/(Σ_(noise k) |e(ω)ᴴv_k|²)",
+      "assumptions": [
+        "Use distinct rad/sample frequencies modulo 2π, a full-column-rank steering matrix, uncorrelated white noise and a positive-definite amplitude covariance. Exact R has M−p noise eigenvalues σ². Estimated covariance, finite snapshots and source correlation perturb this ideal picture."
+      ],
+      "derivation": [
+        "Eigen-decompose the Hermitian covariance and select a justified model order p.",
+        "Build the noise projector and evaluate steering-vector projection energy on a frequency grid.",
+        "Locate minima of that energy (peaks of its reciprocal). Pisarenko uses M=p+1, leaving one noise vector; finite-sample resolution depends on separation, SNR, snapshots and aperture M."
+      ],
+      "example": "Choose M=6, two frequencies −.84 and 1.16 rad/sample, powers 1.4 and .65, and σ²=.18. Form R exactly from the steering vectors. A .01-rad grid locates the two MUSIC peaks at −.84 and 1.16; four noise eigenvalues are .18. Ideal denominator zeros are handled by a small numerical floor only for displaying the reciprocal.",
+      "pitfall": "Overestimating p admits spurious or split peaks; underestimating it loses or merges sources. Exact-covariance grid success is not a finite-data resolution guarantee.",
+      "question": "Why do noise eigenvalues coincide in this model?",
+      "answer": "The white-noise covariance is σ²I and the rank-p signal contribution vanishes on its orthogonal complement.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_music. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "spectral-factorization",
+      "title": "Spectral factorization and whitening",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Spectral factorization represents a positive spectrum as the magnitude squared of a causal minimum-phase filter driven by innovations.",
+      "url": "/math/spectral-factorization/",
+      "alternative_names": [
+        "innovations whitening"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "innovations whitening"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "power-spectral-density"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "allpass-minimum-phase"
+        },
+        {
+          "type": "related",
+          "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "ar-ma-arma-models"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Introduction to Digital Filters (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/filters/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Spectral factorization represents a positive spectrum as the magnitude squared of a causal minimum-phase filter driven by innovations.",
+      "formula": "P(z)=σ²H(z)H*(1/z*); h[0]=1\nH minimum phase: poles and zeros strictly inside |z|=1\nWhitening filter W(z)=1/H(z)\nPaley–Wiener (stated): an integrable spectrum positive a.e. with ∫_(−π)^π log P(ω)dω>−∞ admits a causal outer factor",
+      "assumptions": [
+        "Use a strictly positive rational PSD with Hermitian symmetry for the rational stable, strictly minimum-phase construction. The broader Paley–Wiener factor need not have a BIBO-stable rational inverse. Frequencies are rad/sample."
+      ],
+      "derivation": [
+        "Pair each pole and zero with its reciprocal conjugate and select the inside members.",
+        "Choose gain so the monic causal factor has h[0]=1; put the remaining scale into σ².",
+        "Check the factor on the unit circle and apply its causal inverse to recover white innovations."
+      ],
+      "example": "For P(ω)=(5+4cosω)/(10−6cosω), numerator=4|1+.5e^−jω|² and denominator=9|1−(1/3)e^−jω|². Thus σ²=4/9 and H(z)=(1+.5z^−1)/(1−(1/3)z^−1), with zero −1/2, pole 1/3 and h[0]=1. Its inverse whitens to variance 4/9.",
+      "pitfall": "Zeros on the unit circle prevent a strictly minimum-phase stable inverse. Root reflection must preserve gain; simply discarding the exterior roots gives the wrong PSD.",
+      "question": "Is a unit-circle zero compatible with a causal spectral factor?",
+      "answer": "It can be, but its inverse fails the strict stable minimum-phase requirement.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_factorization. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "cramer-rao-bound",
+      "title": "Fisher information and the Cramér–Rao bound",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "Fisher information measures the squared score under a parameterized law; under regularity it bounds the variance of unbiased estimators.",
+      "url": "/math/cramer-rao-bound/",
+      "alternative_names": [
+        "Fisher information",
+        "CRLB"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Fisher information",
+        "CRLB"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "maximum-likelihood"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Fisher information measures the squared score under a parameterized law; under regularity it bounds the variance of unbiased estimators.",
+      "formula": "U=∂_θ log f(X;θ); I(θ)=E[U²]\nUnbiased θ̂: Var(θ̂)≥1/I(θ) (stated)\nVector: Cov(θ̂)⪰I(θ)⁻¹, I=E[(∇log f)(∇log f)ᵀ]\nScalar equality: U=I(θ)(θ̂−θ) almost surely (stated)",
+      "assumptions": [
+        "Use an interior parameter, differentiability and justified differentiation under the probability integral/sum, parameter-independent support, finite nonsingular information, and unbiased estimators for the stated form. Independent sample information adds."
+      ],
+      "derivation": [
+        "Differentiate the joint log likelihood to obtain the score.",
+        "Evaluate its second moment under the model and check that its mean vanishes.",
+        "Compare an estimator’s actual variance with the bound; equality defines efficiency under the stated regularity."
+      ],
+      "example": "Observe n=16 independent Poisson counts of mean θ>0, at θ=2.7. The score is ΣX_i/θ−16, information is 16/θ, and the ML estimator is the sample mean. It is unbiased with variance θ/16=.16875, exactly attaining the bound.",
+      "pitfall": "A biased estimator can have MSE below the unbiased variance bound at some parameters. Boundary parameters and parameter-dependent support can invalidate the regularity argument.",
+      "question": "What is the information in twice as many independent observations?",
+      "answer": "Twice the information, when they follow the same regular model.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_cramer_rao. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "hypothesis-testing-neyman-pearson",
+      "title": "Neyman–Pearson tests and ROC curves",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "A likelihood-ratio test compares two simple hypotheses by thresholding their density ratio; its operating characteristics are conditional under each hypothesis.",
+      "url": "/math/hypothesis-testing-neyman-pearson/",
+      "alternative_names": [
+        "likelihood ratio",
+        "ROC"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "likelihood ratio",
+        "ROC"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "bayes-rule"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-distributions"
+        },
+        {
+          "type": "related",
+          "target": "maximum-likelihood"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A likelihood-ratio test compares two simple hypotheses by thresholding their density ratio; its operating characteristics are conditional under each hypothesis.",
+      "formula": "Λ(x)=f₁(x)/f₀(x); decide H₁ when Λ>η (randomize at equality if needed)\nP_FA=P₀(decide H₁); P_D=P₁(decide H₁)\nNeyman–Pearson: LRT maximizes P_D at a fixed P_FA (stated)\nBayes η=π₀(C₁₀−C₀₀)/(π₁(C₀₁−C₁₁)) for positive error-cost increments\nGaussian equal σ: γ=μ₀+σΦ⁻¹(1−α), P_D=1−Φ((γ−μ₁)/σ), μ₁>μ₀",
+      "assumptions": [
+        "Hypotheses specify complete distributions and densities with a common dominating measure. ROC varies the threshold; discrete laws may require randomization to attain an exact false-alarm level. Priors and costs belong to the Bayes decision problem, not the frequentist false-alarm definition."
+      ],
+      "derivation": [
+        "Compute the ratio and determine its ordering in the observation.",
+        "Choose a threshold from the null law to achieve the specified false-alarm probability.",
+        "Evaluate detection under the alternative and compare tests at equal false-alarm probability."
+      ],
+      "example": "Let H₀: X∼N(−.6,1.3²), H₁: X∼N(1.1,1.3²). The ratio increases in X. At P_FA=.05, γ=−.6+1.3·1.64485362695≈1.53831; P_D=1−Φ((γ−1.1)/1.3)≈.3680. A lower-tail rejection region with the same null probability has much smaller detection probability.",
+      "pitfall": "P_FA and P_D condition on different hypotheses and need not sum to one. A composite hypothesis needs additional choices; the simple-hypothesis lemma does not supply a uniformly most-powerful test automatically.",
+      "question": "What happens to P_FA and P_D as the upper-tail threshold decreases?",
+      "answer": "Both increase, tracing a monotone ROC from (0,0) toward (1,1).",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_neyman_pearson. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "matched-filter",
+      "title": "Matched filtering",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "A matched filter maximizes the sampled output signal-to-noise ratio for a known pulse in white noise.",
+      "url": "/math/matched-filter/",
+      "alternative_names": [
+        "correlator detector"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "correlator detector"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "hypothesis-testing-neyman-pearson"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Discrete-Time Signal Processing",
+          "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A matched filter maximizes the sampled output signal-to-noise ratio for a known pulse in white noise.",
+      "formula": "h[n]=c s*[N−1−n], c≠0\nPeak SNR=||s||₂²/σ²\n|hᵀs_reversed|²≤||h||₂²||s||₂² (Cauchy–Schwarz)\nColored covariance C≻0: correlator weight w∝C⁻¹s; maximum SNR=sᴴC⁻¹s",
+      "assumptions": [
+        "Observe a deterministic finite pulse in additive zero-mean white noise of variance σ²>0. Sample convolution at N−1; multiplicative filter gain does not change SNR. Colored-noise matching requires the actual covariance or a suitable whitening filter."
+      ],
+      "derivation": [
+        "At the chosen sample the signal output is an inner product, while white-noise output variance is σ²||h||₂².",
+        "Apply Cauchy–Schwarz to their ratio; equality requires a conjugate-reversed pulse.",
+        "For colored noise whiten first and match in the whitened coordinates, equivalently correlate with C⁻¹s."
+      ],
+      "example": "Use s=(.4,−.7,1.1,.2,−.5), N=5 and σ²=.35. Its energy is 2.15, so h=(−.5,.2,1.1,−.7,.4) gives convolution peak 2.15 at sample 4, output noise variance .7525 and peak SNR=43/7≈6.14286. Other convolution samples form the pulse autocorrelation, not the original pulse shape.",
+      "pitfall": "Peak SNR optimality does not preserve shape or guarantee optimal performance when timing, pulse or noise covariance is mismatched.",
+      "question": "Is time reversal needed by a direct correlator?",
+      "answer": "A correlator directly computes sᴴx; convolution implements that inner product through a conjugate-reversed impulse response.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_matched. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "poisson-process",
+      "title": "Homogeneous Poisson processes",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "A homogeneous Poisson process counts arrivals with independent stationary increments and a constant positive rate.",
+      "url": "/math/poisson-process/",
+      "alternative_names": [
+        "arrival process"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "arrival process"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-distributions"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "random-processes"
+        },
+        {
+          "type": "related",
+          "target": "independence"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A homogeneous Poisson process counts arrivals with independent stationary increments and a constant positive rate.",
+      "formula": "N(0)=0; N(t+h)−N(t)∼Poisson(λh), h≥0\nP(N(t)=k)=e^−λt(λt)^k/k!\nT_i i.i.d. Exp(λ); E[time to arrival k]=k/λ\nIndependent merging: λ_total=λ₁+λ₂; independent thinning p: λ_kept=pλ\nGiven N(t)=n: ordered arrival times have the law of n sorted independent Uniform(0,t) draws",
+      "assumptions": [
+        "t≥0 is time, λ>0 has units arrivals per time unit, and k is a nonnegative integer (positive for the k-th waiting time). Standard counting paths start at zero, are right-continuous, nondecreasing and have unit jumps almost surely. Merging requires independent processes and thinning requires independent marks."
+      ],
+      "derivation": [
+        "Translate the time interval into mean count λt and evaluate the count law.",
+        "Use independent exponential gaps for an arrival-time construction and distinguish gaps from total waiting times.",
+        "Apply merging or thinning only under their independence assumptions; conditional uniformity concerns ordered points, not independent ordered arrival times."
+      ],
+      "example": "For rate 2.3 per minute over 1.7 minutes, the mean count is 3.91 and P(N(1.7)=3)=e^−3.91·3.91³/6. Mean time to the third arrival is 30/23 minutes. Keeping each arrival independently with probability .4 gives rate .92 per minute.",
+      "pitfall": "The exponential residual waiting time is memoryless; the count itself is not an exponential memoryless random variable. A time-varying rate is outside this homogeneous formulation.",
+      "question": "Are arrival times independent after conditioning on their count and sorting?",
+      "answer": "No. The unsorted uniform points are independent; their order statistics are dependent.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_poisson. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "random-walks",
+      "title": "Random walks and ruin probabilities",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "A random walk accumulates independent identically distributed increments.",
+      "url": "/math/random-walks/",
+      "alternative_names": [
+        "gambler ruin"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "gambler ruin"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "laws-of-large-numbers-clt"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "markov-chains"
+        },
+        {
+          "type": "related",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "random-processes"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A random walk accumulates independent identically distributed increments. Drift and fluctuation are separate: even a centered walk typically spreads with time.",
+      "formula": "S_n=Σ_(i=1)^n X_i; E S_n=nμ; Var S_n=nσ²\n±1 walk, P(+1)=p, q=1−p, boundaries 0,N:\nP_i(hit N before 0)=(1−(q/p)^i)/(1−(q/p)^N), p≠q; =i/N for p=q=1/2\nCentered finite-variance scaling gives a Brownian functional limit (stated)",
+      "assumptions": [
+        "Increments have finite mean μ and variance σ². Ruin formula uses 0<p<1 and integer 0≤i≤N. The symmetric simple ±1 walk on ℤ is recurrent (stated); that statement does not describe every walk or higher dimension. The Brownian limit requires σ²>0, centering and √n normalization with the usual path interpolation."
+      ],
+      "derivation": [
+        "Compute increment moments before multiplying by the number of independent steps.",
+        "For a bounded ±1 walk solve u_i=pu_(i+1)+qu_(i−1), u₀=0,u_N=1.",
+        "Interpret recurrence and the stated scaling limit separately from finite-horizon drift and variance."
+      ],
+      "example": "Let increments take −2,0,3 with masses .2,.5,.3. Then μ=.5, σ²=3.25; after four steps the mean is 2 and variance 13. Separately, use a ±1 walk with p=.57, boundaries 0 and 7, starting at 3. Its upper-exit probability is (1−(43/57)³)/(1−(43/57)⁷); ruin at zero has the complementary probability.",
+      "pitfall": "Zero drift does not mean no motion: standard deviation is σ√n. The recurrence of a symmetric one-dimensional simple walk does not give a finite expected return time.",
+      "question": "What changes in the ruin formula when p=q?",
+      "answer": "Take the continuous limit, giving upper-exit probability i/N.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_walks. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
