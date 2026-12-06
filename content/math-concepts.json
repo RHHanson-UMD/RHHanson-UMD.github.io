@@ -4442,6 +4442,10 @@
         {
           "type": "related",
           "target": "taylor-series"
+        },
+        {
+          "type": "related",
+          "target": "numerical-integration"
         }
       ],
       "references": [
@@ -4781,6 +4785,10 @@
         {
           "type": "related",
           "target": "fundamental-theorem-of-calculus"
+        },
+        {
+          "type": "related",
+          "target": "integration-by-parts"
         }
       ],
       "references": [
@@ -4860,6 +4868,18 @@
         {
           "type": "related",
           "target": "lebesgue-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "integration-by-parts"
+        },
+        {
+          "type": "related",
+          "target": "trig-integrals-substitution"
+        },
+        {
+          "type": "related",
+          "target": "partial-fraction-integration"
         }
       ],
       "references": [
@@ -5310,6 +5330,10 @@
         {
           "type": "related",
           "target": "arithmetic-geometric-sequences"
+        },
+        {
+          "type": "related",
+          "target": "series-convergence-tests"
         }
       ],
       "references": [
@@ -5394,6 +5418,10 @@
         {
           "type": "related",
           "target": "trig-equations"
+        },
+        {
+          "type": "related",
+          "target": "trig-integrals-substitution"
         }
       ],
       "references": [
@@ -6435,6 +6463,10 @@
         {
           "type": "related",
           "target": "linear-approximation"
+        },
+        {
+          "type": "related",
+          "target": "power-series"
         }
       ],
       "courses": [
@@ -11579,6 +11611,10 @@
         {
           "type": "related",
           "target": "polar-coordinates"
+        },
+        {
+          "type": "related",
+          "target": "arc-length-surface-area"
         }
       ],
       "courses": [],
@@ -12426,6 +12462,618 @@
       "question": "What changes if the lower limit moves instead?",
       "answer": "Its contribution has the negative sign: −f(a(x))a′(x).",
       "verification": "Independent standard-library checks in tests/test_math_batch_o.py: test_ftc. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "area-between-curves",
+      "title": "Area between curves",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Area is accumulated separation between bounding curves, using vertical or horizontal slices with correctly ordered boundaries.",
+      "url": "/math/area-between-curves/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fundamental-theorem-of-calculus"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Area is accumulated separation between bounding curves, using vertical or horizontal slices with correctly ordered boundaries.",
+      "formula": "A=∫_a^b [top(x)−bottom(x)]dx\nA=∫_c^d [right(y)−left(y)]dy",
+      "assumptions": [
+        "Use integrable boundary functions and split the interval where their order changes. Solve intersections before choosing finite limits; a signed difference without ordering need not give area."
+      ],
+      "derivation": [
+        "Find all intersections relevant to the bounded region.",
+        "Choose a slicing direction and identify upper/lower or right/left boundaries.",
+        "Integrate the nonnegative slice width over the corresponding interval."
+      ],
+      "example": "The curves y=3x+2 and y=x²−2x−4 intersect at x=−1 and x=6. Their separation is −x²+5x+6≥0 on this interval, giving area 343/6. Horizontal slicing is an alternative when its boundary expressions are simpler.",
+      "pitfall": "Integrating a signed difference across a crossing can cancel area. Changing to dy requires rewriting both boundaries and limits.",
+      "question": "What determines whether to integrate in x or y?",
+      "answer": "Choose the direction that gives valid, simple slice bounds, splitting if needed.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_area. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "volumes-of-revolution",
+      "title": "Volumes by slices and shells",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Volumes can be accumulated from cross-sectional areas or cylindrical shells; rotation determines radii and shell heights.",
+      "url": "/math/volumes-of-revolution/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "area-between-curves"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Volumes can be accumulated from cross-sectional areas or cylindrical shells; rotation determines radii and shell heights.",
+      "formula": "V=∫A(x)dx\nWashers: V=π∫(R²−r²)dx\nShells: V=2π∫radius·height dx (for vertical shells about a vertical axis)",
+      "assumptions": [
+        "R≥r≥0 are distances from the rotation axis, not signed coordinates. Cross-sections must not overlap in the chosen slicing scheme. Reorient slices for other axes."
+      ],
+      "derivation": [
+        "Draw or describe a slice and its distance to the axis.",
+        "Choose disks/washers perpendicular to the axis or shells parallel to it.",
+        "Integrate and check the result with a second slicing method when practical."
+      ],
+      "example": "For the region 0≤x≤2 and 0≤y≤2+3x, rotation about the x-axis gives π∫_0^2(2+3x)²dx=56π. Rotation about the y-axis gives shells 2π∫_0^2 x(2+3x)dx=24π. Horizontal washers give the same 24π after splitting at y=2.",
+      "pitfall": "Rotating about a different axis changes the radius. Subtracting radii before squaring is not the washer-area formula.",
+      "question": "When does a washer become a disk?",
+      "answer": "When the inner radius is zero.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_volumes. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "arc-length-surface-area",
+      "title": "Arc length and surface area",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Arc length accumulates infinitesimal distances; a surface of revolution accumulates circumference times arc length.",
+      "url": "/math/arc-length-surface-area/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "volumes-of-revolution"
+        },
+        {
+          "type": "related",
+          "target": "parametric-equations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Arc length accumulates infinitesimal distances; a surface of revolution accumulates circumference times arc length.",
+      "formula": "L=∫√(1+f′(x)²)dx\nParametric L=∫√(x′(t)²+y′(t)²)dt\nRevolution area S=2π∫radius·ds",
+      "assumptions": [
+        "Curves are piecewise continuously differentiable with finite length. Surface formulas use nonnegative distance to the axis and avoid counting repeated traced pieces unintentionally."
+      ],
+      "derivation": [
+        "Compute the differential arc length from the parameterization.",
+        "For a surface multiply by the radius-dependent circumference.",
+        "Check both interval endpoints and whether the curve is traced once."
+      ],
+      "example": "The line segment y=2x+1, 0≤x≤3, has length 3√5. Rotating it around the x-axis gives area 2π√5∫_0^3(2x+1)dx=24π√5. Parameterization (t,2t+1) gives the same length.",
+      "pitfall": "The distance between endpoints equals arc length only for a straight segment. Surface area is not obtained by integrating disk areas.",
+      "question": "Why is ds needed in the surface formula?",
+      "answer": "Each narrow surface strip follows the slanted curve rather than its horizontal projection.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_lengths. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "work-fluid-force",
+      "title": "Work and hydrostatic force",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Work integrates force through displacement, while hydrostatic force integrates pressure over submerged area.",
+      "url": "/math/work-fluid-force/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "riemann-sums-definite-integral"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Work integrates force through displacement, while hydrostatic force integrates pressure over submerged area.",
+      "formula": "W=∫F(x)dx; spring F=kx\nPumping: dW=(weight density)·slice area·lift distance·dy\nHydrostatic: F=∫ρg·depth·width(depth) d(depth)",
+      "assumptions": [
+        "Use consistent length, force and energy units, a quasi-static model and constant fluid weight density where stated. Lift distance and depth are measured from different reference levels."
+      ],
+      "derivation": [
+        "Choose a coordinate and the appropriate force or thin fluid slice.",
+        "Compute the local force and displacement, including signs or nonnegative lifting distances.",
+        "Integrate over the physical range and label units."
+      ],
+      "example": "A spring with k=37 N/m stretched from .2 to .5 m requires 3.885 J. A rectangular tank with area 3 m² and water height 4 m, pumped to height 5 m above its floor at weight density 9800 N/m³, requires 352800 J. A vertical plate of width 2 m from depth 1 to 4 m experiences force 147000 N.",
+      "pitfall": "Fluid pressure depends on depth below the surface, not distance to the outlet. Pumping work needs lift distance in addition to weight.",
+      "question": "What unit should force integrated over displacement produce?",
+      "answer": "Energy, such as N·m=J.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_work. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "integration-by-parts",
+      "title": "Integration by parts",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Integration by parts transfers a derivative between product factors and can reduce polynomial factors or produce a solvable repeated integral.",
+      "url": "/math/integration-by-parts/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "antiderivatives"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Integration by parts transfers a derivative between product factors and can reduce polynomial factors or produce a solvable repeated integral.",
+      "formula": "∫u dv=uv−∫v du\nDefinite: ∫_a^b u v′= [uv]_a^b−∫_a^b u′v\nTabular integration repeats this transfer when successive derivatives simplify",
+      "assumptions": [
+        "Assume differentiability/integrability sufficient for the product rule and integrals on the chosen interval. LIATE is a selection heuristic, not a theorem that every choice simplifies."
+      ],
+      "derivation": [
+        "Choose u whose derivative helps and dv with a manageable antiderivative.",
+        "Apply the product formula with the minus sign and any endpoint terms.",
+        "Repeat or solve algebraically when the original integral returns."
+      ],
+      "example": "∫x cos(2x)dx=(x/2)sin(2x)+(1/4)cos(2x)+C. For a cyclic case, repeating parts gives ∫e^x sin x dx=(e^x/2)(sin x−cos x)+C.",
+      "pitfall": "Forgetting the inner-frequency factor when integrating cos(2x) changes the result. A cyclic integral must be collected and solved, not repeated forever.",
+      "question": "Why can a tabular method terminate for a polynomial factor?",
+      "answer": "Repeated derivatives eventually vanish.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_parts. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "trig-integrals-substitution",
+      "title": "Trigonometric integrals and substitutions",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Trigonometric identities and substitutions turn selected powers or quadratic radicals into integrable forms.",
+      "url": "/math/trig-integrals-substitution/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "trig-identities"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Trigonometric identities and substitutions turn selected powers or quadratic radicals into integrable forms.",
+      "formula": "For an odd sine/cosine power, save a differential factor and use sin²+cos²=1\n√(a²−x²): x=a sinθ; √(a²+x²): x=a tanθ\n√(x²−a²): x=a secθ, with branch restrictions",
+      "assumptions": [
+        "a>0 and the chosen angular interval must make the substitution one-to-one. Square roots may create absolute values, such as √(sec²θ)=|secθ|. Track dx and transformed limits."
+      ],
+      "derivation": [
+        "Choose an identity or substitution matching the integrand.",
+        "Transform both the function and differential on an allowed branch.",
+        "Integrate and return to the original variable, checking by differentiation."
+      ],
+      "example": "∫sin⁵x cos x dx=sin⁶x/6+C by u=sin x. For ∫dx/√(9+x²), x=3tanθ gives ln(x+√(x²+9))+C, equivalently asinh(x/3) plus a constant.",
+      "pitfall": "A substitution without its differential is incomplete. Ignoring a square-root absolute value can select the wrong sign.",
+      "question": "Why restrict the angle interval?",
+      "answer": "To make the substitution invertible and fix the signs of the radical factors.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_trig_integrals. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "partial-fraction-integration",
+      "title": "Partial-fraction integration",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Partial fractions decompose a proper rational function into terms associated with its denominator factors.",
+      "url": "/math/partial-fraction-integration/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "polynomial-division-roots"
+        },
+        {
+          "type": "related",
+          "target": "integration-techniques"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Partial fractions decompose a proper rational function into terms associated with its denominator factors.",
+      "formula": "Linear power (x−r)^m: Σ_(j=1)^m A_j/(x−r)^j\nIrreducible quadratic power Q^m: Σ_(j=1)^m (B_jx+C_j)/Q^j\nDivide first if numerator degree ≥ denominator degree",
+      "assumptions": [
+        "Use real polynomial factors and an interval avoiding denominator zeros. Quadratic numerators require both linear and constant terms. Log antiderivatives use absolute values for real linear factors."
+      ],
+      "derivation": [
+        "Perform polynomial division if necessary, then factor the denominator.",
+        "Write every required power and solve the coefficient identity.",
+        "Integrate each term and differentiate the answer as a check."
+      ],
+      "example": "(5x+7)/((x+1)(x+4))=(2/3)/(x+1)+(13/3)/(x+4). Its antiderivative is (2/3)ln|x+1|+(13/3)ln|x+4|+C on any interval avoiding −1 and −4.",
+      "pitfall": "A repeated factor needs every lower power, not only its highest power. One constant numerator is insufficient for a general irreducible quadratic factor.",
+      "question": "Why divide an improper rational function first?",
+      "answer": "The partial-fraction decomposition applies to the remaining proper quotient after its polynomial part is removed.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_partial_fractions. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "improper-integrals",
+      "title": "Improper integrals",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "An improper integral is defined by separate limits at infinite endpoints or singular interior/boundary points.",
+      "url": "/math/improper-integrals/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fundamental-theorem-of-calculus"
+        },
+        {
+          "type": "related",
+          "target": "series-convergence-tests"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An improper integral is defined by separate limits at infinite endpoints or singular interior/boundary points.",
+      "formula": "∫_a^∞ f=lim_(R→∞)∫_a^R f\nInterior singularity c: require both ∫_a^c f and ∫_c^b f to converge separately\n∫_1^∞ x^−p dx converges iff p>1; ∫_0^1 x^−p dx converges iff p<1",
+      "assumptions": [
+        "Limits must exist finitely for ordinary convergence. Symmetric cancellation is a principal-value calculation, not ordinary improper convergence. Positive comparison tests require eventual nonnegative integrands."
+      ],
+      "derivation": [
+        "Identify every improper location and split there.",
+        "Replace each improper part by an independent limit.",
+        "Evaluate or compare those limits before combining finite results."
+      ],
+      "example": "∫_0^∞ 3/(x+2)²dx=3/2; truncation at R gives 3/2−3/(R+2). Also ∫_0^3 |x−1|^(−1/2)dx=2+2√2, after splitting at the interior singularity x=1.",
+      "pitfall": "An unbounded integrand can still have finite area. A finite symmetric principal value does not establish convergence of both one-sided integrals.",
+      "question": "Does f(x)→0 as x→∞ guarantee convergence?",
+      "answer": "No. For instance 1/x tends to zero but has divergent integral at infinity.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_improper. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "numerical-integration",
+      "title": "Numerical integration rules",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Quadrature approximates an integral by weighted samples; smoothness bounds and step refinement help quantify error.",
+      "url": "/math/numerical-integration/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "riemann-sums-definite-integral"
+        },
+        {
+          "type": "related",
+          "target": "numerical-errors"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Quadrature approximates an integral by weighted samples; smoothness bounds and step refinement help quantify error.",
+      "formula": "T_n=h[f(a)/2+Σinterior f+f(b)/2]\nM_n=hΣ midpoint f; Simpson uses weights 1,4,2,…,4,1 times h/3 (n even)\n|E_T|≤M₂(b−a)³/(12n²); |E_M|≤M₂(b−a)³/(24n²)\n|E_S|≤M₄(b−a)⁵/(180n⁴)",
+      "assumptions": [
+        "Uniform h=(b−a)/n, positive integer n and even n for composite Simpson. M₂,M₄ bound the corresponding derivatives on the entire interval. Singularities or nonsmooth points invalidate these smooth error estimates."
+      ],
+      "derivation": [
+        "Choose a rule and its required sample positions.",
+        "Evaluate weighted samples with the correct endpoint treatment.",
+        "Halve h and compare errors or a justified derivative bound, including roundoff limits."
+      ],
+      "example": "For ∫_0^1 e^(2x)dx=(e²−1)/2, Simpson approximations at n=4,8,16 show error decreasing approximately by 16 when n doubles. Here M₄=16e² supplies the stated fourth-order bound.",
+      "pitfall": "A step-refinement pattern supports an error model but is not a proof that an unknown integrand has the required smoothness.",
+      "question": "Why must composite Simpson use an even number of subintervals?",
+      "answer": "Its quadratic panels cover pairs of equal-width subintervals.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_quadrature. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "series-convergence-tests",
+      "title": "Tests for series convergence",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Convergence tests determine whether infinite partial sums approach a finite value, often without finding that value.",
+      "url": "/math/series-convergence-tests/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "improper-integrals"
+        },
+        {
+          "type": "related",
+          "target": "power-series"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Convergence tests determine whether infinite partial sums approach a finite value, often without finding that value.",
+      "formula": "Convergence ⇒ a_n→0 (not conversely)\nPositive p-series Σn^−p converges iff p>1\nRatio/root limit <1 ⇒ absolute convergence; >1 ⇒ divergence; =1 inconclusive\nPositive comparison, limit comparison and decreasing-function integral tests require their stated sign/regularity assumptions",
+      "assumptions": [
+        "Distinguish a sequence of terms from its partial sums. Ratio/root tests concern absolute magnitudes; positive-term tests require positivity eventually. The integral test uses a continuous positive decreasing extension."
+      ],
+      "derivation": [
+        "Check whether terms even tend to zero.",
+        "Choose a test matching positivity, powers, factorials or exponential rates.",
+        "Check hypotheses and interpret an inconclusive test as inconclusive."
+      ],
+      "example": "For Σ_(n=0)^∞ (3/5)^n/(n+2), the ratio tends to 3/5, proving convergence. Integrating the geometric series gives sum (−ln(2/5)−3/5)/(3/5)². By contrast Σ1/n diverges although its terms tend to zero.",
+      "pitfall": "A ratio limit of one does not mean convergence or divergence; it supplies no answer.",
+      "question": "Can the nth-term test alone prove convergence?",
+      "answer": "No. It can only rule convergence out when terms do not tend to zero.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_series. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "alternating-absolute-convergence",
+      "title": "Alternating and absolute convergence",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "An alternating series with decreasing magnitudes tending to zero converges with a first-omitted-term remainder bound; absolute convergence is stronger.",
+      "url": "/math/alternating-absolute-convergence/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "series-convergence-tests"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An alternating series with decreasing magnitudes tending to zero converges with a first-omitted-term remainder bound; absolute convergence is stronger.",
+      "formula": "b_n≥0, decreasing to 0 ⇒ Σ(−1)^n b_n converges\n|remainder after N terms|≤b_N with indexing n=0,1,…\nΣ|a_n| convergent ⇒ Σa_n convergent",
+      "assumptions": [
+        "The alternating remainder bound needs eventual monotonicity and zero term limit. Conditional convergence means the signed series converges while the absolute series does not. Rearranging conditionally convergent real series can alter its sum."
+      ],
+      "derivation": [
+        "Check decreasing magnitudes and their limiting value.",
+        "Separately test absolute convergence.",
+        "Use the next term to bound a truncation error with the correct index."
+      ],
+      "example": "Σ_(n=0)^∞ (−1)^n/(2n+3)=1−π/4. It converges conditionally, since the absolute terms compare to a harmonic series. After N terms its error is at most 1/(2N+3).",
+      "pitfall": "Alternating signs do not rescue terms whose magnitudes fail to tend to zero.",
+      "question": "Can an absolutely convergent series be rearranged without changing its sum?",
+      "answer": "Yes, unlike a conditionally convergent real series in general.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_alternating. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "power-series",
+      "title": "Power series",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A power series represents a function near a center, with a convergence radius and independently checked endpoints.",
+      "url": "/math/power-series/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "taylor-series"
+        },
+        {
+          "type": "related",
+          "target": "series-convergence-tests"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 2 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A power series represents a function near a center, with a convergence radius and independently checked endpoints.",
+      "formula": "Σa_n(x−c)^n; R=lim |a_n/a_(n+1)| when that limit exists\nInside |x−c|<R, differentiate/integrate term by term\n1/(1−z)=Σ_(n=0)^∞ z^n, |z|<1",
+      "assumptions": [
+        "Radius statements concern absolute convergence inside and divergence outside; endpoints require separate tests. Termwise derivative/integral series retain the radius, though endpoint behavior can change."
+      ],
+      "derivation": [
+        "Apply ratio/root tests to find the radius around the chosen center.",
+        "Check each real endpoint separately.",
+        "Build a related series from a known one by permitted algebra, integration or differentiation inside the radius."
+      ],
+      "example": "Σ_(n=1)^∞ (x−2)^n/(n3^n)=−ln(1−(x−2)/3) has center 2 and radius 3. At x=−1 it converges alternately, and at x=5 it is harmonic and diverges, giving interval [−1,5). Differentiating inside gives 1/(5−x).",
+      "pitfall": "The radius alone does not decide endpoint inclusion. A formula derived inside the radius cannot simply be extended through a divergent endpoint.",
+      "question": "Does differentiation always keep endpoint convergence?",
+      "answer": "No. Only the radius is preserved in general.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_power_series. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }

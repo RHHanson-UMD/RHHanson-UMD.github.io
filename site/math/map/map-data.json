@@ -113,6 +113,12 @@
       "why": ""
     },
     {
+      "from": "alternating-absolute-convergence",
+      "to": "series-convergence-tests",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "amortized-analysis",
       "to": "recurrence-relations",
       "type": "related",
@@ -127,6 +133,12 @@
     {
       "from": "antiderivatives",
       "to": "fundamental-theorem-of-calculus",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "antiderivatives",
+      "to": "integration-by-parts",
       "type": "related",
       "why": ""
     },
@@ -193,6 +205,24 @@
     {
       "from": "ar-ma-arma-models",
       "to": "z-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "arc-length-surface-area",
+      "to": "parametric-equations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "arc-length-surface-area",
+      "to": "volumes-of-revolution",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "area-between-curves",
+      "to": "fundamental-theorem-of-calculus",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2021,6 +2051,18 @@
       "why": ""
     },
     {
+      "from": "improper-integrals",
+      "to": "series-convergence-tests",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "improper-integrals",
+      "to": "fundamental-theorem-of-calculus",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "independence",
       "to": "field-information-theory",
       "type": "application",
@@ -2069,6 +2111,18 @@
       "why": ""
     },
     {
+      "from": "integration-by-parts",
+      "to": "antiderivatives",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "integration-by-parts",
+      "to": "integration-techniques",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "integration-techniques",
       "to": "antiderivatives",
       "type": "related",
@@ -2076,7 +2130,25 @@
     },
     {
       "from": "integration-techniques",
+      "to": "integration-by-parts",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "integration-techniques",
       "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "integration-techniques",
+      "to": "partial-fraction-integration",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "integration-techniques",
+      "to": "trig-integrals-substitution",
       "type": "related",
       "why": ""
     },
@@ -3144,6 +3216,12 @@
     },
     {
       "from": "numerical-errors",
+      "to": "numerical-integration",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-errors",
       "to": "series-and-sums",
       "type": "related",
       "why": ""
@@ -3158,6 +3236,18 @@
       "from": "numerical-errors",
       "to": "taylor-series",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-integration",
+      "to": "numerical-errors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-integration",
+      "to": "riemann-sums-definite-integral",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -3282,6 +3372,12 @@
     },
     {
       "from": "parametric-equations",
+      "to": "arc-length-surface-area",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parametric-equations",
       "to": "polar-coordinates",
       "type": "related",
       "why": ""
@@ -3313,6 +3409,18 @@
     {
       "from": "parseval-theorem",
       "to": "fourier-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "partial-fraction-integration",
+      "to": "integration-techniques",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "partial-fraction-integration",
+      "to": "polynomial-division-roots",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3451,6 +3559,18 @@
     {
       "from": "positive-semidefinite-matrices",
       "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-series",
+      "to": "series-convergence-tests",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-series",
+      "to": "taylor-series",
       "type": "related",
       "why": ""
     },
@@ -4001,6 +4121,30 @@
       "why": ""
     },
     {
+      "from": "series-and-sums",
+      "to": "series-convergence-tests",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-convergence-tests",
+      "to": "improper-integrals",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-convergence-tests",
+      "to": "power-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-convergence-tests",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "set-theory",
       "to": "boolean-logic",
       "type": "recommended_prerequisite",
@@ -4422,6 +4566,12 @@
     },
     {
       "from": "taylor-series",
+      "to": "power-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
       "to": "derivative-rules",
       "type": "strict_prerequisite",
       "why": ""
@@ -4518,7 +4668,25 @@
     },
     {
       "from": "trig-identities",
+      "to": "trig-integrals-substitution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-identities",
       "to": "unit-circle-radian-measure",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-integrals-substitution",
+      "to": "integration-techniques",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-integrals-substitution",
+      "to": "trig-identities",
       "type": "related",
       "why": ""
     },
@@ -4661,6 +4829,12 @@
       "why": ""
     },
     {
+      "from": "volumes-of-revolution",
+      "to": "area-between-curves",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "window-functions",
       "to": "fourier-transform",
       "type": "related",
@@ -4681,6 +4855,12 @@
     {
       "from": "window-functions",
       "to": "dft-fft",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "work-fluid-force",
+      "to": "riemann-sums-definite-integral",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -4732,6 +4912,10 @@
       "z-transform",
       "allpass-minimum-phase"
     ],
+    "alternating-absolute-convergence": [
+      "series-convergence-tests",
+      "alternating-absolute-convergence"
+    ],
     "amortized-analysis": [
       "complexity-analysis",
       "amortized-analysis"
@@ -4759,6 +4943,20 @@
       "power-spectral-density",
       "lti-filtering-random-processes",
       "ar-ma-arma-models"
+    ],
+    "arc-length-surface-area": [
+      "derivative-rules",
+      "riemann-sums-definite-integral",
+      "fundamental-theorem-of-calculus",
+      "area-between-curves",
+      "volumes-of-revolution",
+      "arc-length-surface-area"
+    ],
+    "area-between-curves": [
+      "derivative-rules",
+      "riemann-sums-definite-integral",
+      "fundamental-theorem-of-calculus",
+      "area-between-curves"
     ],
     "arithmetic-geometric-sequences": [
       "arithmetic-geometric-sequences"
@@ -5018,10 +5216,19 @@
       "derivative-rules",
       "implicit-differentiation"
     ],
+    "improper-integrals": [
+      "derivative-rules",
+      "riemann-sums-definite-integral",
+      "fundamental-theorem-of-calculus",
+      "improper-integrals"
+    ],
     "independence": [
       "set-theory",
       "probability-axioms",
       "independence"
+    ],
+    "integration-by-parts": [
+      "integration-by-parts"
     ],
     "integration-techniques": [
       "derivative-rules",
@@ -5244,6 +5451,10 @@
     "numerical-errors": [
       "numerical-errors"
     ],
+    "numerical-integration": [
+      "riemann-sums-definite-integral",
+      "numerical-integration"
+    ],
     "orthogonal-matching-pursuit": [
       "derivative-rules",
       "least-squares",
@@ -5272,6 +5483,15 @@
     "parseval-theorem": [
       "fourier-transform",
       "parseval-theorem"
+    ],
+    "partial-fraction-integration": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "partial-fraction-integration"
     ],
     "periodogram-welch": [
       "expectation",
@@ -5311,6 +5531,9 @@
     ],
     "positive-semidefinite-matrices": [
       "positive-semidefinite-matrices"
+    ],
+    "power-series": [
+      "power-series"
     ],
     "power-spectral-density": [
       "expectation",
@@ -5426,6 +5649,9 @@
     "series-and-sums": [
       "series-and-sums"
     ],
+    "series-convergence-tests": [
+      "series-convergence-tests"
+    ],
     "set-theory": [
       "set-theory"
     ],
@@ -5528,6 +5754,9 @@
     "trig-identities": [
       "trig-identities"
     ],
+    "trig-integrals-substitution": [
+      "trig-integrals-substitution"
+    ],
     "unit-circle-radian-measure": [
       "real-numbers-absolute-value",
       "unit-circle-radian-measure"
@@ -5552,11 +5781,22 @@
     "vectors-matrices": [
       "vectors-matrices"
     ],
+    "volumes-of-revolution": [
+      "derivative-rules",
+      "riemann-sums-definite-integral",
+      "fundamental-theorem-of-calculus",
+      "area-between-curves",
+      "volumes-of-revolution"
+    ],
     "window-functions": [
       "fourier-transform",
       "roots-of-unity",
       "dft-fft",
       "window-functions"
+    ],
+    "work-fluid-force": [
+      "riemann-sums-definite-integral",
+      "work-fluid-force"
     ],
     "z-transform": [
       "z-transform"
@@ -5570,6 +5810,14 @@
       "summary": "An all-pass filter changes phase without changing unit-circle magnitude; minimum-phase factors place zeros where a stable causal inverse can exist.",
       "title": "All-pass and minimum-phase systems",
       "url": "../allpass-minimum-phase/"
+    },
+    {
+      "category": "calculus",
+      "id": "alternating-absolute-convergence",
+      "kind": "concept",
+      "summary": "An alternating series with decreasing magnitudes tending to zero converges with a first-omitted-term remainder bound; absolute convergence is stronger.",
+      "title": "Alternating and absolute convergence",
+      "url": "../alternating-absolute-convergence/"
     },
     {
       "category": "graph-theory-algorithms",
@@ -5602,6 +5850,22 @@
       "summary": "ARMA models describe a process as the output of a rational filter driven by white noise, with AR and MA models as special cases.",
       "title": "AR, MA and ARMA models",
       "url": "../ar-ma-arma-models/"
+    },
+    {
+      "category": "calculus",
+      "id": "arc-length-surface-area",
+      "kind": "concept",
+      "summary": "Arc length accumulates infinitesimal distances; a surface of revolution accumulates circumference times arc length.",
+      "title": "Arc length and surface area",
+      "url": "../arc-length-surface-area/"
+    },
+    {
+      "category": "calculus",
+      "id": "area-between-curves",
+      "kind": "concept",
+      "summary": "Area is accumulated separation between bounding curves, using vertical or horizontal slices with correctly ordered boundaries.",
+      "title": "Area between curves",
+      "url": "../area-between-curves/"
     },
     {
       "category": "algebra",
@@ -6208,12 +6472,28 @@
       "url": "../implicit-differentiation/"
     },
     {
+      "category": "calculus",
+      "id": "improper-integrals",
+      "kind": "concept",
+      "summary": "An improper integral is defined by separate limits at infinite endpoints or singular interior/boundary points.",
+      "title": "Improper integrals",
+      "url": "../improper-integrals/"
+    },
+    {
       "category": "probability",
       "id": "independence",
       "kind": "concept",
       "summary": "Check joint factorization at the right level of information.",
       "title": "Independence and conditional independence",
       "url": "../independence/"
+    },
+    {
+      "category": "calculus",
+      "id": "integration-by-parts",
+      "kind": "concept",
+      "summary": "Integration by parts transfers a derivative between product factors and can reduce polynomial factors or produce a solvable repeated integral.",
+      "title": "Integration by parts",
+      "url": "../integration-by-parts/"
     },
     {
       "category": "calculus",
@@ -6536,6 +6816,14 @@
       "url": "../numerical-errors/"
     },
     {
+      "category": "numerical-analysis",
+      "id": "numerical-integration",
+      "kind": "concept",
+      "summary": "Quadrature approximates an integral by weighted samples; smoothness bounds and step refinement help quantify error.",
+      "title": "Numerical integration rules",
+      "url": "../numerical-integration/"
+    },
+    {
       "category": "optimization",
       "id": "orthogonal-matching-pursuit",
       "kind": "concept",
@@ -6584,6 +6872,14 @@
       "url": "../parseval-theorem/"
     },
     {
+      "category": "calculus",
+      "id": "partial-fraction-integration",
+      "kind": "concept",
+      "summary": "Partial fractions decompose a proper rational function into terms associated with its denominator factors.",
+      "title": "Partial-fraction integration",
+      "url": "../partial-fraction-integration/"
+    },
+    {
       "category": "signals-systems",
       "id": "periodogram-welch",
       "kind": "concept",
@@ -6622,6 +6918,14 @@
       "summary": "Hermitian matrices with vᴴRv ≥ 0 for every v: nonnegative eigenvalues, square-root factors, and every covariance matrix.",
       "title": "Positive semidefinite and definite matrices",
       "url": "../positive-semidefinite-matrices/"
+    },
+    {
+      "category": "calculus",
+      "id": "power-series",
+      "kind": "concept",
+      "summary": "A power series represents a function near a center, with a convergence radius and independently checked endpoints.",
+      "title": "Power series",
+      "url": "../power-series/"
     },
     {
       "category": "stochastic-processes",
@@ -6800,6 +7104,14 @@
       "url": "../series-and-sums/"
     },
     {
+      "category": "calculus",
+      "id": "series-convergence-tests",
+      "kind": "concept",
+      "summary": "Convergence tests determine whether infinite partial sums approach a finite value, often without finding that value.",
+      "title": "Tests for series convergence",
+      "url": "../series-convergence-tests/"
+    },
+    {
       "category": "discrete-mathematics",
       "id": "set-theory",
       "kind": "concept",
@@ -6936,6 +7248,14 @@
       "url": "../trig-identities/"
     },
     {
+      "category": "calculus",
+      "id": "trig-integrals-substitution",
+      "kind": "concept",
+      "summary": "Trigonometric identities and substitutions turn selected powers or quadratic radicals into integrable forms.",
+      "title": "Trigonometric integrals and substitutions",
+      "url": "../trig-integrals-substitution/"
+    },
+    {
       "category": "trigonometry-geometry",
       "id": "unit-circle-radian-measure",
       "kind": "concept",
@@ -6984,12 +7304,28 @@
       "url": "../vectors-matrices/"
     },
     {
+      "category": "calculus",
+      "id": "volumes-of-revolution",
+      "kind": "concept",
+      "summary": "Volumes can be accumulated from cross-sectional areas or cylindrical shells; rotation determines radii and shell heights.",
+      "title": "Volumes by slices and shells",
+      "url": "../volumes-of-revolution/"
+    },
+    {
       "category": "transforms-harmonic-analysis",
       "id": "window-functions",
       "kind": "concept",
       "summary": "Measure leakage and resolution under an explicit window convention.",
       "title": "Window functions and time-frequency analysis",
       "url": "../window-functions/"
+    },
+    {
+      "category": "calculus",
+      "id": "work-fluid-force",
+      "kind": "concept",
+      "summary": "Work integrates force through displacement, while hydrostatic force integrates pressure over submerged area.",
+      "title": "Work and hydrostatic force",
+      "url": "../work-fluid-force/"
     },
     {
       "category": "transforms-harmonic-analysis",
