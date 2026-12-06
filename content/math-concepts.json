@@ -419,6 +419,10 @@
         {
           "type": "related",
           "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "laplace-step-impulse-convolution"
         }
       ],
       "references": [
@@ -772,6 +776,10 @@
         {
           "type": "related",
           "target": "complex-polar-de-moivre"
+        },
+        {
+          "type": "related",
+          "target": "spring-mass-vibrations"
         }
       ],
       "references": [
@@ -1153,6 +1161,10 @@
         {
           "type": "related",
           "target": "vectors-3d-dot-cross"
+        },
+        {
+          "type": "related",
+          "target": "variation-of-parameters"
         }
       ],
       "references": [
@@ -4253,6 +4265,10 @@
         {
           "type": "related",
           "target": "parallel-work-depth"
+        },
+        {
+          "type": "related",
+          "target": "power-series-solutions"
         }
       ],
       "references": [
@@ -4454,6 +4470,10 @@
         {
           "type": "related",
           "target": "numerical-integration"
+        },
+        {
+          "type": "related",
+          "target": "slope-fields-euler-method"
         }
       ],
       "references": [
@@ -4710,6 +4730,10 @@
         {
           "type": "related",
           "target": "lhopital-rule"
+        },
+        {
+          "type": "related",
+          "target": "ode-classification-solutions"
         }
       ],
       "references": [
@@ -4797,6 +4821,10 @@
         {
           "type": "related",
           "target": "integration-by-parts"
+        },
+        {
+          "type": "related",
+          "target": "separable-equations"
         }
       ],
       "references": [
@@ -9482,6 +9510,10 @@
         {
           "type": "related",
           "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "systems-of-linear-odes"
         }
       ],
       "courses": [],
@@ -13583,6 +13615,10 @@
         {
           "type": "strict_prerequisite",
           "target": "vector-valued-functions"
+        },
+        {
+          "type": "related",
+          "target": "exact-equations"
         }
       ],
       "courses": [],
@@ -13718,6 +13754,666 @@
       "question": "What changes when the Stokes surface normal is reversed?",
       "answer": "The induced boundary direction and both integral signs reverse.",
       "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_surface. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "ode-classification-solutions",
+      "title": "ODE classification and solutions",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "An ordinary differential equation relates a function of one independent variable to its derivatives; an initial-value problem adds data at one point.",
+      "url": "/math/ode-classification-solutions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An ordinary differential equation relates a function of one independent variable to its derivatives; an initial-value problem adds data at one point.",
+      "formula": "Order=highest derivative present\nLinear: Σa_j(t)y^(j)=g(t), with coefficients independent of y\ny′=f(t,y), y(t₀)=y₀; local existence/uniqueness follows from suitable continuity and local Lipschitz assumptions (stated)",
+      "assumptions": [
+        "A classical solution is differentiable to the required order and satisfies the equation on an interval. An implicit relation must define a valid branch. Continuity of f alone may give existence without uniqueness; local Lipschitz behavior in y is a standard sufficient uniqueness condition."
+      ],
+      "derivation": [
+        "Identify the highest derivative and whether unknown-dependent products occur.",
+        "State an interval and all initial data.",
+        "Substitute a proposed solution and inspect the hypotheses before asserting uniqueness."
+      ],
+      "example": "y′=2y+3,y(0)=1 has y=(5/2)e^(2t)−3/2. In contrast y′=4√|y|,y(0)=0 has the zero solution and waiting solutions y=0 for t≤a, y=4(t−a)² for t≥a, for any a≥0. The square-root right side fails local Lipschitz behavior at zero.",
+      "pitfall": "A continuous direction field does not automatically give a unique solution through every point.",
+      "question": "Is y·y′+1=0 linear?",
+      "answer": "No. Its derivative coefficient depends on the unknown y.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_classification. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "separable-equations",
+      "title": "Separable differential equations",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "A separable first-order ODE allows the dependent and independent variables to be integrated on opposite sides.",
+      "url": "/math/separable-equations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "ode-classification-solutions"
+        },
+        {
+          "type": "related",
+          "target": "antiderivatives"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A separable first-order ODE allows the dependent and independent variables to be integrated on opposite sides.",
+      "formula": "y′=g(t)h(y) ⇒ ∫dy/h(y)=∫g(t)dt+C where h(y)≠0\nCheck h(y)=0 separately for equilibrium solutions",
+      "assumptions": [
+        "Separation by division applies only on intervals where the divided factor is nonzero. Implicit solutions can be preferable when inversion is ambiguous or impossible."
+      ],
+      "derivation": [
+        "Find equilibrium values before dividing.",
+        "Separate and integrate with a constant, then impose initial data.",
+        "Check that the chosen branch stays within its valid interval."
+      ],
+      "example": "y′=2y(1−y/7),y(0)=2 gives y=7/(1+(5/2)e^(−2t)). The equilibrium solutions y=0 and y=7 must also be retained when solving the equation generally; the initial data selects neither of them.",
+      "pitfall": "Dividing by y or 1−y/7 discards their zero cases unless they are checked separately.",
+      "question": "Can an implicit relation still be a solution description?",
+      "answer": "Yes, on any branch where it defines a differentiable function satisfying the ODE.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_separable. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "first-order-linear-equations",
+      "title": "First-order linear ODEs",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "An integrating factor converts a first-order linear equation into the derivative of a product.",
+      "url": "/math/first-order-linear-equations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "ode-classification-solutions"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An integrating factor converts a first-order linear equation into the derivative of a product.",
+      "formula": "y′+P(t)y=Q(t); μ=e^(∫P dt)\n(μy)′=μQ; y=μ⁻¹(C+∫μQ dt)",
+      "assumptions": [
+        "P and Q are continuous on the solution interval. A nonzero integrating factor may be scaled by a constant without changing the solution family."
+      ],
+      "derivation": [
+        "Divide by the leading derivative coefficient on an interval where it is nonzero.",
+        "Compute the integrating factor and integrate the product derivative.",
+        "Apply the initial condition and verify homogeneous plus particular contributions."
+      ],
+      "example": "y′+3y=6t+2,y(0)=4 has integrating factor e^(3t) and solution y=2t+4e^(−3t). The first term is a particular solution and the second solves the homogeneous equation.",
+      "pitfall": "Applying an integrating factor before normalizing the y′ coefficient can give the wrong P(t).",
+      "question": "Why is an arbitrary constant still needed after integration?",
+      "answer": "It parameterizes the homogeneous solution and is selected by the initial data.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_first_order. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "exact-equations",
+      "title": "Exact first-order equations",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "An exact equation is a differential of a potential, so its solution curves lie on potential level sets.",
+      "url": "/math/exact-equations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "partial-derivatives"
+        },
+        {
+          "type": "related",
+          "target": "line-integrals-conservative-fields"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An exact equation is a differential of a potential, so its solution curves lie on potential level sets.",
+      "formula": "M(x,y)dx+N(x,y)dy=0; exact when F_x=M,F_y=N\nC¹ on a simply connected domain: M_y=N_x is sufficient\nIf (M_y−N_x)/N=f(x), μ(x)=e^(∫f dx)\nIf (N_x−M_y)/M=g(y), μ(y)=e^(∫g dy)",
+      "assumptions": [
+        "Use a domain where the stated derivatives and divisions are valid. Exactness is a local compatibility condition with domain requirements for a global potential; a nonzero integrating factor changes exactness without changing solution curves."
+      ],
+      "derivation": [
+        "Compare the cross partials.",
+        "Integrate one component and determine the remaining single-variable function from the other.",
+        "Impose the level constant, checking a local solution branch."
+      ],
+      "example": "(2xy+3)dx+(x²+4y)dy=0 is exact with F=x²y+3x+2y². Through (0,1), the level is F=2. Near that point, y=(−x²+√(x⁴−24x+16))/4 and y′(0)=−3/4.",
+      "pitfall": "The integration constant after integrating in x may be a function of y, not just a numerical constant.",
+      "question": "Does M_y=N_x by itself settle every global domain issue?",
+      "answer": "No. Holes and domain restrictions must also be considered.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_exact. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "slope-fields-euler-method",
+      "title": "Slope fields and Euler steps",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "A slope field assigns local tangent slopes to an ODE; Euler’s method follows those slopes by short linear steps.",
+      "url": "/math/slope-fields-euler-method/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "first-order-linear-equations"
+        },
+        {
+          "type": "related",
+          "target": "numerical-errors"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A slope field assigns local tangent slopes to an ODE; Euler’s method follows those slopes by short linear steps.",
+      "formula": "y_(n+1)=y_n+h f(t_n,y_n)\nLocal truncation O(h²), global error O(h) under suitable smoothness/Lipschitz assumptions\nAutonomous equilibrium: f(y*)=0",
+      "assumptions": [
+        "Use a well-posed ODE on a fixed finite interval and sufficiently small steps for the error statement. Stability can impose a stricter step requirement; negative h changes travel direction."
+      ],
+      "derivation": [
+        "Find zero slopes and sign changes to interpret a phase line.",
+        "Apply each Euler step using the current, not future, slope.",
+        "Halve h and compare against an independent solution where available."
+      ],
+      "example": "For y′=−2y+1,y(0)=3, the stable equilibrium is 1/2 and the exact solution is 1/2+(5/2)e^(−2t). Euler with h=.1 gives y_n=1/2+(5/2)(.8)^n; at t=1 use n=10. Halving h approximately halves the global error.",
+      "pitfall": "A visually plausible slope plot does not certify numerical stability. A large Euler step can oscillate or diverge in a stable continuous model.",
+      "question": "Above y=1/2, which way does the exact solution move?",
+      "answer": "Its derivative is negative, so it decreases toward the equilibrium.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_euler. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "first-order-models",
+      "title": "First-order dynamical models",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "First-order models balance rates of accumulation with input, output and state-dependent change.",
+      "url": "/math/first-order-models/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "separable-equations"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "first-order-linear-equations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "First-order models balance rates of accumulation with input, output and state-dependent change.",
+      "formula": "Exponential N′=kN; logistic N′=rN(1−N/K)\nCooling T′=−k(T−T_a)\nMixing amount S′=inflow concentration·rate−S·outflow rate/volume\nRC charge q′+q/(RC)=E/R",
+      "assumptions": [
+        "Parameters have consistent units and positive physical capacities/rates where stated. Mixing uses a well-mixed tank and constant volume only when inflow equals outflow. These idealized models omit unmodeled losses or nonlinear effects."
+      ],
+      "derivation": [
+        "State the balance law and parameter units.",
+        "Solve with the initial state using separation or an integrating factor.",
+        "Check the initial condition and long-time equilibrium against the physical model."
+      ],
+      "example": "Examples: N=18e^(.12t); logistic N=80/(1+3e^(−.3t)) from N(0)=20; cooling T=16+48e^(−.25t) from 64 toward ambient 16. A 40-L tank with 2 L/min inflow at concentration 3 and equal outflow, initially amount 10, gives S=120−110e^(−t/20). For R=4,C=.5,E=12,q(0)=0, charge is q=6(1−e^(−t/2)).",
+      "pitfall": "Concentration is not the same as total amount. If volume changes, using a fixed-volume mixing equation is inconsistent.",
+      "question": "What steady charge does the ideal DC RC model approach?",
+      "answer": "CE, because the derivative vanishes at equilibrium.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_models. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "undetermined-coefficients",
+      "title": "Undetermined coefficients",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "For suitable constant-coefficient forcing, a finite trial family determines a particular solution by matching coefficients.",
+      "url": "/math/undetermined-coefficients/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-odes"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "For suitable constant-coefficient forcing, a finite trial family determines a particular solution by matching coefficients.",
+      "formula": "Trial e^(αt)[P(t)cosβt+Q(t)sinβt]\nIf α+iβ is a characteristic root of multiplicity s, multiply the trial by t^s\ny=y_h+y_p",
+      "assumptions": [
+        "The method applies to constant-coefficient linear ODEs with forcing built from finite polynomial/exponential/sinusoidal combinations. General variable coefficients or other forcing can require another method."
+      ],
+      "derivation": [
+        "Solve the homogeneous characteristic equation.",
+        "Select a forcing-matched trial and account for resonance multiplicity.",
+        "Substitute to determine coefficients and then apply initial conditions."
+      ],
+      "example": "y″+4y′+4y=e^(−2t), with y(0)=y′(0)=0, has a double characteristic root −2. The resonant trial is At²e^(−2t), giving y=(t²/2)e^(−2t).",
+      "pitfall": "Using only e^(−2t) or te^(−2t) here stays inside the homogeneous solution space and cannot match the forcing.",
+      "question": "When does a sinusoidal trial need a t multiplier?",
+      "answer": "When its complex frequency is already a characteristic root, with the multiplier power matching the multiplicity.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_undetermined. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "variation-of-parameters",
+      "title": "Variation of parameters",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "Variation of parameters builds a particular solution using a homogeneous fundamental pair and variable coefficients.",
+      "url": "/math/variation-of-parameters/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-odes"
+        },
+        {
+          "type": "related",
+          "target": "determinants-inverses"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Variation of parameters builds a particular solution using a homogeneous fundamental pair and variable coefficients.",
+      "formula": "y″+P y′+Q y=g; W=y₁y₂′−y₁′y₂≠0\ny_p=−y₁∫y₂g/W dt+y₂∫y₁g/W dt",
+      "assumptions": [
+        "Normalize the leading derivative coefficient to one. Use a fundamental pair on an interval where W is nonzero and coefficients/forcing are defined. Integral constants in the particular construction may be absorbed into the homogeneous solution."
+      ],
+      "derivation": [
+        "Find an independent homogeneous pair and its Wronskian.",
+        "Evaluate the two forcing integrals.",
+        "Combine with the homogeneous terms and check the original equation and initial values."
+      ],
+      "example": "For y″+y=sec t on (−π/2,π/2), use y₁=cos t,y₂=sin t,W=1. The zero-initial-data solution is y=cos t ln(cos t)+t sin t, which has y(0)=y′(0)=0.",
+      "pitfall": "The forcing and logarithm are not defined on the whole real line; the solution interval is part of the answer.",
+      "question": "Why does the Wronskian matter?",
+      "answer": "A nonzero Wronskian makes the coefficient system for the varying parameters solvable.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_variation. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "spring-mass-vibrations",
+      "title": "Spring–mass vibrations",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "A damped spring–mass model balances inertia, damping and restoring force, with forcing determining transient and steady response.",
+      "url": "/math/spring-mass-vibrations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-odes"
+        },
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A damped spring–mass model balances inertia, damping and restoring force, with forcing determining transient and steady response.",
+      "formula": "mx″+cx′+kx=F(t), m,k>0,c≥0\nω₀=√(k/m); critical c=2√(mk)\nSinusoidal steady amplitude=F₀/√((k−mΩ²)²+c²Ω²)",
+      "assumptions": [
+        "The model assumes linear spring/damping and displacement from equilibrium. The amplitude formula needs a nonzero denominator; undamped exact resonance needs separate treatment. Under/critical/over damping compare c² with 4mk."
+      ],
+      "derivation": [
+        "State mass, damping, stiffness and the equilibrium reference.",
+        "Classify homogeneous roots and fit initial conditions.",
+        "Separate transient response from forced oscillation, noting beats and undamped resonance cases."
+      ],
+      "example": "With m=2,c=4,k=10,x(0)=.3,x′(0)=−.1, the roots are −1±2i and x=e^(−t)(.3cos2t+.1sin2t). It is underdamped because 16<80. Removing damping gives natural frequency √5.",
+      "pitfall": "The damped oscillation frequency is not generally the undamped natural frequency. A forced-response amplitude peak may shift or disappear with damping.",
+      "question": "What happens at exact undamped sinusoidal resonance?",
+      "answer": "The usual bounded steady-amplitude formula fails and the response can grow with a factor of t.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_vibrations. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "cauchy-euler-equations",
+      "title": "Cauchy–Euler differential equations",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "Cauchy–Euler equations have coefficient powers matching derivative order and reduce to an algebraic equation through power trials.",
+      "url": "/math/cauchy-euler-equations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-odes"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Cauchy–Euler equations have coefficient powers matching derivative order and reduce to an algebraic equation through power trials.",
+      "formula": "x²y″+axy′+by=0; y=x^r ⇒ r(r−1)+ar+b=0\nRepeated r: x^r(C₁+C₂ln x) on x>0\nComplex r=α±iβ: x^α cos(βln x), x^α sin(βln x)\nx=e^t converts the equation to constant coefficients",
+      "assumptions": [
+        "Work on an interval excluding x=0. The displayed real logarithmic forms use x>0; negative intervals require consistent |x| conventions and branch treatment."
+      ],
+      "derivation": [
+        "Insert a power trial to form the characteristic equation.",
+        "Choose distinct, repeated or complex-root basis functions.",
+        "Apply data away from the singular point and verify by substitution."
+      ],
+      "example": "x²y″−3xy′+4y=0 has repeated root r=2. With y(1)=2,y′(1)=5, its solution on x>0 is y=x²(2+ln x).",
+      "pitfall": "x=0 is a singular point; data there cannot be treated as ordinary-point initial data without further analysis.",
+      "question": "Why does ln x appear at a repeated root?",
+      "answer": "It supplies the second independent solution, corresponding to the repeated-root factor after the logarithmic variable change.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_cauchy. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "power-series-solutions",
+      "title": "Power-series solutions of ODEs",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "At an ordinary point, substituting a power series into a linear ODE produces a recurrence for its coefficients.",
+      "url": "/math/power-series-solutions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "power-series"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "At an ordinary point, substituting a power series into a linear ODE produces a recurrence for its coefficients.",
+      "formula": "y=Σ_(n≥0) a_n x^n; differentiate and align equal powers\nFor y″+xy=0: a₂=0; a_(n+2)=−a_(n−1)/((n+2)(n+1)), n≥1\nRegular singular points may require Frobenius x^rΣa_nx^n (stated)",
+      "assumptions": [
+        "Analytic normalized coefficients near an ordinary point justify local analytic solutions. A regular singular point has analytic xP and x²Q after normalization at zero; it is different from an ordinary point. Radius depends on coefficient singularities and convergence, not a finite truncation alone."
+      ],
+      "derivation": [
+        "Substitute the series and differentiated series.",
+        "Shift indices so coefficients of the same power can be matched.",
+        "Use initial values for the free coefficients and compare partial sums with independent integration."
+      ],
+      "example": "For y″+xy=0,y(0)=1,y′(0)=0, the series begins 1−x³/6+x⁶/180−x⁹/12960+⋯. The coefficients are entire in this example, and the solution extends analytically across every finite x.",
+      "pitfall": "Mismatched index shifts can give a recurrence that looks plausible while missing initial low-order equations.",
+      "question": "What fixes a₀ and a₁ for a second-order series about zero?",
+      "answer": "The initial value y(0) and derivative y′(0).",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_series. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "laplace-step-impulse-convolution",
+      "title": "Laplace methods for steps, impulses and convolution",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "Unilateral Laplace transforms incorporate initial values and encode delayed steps, ideal impulses and convolution forcing.",
+      "url": "/math/laplace-step-impulse-convolution/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Unilateral Laplace transforms incorporate initial values and encode delayed steps, ideal impulses and convolution forcing.",
+      "formula": "L{u(t−a)f(t−a)}=e^(−as)F(s), a≥0\nL{δ(t−a)}=e^(−as)\nL{f*g}=F(s)G(s); (f*g)(t)=∫₀^t f(τ)g(t−τ)dτ",
+      "assumptions": [
+        "Use causal functions/distributions with suitable transform existence. An ideal impulse has finite area but is not an ordinary bounded function; its effect can be tested through a narrowing finite pulse."
+      ],
+      "derivation": [
+        "Transform derivatives including their initial values.",
+        "Solve the algebraic transform and isolate delayed factors.",
+        "Invert piecewise, checking continuity or impulse-induced jumps."
+      ],
+      "example": "For y′+2y=3u(t−1)+5δ(t−2), y(0)=0, the solution is (3/2)(1−e^(−2(t−1)))u(t−1)+5e^(−2(t−2))u(t−2). It is continuous at the step t=1 and jumps by 5 at t=2.",
+      "pitfall": "A step changes forcing over an interval, whereas an impulse changes the state instantaneously in this first-order model. They are not interchangeable.",
+      "question": "What is the area of the narrow pulse approximating 5δ(t−2)?",
+      "answer": "It must remain 5 as width shrinks.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_laplace. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "systems-of-linear-odes",
+      "title": "Systems of linear ODEs",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "Linear homogeneous systems evolve through eigenmodes or a matrix exponential, with planar phase behavior determined by the eigenvalue pattern.",
+      "url": "/math/systems-of-linear-odes/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "matrix-exponential"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Linear homogeneous systems evolve through eigenmodes or a matrix exponential, with planar phase behavior determined by the eigenvalue pattern.",
+      "formula": "x′=Ax; x(t)=e^(At)x(0)\nReal distinct eigenvalues: sum of eigenvector modes\nComplex pair α±iβ: rotation/oscillation with e^(αt) scaling\nDefective repeated eigenvalues require generalized eigenvectors",
+      "assumptions": [
+        "A is a constant real finite matrix. For planar linear systems, opposite-sign real eigenvalues give a saddle, same-sign real eigenvalues a node, complex nonzero real parts a spiral, and nonzero pure imaginary eigenvalues a center. These classifications do not by themselves classify a nonlinear system."
+      ],
+      "derivation": [
+        "Compute eigenvalues and check eigenvector independence.",
+        "Use real mode combinations or a matrix exponential.",
+        "Apply the initial vector and interpret growth/decay and rotation."
+      ],
+      "example": "A=[[-2,−3],[3,−2]], x(0)=(2,−1)ᵀ has eigenvalues −2±3i and a stable spiral. Its solution is e^(−2t)(2cos3t+sin3t,2sin3t−cos3t)ᵀ.",
+      "pitfall": "A repeated eigenvalue does not guarantee two independent eigenvectors. Pure imaginary eigenvalues describe a center here only in the linear model.",
+      "question": "What signals a planar saddle?",
+      "answer": "One positive and one negative real eigenvalue.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_systems. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
