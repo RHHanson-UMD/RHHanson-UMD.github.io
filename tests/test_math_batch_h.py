@@ -374,7 +374,7 @@ class BatchHTests(unittest.TestCase):
         for n in range(100):self.close(actual.get(n,0),1 if n==0 else -1.75 if n==1 else 0)
         self.close(sum(abs(v)**2 for v in impulse.values()),1)
     def test_record_contract(self):
-        data=json.loads((ROOT/'content/math-concepts.json').read_text());records={r['id']:r for r in data['concepts']}
+        data=json.loads((ROOT/'content/math-concepts.json').read_text(encoding='utf-8'));records={r['id']:r for r in data['concepts']}
         for identifier in IDS:
             record=records[identifier]
             self.assertEqual(record['verification_status'],'cross_checked');self.assertIsNone(record['demo'])
