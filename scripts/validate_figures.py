@@ -82,6 +82,10 @@ def validate_record(record):
         for field in CONDITIONAL[basis]['required']:
             if field not in record:
                 errors.append(f'missing {field} for {basis}')
+    if basis == 'owner-created':
+        by = record.get('reviewed', {}).get('by') if isinstance(record.get('reviewed'), dict) else None
+        if isinstance(by, str) and 'pending' in by.lower():
+            errors.append('owner-created needs recorded owner confirmation')
     for field in ('source_url', 'license_url'):
         if field in record and not https_url(record[field]):
             errors.append(f'{field} must be an https:// URL with a host and no credentials')
