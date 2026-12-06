@@ -2307,7 +2307,6 @@
         "transforms-harmonic-analysis"
       ],
       "alternative_names": [
-        "MGF",
         "Laplace transform of the distribution"
       ],
       "abbreviations": [
@@ -2496,8 +2495,7 @@
       ],
       "alternative_names": [
         "Fourier analysis",
-        "spectrum",
-        "FFT"
+        "spectrum"
       ],
       "abbreviations": [
         "CTFT",
@@ -2980,8 +2978,7 @@
       ],
       "alternative_names": [
         "autocorrelation function",
-        "autocorrelation sequence",
-        "ACF"
+        "autocorrelation sequence"
       ],
       "abbreviations": [
         "ACF"

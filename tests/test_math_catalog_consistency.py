@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 TYPES={'strict_prerequisite','recommended_prerequisite','related','application'}
@@ -28,6 +29,12 @@ def shared_aliases(data):
     for r in data['concepts']:
         for a in r['alternative_names']+r['abbreviations']:aliases[a.strip().casefold()].add(r['id'])
     return {a:sorted(ids) for a,ids in sorted(aliases.items()) if len(ids)>1}
+
+def https_reference(url):
+    try:
+        parts=urlsplit(url)
+        return parts.scheme=='https' and bool(parts.hostname) and not re.search(r'\s',url)
+    except (ValueError,TypeError):return False
 
 def problems(rule,data,site=None,today=None):
     today=today or date.today();rows=data['concepts'];ids={r['id'] for r in rows};cats={c['id'] for c in data['categories']};out=[]
@@ -74,13 +81,16 @@ def problems(rule,data,site=None,today=None):
             urls=[]
             for ref in r['references']:
                 url=ref.get('url','');urls.append(url)
-                if not ref.get('title','').strip() or not re.fullmatch(r'https://[^/\s]+(?:/[^\s]*)?',url):error(r['id'],'references','title or https URL missing')
+                if not ref.get('title','').strip() or not https_reference(url):error(r['id'],'references','title or https URL missing')
             if len(urls)!=len(set(urls)):error(r['id'],'references','duplicate URL')
     if rule==6:
         for r in rows:
             for field in ('alternative_names','abbreviations'):
                 names=[a.strip().casefold() for a in r[field]]
                 if len(names)!=len(set(names)):error(r['id'],field,'duplicate alias')
+            alternatives={a.strip().casefold() for a in r['alternative_names']}
+            abbreviations={a.strip().casefold() for a in r['abbreviations']}
+            if alternatives & abbreviations:error(r['id'],'alternative_names/abbreviations','duplicate alias across fields')
     if rule==7:
         for r in rows:
             if not set(r['courses'])<={'ENEE-620','ENEE-630','ENEE-641'}:error(r['id'],'courses','unknown course')
@@ -115,6 +125,14 @@ class CatalogConsistencyTests(unittest.TestCase):
     def test_6_aliases(self):self.check(6,lambda d,s:d['concepts'][0].update(alternative_names=['same','Same']))
     def test_7_courses(self):self.check(7,lambda d,s:d['concepts'][0].update(courses=['UNKNOWN']))
     def test_8_generated_pages(self):self.check(8,lambda d,s:(s/'math'/d['concepts'][0]['id']/'index.html').unlink())
+    def test_cross_field_aliases_and_reference_hosts(self):
+        d=deepcopy(self.data);record=d['concepts'][0]
+        record.update(alternative_names=['shared'],abbreviations=['SHARED'])
+        self.assertTrue(any('alternative_names/abbreviations' in p for p in problems(6,d)))
+        record['references'][0]['url']='https://?missing-host'
+        self.assertTrue(any(': references:' in p for p in problems(5,d)))
+        self.assertTrue(https_reference('https://example.org/path?query=value#part'))
+        self.assertFalse(https_reference('https://[broken'))
     def test_cycle_and_additional_metadata_failures(self):
         d=deepcopy(self.data);a,b=d['concepts'][:2]
         a['relationships']=[{'type':'strict_prerequisite','target':b['id']}];b['relationships']=[{'type':'strict_prerequisite','target':a['id']}]
