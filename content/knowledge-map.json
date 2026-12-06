@@ -1,0 +1,416 @@
+{
+  "disciplines": [
+    {
+      "id": "field-control-systems",
+      "title": "Control systems",
+      "summary": "Control uses models and measurements to shape the behavior of dynamical systems. Feedback links estimation, stability and optimization.",
+      "references": [
+        {
+          "title": "Control systems — free further reading",
+          "url": "https://fbsbook.org/"
+        }
+      ]
+    },
+    {
+      "id": "field-communications",
+      "title": "Communications",
+      "summary": "Communication systems encode, transmit and detect information through noisy channels. Probability and signal representations quantify their limits.",
+      "references": [
+        {
+          "title": "Communications — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Telecommunication"
+        }
+      ]
+    },
+    {
+      "id": "field-circuits",
+      "title": "Circuits",
+      "summary": "Circuit models relate voltages and currents through algebraic and dynamical constraints. Transform methods connect component behavior to frequency response.",
+      "references": [
+        {
+          "title": "Circuits — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Electrical_network"
+        }
+      ]
+    },
+    {
+      "id": "field-digital-signal-processing",
+      "title": "Digital signal processing",
+      "summary": "Digital signal processing represents and transforms sampled signals. Filtering, multirate systems and spectral methods reveal complementary structure.",
+      "references": [
+        {
+          "title": "Digital signal processing — free further reading",
+          "url": "https://www.dsprelated.com/freebooks/"
+        }
+      ]
+    },
+    {
+      "id": "field-machine-learning",
+      "title": "Machine learning",
+      "summary": "Machine learning fits models to data using statistical objectives and computational algorithms. Geometry and optimization help explain both models and their limitations.",
+      "references": [
+        {
+          "title": "Machine learning — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Machine_learning"
+        }
+      ]
+    },
+    {
+      "id": "field-statistics",
+      "title": "Statistics",
+      "summary": "Statistics turns observations into estimates, uncertainty statements and decisions under explicit assumptions. Model checking is as important as a point estimate.",
+      "references": [
+        {
+          "title": "Statistics — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Statistics"
+        }
+      ]
+    },
+    {
+      "id": "field-numerical-computing",
+      "title": "Numerical computing",
+      "summary": "Numerical computing approximates mathematical operations with finite precision and finite work. Conditioning, stability and stopping criteria determine useful accuracy.",
+      "references": [
+        {
+          "title": "Numerical computing — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Numerical_analysis"
+        }
+      ]
+    },
+    {
+      "id": "field-algorithms-data-structures",
+      "title": "Algorithms and data structures",
+      "summary": "Algorithms organize computation and data structures organize access to information. Dependencies and complexity connect a correct method to its practical cost.",
+      "references": [
+        {
+          "title": "Algorithms and data structures — free further reading",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+        }
+      ]
+    },
+    {
+      "id": "field-information-theory",
+      "title": "Information theory",
+      "summary": "Information theory quantifies uncertainty, dependence and the limits of representation. Its abstractions connect compression, inference and communication.",
+      "references": [
+        {
+          "title": "Information theory — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Information_theory"
+        }
+      ]
+    },
+    {
+      "id": "field-physics-waves",
+      "title": "Physics: waves and oscillations",
+      "summary": "Wave and oscillation models describe propagation and repeated motion. Differential equations and transform methods connect time evolution to frequency structure.",
+      "references": [
+        {
+          "title": "Physics: waves and oscillations — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Wave"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "state-space-models",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "State variables expose internal modes that an input/output transfer can hide."
+    },
+    {
+      "from": "feedback-stability",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "Closed-loop pole tests assess how feedback changes stability."
+    },
+    {
+      "from": "kalman-filter",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "Kalman filtering estimates a dynamical state from noisy observations."
+    },
+    {
+      "from": "matrix-exponential",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "The matrix exponential propagates a continuous-time linear state."
+    },
+    {
+      "from": "matched-filter",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Matched filtering maximizes the sampled SNR of a known pulse in white noise."
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Likelihood-ratio thresholds trade false alarms against detection probability."
+    },
+    {
+      "from": "fourier-transform",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Frequency representations describe channels and modulation."
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Mutual information measures dependence between channel inputs and outputs."
+    },
+    {
+      "from": "laplace-transform",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "Laplace transforms turn causal circuit dynamics into algebraic transfer relations."
+    },
+    {
+      "from": "complex-arithmetic",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "Complex amplitudes represent sinusoidal steady-state voltage and current."
+    },
+    {
+      "from": "linear-odes",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "Linear differential equations model idealized resistor-capacitor-inductor dynamics."
+    },
+    {
+      "from": "state-space-models",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "State equations retain energy-storage variables and internal circuit modes."
+    },
+    {
+      "from": "dft-fft",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "The DFT represents finite sampled signals in frequency coordinates."
+    },
+    {
+      "from": "filter-banks-perfect-reconstruction",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "Analysis and synthesis filters can split and reconstruct sampled signals."
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "Polyphase decompositions reduce computation around rate changes."
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "Spectral factors connect a power spectrum to shaping and whitening filters."
+    },
+    {
+      "from": "gradient-descent",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Gradient updates optimize differentiable model-fitting objectives."
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Sparse models trade representation size against data fit."
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Singular vectors expose low-dimensional structure in data matrices."
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Proximal steps handle nonsmooth regularization penalties."
+    },
+    {
+      "from": "cramer-rao-bound",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Fisher information bounds unbiased estimation variance under regularity."
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Likelihood fitting estimates parameters under a specified probability model."
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Posterior distributions combine a prior model with observation evidence."
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Conditional means minimize squared prediction error."
+    },
+    {
+      "from": "newton-method",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Newton steps solve local linear models of nonlinear equations."
+    },
+    {
+      "from": "numerical-errors",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Conditioning and rounding determine how much computed accuracy is meaningful."
+    },
+    {
+      "from": "taylor-series",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Local expansions quantify approximation and truncation errors."
+    },
+    {
+      "from": "least-squares",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Least squares turns overdetermined linear data fitting into a tractable problem."
+    },
+    {
+      "from": "graph-traversal",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Graph searches organize reachability and path computations."
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Acyclic subproblem dependencies allow reuse instead of repeated computation."
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Complexity estimates describe how resource use grows with input size."
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Recurrences express the work and results of recursive algorithms."
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Entropy quantifies uncertainty while mutual information quantifies dependence."
+    },
+    {
+      "from": "probability-axioms",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Probability supplies the event model underlying uncertainty measures."
+    },
+    {
+      "from": "independence",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Independence is the reference case of no mutual information."
+    },
+    {
+      "from": "bayes-rule",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Bayes updates convert evidence into conditional uncertainty."
+    },
+    {
+      "from": "complex-exponential",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Complex exponentials represent phase and oscillatory modes."
+    },
+    {
+      "from": "linear-odes",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Differential equations model damped oscillation and driven response."
+    },
+    {
+      "from": "fourier-transform",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Fourier analysis resolves superposed wave frequencies."
+    },
+    {
+      "from": "residue-theorem",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Contour integrals evaluate transform inversions and frequency integrals."
+    },
+    {
+      "from": "field-control-systems",
+      "to": "field-circuits",
+      "type": "related",
+      "why": "Circuit dynamics provide physical examples of feedback plants."
+    },
+    {
+      "from": "field-control-systems",
+      "to": "field-numerical-computing",
+      "type": "related",
+      "why": "State estimation and controller design require reliable numerical computations."
+    },
+    {
+      "from": "field-control-systems",
+      "to": "field-digital-signal-processing",
+      "type": "related",
+      "why": "Sampled controllers combine dynamical models with digital filters."
+    },
+    {
+      "from": "field-communications",
+      "to": "field-digital-signal-processing",
+      "type": "related",
+      "why": "Digital filters shape transmitted pulses and received samples."
+    },
+    {
+      "from": "field-communications",
+      "to": "field-information-theory",
+      "type": "related",
+      "why": "Information limits guide channel and coding models."
+    },
+    {
+      "from": "field-communications",
+      "to": "field-statistics",
+      "type": "related",
+      "why": "Detection and estimation translate noisy signals into decisions."
+    },
+    {
+      "from": "field-machine-learning",
+      "to": "field-statistics",
+      "type": "related",
+      "why": "Statistical models describe uncertainty in learned predictions."
+    },
+    {
+      "from": "field-machine-learning",
+      "to": "field-algorithms-data-structures",
+      "type": "related",
+      "why": "Efficient data access and algorithms make model fitting practical."
+    },
+    {
+      "from": "field-numerical-computing",
+      "to": "field-physics-waves",
+      "type": "related",
+      "why": "Wave models require controlled approximation when closed forms are unavailable."
+    },
+    {
+      "from": "field-circuits",
+      "to": "field-physics-waves",
+      "type": "related",
+      "why": "Resonant circuits and wave models share oscillatory dynamics."
+    }
+  ]
+}
