@@ -312,7 +312,7 @@ class BatchITests(unittest.TestCase):
         values=[cantor_level(F(i,243),8) for i in range(244)]
         self.assertTrue(all(a<=b for a,b in zip(values,values[1:])));self.assertEqual((values[0],values[-1]),(0,1))
     def test_record_contract(self):
-        data=json.loads((ROOT/'content/math-concepts.json').read_text());records={r['id']:r for r in data['concepts']}
+        data=json.loads((ROOT/'content/math-concepts.json').read_text(encoding='utf-8'));records={r['id']:r for r in data['concepts']}
         for identifier in IDS:
             r=records[identifier]
             self.assertEqual(r['publication_status'],'draft');self.assertEqual(r['verification_status'],'cross_checked')
