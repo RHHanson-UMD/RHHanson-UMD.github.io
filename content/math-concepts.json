@@ -170,6 +170,14 @@
         {
           "type": "related",
           "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "inner-product-spaces"
+        },
+        {
+          "type": "related",
+          "target": "gram-schmidt-qr"
         }
       ],
       "references": [
@@ -1071,6 +1079,10 @@
         {
           "type": "related",
           "target": "vectors-in-the-plane"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-elimination-rref"
         }
       ],
       "references": [
@@ -1249,6 +1261,10 @@
         {
           "type": "related",
           "target": "jacobian-change-of-variables"
+        },
+        {
+          "type": "related",
+          "target": "linear-transformations-kernel-range"
         }
       ],
       "references": [
@@ -1534,6 +1550,10 @@
         {
           "type": "related",
           "target": "vectors-in-the-plane"
+        },
+        {
+          "type": "related",
+          "target": "inner-product-spaces"
         }
       ],
       "references": [
@@ -1629,6 +1649,10 @@
         {
           "type": "related",
           "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "symmetric-matrices-principal-axes"
         }
       ],
       "references": [
@@ -3279,6 +3303,10 @@
         {
           "type": "related",
           "target": "span-basis-rank"
+        },
+        {
+          "type": "related",
+          "target": "gram-schmidt-qr"
         }
       ],
       "references": [
@@ -3348,6 +3376,10 @@
         {
           "type": "related",
           "target": "span-basis-rank"
+        },
+        {
+          "type": "related",
+          "target": "elementary-matrices-lu"
         }
       ],
       "courses": [
@@ -6256,6 +6288,10 @@
         {
           "type": "related",
           "target": "conditional-independence"
+        },
+        {
+          "type": "related",
+          "target": "markov-matrices-steady-state"
         }
       ],
       "courses": [
@@ -6417,6 +6453,14 @@
         {
           "type": "related",
           "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "vector-spaces-subspaces"
+        },
+        {
+          "type": "related",
+          "target": "linear-independence"
         }
       ],
       "courses": [
@@ -11715,6 +11759,10 @@
         {
           "type": "strict_prerequisite",
           "target": "quadratic-functions"
+        },
+        {
+          "type": "related",
+          "target": "symmetric-matrices-principal-axes"
         }
       ],
       "courses": [],
@@ -14414,6 +14462,686 @@
       "question": "What signals a planar saddle?",
       "answer": "One positive and one negative real eigenvalue.",
       "verification": "Independent standard-library checks in tests/test_math_batch_r.py: test_systems. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "gaussian-elimination-rref",
+      "title": "Gaussian elimination and RREF",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Elementary row operations transform a linear system to echelon form; reduced row-echelon form exposes pivots and free variables.",
+      "url": "/math/gaussian-elimination-rref/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "systems-of-equations-elimination"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Elementary row operations transform a linear system to echelon form; reduced row-echelon form exposes pivots and free variables.",
+      "formula": "Allowed operations: swap rows, scale a row by a nonzero number, add a multiple of another row\nRREF: pivot entries 1, sole nonzero entries in their columns; pivots move right down the rows\nAx=b: pivot variables depend on free variables",
+      "assumptions": [
+        "Row operations act on the whole augmented matrix. RREF is unique for a given matrix; intermediate echelon forms are not. Numerical pivoting decisions need an explicit tolerance."
+      ],
+      "derivation": [
+        "Choose a nonzero pivot and eliminate entries below it.",
+        "Normalize and eliminate above pivots for RREF.",
+        "Read free parameters and check every original equation."
+      ],
+      "example": "The augmented matrix [[1,2,−1,3],[2,4,−2,6],[0,1,3,4]] reduces to [[1,0,−7,−5],[0,1,3,4],[0,0,0,0]]. Thus (x,y,z)=(−5+7t,4−3t,t), with rank 2 and one free parameter.",
+      "pitfall": "A zero coefficient row with a nonzero right side is inconsistent; an all-zero augmented row is only redundant.",
+      "question": "Do row operations preserve the original column-space vectors?",
+      "answer": "Not generally. They preserve row-equivalence and solution relations, so use original pivot columns for a column-space basis.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_rref. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "elementary-matrices-lu",
+      "title": "Elementary matrices and LU",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Elementary matrices encode row operations; elimination factors a matrix into triangular pieces, with permutations when pivots require swaps.",
+      "url": "/math/elementary-matrices-lu/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gaussian-elimination-rref"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Elementary matrices encode row operations; elimination factors a matrix into triangular pieces, with permutations when pivots require swaps.",
+      "formula": "Row operation on A equals left multiplication EA\n[A|I]→[I|A⁻¹] for invertible A\nA=LU without swaps; PA=LU with row permutation P\nSolve Ly=Pb, then Ux=y",
+      "assumptions": [
+        "Use square nonsingular matrices for an inverse or unique triangular solve. LU without pivoting requires suitable nonzero pivots; practical numerical algorithms normally pivot."
+      ],
+      "derivation": [
+        "Record elimination multipliers and row swaps.",
+        "Collect them into L and P and verify the product.",
+        "Solve two triangular systems rather than explicitly forming an inverse."
+      ],
+      "example": "A=[[3,2,1],[6,5,4],[3,1,5]] has L=[[1,0,0],[2,1,0],[1,−1,1]] and U=[[3,2,1],[0,1,2],[0,0,6]]. For b=(2,8,16), the solution is (1,−2,3). For B=[[0,2],[3,1]], swapping rows gives PB=[[3,1],[0,2]], demonstrating why P may be needed.",
+      "pitfall": "A zero pivot does not automatically imply singularity; a row swap may expose a valid pivot.",
+      "question": "Where do elimination multipliers appear in L?",
+      "answer": "Below its unit diagonal, with permutations accounted for consistently.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_lu. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "cramers-rule-adjugate",
+      "title": "Cramer’s rule and the adjugate",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Cofactor identities express an inverse and system solution through determinants, useful for small exact calculations.",
+      "url": "/math/cramers-rule-adjugate/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "determinants-inverses"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Cofactor identities express an inverse and system solution through determinants, useful for small exact calculations.",
+      "formula": "cofactor C_ij=(−1)^(i+j)det(minor_ij); adj(A)=Cᵀ\nA adj(A)=det(A)I\nA⁻¹=adj(A)/det(A), det(A)≠0\nx_j=det(A_j)/det(A), A_j replaces column j by b",
+      "assumptions": [
+        "Use a square matrix, nonzero determinant for the inverse/unique solution formulas, and consistent row/column indexing for cofactor signs. Determinant magnitude is the area/volume scale of the linear map."
+      ],
+      "derivation": [
+        "Compute the determinant and cofactors.",
+        "Transpose the cofactor matrix for the adjugate.",
+        "Verify the inverse product or substitute Cramer’s solution into the system."
+      ],
+      "example": "For A=[[4,−1],[2,3]], det A=14 and A⁻¹=(1/14)[[3,1],[−2,4]]. With b=(9,7), replacement determinants are 34 and 10, giving x=(17/7,5/7). The map scales planar area by 14.",
+      "pitfall": "The cofactor matrix itself is not the adjugate until transposed. Repeated determinant evaluation is inefficient for large systems compared with elimination.",
+      "question": "Can Cramer’s rule give a unique solution when det A=0?",
+      "answer": "No. Its division is undefined and the system needs consistency/rank analysis.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_adjugate. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "vector-spaces-subspaces",
+      "title": "Vector spaces and subspaces",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A vector space supports addition and scalar multiplication satisfying the field axioms; a subspace retains those operations inside a larger space.",
+      "url": "/math/vector-spaces-subspaces/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A vector space supports addition and scalar multiplication satisfying the field axioms; a subspace retains those operations inside a larger space.",
+      "formula": "Nonempty W⊆V is a subspace iff αu+βv∈W for all u,v∈W and scalars α,β\nExamples: vectors, matrices, polynomials and functions with compatible operations",
+      "assumptions": [
+        "Specify the scalar field and ambient space. The zero vector must belong to every subspace. Finite degree restrictions, matrix sizes or function domains must be fixed when defining examples."
+      ],
+      "derivation": [
+        "Check that the zero object belongs.",
+        "Verify closure under arbitrary linear combinations.",
+        "Find a spanning set and check independence for a basis."
+      ],
+      "example": "W={(a,b,c):2a−b+c=0} has basis (1,2,0),(0,1,1), so dimension 2. Polynomials of degree at most 2 satisfying p(1)=0 form a subspace spanned by x−1,x²−1. The affine plane 2a−b+c=1 is not a subspace because it excludes zero.",
+      "pitfall": "Closure under addition alone is insufficient; scalar closure and the zero element matter too.",
+      "question": "Is a plane not passing through the origin a vector subspace?",
+      "answer": "No, under the usual vector operations.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_spaces. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-independence",
+      "title": "Linear independence",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A set is linearly independent when only the zero coefficient combination gives the zero vector.",
+      "url": "/math/linear-independence/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vector-spaces-subspaces"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A set is linearly independent when only the zero coefficient combination gives the zero vector.",
+      "formula": "Σc_i v_i=0 ⇒ all c_i=0\nColumns independent ⇔ Ax=0 has no nonzero solution\nA nonzero Wronskian at one point is sufficient for independence of differentiable functions (stated)",
+      "assumptions": [
+        "Use vectors over a specified field and functions on a common interval. A zero Wronskian at one point is not a general dependence test; stronger conclusions require additional ODE hypotheses."
+      ],
+      "derivation": [
+        "Put vectors into columns and solve the homogeneous system.",
+        "A nontrivial null vector is a dependence certificate.",
+        "For functions use a justified criterion rather than checking a few coincident values."
+      ],
+      "example": "u=(1,2,−1), v=(2,−1,3), w=(3,1,2) are dependent because w=u+v. The first two are independent. The functions 1,t,t² have constant Wronskian 2 and are independent.",
+      "pitfall": "Three vectors can all be pairwise nonparallel yet be dependent as a group.",
+      "question": "What happens when one vector is zero?",
+      "answer": "The collection is dependent, using coefficient 1 on that vector and zero on the rest.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_independence. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "fundamental-subspaces-rank-nullity",
+      "title": "Fundamental subspaces and rank–nullity",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "The column, row, null and left-null spaces describe a matrix’s image, constraints and orthogonal complements.",
+      "url": "/math/fundamental-subspaces-rank-nullity/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "span-basis-rank"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "gaussian-elimination-rref"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The column, row, null and left-null spaces describe a matrix’s image, constraints and orthogonal complements.",
+      "formula": "A∈ℝ^(m×n), rank r:\ndim Col A=dim Row A=r; dim Null A=n−r; dim Null Aᵀ=m−r\nRow A ⟂ Null A; Col A ⟂ Null Aᵀ",
+      "assumptions": [
+        "Use the standard Euclidean inner product here. Find pivot columns in RREF but take those columns from the original matrix for Col A. Nonzero RREF rows span the row space."
+      ],
+      "derivation": [
+        "Reduce the matrix to identify rank and pivot positions.",
+        "Solve homogeneous systems for right and left null spaces.",
+        "Check dimensions and orthogonality independently."
+      ],
+      "example": "A=[[1,2,−1],[2,4,−2]] has rank 1. A column-space basis is (1,2), a row-space basis is (1,2,−1), null-space basis is (−2,1,0),(1,0,1), and left-null basis is (−2,1). Their dimensions are 1,1,2,1.",
+      "pitfall": "Null and left-null vectors live in different ambient spaces when m≠n.",
+      "question": "What is nullity for an n-column full-column-rank matrix?",
+      "answer": "Zero, by rank–nullity.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_subspaces. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-transformations-kernel-range",
+      "title": "Linear maps, kernel and range",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A linear map preserves linear combinations; its kernel describes lost directions and its range describes attainable outputs.",
+      "url": "/math/linear-transformations-kernel-range/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fundamental-subspaces-rank-nullity"
+        },
+        {
+          "type": "related",
+          "target": "matrix-transformations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A linear map preserves linear combinations; its kernel describes lost directions and its range describes attainable outputs.",
+      "formula": "T(αu+βv)=αT(u)+βT(v)\nKernel={v:T(v)=0}; range={T(v)}\nMap matrix in chosen bases has columns [T(b_j)] in the output basis\nComposition S∘T corresponds to matrix product [S][T]",
+      "assumptions": [
+        "Input/output vector spaces and bases are specified. A translation by a nonzero vector is affine, not linear. Geometric rotations, origin reflections and shears are linear maps in compatible coordinates."
+      ],
+      "derivation": [
+        "Check preservation of zero and linear combinations.",
+        "Evaluate the map on basis vectors to build its matrix.",
+        "Solve for kernel and characterize the image or its defining constraints."
+      ],
+      "example": "T(s,t)=(2s−t,s+3t,4s+t) has matrix [[2,−1],[1,3],[4,1]], zero kernel and a two-dimensional range. Its range plane is −11x−6y+7z=0. Composing with a quarter-turn in the input multiplies this matrix on the right by [[0,−1],[1,0]].",
+      "pitfall": "Reversing the multiplication order represents a different composition or an incompatible shape.",
+      "question": "What does a nonzero kernel imply?",
+      "answer": "The map is not injective, since distinct inputs can differ by a kernel vector.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_maps. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "change-of-basis",
+      "title": "Change of basis",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Changing basis changes coordinates, not the underlying vector or linear map.",
+      "url": "/math/change-of-basis/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "linear-transformations-kernel-range"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Changing basis changes coordinates, not the underlying vector or linear map.",
+      "formula": "P=[b₁ … b_n] in standard coordinates; v=P[v]_B\n[v]_B=P⁻¹v\nMap matrix in basis B: A_B=P⁻¹AP",
+      "assumptions": [
+        "P must be square and invertible. Distinguish a passive coordinate change from an active physical transformation. Coordinate conventions determine the direction of the transition matrix."
+      ],
+      "derivation": [
+        "Build P from basis vectors in the original coordinates.",
+        "Solve P coordinates=v and verify the round trip.",
+        "Transform both input and output coordinates consistently for a map."
+      ],
+      "example": "For basis B=((1,2),(3,−1)), P=[[1,3],[2,−1]] and v=(7,0) has coordinates (1,2). If A=[[2,1],[0,3]], then A_B=[[22/7,−4/7],[2/7,13/7]], with the same trace 5 and determinant 6.",
+      "pitfall": "Using P rather than P⁻¹ in the coordinate conversion reverses the intended direction.",
+      "question": "Do similar matrices have the same eigenvalues?",
+      "answer": "Yes. They represent the same linear map in different bases.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_basis. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "inner-product-spaces",
+      "title": "Inner-product spaces",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "An inner product generalizes geometric alignment and induces a norm, angles and orthogonality.",
+      "url": "/math/inner-product-spaces/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An inner product generalizes geometric alignment and induces a norm, angles and orthogonality.",
+      "formula": "Real inner product: symmetric bilinear and positive definite\n||v||=√⟨v,v⟩; |⟨u,v⟩|≤||u||||v||; ||u+v||≤||u||+||v||\nWeighted example ⟨u,v⟩=uᵀGv, G symmetric positive definite\nFunction example ⟨f,g⟩=∫f(t)g(t)dt on a suitable real function space",
+      "assumptions": [
+        "Complex versions use conjugate symmetry and a consistent conjugate-linear convention. Function integrals require finite norm; in L² functions are identified up to equality almost everywhere."
+      ],
+      "derivation": [
+        "Verify positivity and the other inner-product axioms for the proposed rule.",
+        "Compute norms and orthogonality using that rule rather than assuming the Euclidean dot product.",
+        "Apply Cauchy–Schwarz or projection with the same metric."
+      ],
+      "example": "For G=[[2,1],[1,3]], u=(1,−2),v=(3,1), the inner product is −5 and squared norms are 10 and 27. On [0,1], f=1+t,g=2−t have integral inner product 13/6 and both squared norms 7/3.",
+      "pitfall": "A symmetric bilinear form with a negative squared norm is not an inner product.",
+      "question": "Can orthogonality change when the metric changes?",
+      "answer": "Yes. It is defined by the selected inner product.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_inner. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "gram-schmidt-qr",
+      "title": "Gram–Schmidt and QR factorization",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Gram–Schmidt removes projections to create an orthonormal basis for a column span, yielding a triangular factorization.",
+      "url": "/math/gram-schmidt-qr/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "inner-product-spaces"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Gram–Schmidt removes projections to create an orthonormal basis for a column span, yielding a triangular factorization.",
+      "formula": "v_j=a_j−Σ_(i<j)(q_iᵀa_j)q_i; q_j=v_j/||v_j||\nA=QR, QᵀQ=I; R upper triangular",
+      "assumptions": [
+        "Use independent real columns for the displayed nonzero normalizations. Dependent columns require rank detection. In finite precision modified Gram–Schmidt or Householder methods can improve orthogonality; reorthogonalization may still be needed."
+      ],
+      "derivation": [
+        "Subtract all previous orthogonal projections from a column.",
+        "Normalize the remaining nonzero vector.",
+        "Record projection coefficients in R and check both orthogonality and reconstruction."
+      ],
+      "example": "For columns (1,2,2) and (2,0,1), q₁=(1,2,2)/3 and q₂=(14,−8,1)/(3√29). The factor R is [[3,4/3],[0,√29/3]], so QR reproduces the original columns.",
+      "pitfall": "Nearly dependent columns can lose orthogonality through cancellation even when exact algebra is correct.",
+      "question": "What does a zero residual column mean in exact arithmetic?",
+      "answer": "That column is in the span of the preceding columns.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_qr. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "diagonalization",
+      "title": "Diagonalization and matrix powers",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A matrix is diagonalizable when its space has a basis of eigenvectors, allowing powers to act independently on the eigenmodes.",
+      "url": "/math/diagonalization/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "markov-matrices-steady-state"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A matrix is diagonalizable when its space has a basis of eigenvectors, allowing powers to act independently on the eigenmodes.",
+      "formula": "A=PDP⁻¹ with n independent eigenvectors\nA^k=PD^kP⁻¹ for integer k≥0\nGeometric multiplicity≤algebraic multiplicity; enough eigenvectors are required",
+      "assumptions": [
+        "Work over a specified field: real matrices can need complex eigenvectors. Distinct eigenvalues are sufficient but not necessary. Negative powers additionally require an invertible matrix."
+      ],
+      "derivation": [
+        "Find each eigenspace, including its dimension for repeated eigenvalues.",
+        "Build an invertible eigenvector matrix P.",
+        "Verify reconstruction before using the diagonal power formula."
+      ],
+      "example": "A=[[5,2],[0,1]] has P=[[1,−1/2],[0,1]], D=diag(5,1). Thus A^k=[[5^k,(5^k−1)/2],[0,1]]. The matrix [[2,1],[0,2]] instead has only one eigenvector direction and is not diagonalizable.",
+      "pitfall": "A repeated eigenvalue alone neither proves nor disproves diagonalizability.",
+      "question": "Can 2I be diagonalizable despite its repeated eigenvalue?",
+      "answer": "Yes. Every basis is an eigenvector basis.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_diagonalization. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "symmetric-matrices-principal-axes",
+      "title": "Symmetric matrices and principal axes",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A real symmetric matrix has an orthonormal eigenbasis; rotating into it removes mixed terms from a quadratic form.",
+      "url": "/math/symmetric-matrices-principal-axes/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "diagonalization"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
+        },
+        {
+          "type": "related",
+          "target": "conic-sections"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A real symmetric matrix has an orthonormal eigenbasis; rotating into it removes mixed terms from a quadratic form.",
+      "formula": "A=Aᵀ ⇒ A=QΛQᵀ, QᵀQ=I (spectral theorem)\nx=Qu ⇒ xᵀAx=uᵀΛu",
+      "assumptions": [
+        "Use a real symmetric matrix and an orthogonal coordinate change. Eigenvalue signs classify the quadratic form; level-set degeneracy and constants must also be checked when classifying a conic."
+      ],
+      "derivation": [
+        "Find orthonormal eigenvectors.",
+        "Transform coordinates and verify that the mixed terms vanish.",
+        "Read principal-axis lengths and signs from the diagonal form."
+      ],
+      "example": "A=[[6,2],[2,3]] has eigenvalues 7,2 and Q with columns (2,1)/√5,(−1,2)/√5. Hence 6x²+4xy+3y²=7u²+2v². The level 14 is an ellipse with semiaxes √2 and √7 in those principal directions.",
+      "pitfall": "For a nonsymmetric matrix, eigenvectors need not be orthogonal and this orthogonal diagonalization claim does not apply.",
+      "question": "Why do mixed terms vanish in principal coordinates?",
+      "answer": "The transformed symmetric matrix is diagonal.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_principal. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "markov-matrices-steady-state",
+      "title": "Markov matrices and steady states",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A column-stochastic matrix propagates probability column vectors; a steady state is a normalized nonnegative eigenvector for eigenvalue one.",
+      "url": "/math/markov-matrices-steady-state/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "markov-chains"
+        },
+        {
+          "type": "related",
+          "target": "diagonalization"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A column-stochastic matrix propagates probability column vectors; a steady state is a normalized nonnegative eigenvector for eigenvalue one.",
+      "formula": "p_(n+1)=Pp_n; P_ij≥0, Σ_i P_ij=1\nPπ=π; Σπ_i=1\nA finite regular chain (some P^k strictly positive) converges to its unique steady state",
+      "assumptions": [
+        "The convention is column-stochastic, unlike row-vector formulations. Regularity is a sufficient finite-chain convergence condition. Stochasticity alone does not exclude periodic or reducible behavior."
+      ],
+      "derivation": [
+        "Check nonnegativity and column sums.",
+        "Solve the eigenvalue-one equations together with normalization.",
+        "Compare repeated propagation with the predicted steady state and inspect nonconvergent cases."
+      ],
+      "example": "P=[[.8,.3],[.2,.7]] has steady state (.6,.4) and second eigenvalue .5. Starting from (1,0), p_n=(.6,.4)+(.5)^n(.4,−.4). By contrast [[0,1],[1,0]] has a steady state but its point-mass iterates alternate.",
+      "pitfall": "An eigenvalue-one vector by itself does not prove convergence from every initial distribution.",
+      "question": "What must the total probability remain after one step?",
+      "answer": "One, because the columns sum to one.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_markov. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
