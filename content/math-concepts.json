@@ -4554,6 +4554,10 @@
         {
           "type": "related",
           "target": "slope-fields-euler-method"
+        },
+        {
+          "type": "related",
+          "target": "horner-polynomial-evaluation"
         }
       ],
       "references": [
@@ -4814,6 +4818,10 @@
         {
           "type": "related",
           "target": "ode-classification-solutions"
+        },
+        {
+          "type": "related",
+          "target": "symbolic-differentiation-algorithm"
         }
       ],
       "references": [
@@ -9574,6 +9582,10 @@
         {
           "type": "related",
           "target": "matrix-exponential"
+        },
+        {
+          "type": "related",
+          "target": "numerical-ode-solvers"
         }
       ],
       "courses": [],
@@ -9987,6 +9999,10 @@
         {
           "type": "related",
           "target": "taylor-series"
+        },
+        {
+          "type": "related",
+          "target": "root-finding-bracketing"
         }
       ],
       "courses": [],
@@ -16394,6 +16410,410 @@
       "question": "Do false-positive rate and recall use the same denominator?",
       "answer": "No. They condition on negative and positive true classes respectively.",
       "verification": "Independent standard-library checks in tests/test_math_batch_u.py: test_evaluation. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "horner-polynomial-evaluation",
+      "title": "Horner polynomial evaluation",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Horner’s scheme evaluates a polynomial by nested multiplication, reusing partial results instead of computing each power independently.",
+      "url": "/math/horner-polynomial-evaluation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "polynomial-division-roots"
+        },
+        {
+          "type": "related",
+          "target": "numerical-errors"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Horner’s scheme evaluates a polynomial by nested multiplication, reusing partial results instead of computing each power independently.",
+      "formula": "P(x)=a_nx^n+…+a₀\nb←a_n; for k=n−1,…,0: b←xb+a_k\nDegree n: n multiplications and n additions\nThe same recurrence gives a synthetic-division quotient and remainder",
+      "assumptions": [
+        "Coefficients and x may be exact numbers or floating point. Standard floating arithmetic gives a useful backward-error interpretation, but a small backward error does not ensure a small relative value error near an ill-conditioned root."
+      ],
+      "derivation": [
+        "Include zero coefficients for missing powers.",
+        "Process coefficients from highest degree down.",
+        "Compare exact arithmetic or a second evaluation scheme and interpret conditioning separately from operation count."
+      ],
+      "example": "For P=3x⁴−7x³+2x−5, coefficients are (3,−7,0,2,−5). At x=7/5, Horner returns −6177/625=−9.8832. Synthetic division by x−7/5 yields quotient coefficients (3,−14/5,−98/25,−436/125) and the same remainder.",
+      "pitfall": "Fewer operations do not remove intrinsic cancellation near a root. Missing the zero x² coefficient evaluates a different polynomial.",
+      "question": "What is the final Horner value in synthetic division?",
+      "answer": "The remainder P(r) when dividing by x−r.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_horner. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "continued-fractions",
+      "title": "Continued fractions and convergents",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "A continued fraction nests reciprocal steps; its convergents give rational approximations connected to Euclidean division.",
+      "url": "/math/continued-fractions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gcd-euclidean-algorithm"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A continued fraction nests reciprocal steps; its convergents give rational approximations connected to Euclidean division.",
+      "formula": "[a₀;a₁,a₂,…]=a₀+1/(a₁+1/(a₂+…))\np_n=a_np_(n−1)+p_(n−2), q_n=a_nq_(n−1)+q_(n−2)\np_−2=0,p_−1=1; q_−2=1,q_−1=0",
+      "assumptions": [
+        "Simple continued fractions use integer a₀ and positive integer later coefficients. Rational inputs terminate, with a standard final coefficient convention. Convergents satisfy best-approximation properties with denominator/error qualifications; not every nearest fraction is itself a convergent."
+      ],
+      "derivation": [
+        "Apply Euclidean divisions for a rational input.",
+        "Use numerator/denominator recurrences to form convergents.",
+        "Compare exact approximation errors against bounded-denominator candidates rather than only decimal appearances."
+      ],
+      "example": "491/173=[2;1,5,5,1,1,2]. Its convergents are 2/1,3/1,17/6,88/31,105/37,193/68,491/173. The later convergents improve the approximation and can be checked against all smaller-denominator fractions using the error |qα−p|.",
+      "pitfall": "“Best” must specify an error notion and denominator range. The initial floor convergent need not be the closest fraction with denominator one.",
+      "question": "What causes a finite continued fraction to terminate?",
+      "answer": "A zero remainder in the Euclidean algorithm.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_continued. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "finite-fields",
+      "title": "Finite fields and polynomial construction",
+      "category": "abstract-advanced",
+      "secondary_categories": [],
+      "summary": "A finite field supports addition, multiplication and division by every nonzero element; extension fields arise from irreducible polynomial quotients.",
+      "url": "/math/finite-fields/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "modular-arithmetic-congruences"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "polynomial-division-roots"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A finite field supports addition, multiplication and division by every nonzero element; extension fields arise from irreducible polynomial quotients.",
+      "formula": "Prime p: ℤ_p is a field\nIrreducible f of degree k over ℤ_p: GF(p^k)=ℤ_p[x]/(f)\nRepresentatives have degree <k; reduce sums/products modulo p and f\nA primitive element generates the nonzero multiplicative group",
+      "assumptions": [
+        "p must be prime and f irreducible. A reducible polynomial quotient can have zero divisors and is not a field. Zero has no multiplicative inverse."
+      ],
+      "derivation": [
+        "Check irreducibility before constructing the quotient.",
+        "Reduce products with the defining polynomial relation.",
+        "Verify inverses or a proposed primitive element by exhaustive checks in a tiny field."
+      ],
+      "example": "Over ℤ₃, f=x²+1 has no root and is irreducible. With α²=−1=2, there are 9 elements a+bα. The product (1+2α)(2+α)=2α, while (1+α)⁻¹=2+α. The element 1+α has multiplicative order 8 and is primitive; α itself has order 4.",
+      "pitfall": "An indeterminate’s residue class need not be primitive even when the defining polynomial is irreducible.",
+      "question": "Why is ℤ₆ not a field?",
+      "answer": "Nonzero residues can multiply to zero, such as 2·3, so they cannot all have inverses.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_fields. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "expression-trees-canonical-forms",
+      "title": "Expression trees and canonical forms",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "An expression tree stores operations and operands structurally; a canonical form chooses a consistent representative within a specified expression class.",
+      "url": "/math/expression-trees-canonical-forms/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "polynomial-division-roots"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An expression tree stores operations and operands structurally; a canonical form chooses a consistent representative within a specified expression class.",
+      "formula": "Nodes: constants, variables, operation(children)\nPolynomial normal form: collect coefficients by monomial exponent\nExpand, collect and factor are different rewrites with different size costs",
+      "assumptions": [
+        "Specify coefficient domain, variables and allowed functions. Polynomial normal forms can decide polynomial equality, but unrestricted symbolic languages require more than syntactic matching and can have undecidable equivalence problems. Algebraic rewrites must preserve domains."
+      ],
+      "derivation": [
+        "Build a tree with explicit operation order.",
+        "Apply domain-valid rewrites and collect like terms in a declared normal form.",
+        "Check values on sample points as a debugging aid, while distinguishing that from an identity proof."
+      ],
+      "example": "The tree for (x+2)(x−3)+2x expands to x²+x−6, and factors as (x+3)(x−2). Both have coefficient vector (−6,1,1) in ascending powers. Repeatedly expanding products can create many intermediate terms before collection.",
+      "pitfall": "Equivalent polynomials need not have identical syntax trees. Cancelling a denominator can change the domain unless exclusions are retained.",
+      "question": "What must be fixed before claiming a unique polynomial normal form?",
+      "answer": "The variables, monomial representation and coefficient domain.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_trees. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "symbolic-differentiation-algorithm",
+      "title": "Recursive symbolic differentiation",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Symbolic differentiation traverses an expression tree and constructs a new tree using derivative rules, then simplifies it.",
+      "url": "/math/symbolic-differentiation-algorithm/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expression-trees-canonical-forms"
+        },
+        {
+          "type": "related",
+          "target": "derivative-rules"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Symbolic differentiation traverses an expression tree and constructs a new tree using derivative rules, then simplifies it.",
+      "formula": "D(c)=0; D(x)=1; D(u+v)=Du+Dv\nD(uv)=(Du)v+u(Dv); D(sin u)=cos(u)Du\nD(u^n)=n u^(n−1)Du for constant integer n",
+      "assumptions": [
+        "Expressions and domains must support the derivative rules. Symbolic differentiation produces an expression; numerical differences approximate a derivative, while automatic differentiation propagates derivatives through a numerical computation graph."
+      ],
+      "derivation": [
+        "Dispatch recursively on the operation at each tree node.",
+        "Apply product/chain rules while keeping the original subexpressions.",
+        "Simplify zero/constant terms and compare sampled values against finite differences."
+      ],
+      "example": "For f(x)=(x²+1)sin(3x), recursive rules give f′=2x sin(3x)+3(x²+1)cos(3x). A plain-Python tree interpreter checks this derivative against central differences at several points.",
+      "pitfall": "Using D(sin u)=cos u without multiplying by Du loses the chain-rule factor. Unsimplified trees can grow rapidly.",
+      "question": "Is a finite difference an exact symbolic derivative?",
+      "answer": "No. It is a numerical approximation with truncation and rounding error.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_symbolic. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "root-finding-bracketing",
+      "title": "Bracketing and secant root finding",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Bracketing methods preserve a sign-changing interval; secant-style methods trade that safeguard for faster local convergence under suitable assumptions.",
+      "url": "/math/root-finding-bracketing/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "continuity-ivt"
+        },
+        {
+          "type": "related",
+          "target": "newton-method"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Bracketing methods preserve a sign-changing interval; secant-style methods trade that safeguard for faster local convergence under suitable assumptions.",
+      "formula": "Bisection: midpoint and sign test; after n cuts width=(b₀−a₀)/2^n\nSecant: x_(n+1)=x_n−f(x_n)(x_n−x_(n−1))/(f(x_n)−f(x_(n−1)))\nFalse position uses the secant intersection but retains the bracket\nLocal secant order φ=(1+√5)/2 under simple-root smoothness assumptions",
+      "assumptions": [
+        "A bracketing guarantee requires continuity and opposite endpoint signs. Secant denominators must be nonzero. Bisection’s midpoint error is at most half the current width; a small residual alone need not imply a small input error without a slope bound."
+      ],
+      "derivation": [
+        "Verify a valid bracket and choose a stopping criterion.",
+        "Update by midpoint or secant intersection, preserving the bracket when the method requires it.",
+        "Compare error sequences with an independent high-accuracy reference and state local convergence assumptions."
+      ],
+      "example": "f(x)=x³−3x−4 changes sign on [2,3] and is increasing there. Bisection, secant from 2 and 3, and false position converge to its unique root near 2.1958. Bisection halves its bracket every step; secant approaches its stated local superlinear order.",
+      "pitfall": "False position can leave one endpoint fixed for many iterations; its bracket width need not halve. A secant step need not stay inside the original bracket.",
+      "question": "Which method retains a guaranteed sign bracket without derivative information?",
+      "answer": "Bisection, and false position when its sign-preserving update is applied correctly.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_roots. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "polynomial-interpolation",
+      "title": "Polynomial interpolation",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Interpolation constructs the unique polynomial of bounded degree matching distinct-node data, but matching the nodes does not guarantee a small between-node error.",
+      "url": "/math/polynomial-interpolation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "horner-polynomial-evaluation"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Interpolation constructs the unique polynomial of bounded degree matching distinct-node data, but matching the nodes does not guarantee a small between-node error.",
+      "formula": "Lagrange p(x)=Σ_i y_i ∏_(j≠i)(x−x_j)/(x_i−x_j)\nNewton: coefficients are divided differences\nf(x)−p(x)=f^(n+1)(ξ)/(n+1)! ·∏_(i=0)^n(x−x_i) under smoothness hypotheses",
+      "assumptions": [
+        "Nodes must be distinct. Error formulas require enough derivatives on a containing interval; extrapolation is especially sensitive. Chebyshev-like nodes can mitigate endpoint oscillation but do not repair noisy data automatically."
+      ],
+      "derivation": [
+        "Build Lagrange terms or divided differences without duplicate nodes.",
+        "Verify interpolation at every node.",
+        "Check between-node error and compare node choices when increasing degree."
+      ],
+      "example": "For f=x³−2x+3 at nodes (−2,.5,3), the quadratic interpolant is (3/2)x²+(7/2)x. At x=1 it gives 5 while f(1)=2; the error is (x+2)(x−.5)(x−3)=−3 there. Sampling 1/(1+16x²) on equispaced versus Chebyshev nodes illustrates growing endpoint error in the former.",
+      "pitfall": "More equispaced nodes can worsen maximum error, the Runge phenomenon, even though every sampled value is matched exactly.",
+      "question": "Can two different degree-at-most-n polynomials match n+1 distinct nodes?",
+      "answer": "No. Their difference would have too many roots unless it were zero.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_interpolation. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "numerical-ode-solvers",
+      "title": "Numerical ODE solvers",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Time-stepping methods approximate an initial-value problem using local slope samples; accuracy order and stability both affect step choice.",
+      "url": "/math/numerical-ode-solvers/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "slope-fields-euler-method"
+        },
+        {
+          "type": "related",
+          "target": "linear-odes"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "SageMath documentation: symbolic and numerical mathematics",
+          "url": "https://doc.sagemath.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Time-stepping methods approximate an initial-value problem using local slope samples; accuracy order and stability both affect step choice.",
+      "formula": "Euler: y⁺=y+h f(t,y)\nHeun: k₁=f(t,y),k₂=f(t+h,y+hk₁),y⁺=y+h(k₁+k₂)/2\nRK4: four classical stages, weights (1,2,2,1)/6\nGlobal orders 1,2,4; local truncation orders 2,3,5 under smoothness assumptions",
+      "assumptions": [
+        "Use a well-posed ODE on a fixed finite interval. Report step size and error norm. Stiff systems can force explicit methods to use much smaller steps for stability than local accuracy alone suggests; implicit methods need separate solvers."
+      ],
+      "derivation": [
+        "Choose a method and step size from smoothness and stability needs.",
+        "Evaluate stages at their specified times and states.",
+        "Halve h and compare with an independent closed form to estimate global order."
+      ],
+      "example": "For y′=−1.7y+cos t,y(0)=.8, the exact solution is (1.7cos t+sin t)/3.89+(.8−1.7/3.89)e^(−1.7t). Euler, Heun and RK4 on [0,1] with h=.1,.05,.025 show approximate error factors 2,4,16 when h halves.",
+      "pitfall": "Local truncation order is one higher than the corresponding global order. A high-order explicit method is not automatically stable for a stiff problem.",
+      "question": "Can a stable continuous decay diverge numerically?",
+      "answer": "Yes. For explicit Euler, y′=λy has multiplier 1+hλ, which must lie in the stability region.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_odes. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }

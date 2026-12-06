@@ -971,6 +971,12 @@
       "why": ""
     },
     {
+      "from": "continued-fractions",
+      "to": "gcd-euclidean-algorithm",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "continuity-ivt",
       "to": "limits-of-functions",
       "type": "strict_prerequisite",
@@ -1285,6 +1291,12 @@
     {
       "from": "derivative-rules",
       "to": "ode-classification-solutions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "symbolic-differentiation-algorithm",
       "type": "related",
       "why": ""
     },
@@ -1775,6 +1787,12 @@
       "why": ""
     },
     {
+      "from": "expression-trees-canonical-forms",
+      "to": "polynomial-division-roots",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "feedback-stability",
       "to": "field-control-systems",
       "type": "application",
@@ -1891,6 +1909,18 @@
     {
       "from": "filter-banks-perfect-reconstruction",
       "to": "z-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "finite-fields",
+      "to": "modular-arithmetic-congruences",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "finite-fields",
+      "to": "polynomial-division-roots",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2383,6 +2413,18 @@
     {
       "from": "hessian",
       "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "horner-polynomial-evaluation",
+      "to": "numerical-errors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "horner-polynomial-evaluation",
+      "to": "polynomial-division-roots",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3162,6 +3204,12 @@
     },
     {
       "from": "linear-odes",
+      "to": "numerical-ode-solvers",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-odes",
       "to": "complex-exponential",
       "type": "strict_prerequisite",
       "why": ""
@@ -3828,6 +3876,12 @@
     },
     {
       "from": "newton-method",
+      "to": "root-finding-bracketing",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "newton-method",
       "to": "taylor-series",
       "type": "related",
       "why": ""
@@ -3882,6 +3936,12 @@
     },
     {
       "from": "numerical-errors",
+      "to": "horner-polynomial-evaluation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-errors",
       "to": "numerical-integration",
       "type": "related",
       "why": ""
@@ -3919,6 +3979,18 @@
     {
       "from": "numerical-integration",
       "to": "riemann-sums-definite-integral",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "numerical-ode-solvers",
+      "to": "linear-odes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-ode-solvers",
+      "to": "slope-fields-euler-method",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -4213,6 +4285,12 @@
     {
       "from": "polynomial-division-roots",
       "to": "quadratic-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "polynomial-interpolation",
+      "to": "horner-polynomial-evaluation",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -4766,6 +4844,18 @@
       "from": "riemann-sums-definite-integral",
       "to": "antiderivatives",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "root-finding-bracketing",
+      "to": "newton-method",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "root-finding-bracketing",
+      "to": "continuity-ivt",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -5413,6 +5503,18 @@
     {
       "from": "sums-of-random-variables",
       "to": "joint-marginal-distributions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "symbolic-differentiation-algorithm",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "symbolic-differentiation-algorithm",
+      "to": "expression-trees-canonical-forms",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -6110,6 +6212,11 @@
       "quadratic-functions",
       "conic-sections"
     ],
+    "continued-fractions": [
+      "floor-ceiling-modulo",
+      "gcd-euclidean-algorithm",
+      "continued-fractions"
+    ],
     "continuity-ivt": [
       "limits-of-functions",
       "continuity-ivt"
@@ -6243,6 +6350,15 @@
       "logarithm-rules",
       "exponential-logarithmic-models"
     ],
+    "expression-trees-canonical-forms": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "expression-trees-canonical-forms"
+    ],
     "feedback-stability": [
       "derivative-rules",
       "antiderivatives",
@@ -6255,6 +6371,18 @@
       "z-transform",
       "multirate-polyphase",
       "filter-banks-perfect-reconstruction"
+    ],
+    "finite-fields": [
+      "floor-ceiling-modulo",
+      "real-numbers-absolute-value",
+      "gcd-euclidean-algorithm",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "modular-arithmetic-congruences",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "finite-fields"
     ],
     "first-order-linear-equations": [
       "ode-classification-solutions",
@@ -6362,6 +6490,15 @@
     "hessian": [
       "gradient",
       "hessian"
+    ],
+    "horner-polynomial-evaluation": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "horner-polynomial-evaluation"
     ],
     "hypothesis-testing-neyman-pearson": [
       "bayes-rule",
@@ -6695,6 +6832,12 @@
       "riemann-sums-definite-integral",
       "numerical-integration"
     ],
+    "numerical-ode-solvers": [
+      "ode-classification-solutions",
+      "first-order-linear-equations",
+      "slope-fields-euler-method",
+      "numerical-ode-solvers"
+    ],
     "ode-classification-solutions": [
       "ode-classification-solutions"
     ],
@@ -6780,6 +6923,16 @@
       "function-transformations",
       "quadratic-functions",
       "polynomial-division-roots"
+    ],
+    "polynomial-interpolation": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "horner-polynomial-evaluation",
+      "polynomial-interpolation"
     ],
     "positive-semidefinite-matrices": [
       "positive-semidefinite-matrices"
@@ -6903,6 +7056,11 @@
     "riemann-sums-definite-integral": [
       "riemann-sums-definite-integral"
     ],
+    "root-finding-bracketing": [
+      "limits-of-functions",
+      "continuity-ivt",
+      "root-finding-bracketing"
+    ],
     "roots-of-unity": [
       "roots-of-unity"
     ],
@@ -7017,6 +7175,16 @@
       "conditional-probability",
       "joint-marginal-distributions",
       "sums-of-random-variables"
+    ],
+    "symbolic-differentiation-algorithm": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "polynomial-division-roots",
+      "expression-trees-canonical-forms",
+      "symbolic-differentiation-algorithm"
     ],
     "symmetric-matrices-principal-axes": [
       "eigenvalues-eigenvectors",
@@ -7433,6 +7601,14 @@
       "url": "../conic-sections/"
     },
     {
+      "category": "algebra",
+      "id": "continued-fractions",
+      "kind": "concept",
+      "summary": "A continued fraction nests reciprocal steps; its convergents give rational approximations connected to Euclidean division.",
+      "title": "Continued fractions and convergents",
+      "url": "../continued-fractions/"
+    },
+    {
       "category": "calculus",
       "id": "continuity-ivt",
       "kind": "concept",
@@ -7649,6 +7825,14 @@
       "url": "../exponential-logarithmic-models/"
     },
     {
+      "category": "algebra",
+      "id": "expression-trees-canonical-forms",
+      "kind": "concept",
+      "summary": "An expression tree stores operations and operands structurally; a canonical form chooses a consistent representative within a specified expression class.",
+      "title": "Expression trees and canonical forms",
+      "url": "../expression-trees-canonical-forms/"
+    },
+    {
       "category": "signals-systems",
       "id": "feedback-stability",
       "kind": "concept",
@@ -7803,6 +7987,14 @@
       "summary": "A two-channel analysis–synthesis bank filters and downsamples into two subbands, then upsamples and synthesizes an output that may contain distortion and alias terms.",
       "title": "Filter banks and perfect reconstruction",
       "url": "../filter-banks-perfect-reconstruction/"
+    },
+    {
+      "category": "abstract-advanced",
+      "id": "finite-fields",
+      "kind": "concept",
+      "summary": "A finite field supports addition, multiplication and division by every nonzero element; extension fields arise from irreducible polynomial quotients.",
+      "title": "Finite fields and polynomial construction",
+      "url": "../finite-fields/"
     },
     {
       "category": "differential-difference-equations",
@@ -7971,6 +8163,14 @@
       "summary": "Read second-order curvature without confusing a semidefinite test with a conclusion.",
       "title": "Hessian",
       "url": "../hessian/"
+    },
+    {
+      "category": "numerical-analysis",
+      "id": "horner-polynomial-evaluation",
+      "kind": "concept",
+      "summary": "Horner’s scheme evaluates a polynomial by nested multiplication, reusing partial results instead of computing each power independently.",
+      "title": "Horner polynomial evaluation",
+      "url": "../horner-polynomial-evaluation/"
     },
     {
       "category": "statistics-estimation",
@@ -8469,6 +8669,14 @@
       "url": "../numerical-integration/"
     },
     {
+      "category": "numerical-analysis",
+      "id": "numerical-ode-solvers",
+      "kind": "concept",
+      "summary": "Time-stepping methods approximate an initial-value problem using local slope samples; accuracy order and stability both affect step choice.",
+      "title": "Numerical ODE solvers",
+      "url": "../numerical-ode-solvers/"
+    },
+    {
       "category": "differential-difference-equations",
       "id": "ode-classification-solutions",
       "kind": "concept",
@@ -8579,6 +8787,14 @@
       "summary": "Polynomial division separates a dividend into divisor times quotient plus a lower-degree remainder; roots correspond to linear factors.",
       "title": "Polynomial division and roots",
       "url": "../polynomial-division-roots/"
+    },
+    {
+      "category": "numerical-analysis",
+      "id": "polynomial-interpolation",
+      "kind": "concept",
+      "summary": "Interpolation constructs the unique polynomial of bounded degree matching distinct-node data, but matching the nodes does not guarantee a small between-node error.",
+      "title": "Polynomial interpolation",
+      "url": "../polynomial-interpolation/"
     },
     {
       "category": "linear-algebra",
@@ -8773,6 +8989,14 @@
       "url": "../riemann-sums-definite-integral/"
     },
     {
+      "category": "numerical-analysis",
+      "id": "root-finding-bracketing",
+      "kind": "concept",
+      "summary": "Bracketing methods preserve a sign-changing interval; secant-style methods trade that safeguard for faster local convergence under suitable assumptions.",
+      "title": "Bracketing and secant root finding",
+      "url": "../root-finding-bracketing/"
+    },
+    {
       "category": "transforms-harmonic-analysis",
       "id": "roots-of-unity",
       "kind": "concept",
@@ -8947,6 +9171,14 @@
       "summary": "Independent sums combine laws by convolution and multiply moment-generating functions where those functions exist.",
       "title": "Sums of random variables",
       "url": "../sums-of-random-variables/"
+    },
+    {
+      "category": "calculus",
+      "id": "symbolic-differentiation-algorithm",
+      "kind": "concept",
+      "summary": "Symbolic differentiation traverses an expression tree and constructs a new tree using derivative rules, then simplifies it.",
+      "title": "Recursive symbolic differentiation",
+      "url": "../symbolic-differentiation-algorithm/"
     },
     {
       "category": "linear-algebra",
