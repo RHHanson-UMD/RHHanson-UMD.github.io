@@ -4117,6 +4117,18 @@
         {
           "type": "related",
           "target": "boolean-logic"
+        },
+        {
+          "type": "related",
+          "target": "predicate-logic-quantifiers"
+        },
+        {
+          "type": "related",
+          "target": "functions-injective-surjective"
+        },
+        {
+          "type": "related",
+          "target": "inclusion-exclusion"
         }
       ],
       "references": [
@@ -4301,6 +4313,10 @@
         {
           "type": "related",
           "target": "power-series-solutions"
+        },
+        {
+          "type": "related",
+          "target": "mathematical-induction"
         }
       ],
       "references": [
@@ -5565,6 +5581,10 @@
         {
           "type": "related",
           "target": "exponent-rules"
+        },
+        {
+          "type": "related",
+          "target": "modular-arithmetic-congruences"
         }
       ],
       "references": [
@@ -9984,6 +10004,10 @@
         {
           "type": "related",
           "target": "balanced-search-trees"
+        },
+        {
+          "type": "related",
+          "target": "trees-graph-basics"
         }
       ],
       "courses": [
@@ -15142,6 +15166,510 @@
       "question": "What must the total probability remain after one step?",
       "answer": "One, because the columns sum to one.",
       "verification": "Independent standard-library checks in tests/test_math_batch_s.py: test_markov. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "predicate-logic-quantifiers",
+      "title": "Predicates and quantifiers",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "A predicate becomes a truth-valued statement after its variables are assigned; quantifiers state whether it holds for every or at least one element of a domain.",
+      "url": "/math/predicate-logic-quantifiers/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "boolean-logic"
+        },
+        {
+          "type": "related",
+          "target": "set-theory"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A predicate becomes a truth-valued statement after its variables are assigned; quantifiers state whether it holds for every or at least one element of a domain.",
+      "formula": "¬(∀x P(x)) ⇔ ∃x ¬P(x); ¬(∃x P(x)) ⇔ ∀x ¬P(x)\n¬(∀x∃y P(x,y)) ⇔ ∃x∀y ¬P(x,y)",
+      "assumptions": [
+        "Domains and bound/free variables must be explicit. Quantifier order generally matters; an existential choice after a universal variable may depend on that variable."
+      ],
+      "derivation": [
+        "Specify the domains and predicate.",
+        "Evaluate quantifiers from the inside out.",
+        "Negate by switching each quantifier and negating the final predicate."
+      ],
+      "example": "On D={−2,1,4}, let P(x,y) mean x+y=2. Then ∀x∃y P is true: choose y=2−x. But ∃y∀x P is false, since one fixed y cannot work for all three distinct x values.",
+      "pitfall": "A different witness for each x does not establish one witness that works for every x.",
+      "question": "What does ∃x∀y ¬P mean?",
+      "answer": "One x makes P false for every y in the stated domain.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_quantifiers. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "proof-techniques",
+      "title": "Direct, contrapositive and contradiction arguments",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "A proof derives a claim from stated assumptions; a counterexample refutes a universal claim with one valid failing instance.",
+      "url": "/math/proof-techniques/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "predicate-logic-quantifiers"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A proof derives a claim from stated assumptions; a counterexample refutes a universal claim with one valid failing instance.",
+      "formula": "P⇒Q ⇔ ¬Q⇒¬P\nContradiction: assume the negation and derive an impossibility\nCases must cover the full stated domain",
+      "assumptions": [
+        "State the domain and implication direction. Testing finitely many instances is evidence, not a proof of an infinite universal statement."
+      ],
+      "derivation": [
+        "Identify hypotheses and conclusion before choosing a method.",
+        "Use direct consequences, a contrapositive or an explicit contradiction with valid assumptions.",
+        "Check boundary cases and attempt a counterexample to a proposed universal statement."
+      ],
+      "example": "For integers n, “5n+2 odd implies n odd” follows by contrapositive: an even n makes 5n+2 even. For a contradiction argument, √2=p/q in lowest terms would force p and then q even, contradicting lowest terms. The claim “n²>40 implies n>6” is refuted by n=−7.",
+      "pitfall": "Proving the converse Q⇒P does not prove P⇒Q. Examples supporting a claim are not a universal proof.",
+      "question": "How many counterexamples refute a universal claim?",
+      "answer": "One valid counterexample is sufficient.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_proofs. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "mathematical-induction",
+      "title": "Mathematical induction",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Induction proves a statement for all integers in a range by a valid starting case and a propagation step.",
+      "url": "/math/mathematical-induction/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "proof-techniques"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Induction proves a statement for all integers in a range by a valid starting case and a propagation step.",
+      "formula": "Weak induction: P(n₀) and [P(n)⇒P(n+1)]\nStrong induction: all P(n₀),…,P(n) may be used to prove P(n+1)",
+      "assumptions": [
+        "The index is integer and every needed starting case must be included. The induction hypothesis assumes only the preceding claims, not the target conclusion."
+      ],
+      "derivation": [
+        "Verify the initial case or cases directly.",
+        "State exactly what the induction hypothesis supplies.",
+        "Derive the next case and verify no gap in the index range remains."
+      ],
+      "example": "For n≥1, Σ_(k=1)^n(5k−2)=n(5n+1)/2; at n=1 both sides are 3, and adding 5(n+1)−2 gives the next formula. Another induction gives 3^n≥2n+1 for n≥0. Strong induction can handle recurrences requiring several earlier indices.",
+      "pitfall": "A step that only works for n≥2 cannot establish the case n=2 from a base at n=0 without an additional argument.",
+      "question": "Why can a false formula still have a valid-looking induction step?",
+      "answer": "Without a true base case, propagation can merely carry a false assumption forward.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_induction. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "relations-equivalence-orders",
+      "title": "Relations, equivalence and partial orders",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "A binary relation selects ordered pairs; its properties determine whether it groups elements into equivalence classes or orders them partially.",
+      "url": "/math/relations-equivalence-orders/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "set-theory"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A binary relation selects ordered pairs; its properties determine whether it groups elements into equivalence classes or orders them partially.",
+      "formula": "Reflexive: xRx; symmetric: xRy⇒yRx\nAntisymmetric: xRy and yRx⇒x=y; transitive: xRy and yRz⇒xRz\nEquivalence=reflexive+symmetric+transitive\nPartial order=reflexive+antisymmetric+transitive",
+      "assumptions": [
+        "A relation is defined on a stated set. Antisymmetric does not mean “never symmetric”: equal elements can relate both ways. A Hasse diagram omits reflexive and transitively implied edges."
+      ],
+      "derivation": [
+        "Enumerate the relation’s pairs or give a defining rule.",
+        "Test the property implications, including every required triple for transitivity.",
+        "Form equivalence classes or the cover edges of a partial order."
+      ],
+      "example": "On {a,b,c,d,e}, the blocks {a,c},{b,e},{d} define an equivalence relation with 9 ordered pairs. Divisibility on {1,3,6,15,30} is a partial order with cover edges 1→3,3→6,3→15,6→30,15→30.",
+      "pitfall": "Symmetry and antisymmetry are different properties; a relation may satisfy both or neither.",
+      "question": "Can equivalence classes overlap without being equal?",
+      "answer": "No. Two equivalence classes are disjoint or identical.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_relations. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "functions-injective-surjective",
+      "title": "Injective and surjective functions",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Injectivity distinguishes inputs by outputs, surjectivity reaches every codomain element, and a bijection has both properties.",
+      "url": "/math/functions-injective-surjective/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "function-composition-inverses"
+        },
+        {
+          "type": "related",
+          "target": "set-theory"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Injectivity distinguishes inputs by outputs, surjectivity reaches every codomain element, and a bijection has both properties.",
+      "formula": "Injective: f(x)=f(y)⇒x=y\nSurjective onto Y: every y∈Y equals f(x) for some x\nBijection ⇔ a two-sided inverse exists\nFinite equal-size domain/codomain: injective ⇔ surjective",
+      "assumptions": [
+        "The codomain is part of a surjectivity claim. The finite equal-size equivalence does not extend unchanged to infinite sets. Composition of injective maps is injective, and similarly for surjective maps."
+      ],
+      "derivation": [
+        "Compare repeated output values for injectivity.",
+        "Compare the attained range with the specified codomain.",
+        "When bijective, construct and verify the inverse on the entire codomain."
+      ],
+      "example": "For X={p,q,r},Y={2,5,9,14}, the map p↦5,q↦14,r↦2 is injective but misses 9. There are 24 injections X→Y and no surjections. In the reverse direction there are 36 surjections Y→X.",
+      "pitfall": "Changing only the declared codomain can change surjectivity without changing any function values.",
+      "question": "Why can a three-element set not map onto a four-element set?",
+      "answer": "Three inputs can supply at most three distinct outputs.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_functions. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "pigeonhole-principle",
+      "title": "The pigeonhole principle",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Distributing more objects than available capacity forces at least one group to exceed that capacity.",
+      "url": "/math/pigeonhole-principle/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "combinatorics"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Distributing more objects than available capacity forces at least one group to exceed that capacity.",
+      "formula": "N objects in k≥1 boxes ⇒ some box has at least ⌈N/k⌉ objects\nTo force r in one box, N>k(r−1) is sufficient",
+      "assumptions": [
+        "Objects are assigned to one box each and counts are nonnegative integers. The conclusion guarantees existence, not which box or the exact allocation."
+      ],
+      "derivation": [
+        "Define the objects and a complete box partition.",
+        "Compute the ceiling average or a maximum allowed total.",
+        "Check sharpness with a balanced allocation when possible."
+      ],
+      "example": "Eight requests sent to three handlers force one handler to receive at least 3. Allocation (3,3,2) attains that bound, so 4 is not guaranteed.",
+      "pitfall": "Rounding the average down loses the guaranteed integer lower bound.",
+      "question": "Does the principle identify the busiest handler?",
+      "answer": "No. It guarantees that one exists.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_pigeonhole. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "inclusion-exclusion",
+      "title": "Inclusion–exclusion",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Inclusion–exclusion corrects repeated counting by alternating sums of intersection sizes.",
+      "url": "/math/inclusion-exclusion/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "combinatorics"
+        },
+        {
+          "type": "related",
+          "target": "set-theory"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Inclusion–exclusion corrects repeated counting by alternating sums of intersection sizes.",
+      "formula": "|A∪B|=|A|+|B|−|A∩B|\nThree sets: sum singles−sum pair intersections+triple intersection\nGeneral: Σ_(nonempty I)(−1)^(|I|+1)|⋂_(i∈I)A_i|\nDerangements !n=n!Σ_(k=0)^n (−1)^k/k!",
+      "assumptions": [
+        "Sets are finite for the counting formulas here. Probability versions use the same finite union structure with probabilities."
+      ],
+      "derivation": [
+        "List the events or sets whose union is desired.",
+        "Count intersections systematically rather than guessing overlap corrections.",
+        "Combine with alternating signs and check by direct enumeration on small instances."
+      ],
+      "example": "A={a,c,f,h}, B={b,c,e,h,j}, C={a,d,e,h,k} have sizes 4,5,5, each pair intersection size 2 and triple size 1. Their union size is 9. For five labelled objects, the derangement formula gives 44 permutations with no fixed point.",
+      "pitfall": "Subtracting pair overlaps alone overcorrects a triple overlap; it must be added back.",
+      "question": "Why do intersections appear?",
+      "answer": "An element counted in several individual sets must end with total weight one in the union count.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_inclusion. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "gcd-euclidean-algorithm",
+      "title": "GCD and the Euclidean algorithm",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "The Euclidean algorithm repeatedly replaces a pair by divisor and remainder, while its extended form tracks an integer combination for the gcd.",
+      "url": "/math/gcd-euclidean-algorithm/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "floor-ceiling-modulo"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The Euclidean algorithm repeatedly replaces a pair by divisor and remainder, while its extended form tracks an integer combination for the gcd.",
+      "formula": "gcd(a,b)=gcd(b,a mod b)\nExtended form: ax+by=gcd(a,b)\nEvery integer greater than one has a unique prime factorization up to factor order (stated)",
+      "assumptions": [
+        "Use integers, not both zero, and a nonnegative gcd. Remainders follow a consistent Euclidean division convention. Bézout coefficients need not be unique."
+      ],
+      "derivation": [
+        "Perform successive divisions until the remainder is zero.",
+        "Back-substitute to express the last nonzero remainder as an integer combination.",
+        "Verify that combination and divisibility independently."
+      ],
+      "example": "544=2·221+102, 221=2·102+17, 102=6·17. Thus gcd(544,221)=17, with Bézout identity −2·544+5·221=17.",
+      "pitfall": "The final zero remainder is not the gcd; the last nonzero remainder is.",
+      "question": "What does gcd(a,b)=1 mean?",
+      "answer": "The integers are coprime; an integer combination can equal one.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_gcd. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "modular-arithmetic-congruences",
+      "title": "Modular arithmetic and congruences",
+      "category": "discrete-mathematics",
+      "secondary_categories": [],
+      "summary": "Congruence compares integers by their remainders; invertibility and compatibility determine which modular equations have solutions.",
+      "url": "/math/modular-arithmetic-congruences/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gcd-euclidean-algorithm"
+        },
+        {
+          "type": "related",
+          "target": "floor-ceiling-modulo"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Congruence compares integers by their remainders; invertibility and compatibility determine which modular equations have solutions.",
+      "formula": "a≡b mod m ⇔ m divides a−b, m>0\na inverse mod m exists iff gcd(a,m)=1\nax≡b mod m solvable iff gcd(a,m) divides b\nCRT: pairwise-coprime moduli give a unique class modulo their product\nRepeated squaring computes powers using O(log exponent) modular multiplications",
+      "assumptions": [
+        "Moduli are positive integers, typically greater than one. Noncoprime CRT systems require compatibility conditions and a different uniqueness modulus."
+      ],
+      "derivation": [
+        "Reduce residues and check gcd conditions.",
+        "Use an inverse or extended Euclid to solve a linear congruence.",
+        "For a system combine compatible classes and verify all original congruences."
+      ],
+      "example": "The inverse of 4 modulo 11 is 3. The system x≡2 mod 7,x≡5 mod 9 gives x≡23 mod 63. Equation 6x≡9 mod 15 has residues 4,9,14 modulo 15. Repeated squaring gives 7^23≡11 mod 19.",
+      "pitfall": "Division modulo m is not ordinary division: a nonunit cannot simply be cancelled without adjusting the solution classes.",
+      "question": "Can every nonzero residue modulo a composite m be inverted?",
+      "answer": "No. It must also be coprime to m.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_modular. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "trees-graph-basics",
+      "title": "Trees and basic graph structure",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Graph structure describes connectivity, cycles and traversability; a tree is connected and acyclic.",
+      "url": "/math/trees-graph-basics/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "set-theory"
+        },
+        {
+          "type": "related",
+          "target": "graph-traversal"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Discrete Mathematics: An Open Introduction",
+          "url": "https://discrete.openmathbooks.org/dmoi4.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Graph structure describes connectivity, cycles and traversability; a tree is connected and acyclic.",
+      "formula": "Undirected degree sum=2|E|\nFinite tree with n vertices has n−1 edges\nConnected graph has an Euler trail iff exactly 0 or 2 vertices have odd degree (ignoring isolated vertices)\nBipartite ⇔ no odd cycle",
+      "assumptions": [
+        "Graphs here are finite undirected simple graphs unless stated. Euler trails use every edge exactly once, unlike paths required to avoid repeated vertices. A connected n−1-edge graph is a tree; edge count without connectivity is insufficient."
+      ],
+      "derivation": [
+        "Build adjacency and count degrees.",
+        "Test connectivity and cycles separately.",
+        "Use degree parity for edge-covering trails and a two-colouring test for bipartiteness."
+      ],
+      "example": "On A–F, edges AB,AC,BD,BE,CF form a tree with 5 edges and degree sum 10. A bipartition is {A,D,E,F} and {B,C}. Separately AB,BC,CA,AD,DE has an Euler trail E-D-A-B-C-A, but the triangle makes it nonbipartite.",
+      "pitfall": "An Euler trail concerns edges, while a Hamiltonian path concerns vertices. The two conditions are not interchangeable.",
+      "question": "Can a tree contain a triangle?",
+      "answer": "No. A triangle is a cycle.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_t.py: test_graphs. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
