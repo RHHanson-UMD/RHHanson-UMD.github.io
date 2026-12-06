@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "figure_id": "asset-assets-favicon-svg",
+      "page": "assets/favicon.svg",
+      "basis": "original-computed",
+      "generator": "site/assets/favicon.svg",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "index-html-svg-1",
+      "page": "index.html",
+      "basis": "original-computed",
+      "generator": "site/index.html",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-bayes-rule-index-html-demo-bayes",
+      "page": "math/bayes-rule/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/foundations.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-clique-index-html-demo-clique",
+      "page": "math/clique/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/graph.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-complex-exponential-index-html-demo-complex-euler",
+      "page": "math/complex-exponential/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/foundations.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-discrete-convolution-index-html-demo-convolution",
+      "page": "math/discrete-convolution/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/foundations.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-gradient-descent-index-html-demo-descent",
+      "page": "math/gradient-descent/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/foundations.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-orthogonal-projection-index-html-demo-projection",
+      "page": "math/orthogonal-projection/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/foundations.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "math-sat-subset-sum-index-html-demo-subset-sum",
+      "page": "math/sat-subset-sum/index.html",
+      "basis": "original-computed",
+      "generator": "site/assets/math.js; site/assets/vendor/learning-core/subset-sum.js",
+      "reviewed": {
+        "date": "2026-12-05",
+        "by": "Codex inventory; owner confirmation pending"
+      }
+    }
+  ]
+}
