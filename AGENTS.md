@@ -78,7 +78,7 @@ In addition to the repository-specific requirements above, read:
 - [AI development](docs/standards/AI-DEVELOPMENT.md)
 - [Mathematical validation](docs/standards/MATHEMATICAL-VALIDATION.md)
 - [Integration workflow](docs/standards/INTEGRATION-WORKFLOW.md)
-- [Cross-platform development](docs/standards/CROSS-PLATFORM.md)
+- [Platform targets and portability](docs/standards/CROSS-PLATFORM.md): GitHub Pages first, a Linux static server second; local Windows is not a target
 - [Source provenance](docs/standards/SOURCE-PROVENANCE.md)
 - [Figure provenance](docs/standards/FIGURE-PROVENANCE.md)
 - [Public Learning Lab governance](docs/architecture/PUBLIC-LEARNING-LAB-GOVERNANCE.md)
