@@ -370,6 +370,10 @@
         {
           "type": "related",
           "target": "correlation"
+        },
+        {
+          "type": "related",
+          "target": "multirate-polyphase"
         }
       ],
       "references": [
@@ -910,6 +914,10 @@
         {
           "type": "related",
           "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
         }
       ],
       "references": [
@@ -1554,6 +1562,14 @@
         {
           "type": "recommended_prerequisite",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "probability-distributions"
+        },
+        {
+          "type": "related",
+          "target": "conditional-expectation"
         }
       ],
       "references": [
@@ -1713,6 +1729,10 @@
         {
           "type": "related",
           "target": "quadratic-forms"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
         }
       ],
       "references": [
@@ -1782,6 +1802,14 @@
         {
           "type": "related",
           "target": "bayes-rule"
+        },
+        {
+          "type": "related",
+          "target": "probability-axioms"
+        },
+        {
+          "type": "related",
+          "target": "independence"
         }
       ],
       "references": [
@@ -1863,6 +1891,10 @@
         {
           "type": "related",
           "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "conditional-expectation"
         }
       ],
       "references": [
@@ -2205,6 +2237,14 @@
         {
           "type": "related",
           "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "window-functions"
         }
       ],
       "references": [
@@ -2515,6 +2555,10 @@
         {
           "type": "related",
           "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "markov-chains"
         }
       ],
       "references": [
@@ -4032,6 +4076,10 @@
         {
           "type": "application",
           "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "taylor-series"
         }
       ],
       "references": [
@@ -4325,6 +4373,10 @@
         {
           "type": "related",
           "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "sequences-limits"
         }
       ],
       "references": [
@@ -4799,6 +4851,1067 @@
           "role": "Free public further reading; no material reproduced."
         }
       ]
+    },
+    {
+      "id": "probability-axioms",
+      "title": "Probability axioms and event limits",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Build probability from measurable events and distinguish finite from countable closure.",
+      "url": "/math/probability-axioms/",
+      "alternative_names": [
+        "sigma field",
+        "event limsup",
+        "union bound"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "sigma field",
+        "event limsup",
+        "union bound"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "set-theory"
+        },
+        {
+          "type": "related",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Introduction to Probability (free online text)",
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "A probability space consists of a sample space Ω, a σ-field F of events and a countably additive probability measure P. A field contains Ω and is closed under complements and finite unions; a σ-field also admits countable unions.",
+      "formula": "P(A)≥0; P(Ω)=1; disjoint A_k ⇒ P(⋃_k A_k)=Σ_k P(A_k)\nP(Aᶜ)=1−P(A); A⊆B ⇒ P(A)≤P(B)\nP(A∪B)=P(A)+P(B)−P(A∩B)\nP(A∪B∪C)=P(A)+P(B)+P(C)−P(A∩B)−P(A∩C)−P(B∩C)+P(A∩B∩C)\nP(⋃_k A_k)≤Σ_k P(A_k)\nA_n↑A ⇒ P(A_n)↑P(A); A_n↓A ⇒ P(A_n)↓P(A)\nlimsup A_n=⋂_N ⋃_(n≥N) A_n (infinitely often)\nliminf A_n=⋃_N ⋂_(n≥N) A_n (eventually always)",
+      "assumptions": [
+        "All events belong to one σ-field. Complements are relative to Ω; additivity requires pairwise disjoint events. Countable unions include finite unions by appending empty events.",
+        "Continuity from above uses finite measure, automatic for probability. Event limsup/liminf are sets of outcomes, not limits of the numeric probabilities."
+      ],
+      "derivation": [
+        "Partition B into A∩B and B∖A to derive monotonicity and the two-event formula; count the multiplicity of each membership pattern for the three-event identity.",
+        "Replace a union by disjoint first-occurrence pieces. Their probabilities sum exactly and are each bounded by the corresponding event probability, giving the union bound.",
+        "For increasing events, partition the union into A₁ and the successive differences. Countable additivity gives continuity from below; complements give continuity from above.",
+        "An outcome is in every tail union exactly when it appears infinitely often; it is in some tail intersection exactly when it appears at every sufficiently large index."
+      ],
+      "example": "On ten equally likely outcomes {0,…,9}, let A={0,1,2,3}, B={2,3,4}, C={3,4,5}. The union has mass 6/10. Inclusion–exclusion gives (4+3+3−2−1−2+1)/10=6/10. For uniform U on [0,1), the events [0,1−1/n) increase to [0,1), while [0,1/n) decrease to {0}; probabilities tend to 1 and 0.",
+      "pitfall": "Finite unions of half-open intervals [a,b) in [0,1) form a field, but not a σ-field: ⋃_(k≥1)[1/(2k+1),1/(2k)) has infinitely many separated components and cannot be a finite union of such intervals. Also limsup probabilities need not equal the probability of the event limsup.",
+      "question": "Can P(A∪B) equal P(A)+P(B) when A and B overlap in a null event?",
+      "answer": "Yes. The intersection term is zero. Disjointness is a sufficient set condition; overlap of probability zero also gives this equality.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_probability_axioms. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and conditional independence",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Check joint factorization at the right level of information.",
+      "url": "/math/independence/",
+      "alternative_names": [
+        "mutual independence",
+        "pairwise independence",
+        "conditional independence"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "mutual independence",
+        "pairwise independence",
+        "conditional independence"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-axioms"
+        },
+        {
+          "type": "related",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "correlation"
+        },
+        {
+          "type": "related",
+          "target": "covariance"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Introduction to Probability (free online text)",
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "Events are independent when joint probabilities factor. Mutual independence of a family requires every subfamily product, not only products for pairs. Conditional independence is the same factorization under the conditional law and can change when information is revealed.",
+      "formula": "A⊥B ⇔ P(A∩B)=P(A)P(B)\nMutual independence: P(⋂_(i∈S) A_i)=Π_(i∈S) P(A_i), all S with |S|≥2\nNumber of conditions for n events: 2^n−n−1\nIndependent variables: F_XY(x,y)=F_X(x)F_Y(y), all x,y (likewise joint pmf/pdf factorization)\nX⊥Y ⇒ g(X)⊥h(Y); E[XY]=E[X]E[Y]\nX⊥Y | Z ⇔ conditional joint law factors given Z, almost surely",
+      "assumptions": [
+        "n is a positive integer. CDF factorization is a general criterion; pmf or density factorization is used only when that representation exists, with density identities almost everywhere.",
+        "g,h are measurable. The expectation product statement assumes E|X| and E|Y| finite; independence then also ensures E|XY| finite. Conditional laws are understood up to null conditioning values."
+      ],
+      "derivation": [
+        "Factorization for all subfamilies includes pairs, but pair constraints omit higher-order intersections. Count all subsets and subtract the empty and singleton subsets.",
+        "Preimages of measurable sets under g and h turn transformed-variable events into events determined separately by X and Y, preserving independence.",
+        "For discrete variables, expand the joint expectation using product masses. The integrable continuous/general case follows by the same product-measure argument.",
+        "Conditioning selects a different law. A common latent cause can explain marginal dependence, while conditioning on a common effect can create dependence."
+      ],
+      "example": "On four equally likely outcomes {1,2,3,4}, take A={1,2}, B={1,3}, C={1,4}. Each pair meets only at outcome 1, so every pair has intersection probability 1/4=(1/2)(1/2), but A∩B∩C={1} has probability 1/4 rather than 1/8. For a common-cause example let Z be fair, and given Z let X,Y be independent Bernoulli variables with success probability 1/4 at Z=0 and 3/4 at Z=1. Marginally E[X]=E[Y]=1/2 and E[XY]=5/16, so X,Y are dependent despite conditional independence. Conversely take independent standard normal X,Y and observe Z=X+Y: given Z=z, X is normal with mean z/2 and variance 1/2 while Y=z−X, so the conditional covariance is −1/2 and X,Y are conditionally dependent.",
+      "pitfall": "Pairwise independence need not imply mutual independence. Zero covariance is weaker still: for X uniform on {−2,0,2} and Y=X², E[X]=E[XY]=0, yet Y is determined by X. Neither ordinary nor conditional independence implies the other in general.",
+      "question": "How many subfamily product conditions are needed for four events?",
+      "answer": "There are 2⁴−4−1=11: six pair, four triple and one four-event conditions.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_independence. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "probability-distributions",
+      "title": "Distribution functions, densities and quantiles",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Handle atoms and continuous mass without mixing endpoint conventions.",
+      "url": "/math/probability-distributions/",
+      "alternative_names": [
+        "CDF",
+        "PDF",
+        "PMF",
+        "quantile",
+        "inverse transform sampling"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "CDF",
+        "PDF",
+        "PMF",
+        "quantile",
+        "inverse transform sampling"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-axioms"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "jacobian-change-of-variables"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Introduction to Probability (free online text)",
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "This page uses the right-continuous CDF F(x)=P(X≤x). An alternative convention G(x)=P(X<x) is left-continuous: G(x)=F(x−), while F(x)=G(x+). A pmf lists atom masses; a pdf describes an absolutely continuous law through integration.",
+      "formula": "F(x)=P(X≤x); G(x)=P(X<x)\nP(a<X≤b)=F(b)−F(a); P(a≤X<b)=G(b)−G(a)\nP(a≤X≤b)=F(b)−F(a−); P(a<X<b)=G(b)−G(a+)\nP(X=x)=F(x)−F(x−)=G(x+)−G(x)\nAbsolutely continuous: F(b)−F(a)=∫_a^b f_X(t)dt\nMixed ac/discrete law: F=αF_ac+(1−α)F_d, 0≤α≤1\nQ(u)=inf{x:F(x)≥u}, 0<u<1; U∼Uniform(0,1) ⇒ Q(U) has CDF F",
+      "assumptions": [
+        "a<b are finite reals. Every CDF is nondecreasing, tends to 0 and 1 at the two infinities and has one-sided limits. A PDF exists only for an absolutely continuous law; a general law may also contain a singular continuous part.",
+        "The displayed two-component mixture is a class of mixed laws, not a universal decomposition: it excludes singular continuous mass. Quantiles use the right-continuous F and may be nonunique as inverse values on flat pieces; the infimum convention fixes Q."
+      ],
+      "derivation": [
+        "A CDF jump is the probability of the singleton, so subtracting the appropriate open/closed endpoints gives interval formulas under either convention.",
+        "For each positive integer m there are finitely many atoms of mass at least 1/m. Their countable union includes every positive atom, proving countability of jumps.",
+        "Under absolute continuity the integral of the density over a set is its probability. Adding an atom component gives the displayed mixed CDF.",
+        "For uniform U and the generalized inverse, Q(U)≤x exactly when U≤F(x), apart from irrelevant endpoint choices, so the output CDF is F."
+      ],
+      "example": "Take a law with mass 1/4 at −1 and mass 3/4 uniformly spread on [0,2]. Then F(−1)=1/4 but G(−1)=0. For −1<x<0 both equal 1/4; for 0≤x≤2 the continuous part contributes 3x/8. P(−1≤X<1)=G(1)−G(−1)=5/8, whereas P(−1<X≤1)=F(1)−F(−1)=3/8. Inverse sampling sets X=−1 for U≤1/4 and X=2(U−1/4)/(3/4) otherwise.",
+      "pitfall": "A density is not a point probability: Uniform(0,1/5) has density 5 but all singleton probabilities zero. Conversely no atoms does not guarantee a density: the Cantor law is continuous, concentrated on a zero-length set and singular with respect to length.",
+      "question": "Under the chosen convention, how do you recover the mass at x from F?",
+      "answer": "Subtract its left limit: P(X=x)=F(x)−F(x−). Using F(x)−F(x) would lose the atom.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_distributions_and_quantiles. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "conditional-expectation",
+      "title": "Conditional expectation as a predictor",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Treat conditioning as a random variable and an orthogonal mean-square predictor.",
+      "url": "/math/conditional-expectation/",
+      "alternative_names": [
+        "conditional mean",
+        "MMSE predictor",
+        "tower property"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "conditional mean",
+        "MMSE predictor",
+        "tower property"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "related",
+          "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "law-of-total-variance"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Introduction to Probability (free online text)",
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        },
+        {
+          "title": "Random Processes for Engineers (free preproduction book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "For discrete conditioning values, h(y)=Σ_x xP(X=x|Y=y); with a joint density, h(y)=∫x f_XY(x,y)/f_Y(y)dx where f_Y(y)>0. The random variable E[X|Y]=h(Y) is a version of the conditional expectation, characterized by matching expectations on events determined by Y.",
+      "formula": "E[(X−E[X|Y])g(Y)]=0\nE[aX+bW|Y]=aE[X|Y]+bE[W|Y]\nE[E[X|Y]]=E[X]; X⊥Y ⇒ E[X|Y]=E[X] a.s.\nE[g(Y)X|Y]=g(Y)E[X|Y]\nG⊆H ⇒ E[E[X|H]|G]=E[X|G]\nE[(X−g(Y))²]=E[(X−h(Y))²]+E[(h(Y)−g(Y))²], h(Y)=E[X|Y]",
+      "assumptions": [
+        "Real X and W are integrable; a,b are finite real constants for the basic definition/rules. For orthogonality and the MSE identity here assume X and g(Y) square-integrable, or use bounded g for the integrable orthogonality statement.",
+        "The taking-out rule uses bounded measurable g, or appropriate integrability of all displayed products. The tower statement uses nested σ-fields G⊆H. Conditional densities are used only where the marginal is positive; versions may differ on a Y-null set."
+      ],
+      "derivation": [
+        "Average X within each discrete Y-cell or under its conditional density. Integrating these averages over Y recovers the original expectation.",
+        "The defining cell-average property makes the residual average zero on every Y-event, so its product with any bounded measurable g(Y) has zero expectation; extend to L² by approximation.",
+        "Linearity, taking out Y-measurable factors and the nested tower property follow by testing both sides on the defining events of the smaller information field.",
+        "Write X−g(Y)=(X−h(Y))+(h(Y)−g(Y)). Orthogonality kills the cross term in the squared norm, leaving the MSE decomposition and optimality."
+      ],
+      "example": "Let Y=0 with probability 2/5 and Y=1 otherwise. At Y=0 let X be 0 or 2 equally likely; at Y=1 let X be 1 or 5 equally likely. Thus h(0)=1, h(1)=3, E[X]=11/5 and the optimal MSE is (2/5)·1+(3/5)·4=14/5. Predicting the constant 11/5 adds Var(h(Y))=24/25, giving total error 94/25.",
+      "pitfall": "E[X|Y] is a function of the observed random Y, not a single number. E[X|Y=y] is its evaluated version; changing h at a value with P(Y=y)=0 need not change h(Y) almost surely. Arbitrarily choosing values at null points is not a different predictive law.",
+      "question": "If X is already a square-integrable function of Y, what is E[X|Y]?",
+      "answer": "X itself almost surely. Its conditional residual and minimum mean-square error are zero.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_conditional_expectation. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "multivariate-gaussian",
+      "title": "Multivariate Gaussian vectors",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Separate joint Gaussian structure, singular covariance and conditional regression.",
+      "url": "/math/multivariate-gaussian/",
+      "alternative_names": [
+        "Gaussian vector",
+        "normal vector",
+        "Schur conditional covariance"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Gaussian vector",
+        "normal vector",
+        "Schur conditional covariance"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-moments"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-integrals"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "quadratic-forms"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        },
+        {
+          "type": "related",
+          "target": "block-inverse-woodbury"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free preproduction book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "A real random vector X is Gaussian when every real linear combination aᵀX is a one-dimensional Gaussian, allowing zero-variance constants. Its law is determined by mean μ and symmetric positive-semidefinite covariance R.",
+      "formula": "φ_X(u)=exp(juᵀμ−½uᵀRu)\nX=μ+PZ, Z∼N(0,I), R=PPᵀ\nAX+b∼N(Aμ+b,ARAᵀ)\nR≻0: f_X(x)=exp(−½(x−μ)ᵀR⁻¹(x−μ))/[(2π)^(d/2)√det R]\nJointly Gaussian components independent ⇔ R diagonal\nPartition (X_a,X_b): X_a|X_b=b∼N(μ_a+R_ab R_bb⁻¹(b−μ_b), R_aa−R_ab R_bb⁻¹R_ba)",
+      "assumptions": [
+        "All vectors/matrices are finite-dimensional and real; u has dimension d. Positive semidefiniteness permits singular Gaussian laws. A full d-dimensional Lebesgue density exists exactly when R is positive definite.",
+        "Z has independent standard-normal components; P may be a rectangular spectral factor. A positive-diagonal Cholesky factor applies when R is positive definite. The block conditional formula assumes R_bb invertible; equality is a conditional-law version, almost surely in the conditioning variable."
+      ],
+      "derivation": [
+        "The scalar Gaussian characteristic function applied to aᵀX gives exp(jaᵀμ−aᵀRa/2), which fixes all vector projections.",
+        "Factor R=PPᵀ and transform an independent standard-normal vector. Linear transformation propagates mean and covariance and preserves Gaussianity.",
+        "When P is invertible, changing variables gives the stated density and determinant normalization. When R is singular, a nonzero linear combination has zero variance and the law lies on a proper affine subspace.",
+        "Diagonal covariance makes the joint characteristic function factor, hence independence. For conditioning, subtract R_ab R_bb⁻¹(X_b−μ_b) from X_a; the Gaussian residual is uncorrelated with, and therefore independent of, X_b."
+      ],
+      "example": "Take μ=(1,−1), R=[[4,1],[1,2]] and P=[[2,0],[1/2,√7/2]]. Then PPᵀ=R and det R=7. Given X₂=1, X₁ is Gaussian with mean 1+(1/2)(1−(−1))=2 and variance 4−1/2=7/2. For A=[[1,2],[−1,1]], b=(2,0), AX+b has mean (1,−2) and covariance [[16,−1],[−1,4]].",
+      "pitfall": "Gaussian marginals alone are insufficient. Let V∼N(0,4), let S be an independent fair sign, and put W=SV. Both marginals are N(0,4) with covariance zero, but P(W=V)=1/2 and E[V²W²]=48 rather than 16. A nonsingular jointly Gaussian vector with that diagonal covariance would have independent components.",
+      "question": "Does (Z,2Z), for standard-normal Z, have a two-dimensional density?",
+      "answer": "No. It is Gaussian but has covariance [[1,2],[2,4]] of rank one and is confined to the line x₂=2x₁.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_gaussian_factor_density, test_gaussian_samples_and_conditioning. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "convergence-of-random-variables",
+      "title": "Convergence of random variables",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "State the mode of convergence before exchanging limits or interpreting paths.",
+      "url": "/math/convergence-of-random-variables/",
+      "alternative_names": [
+        "almost sure",
+        "in probability",
+        "in distribution",
+        "Borel Cantelli"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "almost sure",
+        "in probability",
+        "in distribution",
+        "Borel Cantelli"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "sequences-limits"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-axioms"
+        },
+        {
+          "type": "related",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free preproduction book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "Almost-sure convergence is pointwise convergence outside one null set. Probability convergence controls each fixed-error event, mean convergence controls an expected error power, and distribution convergence controls CDFs at continuity points of the limiting CDF.",
+      "formula": "X_n→X a.s.: P({lim_n X_n=X})=1\nX_n→X in P: P(|X_n−X|>ε)→0 for every ε>0\nX_n→X in L^r: E|X_n−X|^r→0, r>0\nX_n⇒X: F_n(x)→F_X(x) at every continuity point of F_X\na.s.⇒P; L^r⇒P via P(|X_n−X|>ε)≤E|X_n−X|^r/ε^r; P⇒D\nX_n⇒c constant ⇒ X_n→c in P\nBorel–Cantelli: ΣP(A_n)<∞ ⇒ P(limsup A_n)=0\nIndependent A_n and ΣP(A_n)=∞ ⇒ P(limsup A_n)=1",
+      "assumptions": [
+        "For comparisons involving a.s., P or L^r, all variables live on one probability space. Distribution convergence alone does not specify a coupling. Use positive r and finite error r-moments when asserting L^r convergence.",
+        "The second Borel–Cantelli statement assumes mutual independence of the events; the first does not. Fixed finite simulations cannot prove an almost-sure or asymptotic statement."
+      ],
+      "derivation": [
+        "Almost-sure convergence implies the fixed-error indicators tend to zero almost surely; bounded convergence gives probability convergence. Markov applied to the error power gives the L^r implication.",
+        "Sandwich P(X_n≤x) between probabilities for X≤x±ε and the error event to obtain distribution convergence. For a constant limit, choose continuity points just below and above c to recover probability concentration.",
+        "The first Borel–Cantelli lemma follows from P(⋃_(n≥N)A_n)≤Σ_(n≥N)P(A_n) and vanishing tails. For independent events the no-occurrence tail probability is bounded by exp(−ΣP(A_n)), giving the second lemma.",
+        "For each failed converse use the explicit counterexamples below; their probabilities or moments can be computed directly rather than guessed from sample plots."
+      ],
+      "example": "Let U₁,U₂,… be independent and uniform on [0,1), and put X_n=1_{U_n<1/√n}. Then P(X_n=1)=1/√n and every positive error moment tend to zero, but the events are independent with Σ1/√n=∞, so by the second Borel–Cantelli lemma X_n=1 infinitely often with probability one and there is no a.s. convergence. For a single uniform U, put Z_n=e^n·1_{U<e^(−n)}. Then Z_n→0 a.s. and in P, but E|Z_n|=1 for every n: P (or a.s.) does not imply L¹. Finally let V be a fair ±1 sign and W_n=(−1)^n V. Every W_n has the law of V, but odd n have P(|W_n−V|>1)=1, so D does not imply P to that coupled limit.",
+      "pitfall": "Convergence in probability does not guarantee convergence on each path, or even almost-sure convergence, as the independent-indicator example shows. Divergent probability sums without independence do not imply infinitely many occurrences with probability one: taking every A_n equal to one event of probability 1/3 gives limsup probability 1/3.",
+      "question": "How can the spike example be adapted to disprove P⇒L^r for any fixed r>0?",
+      "answer": "Use Z_n=e^(n/r)·1_{U<e^(−n)}. For each fixed ε its exceedance probability is at most e^(−n), which tends to zero, but E|Z_n|^r=1 for every n.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_convergence_counterexamples. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "laws-of-large-numbers-clt",
+      "title": "Laws of large numbers and the CLT",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Separate consistency of averages from the scale and assumptions of normal approximations.",
+      "url": "/math/laws-of-large-numbers-clt/",
+      "alternative_names": [
+        "weak LLN",
+        "strong LLN",
+        "central limit theorem",
+        "continuity correction"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "weak LLN",
+        "strong LLN",
+        "central limit theorem",
+        "continuity correction"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "convergence-of-random-variables"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "gaussian-moments"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Introduction to Probability (free online text)",
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        },
+        {
+          "title": "Random Processes for Engineers (free preproduction book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "Laws of large numbers describe averages approaching a population mean. The central limit theorem instead describes their centered fluctuations at scale 1/√n; it does not make each observation Gaussian.",
+      "formula": "IID E[X_i]=μ, Var(X_i)=σ²<∞: P(|X̄_n−μ|≥ε)≤σ²/(nε²)\nIID E|X_i|<∞ ⇒ X̄_n→μ almost surely (strong LLN)\nIID 0<σ²<∞ ⇒ √n(X̄_n−μ)/σ ⇒ N(0,1)\nS_n∼Bin(n,p): P(S_n≤k)≈Φ((k+1/2−np)/√(np(1−p)))",
+      "assumptions": [
+        "The weak-LLN bound here uses independent identically distributed finite-variance real data. The strong LLN needs integrability E|X_i|<∞, not finite variance. The CLT statement assumes iid data and strictly positive finite variance. The error threshold ε is strictly positive.",
+        "For the binomial approximation use 0<p<1, integer 0≤k≤n and sufficiently large np and n(1−p) for the intended accuracy. Continuity correction is an approximation, not an exact bound; convergence is at fixed standardized thresholds."
+      ],
+      "derivation": [
+        "Independence gives Var(X̄_n)=σ²/n. Chebyshev yields the stated tail bound and hence convergence in probability.",
+        "The strong LLN strengthens convergence under iid integrability; its statement is distinct from the variance-based Chebyshev proof and is not established by a finite simulation.",
+        "Standardizing the sum of centered iid finite-variance variables leads to the CLT. A Bernoulli count has mean np and variance np(1−p).",
+        "The integer event S_n≤k corresponds to a normal boundary at k+1/2; adding that half-unit accounts for the width of the last probability cell."
+      ],
+      "example": "For independent measurements with variance 9, n=400 gives P(|X̄−μ|≥1/2)≤9/(400·1/4)=0.09. For S∼Bin(100,0.4), the continuity-corrected approximation to P(S≤45) is Φ(5.5/√24), about 0.869; the exact binomial sum supplies an independent accuracy check.",
+      "pitfall": "Cauchy observations have no integrable mean. The average of n iid standard Cauchy variables is again standard Cauchy for every n, so averages do not concentrate at a finite constant. The CLT also does not assert an approximation accurate in all extreme tails at finite n.",
+      "question": "What happens to the usual CLT normalization if σ²=0?",
+      "answer": "It is undefined because division by σ is impossible. The observations equal μ almost surely, so the average is already μ and has no nondegenerate Gaussian fluctuation.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_lln_clt_and_cauchy. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "markov-chains",
+      "title": "Finite-state Markov chains",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Track transition structure before claiming stationary convergence.",
+      "url": "/math/markov-chains/",
+      "alternative_names": [
+        "stationary distribution",
+        "detailed balance",
+        "recurrence",
+        "periodic chain"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "stationary distribution",
+        "detailed balance",
+        "recurrence",
+        "periodic chain"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "conditional-probability"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "random-processes"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free preproduction book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "A discrete-time Markov chain has a next-state law depending on the present state rather than the whole past. For a finite homogeneous chain a row-stochastic matrix P gives one-step transition probabilities; row vectors describe state distributions.",
+      "formula": "P(X_(n+1)=j | X_n=i, past)=P_ij; P_ij≥0, Σ_j P_ij=1\nμ_n=μ_0 P^n; P^(m+n)_ij=Σ_k P^m_ik P^n_kj\nStationarity: πP=π, π_i≥0, Σπ_i=1\nDetailed balance: π_i P_ij=π_j P_ji\nPeriod(i)=gcd{n≥1:(P^n)_ii>0}\nFinite irreducible aperiodic chain: P^n_ij→π_j for every i,j",
+      "assumptions": [
+        "P is a fixed finite transition matrix. Communication means mutual reachability; an irreducible chain has one communicating class. Period is defined for states admitting a return; communicating states have the same period.",
+        "In a finite chain, closed communicating classes are recurrent (indeed positive recurrent); states outside all closed classes are transient. Every finite chain has a stationary law; irreducibility ensures uniqueness, and aperiodicity is additionally needed for convergence of all rows of P^n.",
+        "Detailed balance with a probability vector implies stationarity and reversibility for the stationary chain. It is sufficient, not necessary, for stationarity."
+      ],
+      "derivation": [
+        "Condition on the intermediate state k and sum to obtain Chapman–Kolmogorov and matrix multiplication of transition steps.",
+        "Reachability partitions states into communicating classes. A closed class cannot lose probability; irreducibility plus finite state count gives positive recurrence.",
+        "Solve the stationary equations with normalization. Summing detailed balance over i verifies πP=π.",
+        "Aperiodicity removes cyclic oscillation in an irreducible finite chain, allowing transition rows to approach its unique stationary law; the two-state alternating chain below shows why the hypothesis matters."
+      ],
+      "example": "Use P=[[1/2,1/2,0],[1/4,1/2,1/4],[0,1/2,1/2]]. All states communicate and self-loops give period one. Solving πP=π yields π=(1/4,1/2,1/4); detailed balance holds, for example (1/4)(1/2)=(1/2)(1/4). By contrast [[1/2,1/2],[0,1]] has transient state 0 and absorbing recurrent state 1, with stationary law (0,1).",
+      "pitfall": "P=[[0,1],[1,0]] has stationary law (1/2,1/2), yet P^(2n)=I and P^(2n+1)=P. Stationarity does not imply convergence from an arbitrary initial state.",
+      "question": "If an irreducible finite chain has any self-loop of positive probability, what is its period?",
+      "answer": "One. That state can return in one step, and communicating states share its period; convergence to the unique stationary law follows.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_markov_chains. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "sequences-limits",
+      "title": "Sequences, limits and completeness",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Use tail behavior and the Cauchy criterion instead of consecutive differences.",
+      "url": "/math/sequences-limits/",
+      "alternative_names": [
+        "epsilon N",
+        "Cauchy criterion",
+        "limsup",
+        "liminf"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "epsilon N",
+        "Cauchy criterion",
+        "limsup",
+        "liminf"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "interchanging-limits"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "OpenStax Calculus Volume 2 (free online text)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "A real sequence converges to L if its tail lies inside every positive-radius neighborhood of L. Tail suprema and infima define extended-real upper and lower limits even when the sequence oscillates or is unbounded.",
+      "formula": "a_n→L ⇔ ∀ε>0 ∃N ∀n≥N: |a_n−L|<ε\nlimsup a_n=lim_(N→∞) sup_(n≥N) a_n\nliminf a_n=lim_(N→∞) inf_(n≥N) a_n\nA finite real limit exists iff limsup=liminf is finite\nCauchy: ∀ε>0 ∃N ∀m,n≥N: |a_m−a_n|<ε\nIn ℝ: Cauchy ⇔ convergent; monotone bounded ⇒ convergent",
+      "assumptions": [
+        "The finite-limit definition uses real L. Tail suprema/infima are allowed to be ±∞. If they agree at +∞ or −∞ the sequence has that extended-real limit, not a finite real limit.",
+        "Completeness is a property of ℝ; a Cauchy sequence of rational numbers may have an irrational limit and therefore need not converge within ℚ."
+      ],
+      "derivation": [
+        "Two proposed distinct limits can be separated by disjoint neighborhoods of radius less than one-third their distance, contradicting simultaneous tail membership.",
+        "Tail suprema decrease and tail infima increase, so both have extended-real limits. If those limits agree finitely, their tail bounds squeeze the sequence.",
+        "A bounded increasing sequence approaches the supremum of its terms by the least-upper-bound property; reverse signs for decreasing sequences.",
+        "Convergent sequences are Cauchy by the triangle inequality. Conversely a real Cauchy sequence is bounded and has tail bounds whose gap must tend to zero, so completeness yields a limit."
+      ],
+      "example": "For a_n=(−1)^n+1/n, even terms approach 1 and odd terms approach −1, giving limsup 1 and liminf −1. The sequence b_n=3−1/n is increasing, bounded above by 3 and converges to 3.",
+      "pitfall": "Harmonic partial sums H_n have H_(n+1)−H_n=1/(n+1)→0 but are not Cauchy: H_(2n)−H_n=Σ_(k=n+1)^(2n)1/k≥1/2 for every n.",
+      "question": "Does equality of limsup and liminf at +∞ establish a finite limit?",
+      "answer": "No. It establishes divergence to +∞ in the extended-real sense; the finite-limit criterion also requires their common value to be finite.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_sequences_limits. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "span-basis-rank",
+      "title": "Span, bases and the four subspaces",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Describe all solutions and count free directions using rank–nullity.",
+      "url": "/math/span-basis-rank/",
+      "alternative_names": [
+        "linear independence",
+        "basis",
+        "rank nullity",
+        "fundamental subspaces"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "linear independence",
+        "basis",
+        "rank nullity",
+        "fundamental subspaces"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "matrix-decompositions"
+        },
+        {
+          "type": "related",
+          "target": "singular-value-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra, Spring 2010",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "The span of vectors is their set of finite linear combinations. Linear independence means only the all-zero coefficient list combines to zero. A basis is an independent spanning list, and its length is the dimension.",
+      "formula": "For A∈ℝ^(m×n): column space col(A)⊆ℝ^m, row space row(A)⊆ℝ^n\nnull(A)={x:Ax=0}; left null space=null(Aᵀ)\nrank(A)=dim col(A)=dim row(A)=r\nr+dim null(A)=n; r+dim null(Aᵀ)=m\nAx=b consistent ⇒ all solutions x=x₀+z, z∈null(A)\nrow(A)=null(A)^⊥; col(A)=null(Aᵀ)^⊥",
+      "assumptions": [
+        "Matrices here are finite and real; for complex spaces replace transpose by conjugate transpose for orthogonal complements. A consistent system has a specified particular solution x₀.",
+        "A basis must satisfy both independence and spanning. A list length equal to the ambient dimension alone guarantees neither."
+      ],
+      "derivation": [
+        "Row reduction exposes r pivot coordinates and n−r free coordinates in the homogeneous system, yielding rank–nullity.",
+        "Invertible row operations preserve row rank and column dependencies. The row-echelon form has r independent nonzero rows and r pivot columns, proving row-rank/column-rank equality.",
+        "If Ax=Ax₀=b then A(x−x₀)=0, and conversely adding any null vector preserves the right-hand side.",
+        "Every row is perpendicular to each homogeneous solution. The dimensions r and n−r complete the orthogonal-complement identification; apply the same argument to Aᵀ for the other pair."
+      ],
+      "example": "For A=[[1,2,3],[2,4,6]], rank is 1. A column basis is (1,2), a row basis is (1,2,3), null(A) has basis (−2,1,0),(−3,0,1), and null(Aᵀ) has basis (−2,1). For b=(5,10), all solutions are (5,0,0)+s(−2,1,0)+t(−3,0,1).",
+      "pitfall": "The three vectors (1,0,0),(2,0,0),(0,1,0) in ℝ³ are dependent and miss the third coordinate direction, so they are not a basis despite there being three of them.",
+      "question": "If a 4×6 matrix has rank 3, what are the dimensions of its two null spaces?",
+      "answer": "null(A) has dimension 6−3=3 and null(Aᵀ) has dimension 4−3=1.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_span_rank_nullity. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "taylor-series",
+      "title": "Taylor series and conditioning",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Control a local polynomial approximation and distinguish smoothness from analyticity.",
+      "url": "/math/taylor-series/",
+      "alternative_names": [
+        "Lagrange remainder",
+        "power series",
+        "condition number",
+        "analytic function"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Lagrange remainder",
+        "power series",
+        "condition number",
+        "analytic function"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "numerical-errors"
+        },
+        {
+          "type": "related",
+          "target": "hessian"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "OpenStax Calculus Volume 2 (free online text)",
+          "url": "https://openstax.org/details/books/calculus-volume-2",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "A Taylor polynomial matches derivatives at a center. A Taylor series represents the function only when its remainder tends to zero; having derivatives of every order is insufficient. Conditioning measures sensitivity of the mathematical function, not the quality of an algorithm.",
+      "formula": "T_n(x)=Σ_(k=0)^n f^(k)(a)(x−a)^k/k!\nf(x)−T_n(x)=f^(n+1)(ξ)(x−a)^(n+1)/(n+1)!\n|remainder|≤M|x−a|^(n+1)/(n+1)!\nPower-series radius R=1/limsup |c_n|^(1/n)\ne^x=Σ x^n/n!; sin x=Σ (−1)^n x^(2n+1)/(2n+1)!; cos x=Σ (−1)^n x^(2n)/(2n)!\nlog(1+x)=Σ_(n≥1)(−1)^(n+1)x^n/n; (1+x)^α=Σ_(n≥0) binom(α,n)x^n\nδf≈f′(x)δx; κ_rel=|xf′(x)/f(x)|",
+      "assumptions": [
+        "For the Lagrange remainder assume f has n+1 continuous derivatives on the interval joining a and x; ξ lies between them and M bounds the absolute (n+1)-st derivative there.",
+        "The exponential/sine/cosine series converge for every real x. The logarithm and general real binomial series above are asserted for |x|<1; endpoints require separate checks. Nonnegative integer α gives a terminating polynomial valid for all x.",
+        "The radius conventions are R=∞ when the limsup is zero and R=0 when it is infinite. Relative conditioning assumes x≠0 and f(x)≠0, differentiability and small relative perturbations; it is a first-order statement."
+      ],
+      "derivation": [
+        "Repeated integration of derivatives or the mean-value remainder theorem gives the Taylor polynomial and Lagrange error term.",
+        "Bound the derivative at ξ to obtain an explicit finite-order error bound. Convergence of a power series is determined by the root test; no general endpoint conclusion follows from the radius alone.",
+        "Insert derivatives at zero to obtain the standard series; for log and the generalized binomial, use their derivative recurrences and the interior convergence domain.",
+        "Linearize f(x+δx) and divide by f(x), writing δx=xε, to get relative sensitivity κ_rel. This says nothing by itself about roundoff stability."
+      ],
+      "example": "For e^0.2, T₂=1+0.2+0.2²/2=1.22. The error is at most e^0.2·0.2³/6, less than 0.00163. For f(x)=ln x at x=2, κ_rel=1/ln 2≈1.4427, so a small relative input error is amplified by about that factor.",
+      "pitfall": "Define f(0)=0 and f(x)=exp(−1/x²) for x≠0. Every derivative at zero is zero because exponential decay dominates each inverse power, but f(x)>0 away from zero. Its Taylor series at zero is identically zero and does not represent f on any neighborhood.",
+      "question": "For a logarithm series with radius 1, can you infer convergence at x=−1 from the radius alone?",
+      "answer": "No. Endpoint behavior is separate; here log(1+x) is singular at −1 and the series diverges there.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_taylor_and_conditioning. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "dft-fft",
+      "title": "DFT, FFT and convolution",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "Use the FFT as a fast algorithm for a precisely normalized finite transform.",
+      "url": "/math/dft-fft/",
+      "alternative_names": [
+        "radix 2 FFT",
+        "circular convolution",
+        "zero padding"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "radix 2 FFT",
+        "circular convolution",
+        "zero padding"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "roots-of-unity"
+        },
+        {
+          "type": "related",
+          "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "parseval-theorem"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "The N-point DFT maps one finite block to N Fourier coefficients. The FFT computes exactly the same mathematical transform by reusing smaller transforms. Periodic indexing makes DFT multiplication implement circular convolution.",
+      "formula": "X[k]=Σ_(n=0)^(N−1)x[n]e^(−j2πkn/N); x[n]=(1/N)Σ_(k=0)^(N−1)X[k]e^(j2πkn/N)\nX[k]=DTFT{x}(2πk/N), for x supported on 0,…,N−1\n(x⊛_N h)[n]=Σ_(r=0)^(N−1)x[r]h[(n−r) mod N] ↔ X[k]H[k]\nLinear convolution lengths L,M: pad to N≥L+M−1\nΣ|x[n]|²=(1/N)Σ|X[k]|²\nRadix 2: X[k]=E[k]+W_N^k O[k]; X[k+N/2]=E[k]−W_N^k O[k]",
+      "assumptions": [
+        "For radix 2, N=2^p with nonnegative integer p. E,O are the N/2-point DFTs of even/odd samples and k=0,…,N/2−1. General DFT lengths need another factorization or algorithm.",
+        "Counting every butterfly twiddle multiplication, including trivial ones, gives (N/2)log₂N complex multiplies and N log₂N additions; the direct sum has N² term multiplications in the corresponding naive count. Optimizing unit twiddles changes exact counts, not Θ(N log N).",
+        "Finite sequences are zero outside their stated supports for linear convolution. Circular convolution uses explicitly periodic extension. Zero padding changes grid density, not the duration or independent information of the measured data."
+      ],
+      "derivation": [
+        "Split the direct DFT sum into even and odd indices; the even exponent uses W_(N/2) and the odd part contributes one W_N^k factor.",
+        "Use W_N^(k+N/2)=−W_N^k to reuse the two smaller transforms for the second output half. There are N/2 butterflies at each of log₂N levels.",
+        "Expanding the inverse DFT of XH and using root orthogonality selects indices modulo N. Zero padding beyond the linear support prevents wrapped terms from colliding.",
+        "Root orthogonality also gives WᴴW=NI, proving the stated Parseval scaling."
+      ],
+      "example": "Let x=[2,−1,3] and h=[1,2]. Linear convolution is [2,3,1,6]. At N=3 the tail wraps, giving circular output [8,3,1]; padding both to N=4 recovers the full result. For N=8, the stated radix-2 count is 12 twiddle multiplies versus 64 naive direct term multiplies.",
+      "pitfall": "Using an FFT length shorter than L+M−1 silently aliases the convolution tail into early samples. Padding a fixed observation to a longer transform interpolates its DTFT but cannot resolve frequencies that the original observation cannot distinguish.",
+      "question": "Does an FFT of length 16 use a different normalization from the direct 16-point DFT?",
+      "answer": "No. An algorithm does not choose the convention; under the displayed definition both produce the same unnormalized forward transform and inverse scaling 1/16.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_dft_fft. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "window-functions",
+      "title": "Window functions and time-frequency analysis",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "Measure leakage and resolution under an explicit window convention.",
+      "url": "/math/window-functions/",
+      "alternative_names": [
+        "Hann",
+        "Hamming",
+        "Blackman",
+        "STFT",
+        "DPSS",
+        "Slepian"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Hann",
+        "Hamming",
+        "Blackman",
+        "STFT",
+        "DPSS",
+        "Slepian"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "sampling-aliasing"
+        },
+        {
+          "type": "related",
+          "target": "power-spectral-density"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "A window multiplies a finite segment before spectral analysis. Its DTFT spreads each spectral component into a main lobe and sidelobes. A sliding window forms the short-time Fourier transform (STFT). Longer windows improve frequency localization while shortening windows improves temporal localization.",
+      "formula": "Periodic length N, n=0,…,N−1: rectangular w[n]=1\nHann: ½−½cos(2πn/N); Hamming: 0.54−0.46cos(2πn/N)\nBlackman: 0.42−0.5cos(2πn/N)+0.08cos(4πn/N)\nDTFT{xw}(ω)=(1/2π)∫_(−π)^π X(θ)W(ω−θ)dθ\nSTFT S(m,ω)=Σ_n x[n]w[n−mR]e^(−jωn)\nOLA: Σ_m w[n−mR]=C≠0 ⇒ x[n]=Σ_m x[n]w[n−mR]/C\nDPSS: Σ_(q=0)^(N−1) K_nq v[q]=λv[n], K_nq=sin(2πW(n−q))/(π(n−q)), K_nn=2W",
+      "assumptions": [
+        "The window formulas are periodic, with denominator N, not the symmetric N−1 convention. They are set to zero outside 0,…,N−1. Main-lobe widths below are first-null to first-null in units of DFT bins 2π/N; sidelobes use peak magnitude relative to DC in dB.",
+        "For large N, reference widths/peak sidelobes are approximately: rectangular 2 bins/−13.3 dB, Hann 4/−31.5, Hamming 4/−42.7, Blackman 6/−58.1. Finite N and sampling grids introduce measurement error.",
+        "Periodic Hann with even N and hop R=N/2 has constant overlap-add sum 1 in the fully covered interior. This is analysis-windowed frames summed with rectangular synthesis; using Hann for both analysis and synthesis sums w², which is not constant at this hop. A square-root Hann pair has product Hann. Handle finite-signal boundaries with padding/normalization.",
+        "For DPSS, 0<W<1/2 is bandwidth in cycles/sample. The real symmetric concentration matrix has orthonormal eigenvectors; the largest eigenvalue maximizes energy fraction within [−W,W]. Only the eigenproblem definition is needed here."
+      ],
+      "derivation": [
+        "Time multiplication becomes periodic spectral convolution, so a sinusoid inherits a shifted window spectrum and leakage follows the sidelobes.",
+        "Cosine-sum windows cancel some sidelobes by combining shifted rectangular spectra, at the cost of broader main lobes. Compare widths and levels using one stated convention.",
+        "An inverse transform of a complete STFT frame returns x[n]w[n−mR]. Sum frames and divide by their nonzero overlap sum; for a periodic Hann shifted by N/2 the cosine terms cancel.",
+        "Integrating the finite-sequence spectrum over [−W,W] produces vᴴKv. The Rayleigh quotient vᴴKv/(vᴴv) is the concentration fraction, so its maximum is the largest eigenvalue."
+      ],
+      "example": "For N=8, periodic Hann is [0,(2−√2)/4,1/2,(2+√2)/4,1,(2+√2)/4,1/2,(2−√2)/4]. Every overlapping pair w[n]+w[(n+4) mod 8] equals 1. A 128-sample Hann has about a 4-bin main lobe and a peak sidelobe near −31.5 dB; rectangular gives a narrower 2-bin lobe but much larger sidelobes near −13.3 dB.",
+      "pitfall": "Lower sidelobes do not come free: the listed windows widen the main lobe. A narrow spectral plot from zero padding is denser interpolation, not improved resolution. Also Hann analysis plus Hann synthesis at 50% overlap is not the same as a single-Hann overlap-add identity.",
+      "question": "Why does a square-root Hann analysis/synthesis pair work at 50% overlap in the interior?",
+      "answer": "The product of the two windows is Hann, whose shifted sum is 1. Reconstruction still requires complete frame coverage and the stated transform normalization.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_window_spectra_and_overlap, test_stft_and_dpss. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "multirate-polyphase",
+      "title": "Multirate filtering and polyphase decomposition",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Move filtering to a lower rate while keeping aliasing and index phases explicit.",
+      "url": "/math/multirate-polyphase/",
+      "alternative_names": [
+        "decimation",
+        "interpolation",
+        "noble identities",
+        "Type I polyphase"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "decimation",
+        "interpolation",
+        "noble identities",
+        "Type I polyphase"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "z-transform"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "sampling-aliasing"
+        },
+        {
+          "type": "related",
+          "target": "roots-of-unity"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "references": [
+        {
+          "title": "Introduction to Digital Filters (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/filters/",
+          "role": "Free public further reading; original explanations and examples, no source content reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Discrete-Time Signal Processing, Fall 2005",
+          "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+          "role": "Free public further reading on multirate filtering; no material reproduced."
+        }
+      ],
+      "last_verified": "2026-12-05",
+      "definition": "Decimation retains every M-th sample; expansion inserts L−1 zeros between samples. Polyphase decomposition groups a filter by coefficient index modulo the rate factor, permitting computation of only the outputs that will be retained.",
+      "formula": "D_M x[n]=x[Mn]; U_L x[n]=x[n/L] if L divides n, 0 otherwise\nZ{U_Lx}(z)=X(z^L)\nZ{D_Mx}(z)=(1/M)Σ_(r=0)^(M−1)X(z^(1/M)e^(j2πr/M))\nDTFT decimation: Y(ω)=(1/M)Σ_r X((ω+2πr)/M); expansion: Y(ω)=X(Lω)\nNoble: D_M(H(z^M)*x)=H(z)*(D_Mx); U_L(H(z)*x)=H(z^L)*(U_Lx)\nH(z)=Σ_(r=0)^(M−1)z^(−r)E_r(z^M), E_r(z)=Σ_q h[qM+r]z^(−q)\ny[m]=Σ_r Σ_q h[qM+r]x[M(m−q)−r]\nRate L/M: y[m]=Σ_k x[k]h[mM−kL]",
+      "assumptions": [
+        "L,M are positive integers; sequences use integer bilateral indices. Formula sums use absolute convergence at nonzero z in a common ROC, or finite support as in the examples. The M-th-root choice in decimation only permutes its M branch terms.",
+        "The downsampler noble identity moves a filter expressed as H(z^M), meaning its nonzero coefficients occur at multiples of M; the upsampler identity replaces H(z) by H(z^L). Rational H gives a finite-order transfer description, but rationality alone does not permit moving an arbitrary filter unchanged. The identities also hold for suitable nonrational filters; index spacing is the essential condition.",
+        "For the displayed Type-I FIR form use causal h with N_h coefficients and zero extension. Full-rate filtering then discarding outputs costs about N_h multiplies per input sample; polyphase costs about N_h/M per input sample, or N_h per retained output, ignoring finite boundaries. A direct implementation already computing only retained outputs has the same savings.",
+        "For rational rate change, expand by L, filter at the expanded rate, then decimate by M. An ideal combined low-pass has cutoff at most π/max(L,M) there and interpolation passband gain L; practical filters approximate it. Expansion causes images and decimation causes aliasing without adequate filtering."
+      ],
+      "derivation": [
+        "Insert zero-valued indices into the z-series to get X(z^L). Average its M root branches for decimation: the root-of-unity sum cancels every index not divisible by M.",
+        "Write h at indices Mq for the downsampler identity, then evaluate the convolution at Mn. The upsampler identity follows by placing every input/filter index at a multiple of L.",
+        "Partition filter indices as qM+r to derive H(z) and the low-rate output formula. Each phase acts on x[Mm−r], so phases and delays must remain aligned.",
+        "In expansion-filter-decimation, a nonzero expanded input at kL contributes to retained time mM through h[mM−kL], yielding the rational-rate formula."
+      ],
+      "example": "Take x=[1,3,−2,4], h=[2,1,−1,3] and M=2. Filter-then-decimate gives [2,−2,15,12]. The two phase filters are E₀=[2,−1] and E₁=[1,3]; summing their correctly delayed low-rate contributions gives the same four values. For L=5,M=3 the output rate is 5/3 times the input rate after interpolation and anti-alias filtering.",
+      "pitfall": "Decimation can destroy information: x[n]=1 and x[n]=(−1)^n have identical every-second samples. Moving H(z) itself through a downsampler without replacing it by the required H(z^M) form is generally wrong even for a rational FIR filter. Zero insertion creates spectral images; it is not by itself smooth interpolation.",
+      "question": "For an 18-tap FIR followed by decimation by 3, what is the ideal steady-state multiply count per original input sample?",
+      "answer": "About 18/3=6 instead of 18 for full-rate filtering of all outputs. Each retained output still requires about 18 multiplies; boundary effects and specialized zero coefficients change exact counts.",
+      "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_multirate_polyphase. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
     }
   ]
 }
