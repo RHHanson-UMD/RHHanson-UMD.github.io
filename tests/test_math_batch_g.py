@@ -149,10 +149,8 @@ class BatchGTests(unittest.TestCase):
         self.assertTrue(all(v == a & b for v in tails_intersection))
 
     def test_independence(self):
-        outcomes = list(itertools.product((0, 1), repeat=3))
-        events = [{i for i, x in enumerate(outcomes) if predicate(x)} for predicate in
-                  (lambda x: x[0] == 1, lambda x: x[1] == 1, lambda x: x[0] != x[1])]
-        p = lambda event: F(len(event), 8)
+        events = [{1, 2}, {1, 3}, {1, 4}]
+        p = lambda event: F(len(event), 4)
         for a, b in itertools.combinations(events, 2):
             self.assertEqual(p(a & b), p(a)*p(b))
         self.assertNotEqual(p(set.intersection(*events)), math.prod(map(p, events)))
@@ -172,11 +170,16 @@ class BatchGTests(unittest.TestCase):
         joint11 = sum(v for (_, x, y), v in table.items() if x == y == 1)
         self.assertEqual(joint11, F(5, 16))
         self.assertNotEqual(joint11, F(1, 4))
-        # Independent fair bits become dependent on conditioning on their sum.
-        pairs = list(itertools.product((0, 1), repeat=2))
-        selected = [pair for pair in pairs if sum(pair) == 1]
-        conditional = lambda predicate: F(sum(predicate(x, y) for x, y in selected), len(selected))
-        self.assertNotEqual(conditional(lambda x, y: x == y == 1), conditional(lambda x, y: x == 1)*conditional(lambda x, y: y == 1))
+        # Independent standard normals become dependent given their sum:
+        # exact Schur complement of cov(X, Y, Z), then a fixed-seed check of
+        # the residual covariance (residuals X-Z/2, Y-Z/2 are independent of Z).
+        r_ab = [[F(1)], [F(1)]]
+        schur = [[int(i == j)-r_ab[i][0]*r_ab[j][0]/F(2) for j in range(2)] for i in range(2)]
+        self.assertEqual(schur, [[F(1, 2), F(-1, 2)], [F(-1, 2), F(1, 2)]])
+        rng = random.Random(2026)
+        draws = [(rng.gauss(0, 1), rng.gauss(0, 1)) for _ in range(40000)]
+        residual_cov = sum((x-(x+y)/2)*(y-(x+y)/2) for x, y in draws)/len(draws)
+        self.assertClose(residual_cov, -.5, .03)
         # Factorized law -> joint CDF and separate nonlinear maps factor too.
         px, py = {0: F(1, 3), 2: F(2, 3)}, {-1: F(3, 5), 3: F(2, 5)}
         law = {(x, y): a*b for x, a in px.items() for y, b in py.items()}
@@ -333,28 +336,26 @@ class BatchGTests(unittest.TestCase):
         self.assertEqual(len(rref([[1, 2], [2, 4]])[1]), 1)
 
     def test_convergence_counterexamples(self):
-        # Typewriter partitions: each outcome in [0,1) hits exactly one cell
-        # per level; every large level also contains missed cells.
-        points = [F(0), F(1, 7), F(1, 2), F(19, 20)]
-        for k in range(1, 12):
-            cells = [(F(j, 2**k), F(j+1, 2**k)) for j in range(2**k)]
-            for u in points:
-                indicators = [int(a <= u < b) for a, b in cells]
-                self.assertEqual(sum(indicators), 1)
-                self.assertIn(0, indicators)
-                self.assertIn(1, indicators)
-            self.assertEqual(sum((b-a for a, b in cells), F(0)), 1)
-            self.assertLessEqual(F(1, 2**k), F(1, k+1))
-        # Rare-spike moments by integrating the actual step function in two
-        # pieces. r=1,2,3; event length gives probability, not path behavior.
-        for n in (2, 5, 20, 100):
+        # Independent indicators with P(X_n=1)=1/sqrt(n): moments tend to
+        # zero, yet partial sums of 1/sqrt(n) diverge (integral bound), and
+        # the exact no-hit probability over n=N..4N is at most exp(-sqrt(N)).
+        for n_max in (10, 100, 1000):
+            partial = sum(1/math.sqrt(n) for n in range(1, n_max+1))
+            self.assertGreaterEqual(partial, 2*math.sqrt(n_max+1)-2)
+        for big in (16, 64, 256):
+            no_hit = math.prod(1-1/math.sqrt(n) for n in range(big, 4*big+1))
+            self.assertLessEqual(no_hit, math.exp(-math.sqrt(big)))
+        self.assertLess(1/math.sqrt(400), 1/math.sqrt(4))
+        # Exponential spikes: integrate the actual step function. r=1,2,3;
+        # every moment is 1, while each fixed u>0 sees zero once e^-n < u.
+        for n in (2, 5, 12):
             for r in (1, 2, 3):
-                amplitude = n**(1/r)
-                moment = simpson(lambda u: amplitude**r, 0, 1/n, 20)
+                amplitude = math.exp(n/r)
+                moment = simpson(lambda u: amplitude**r, 0, math.exp(-n), 20)
                 self.assertClose(moment, 1)
-            for u in (F(1, 7), F(1, 3), F(9, 10)):
-                if n > 1/u:
-                    self.assertEqual(n*int(u < F(1, n)), 0)
+            for u in (1/7, 1/3, 9/10):
+                if math.exp(-n) < u:
+                    self.assertEqual(math.exp(n)*int(u < math.exp(-n)), 0)
         # Equal distributions under alternating coupling, but odd terms differ
         # from the proposed common-space limit on every outcome.
         outcomes = (-1, 1)
