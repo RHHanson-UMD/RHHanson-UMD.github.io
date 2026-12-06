@@ -169,3 +169,123 @@ overlap, the later PR merges current `main` into its branch and regenerates
 agent's own implementation PR. Keep implementation, local
 validation, remote checks, owner approval, deployment and live verification as
 separate states; issue/PR checkpoints carry the latest evidence.
+
+
+## Mathematical Toolbox coverage (issue #33)
+
+Audited 2026-12-05 against portal commit `a069995` (including merged batches A–F).
+Evidence is the public topic inventory and section-to-record map in issue #33
+and its comments, checked against the actual registry fields and built pages;
+no private source document was used. This is a coverage audit, not a new
+mathematical verification or a claim about instructor coverage.
+
+The table separates named topic groups so a partially covered sheet row cannot
+hide an individual missing topic. Field names identify the exact authored
+sections inspected: `formula` and `assumptions` appear under Definition,
+`derivation` under Reasoning, `example`/`pitfall` under Worked example, and
+`question`/`answer` under Self-check. A broad title, link or formula for a
+different transform does not establish coverage. Trig families are represented
+by the explicitly listed sin/cos/tan and arcsin/arctan entries; no exhaustive
+list of every trig function is claimed.
+
+Topic-group totals: **70 covered, 2 partial, 3 missing** (75 groups). At the sheet-row level, 15 rows are covered and M11/M12 remain partial.
+All cited record IDs exist, are draft/cross_checked rather than planned, and
+have `site/math/<id>/index.html` pages. The mapping test checks these structural
+facts, not whether prose is mathematically complete.
+
+| Sheet | Topic group | Record id(s) and section | Status |
+| --- | --- | --- | --- |
+| M00 | Integer powers of i/j, negative powers and reciprocal of i | `exponent-rules`: formula, assumptions, example; `complex-arithmetic`: formula, example | Covered |
+| M00 | Real exponent laws and domains; roots | `exponent-rules`: definition, formula, assumptions, example, pitfall | Covered |
+| M00 | Factoring sums of exponentials | `exponent-rules`: formula, derivation, question, answer | Covered |
+| M01 | Power, logarithmic and exponential derivatives | `derivative-rules`: formula, assumptions, derivation, example | Covered |
+| M01 | Trigonometric and inverse-trigonometric derivatives | `derivative-rules`: formula, assumptions, derivation (sin/cos/tan, arcsin/arctan representatives) | Covered |
+| M01 | Product, quotient, chain and inverse-function rules | `derivative-rules`: formula, assumptions, derivation, pitfall | Covered |
+| M01 | Repeated real and complex exponential-kernel differentiation | `derivative-rules`: formula, assumptions, derivation | Covered |
+| M02 | Power and reciprocal antiderivatives | `antiderivatives`: formula, assumptions, derivation | Covered |
+| M02 | Exponential, trig and inverse-trig antiderivatives | `antiderivatives`: formula, assumptions, derivation | Covered |
+| M02 | Logarithmic and complex-kernel antiderivatives | `antiderivatives`: formula, assumptions, derivation, example | Covered |
+| M02 | Constants of integration and domain intervals | `antiderivatives`: definition, assumptions, pitfall | Covered |
+| M03 | Polynomial times exponential integrals and tails | `gaussian-integrals`: formula, assumptions, derivation, question, answer | Covered |
+| M03 | Completing the square; scalar full- and half-line Gaussian integrals | `gaussian-integrals`: formula, assumptions, derivation, example | Covered |
+| M03 | Radial integral | `gaussian-integrals`: formula, derivation | Covered |
+| M03 | Multivariate Gaussian normalization | `gaussian-integrals`: formula, assumptions, derivation, example, pitfall | Covered |
+| M04 | Substitution and integration by parts | `integration-techniques`: definition, formula, assumptions, derivation, example | Covered |
+| M04 | FTC with moving endpoints and full Leibniz rule | `leibniz-integral-rule`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M04 | Tonelli and Fubini hypotheses and failure | `interchanging-limits`: formula, assumptions, derivation, question, answer | Covered |
+| M04 | Domination for limit and derivative interchange | `interchanging-limits`: formula, assumptions, derivation, example, pitfall | Covered |
+| M04 | Improper power-integral convergence tests | `integration-techniques`: formula, assumptions, derivation, pitfall | Covered |
+| M05 | Jacobian matrix and absolute determinant | `jacobian-change-of-variables`: definition, formula, assumptions, derivation, question, answer | Covered |
+| M05 | Polar area and ball volume | `jacobian-change-of-variables`: formula, assumptions, derivation | Covered |
+| M05 | Density transformation: multiple inverse branches and support | `jacobian-change-of-variables`: formula, assumptions, derivation, example | Covered |
+| M05 | Atoms on flat pieces | `jacobian-change-of-variables`: assumptions, pitfall | Covered |
+| M06 | Logarithm identities and change of base | `logarithm-rules`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M06 | Positive-base exponent laws | `exponent-rules`: definition, formula, assumptions | Covered |
+| M06 | Floor/ceiling including negative inputs | `floor-ceiling-modulo`: definition, formula, assumptions, example | Covered |
+| M06 | Quotient and Euclidean remainder | `floor-ceiling-modulo`: formula, assumptions, derivation, example, pitfall | Covered |
+| M07 | Arithmetic sums and partial-sum subtraction | `series-and-sums`: formula, assumptions, derivation, example | Covered |
+| M07 | Finite/infinite geometric and weighted geometric sums | `series-and-sums`: formula, assumptions, derivation, example (weighted infinite series) | Covered |
+| M07 | Harmonic bounds | `series-and-sums`: formula, assumptions, derivation, pitfall | Covered |
+| M07 | Telescoping sums and products | `series-and-sums`: formula, assumptions, derivation, example, question, answer | Covered |
+| M07 | Exponential series | `series-and-sums`: formula, assumptions, derivation | Covered |
+| M08 | Permutations and combinations | `combinatorics`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M08 | Binomial theorem and factorial growth | `combinatorics`: formula, assumptions, derivation, example | Covered |
+| M08 | O/Ω/Θ and dominant-term bounds | `complexity-analysis`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M09 | Recursion-tree expansion | `recurrence-relations`: formula, assumptions, derivation, example | Covered |
+| M09 | Classical Master theorem and regularity condition | `master-theorem`: definition, formula, assumptions, derivation, example, question, answer | Covered |
+| M09 | Master-theorem nonapplicable cases | `master-theorem`: assumptions, pitfall (both logarithmic boundary tolls, failed regularity and unequal splits) | Covered |
+| M10 | Conjugate, magnitude and reciprocal | `complex-arithmetic`: definition, formula, assumptions, derivation, example | Covered |
+| M10 | Euler and trig identities | `complex-exponential`: definition, formula, derivation, example; `trig-identities`: formula, assumptions, derivation, example | Covered |
+| M10 | Roots-of-unity orthogonality | `roots-of-unity`: definition, formula, assumptions, derivation, example | Covered |
+| M10 | Finite complex exponential sums and removable singularities | `roots-of-unity`: formula, assumptions, derivation, example, pitfall | Covered |
+| M11 | DTFT forward/inverse pair, sign and normalization | `fourier-transform`: formula, assumptions, derivation | Covered |
+| M11 | Radians/sample versus cycles/sample | `fourier-transform`: formula, assumptions; angular-frequency units are stated, but the explicit normalized cycles/sample variable and conversion are absent | Partial — add explicit cycles/sample convention and conversion |
+| M11 | Transform existence | `fourier-transform`: assumptions (absolute convergence versus mean-square finite-energy interpretation) | Covered |
+| M11 | DTFT convolution/product duality | `discrete-convolution`: formula, example, pitfall; `z-transform`: formula, derivation; DFT/z convolution products exist, but DTFT convolution-to-product and pointwise-product-to-periodic-convolution rules are not stated | Partial — DTFT properties and hypotheses absent |
+| M11 | DTFT time-shift property | `fourier-transform`: no definition/formula/derivation/example for the DTFT time-shift rule; the DFT circular-shift warning in pitfall is not the rule | Missing — DTFT time-shift rule |
+| M11 | DTFT modulation property | `fourier-transform`: no definition/formula/derivation/example for modulation | Missing — DTFT modulation rule |
+| M11 | Parseval identity | `parseval-theorem`: definition, formula, assumptions, derivation, example | Covered |
+| M11 | Z-transform ROC and unit-circle condition | `z-transform`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M11 | Linear versus periodic convolution (extension check) | `discrete-convolution`: formula, example, pitfall (wrapped tail and zero-padding example) | Covered |
+| M12 | Matrix products and identity | `vectors-matrices`: definition, formula, assumptions, example | Covered |
+| M12 | Transpose/Hermitian-transpose/inverse order | `vectors-matrices`: formula, assumptions, derivation, example, pitfall | Covered |
+| M12 | Determinants and 2×2 inverse | `determinants-inverses`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M12 | Outer products | `vectors-matrices`: generic matrix product only; `singular-value-decomposition`: outer-product notation in formula without an outer-product definition or worked construction | Missing — explicit outer-product explanation |
+| M12 | Rank and rank(BBᴴ) | `singular-value-decomposition`: formula, assumptions (rank via real singular values); `determinants-inverses`: formula, assumptions, derivation, example (complex Gram rank identity) | Covered |
+| M13 | Block inverse and Schur complement | `block-inverse-woodbury`: definition, formula, assumptions, derivation, example | Covered |
+| M13 | Woodbury identity | `block-inverse-woodbury`: formula, assumptions, derivation, question, answer | Covered |
+| M13 | Dimensions, invertibility and failure cases | `block-inverse-woodbury`: assumptions, example, pitfall | Covered |
+| M14 | Real/complex inner products and norms | `cauchy-schwarz`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M14 | Cauchy–Schwarz for vectors, functions and random variables | `cauchy-schwarz`: formula, assumptions, derivation, example | Covered |
+| M14 | Projection onto subspaces (extension check) | `orthogonal-projection`: formula, derivation; `least-squares`: definition, formula, derivation | Covered |
+| M14 | Normal equations and full-rank versus deficient cases | `least-squares`: formula, assumptions, derivation, pitfall; `singular-value-decomposition`: formula, assumptions, derivation, example | Covered |
+| M14 | Completing Hermitian quadratic forms | `quadratic-forms`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M15 | Hermitian PSD versus PD | `positive-semidefinite-matrices`: definition, formula, assumptions, example, pitfall | Covered |
+| M15 | Spectral factors; determinant/eigenvalue relation | `positive-semidefinite-matrices`: formula, derivation; `eigenvalues-eigenvectors`: formula, derivation, example; `matrix-decompositions`: formula, assumptions, example | Covered |
+| M15 | Covariance matrices | `covariance`: definition, formula, assumptions, derivation, example; `positive-semidefinite-matrices`: derivation, answer | Covered |
+| M15 | Affine covariance propagation; variance of a linear functional | `covariance`: formula, assumptions, derivation | Covered |
+| M16 | Linearity and event indicators | `expectation`: formula, assumptions, derivation, example | Covered |
+| M16 | Independence versus uncorrelatedness | `expectation`: formula, assumptions; `covariance`: example, pitfall; `conditional-probability`: formula, pitfall | Covered |
+| M16 | Real moments and covariance terms in sums | `expectation`: formula, example (LOTUS); `variance`: formula, derivation, example; `covariance`: formula, derivation | Covered |
+| M16 | Tower rule and total variance | `law-of-total-variance`: definition, formula, assumptions, derivation, example, answer | Covered |
+| M16 | Gaussian fourth moments / Isserlis | `gaussian-moments`: definition, formula, assumptions, derivation, example, pitfall | Covered |
+| M16 | MGF/characteristic functions, moment/existence assumptions | `moment-generating-functions`: definition, formula, assumptions, example, pitfall; `derivative-rules`: formula, assumptions, derivation (moment/characteristic derivative identities) | Covered |
+
+The three existing-page extensions were also inspected explicitly:
+`complex-exponential` covers Euler, arithmetic and sampled periodicity, while
+negative i/j powers, roots-of-unity sums and trig identities are substantively
+covered on `exponent-rules`, `complex-arithmetic`, `roots-of-unity` and
+`trig-identities` instead of all being repeated on that page. Its core Euler
+content is covered; this is not a claim that every M00/M10 topic was added to
+that single record. `discrete-convolution` includes linear/circular wrapping
+and zero-padding in its formula, example and pitfall, but does not complete the
+M11 DTFT property gaps above. `orthogonal-projection` includes the full-rank
+subspace matrix projector and normal-equation derivation; `least-squares` and
+`singular-value-decomposition` supply the rank-deficient contrast.
+
+No catalog text, status, verification metadata, aliases or relationships were
+changed by this audit. M11 needs a coherent DTFT-properties explanation with
+explicit conventions, convergence hypotheses and independent formula checks;
+M12 needs an explicit outer-product definition/example and independent check.
+These remain follow-up work. Issue #33 should stay open. The separate suggested
+additions and issue #31 are not completed by this audit.
