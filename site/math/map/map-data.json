@@ -113,6 +113,18 @@
       "why": ""
     },
     {
+      "from": "amortized-analysis",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "amortized-analysis",
+      "to": "complexity-analysis",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "antiderivatives",
       "to": "integration-techniques",
       "type": "related",
@@ -211,6 +223,18 @@
     {
       "from": "autocorrelation",
       "to": "random-processes",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "balanced-search-trees",
+      "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "balanced-search-trees",
+      "to": "complexity-analysis",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -474,6 +498,12 @@
     },
     {
       "from": "combinatorics",
+      "to": "comparison-sorting-lower-bound",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "combinatorics",
       "to": "complexity-analysis",
       "type": "related",
       "why": ""
@@ -488,6 +518,24 @@
       "from": "combinatorics",
       "to": "set-theory",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "comparison-sorting-lower-bound",
+      "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "comparison-sorting-lower-bound",
+      "to": "selection-median-of-medians",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "comparison-sorting-lower-bound",
+      "to": "complexity-analysis",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -583,6 +631,18 @@
     {
       "from": "complexity-analysis",
       "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "minimum-spanning-trees",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "np-completeness-reductions",
       "type": "related",
       "why": ""
     },
@@ -1080,7 +1140,19 @@
     },
     {
       "from": "dynamic-programming",
+      "to": "parallel-work-depth",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
       "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "single-source-shortest-paths",
       "type": "related",
       "why": ""
     },
@@ -1623,6 +1695,12 @@
       "to": "field-algorithms-data-structures",
       "type": "application",
       "why": "Graph searches organize reachability and path computations."
+    },
+    {
+      "from": "graph-traversal",
+      "to": "balanced-search-trees",
+      "type": "related",
+      "why": ""
     },
     {
       "from": "graph-traversal",
@@ -2226,6 +2304,12 @@
     },
     {
       "from": "linear-programming",
+      "to": "max-flow-min-cut",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-programming",
       "to": "vector-norms-lp",
       "type": "related",
       "why": ""
@@ -2477,6 +2561,18 @@
       "why": ""
     },
     {
+      "from": "max-flow-min-cut",
+      "to": "linear-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "max-flow-min-cut",
+      "to": "graph-traversal",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "maximum-likelihood",
       "to": "field-statistics",
       "type": "application",
@@ -2515,6 +2611,18 @@
     {
       "from": "maximum-likelihood",
       "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "minimum-spanning-trees",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "minimum-spanning-trees",
+      "to": "graph-traversal",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2711,6 +2819,30 @@
       "why": ""
     },
     {
+      "from": "np-completeness-reductions",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "np-completeness-reductions",
+      "to": "sat-subset-sum",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "np-completeness-reductions",
+      "to": "boolean-logic",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "np-completeness-reductions",
+      "to": "clique",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "numerical-errors",
       "to": "field-numerical-computing",
       "type": "application",
@@ -2839,6 +2971,24 @@
     {
       "from": "orthogonality-principle",
       "to": "orthogonal-projection",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "parallel-work-depth",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parallel-work-depth",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parallel-work-depth",
+      "to": "complexity-analysis",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3060,6 +3210,12 @@
     },
     {
       "from": "probability-axioms",
+      "to": "universal-hashing",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
       "to": "set-theory",
       "type": "strict_prerequisite",
       "why": ""
@@ -3234,6 +3390,12 @@
     },
     {
       "from": "recurrence-relations",
+      "to": "amortized-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
       "to": "complexity-analysis",
       "type": "related",
       "why": ""
@@ -3253,6 +3415,12 @@
     {
       "from": "recurrence-relations",
       "to": "master-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "parallel-work-depth",
       "type": "related",
       "why": ""
     },
@@ -3377,6 +3545,24 @@
       "why": ""
     },
     {
+      "from": "sat-subset-sum",
+      "to": "np-completeness-reductions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "selection-median-of-medians",
+      "to": "comparison-sorting-lower-bound",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "selection-median-of-medians",
+      "to": "complexity-analysis",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "sequences-limits",
       "to": "cantor-function",
       "type": "related",
@@ -3463,6 +3649,18 @@
     {
       "from": "sigma-fields-measurability",
       "to": "set-theory",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "single-source-shortest-paths",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "single-source-shortest-paths",
+      "to": "graph-traversal",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3887,6 +4085,18 @@
       "why": ""
     },
     {
+      "from": "universal-hashing",
+      "to": "probability-axioms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "universal-hashing",
+      "to": "complexity-analysis",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "variance",
       "to": "entropy-mutual-information",
       "type": "related",
@@ -4042,6 +4252,10 @@
       "z-transform",
       "allpass-minimum-phase"
     ],
+    "amortized-analysis": [
+      "complexity-analysis",
+      "amortized-analysis"
+    ],
     "antiderivatives": [
       "derivative-rules",
       "antiderivatives"
@@ -4065,6 +4279,10 @@
       "covariance",
       "random-processes",
       "autocorrelation"
+    ],
+    "balanced-search-trees": [
+      "complexity-analysis",
+      "balanced-search-trees"
     ],
     "bayes-rule": [
       "bayes-rule"
@@ -4111,6 +4329,10 @@
     ],
     "combinatorics": [
       "combinatorics"
+    ],
+    "comparison-sorting-lower-bound": [
+      "complexity-analysis",
+      "comparison-sorting-lower-bound"
     ],
     "complex-arithmetic": [
       "complex-arithmetic"
@@ -4384,10 +4606,20 @@
     "matrix-transformations": [
       "matrix-transformations"
     ],
+    "max-flow-min-cut": [
+      "complexity-analysis",
+      "graph-traversal",
+      "max-flow-min-cut"
+    ],
     "maximum-likelihood": [
       "expectation",
       "variance",
       "maximum-likelihood"
+    ],
+    "minimum-spanning-trees": [
+      "complexity-analysis",
+      "graph-traversal",
+      "minimum-spanning-trees"
     ],
     "moment-generating-functions": [
       "expectation",
@@ -4419,6 +4651,11 @@
       "hessian",
       "newton-method"
     ],
+    "np-completeness-reductions": [
+      "boolean-logic",
+      "clique",
+      "np-completeness-reductions"
+    ],
     "numerical-errors": [
       "numerical-errors"
     ],
@@ -4436,6 +4673,10 @@
       "expectation",
       "orthogonal-projection",
       "orthogonality-principle"
+    ],
+    "parallel-work-depth": [
+      "complexity-analysis",
+      "parallel-work-depth"
     ],
     "parseval-theorem": [
       "fourier-transform",
@@ -4539,6 +4780,10 @@
     "sat-subset-sum": [
       "sat-subset-sum"
     ],
+    "selection-median-of-medians": [
+      "complexity-analysis",
+      "selection-median-of-medians"
+    ],
     "sequences-limits": [
       "series-and-sums",
       "sequences-limits"
@@ -4553,6 +4798,11 @@
       "set-theory",
       "probability-axioms",
       "sigma-fields-measurability"
+    ],
+    "single-source-shortest-paths": [
+      "complexity-analysis",
+      "graph-traversal",
+      "single-source-shortest-paths"
     ],
     "singular-value-decomposition": [
       "eigenvalues-eigenvectors",
@@ -4624,6 +4874,10 @@
     "trig-identities": [
       "trig-identities"
     ],
+    "universal-hashing": [
+      "complexity-analysis",
+      "universal-hashing"
+    ],
     "variance": [
       "expectation",
       "variance"
@@ -4656,6 +4910,14 @@
       "url": "../allpass-minimum-phase/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "amortized-analysis",
+      "kind": "concept",
+      "summary": "Amortized analysis bounds the total cost of a sequence, allowing expensive individual operations without assuming a probability distribution.",
+      "title": "Amortized analysis",
+      "url": "../amortized-analysis/"
+    },
+    {
       "category": "calculus",
       "id": "antiderivatives",
       "kind": "concept",
@@ -4678,6 +4940,14 @@
       "summary": "R_X[k] = E[X[n + k] X*[n]]: its symmetry, its bound at lag 0, its positive semidefiniteness, and how to estimate it.",
       "title": "Autocorrelation of a WSS process",
       "url": "../autocorrelation/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "balanced-search-trees",
+      "kind": "concept",
+      "summary": "Balanced search trees maintain logarithmic search paths while preserving the binary-search ordering invariant.",
+      "title": "Balanced search trees",
+      "url": "../balanced-search-trees/"
     },
     {
       "category": "probability",
@@ -4766,6 +5036,14 @@
       "summary": "Count ordered choices and subsets, expand binomials, and bound factorial growth.",
       "title": "Combinatorics",
       "url": "../combinatorics/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "comparison-sorting-lower-bound",
+      "kind": "concept",
+      "summary": "A comparison decision tree distinguishes the possible relative orders of distinct keys by its leaves.",
+      "title": "Comparison sorting lower bound",
+      "url": "../comparison-sorting-lower-bound/"
     },
     {
       "category": "algebra",
@@ -5348,12 +5626,28 @@
       "url": "../matrix-transformations/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "max-flow-min-cut",
+      "kind": "concept",
+      "summary": "A feasible flow respects capacities and conservation; residual edges describe how an augmentation can add or undo flow.",
+      "title": "Maximum flow and minimum cut",
+      "url": "../max-flow-min-cut/"
+    },
+    {
       "category": "statistics-estimation",
       "id": "maximum-likelihood",
       "kind": "concept",
       "summary": "Fit a probability model while checking boundaries, existence and the limits of information bounds.",
       "title": "Maximum likelihood estimation",
       "url": "../maximum-likelihood/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "minimum-spanning-trees",
+      "kind": "concept",
+      "summary": "An MST connects all vertices of a connected weighted undirected graph with minimum total edge weight.",
+      "title": "Minimum spanning trees",
+      "url": "../minimum-spanning-trees/"
     },
     {
       "category": "probability",
@@ -5396,6 +5690,14 @@
       "url": "../newton-method/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "np-completeness-reductions",
+      "kind": "concept",
+      "summary": "Polynomial-time reductions transfer solvability and hardness between decision problems by preserving yes/no answers.",
+      "title": "NP-completeness and reductions",
+      "url": "../np-completeness-reductions/"
+    },
+    {
       "category": "numerical-analysis",
       "id": "numerical-errors",
       "kind": "concept",
@@ -5426,6 +5728,14 @@
       "summary": "The affine linear MMSE predictor is the projection of a scalar target onto the span of a data vector and a constant.",
       "title": "The linear estimation orthogonality principle",
       "url": "../orthogonality-principle/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "parallel-work-depth",
+      "kind": "concept",
+      "summary": "Work counts total operations and depth counts the longest dependency chain; together they bound useful parallel speedup.",
+      "title": "Parallel work and depth",
+      "url": "../parallel-work-depth/"
     },
     {
       "category": "transforms-harmonic-analysis",
@@ -5564,6 +5874,14 @@
       "url": "../sat-subset-sum/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "selection-median-of-medians",
+      "kind": "concept",
+      "summary": "Selection finds an order statistic without fully sorting the input; pivot choice controls the recursion cost.",
+      "title": "Selection and median of medians",
+      "url": "../selection-median-of-medians/"
+    },
+    {
       "category": "calculus",
       "id": "sequences-limits",
       "kind": "concept",
@@ -5594,6 +5912,14 @@
       "summary": "A sigma-field is a collection of events closed under complement and countable union; measurability makes a map compatible with the events that can be observed.",
       "title": "Sigma-fields and measurability",
       "url": "../sigma-fields-measurability/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "single-source-shortest-paths",
+      "kind": "concept",
+      "summary": "Shortest-path methods repeatedly improve distance labels by relaxing edges, with algorithms chosen according to graph structure and edge signs.",
+      "title": "Single-source shortest paths",
+      "url": "../single-source-shortest-paths/"
     },
     {
       "category": "linear-algebra",
@@ -5682,6 +6008,14 @@
       "summary": "Connect real trigonometry and complex exponentials without changing angle conventions.",
       "title": "Trigonometric identities",
       "url": "../trig-identities/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "universal-hashing",
+      "kind": "concept",
+      "summary": "A universal hash family randomizes the function so every fixed pair of distinct keys has a small collision probability.",
+      "title": "Universal hashing",
+      "url": "../universal-hashing/"
     },
     {
       "category": "probability",

@@ -564,6 +564,10 @@
         {
           "type": "related",
           "target": "boolean-logic"
+        },
+        {
+          "type": "related",
+          "target": "np-completeness-reductions"
         }
       ],
       "references": [
@@ -4117,6 +4121,10 @@
         {
           "type": "related",
           "target": "set-theory"
+        },
+        {
+          "type": "related",
+          "target": "comparison-sorting-lower-bound"
         }
       ],
       "references": [
@@ -4201,6 +4209,14 @@
         {
           "type": "related",
           "target": "graph-traversal"
+        },
+        {
+          "type": "related",
+          "target": "amortized-analysis"
+        },
+        {
+          "type": "related",
+          "target": "parallel-work-depth"
         }
       ],
       "references": [
@@ -4300,6 +4316,14 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "minimum-spanning-trees"
+        },
+        {
+          "type": "related",
+          "target": "np-completeness-reductions"
         }
       ],
       "references": [
@@ -5498,6 +5522,10 @@
         {
           "type": "related",
           "target": "lebesgue-decomposition"
+        },
+        {
+          "type": "related",
+          "target": "universal-hashing"
         }
       ],
       "courses": [
@@ -8180,6 +8208,10 @@
         {
           "type": "related",
           "target": "lagrange-multipliers"
+        },
+        {
+          "type": "related",
+          "target": "max-flow-min-cut"
         }
       ],
       "courses": [
@@ -9744,6 +9776,10 @@
         {
           "type": "related",
           "target": "dynamic-programming"
+        },
+        {
+          "type": "related",
+          "target": "balanced-search-trees"
         }
       ],
       "courses": [
@@ -9812,6 +9848,14 @@
         {
           "type": "related",
           "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "single-source-shortest-paths"
+        },
+        {
+          "type": "related",
+          "target": "parallel-work-depth"
         }
       ],
       "courses": [
@@ -9845,6 +9889,627 @@
       "question": "Does memoization change the recurrence?",
       "answer": "No. It changes evaluation order and avoids repeated work; the same state definition and transitions are required.",
       "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_dp. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "comparison-sorting-lower-bound",
+      "title": "Comparison sorting lower bound",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "A comparison decision tree distinguishes the possible relative orders of distinct keys by its leaves.",
+      "url": "/math/comparison-sorting-lower-bound/",
+      "alternative_names": [
+        "decision tree"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "decision tree"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "combinatorics"
+        },
+        {
+          "type": "related",
+          "target": "selection-median-of-medians"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A comparison decision tree distinguishes the possible relative orders of distinct keys by its leaves.",
+      "formula": "n! leaves required; worst-case comparisons ≥⌈log₂(n!)⌉=Ω(n log n)\nMerge sort: O(n log n) comparisons\nStable counting sort: O(n+k); LSD radix: O(d(n+k)) with stable digit passes",
+      "assumptions": [
+        "Keys are distinct for the n! argument; comparisons have two outcomes. Counting sort assumes integer keys in a bounded range; radix costs depend on digit representation and range. Stability preserves the input order of equal keys and is essential for LSD radix passes, not for every possible counting-sort output."
+      ],
+      "derivation": [
+        "Count distinguishable input orders rather than arithmetic operations.",
+        "Bound the height of a binary decision tree with n! leaves.",
+        "Check the computational model before applying the bound to integer sorting."
+      ],
+      "example": "For keys (17,4,29,8,13), there are 120 relative orders, so a comparison tree needs at least 7 comparisons in its worst case. A fixed split merge sort has worst case 8. For tagged keys (17,a),(4,b),(17,c),(9,d),(4,e), stable counting sort returns (4,b),(4,e),(9,d),(17,a),(17,c).",
+      "pitfall": "The lower bound constrains comparison sorting; it does not forbid linear-time sorting when bounded integer representations provide extra information.",
+      "question": "Why must LSD digit passes be stable?",
+      "answer": "A pass must retain the order already established by less significant digits among equal current digits.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_sorting. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "selection-median-of-medians",
+      "title": "Selection and median of medians",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Selection finds an order statistic without fully sorting the input; pivot choice controls the recursion cost.",
+      "url": "/math/selection-median-of-medians/",
+      "alternative_names": [
+        "order statistic"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "order statistic"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "comparison-sorting-lower-bound"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Selection finds an order statistic without fully sorting the input; pivot choice controls the recursion cost.",
+      "formula": "Partition about pivot; recurse only into the part containing rank k\nRandomized selection: expected O(n)\nGroups of five: T(n)≤T(⌈n/5⌉)+T(7n/10+O(1))+O(n)=O(n)",
+      "assumptions": [
+        "Use finite comparable keys, a one-based requested rank 1≤k≤n and three-way partitioning for duplicates. Randomized expected time averages over internal pivot choices for each fixed input. Deterministic bounds include rounding and small base cases."
+      ],
+      "derivation": [
+        "Choose a pivot and split into smaller, equal and larger keys.",
+        "Subtract the size of discarded portions from the target rank.",
+        "For worst-case linear time, group by five and select the median of group medians."
+      ],
+      "example": "For (23,5,41,12,8,29,3), rank 4 is 12. A pivot of 8 leaves smaller keys (5,3), the equal key, and larger keys (23,41,12,29); the target becomes rank 1 of that larger set. Selecting 12 finishes without ordering the other large keys.",
+      "pitfall": "The usual one-level groups-of-three analysis gives T(n/3)+T(2n/3)+O(n), which does not establish linear time. This is an analysis limitation of that scheme, not an impossibility theorem for every variant.",
+      "question": "Is the expected randomized bound a guarantee for each pivot sequence?",
+      "answer": "No. Unlucky pivot sequences can take quadratic time.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_selection. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "universal-hashing",
+      "title": "Universal hashing",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "A universal hash family randomizes the function so every fixed pair of distinct keys has a small collision probability.",
+      "url": "/math/universal-hashing/",
+      "alternative_names": [
+        "load factor"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "load factor"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "probability-axioms"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Open Data Structures",
+          "url": "https://opendatastructures.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A universal hash family randomizes the function so every fixed pair of distinct keys has a small collision probability.",
+      "formula": "α=n/m; expected unsuccessful chaining search O(1+α)\nh_(a,b)(k)=((ak+b) mod p) mod m, 1≤a<p, 0≤b<p\nFor distinct k,l∈{0,…,p−1}: P(h(k)=h(l))≤1/m (stated)",
+      "assumptions": [
+        "p is prime, m≤p, and a,b are sampled uniformly independently of the fixed keys. Chaining permits α>1; open addressing needs empty slots (α<1) and a justified probing model. Simple uniform hashing is an assumption, not a property of every fixed function."
+      ],
+      "derivation": [
+        "Choose the universe, table size and collision strategy.",
+        "Sample a function from the family and place each key in its bucket.",
+        "Average over functions when applying the collision guarantee; distinguish chain length from probe cost."
+      ],
+      "example": "Use p=17,m=5,a=5,b=2 and keys (1,3,8,11,14,16). Their buckets are (2,0,3,1,4,4). Chaining gives load 6/5 and a two-key chain in bucket 4. Exhausting all 272 choices of (a,b) checks the collision bound for every pair of universe keys.",
+      "pitfall": "A fixed function can have adversarial inputs. Distinct integers that agree modulo p are not distinct keys in the stated finite-universe guarantee.",
+      "question": "Can a chained table have load above one?",
+      "answer": "Yes. Several keys can occupy one bucket; expected search costs grow with load.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_hashing. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "balanced-search-trees",
+      "title": "Balanced search trees",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Balanced search trees maintain logarithmic search paths while preserving the binary-search ordering invariant.",
+      "url": "/math/balanced-search-trees/",
+      "alternative_names": [
+        "red black tree",
+        "2–3 tree"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "red black tree",
+        "2–3 tree"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "graph-traversal"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Open Data Structures",
+          "url": "https://opendatastructures.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Balanced search trees maintain logarithmic search paths while preserving the binary-search ordering invariant.",
+      "formula": "Red-black: root/NIL black; no red parent–child pair; equal black count on every path to NIL\nh≤2log₂(n+1)\n2–3 tree: one or two keys per internal node, all leaves at equal depth\nRotation preserves the in-order key sequence",
+      "assumptions": [
+        "Keys have a total order and duplicates need an explicit policy. Height here counts edges. NIL leaves participate in the red-black invariants. The height bound and balancing invariants concern the complete maintained tree after an operation."
+      ],
+      "derivation": [
+        "Insert by search order, then restore colour and structural invariants.",
+        "Check every root-to-NIL black count and every red edge.",
+        "Verify in-order ordering independently of colour and height checks."
+      ],
+      "example": "Insert (19,7,31,4,13,26,38,11). One valid red-black result has root 19 black, black children 7 and 31, black grandchildren 4,13,26,38, and red 11 as the left child of 13. In-order order is (4,7,11,13,19,26,31,38); height 3 is below 2log₂9.",
+      "pitfall": "An ordinary BST can become a chain even though its in-order traversal remains sorted. Sortedness alone does not establish balancing.",
+      "question": "Does a valid rotation change which keys are stored?",
+      "answer": "No. It preserves the key multiset and in-order order.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_trees. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "amortized-analysis",
+      "title": "Amortized analysis",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Amortized analysis bounds the total cost of a sequence, allowing expensive individual operations without assuming a probability distribution.",
+      "url": "/math/amortized-analysis/",
+      "alternative_names": [
+        "potential method"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "potential method"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Open Data Structures",
+          "url": "https://opendatastructures.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Amortized analysis bounds the total cost of a sequence, allowing expensive individual operations without assuming a probability distribution.",
+      "formula": "ĉ_i=c_i+Φ_i−Φ_(i−1); Σĉ_i=Σc_i+Φ_final−Φ_initial\nAggregate: bound total cost directly; accounting: charge credit; potential: store credit as Φ\nDoubling table append: O(1) amortized\nBinary increment with t trailing ones: cost t+1, Δpopcount=1−t, amortized cost 2",
+      "assumptions": [
+        "Actual cost counts element writes including copies for tables, and flipped bits for an unbounded binary counter. Potential must be bounded below and initial potential accounted for. A fixed-width counter that wraps has a separate boundary case."
+      ],
+      "derivation": [
+        "Choose an exact cost model and a potential reflecting stored work.",
+        "Compute actual cost and potential change for every operation.",
+        "Telescope the changes and relate the resulting sequence bound to individual worst-case costs."
+      ],
+      "example": "A table starting empty with capacity 1 doubles when full. Eight appends have write costs (1,2,3,1,5,1,1,1), total 15. With Φ=max(0,2n−capacity), initial potential 0 and final 8, amortized total is 23. Eight binary increments from zero flip 15 bits; popcount potential ends at 1, giving amortized total 16.",
+      "pitfall": "Amortized is not average-case over random inputs. A single resizing append can still cost linear time.",
+      "question": "Why does a nonnegative final potential help an upper bound?",
+      "answer": "Actual total is amortized total minus the final potential plus the initial potential.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_amortized. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "minimum-spanning-trees",
+      "title": "Minimum spanning trees",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "An MST connects all vertices of a connected weighted undirected graph with minimum total edge weight.",
+      "url": "/math/minimum-spanning-trees/",
+      "alternative_names": [
+        "Kruskal",
+        "Prim"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Kruskal",
+        "Prim"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "graph-traversal"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An MST connects all vertices of a connected weighted undirected graph with minimum total edge weight.",
+      "formula": "Cut property: a light crossing edge can extend an MST-compatible forest\nCycle property: a uniquely heaviest cycle edge belongs to no MST\nKruskal: sort edges, add if union–find components differ\nPrim: repeatedly add a light edge leaving the current tree\nDistinct weights ⇒ unique MST",
+      "assumptions": [
+        "The graph is finite, connected and undirected. With ties, light edges need not belong to every MST and a non-unique heaviest cycle edge cannot simply be declared excluded. A disconnected graph yields a minimum spanning forest."
+      ],
+      "derivation": [
+        "Choose edges that connect separate components without making a cycle.",
+        "Use cut/cycle criteria to explain the choices, then sum weights.",
+        "Compare complete spanning trees independently on a small graph."
+      ],
+      "example": "Use vertices A–E and edges AB:4,AC:9,BC:2,BD:6,CD:5,CE:11,DE:3. Kruskal selects BC,DE,AB,CD, total 14. Prim from A reaches the same tree. Distinct weights make it unique; exhaustive enumeration confirms the minimum.",
+      "pitfall": "A shortest-path tree minimizes paths from one root, not total tree weight. In this example a shortest route from A to D uses BD, while the MST route uses BC then CD.",
+      "question": "What does Kruskal reject after the endpoints become connected?",
+      "answer": "An edge that would create a cycle in its current forest.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_mst. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "single-source-shortest-paths",
+      "title": "Single-source shortest paths",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Shortest-path methods repeatedly improve distance labels by relaxing edges, with algorithms chosen according to graph structure and edge signs.",
+      "url": "/math/single-source-shortest-paths/",
+      "alternative_names": [
+        "Bellman Ford",
+        "edge relaxation"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Bellman Ford",
+        "edge relaxation"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "graph-traversal"
+        },
+        {
+          "type": "related",
+          "target": "dynamic-programming"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Shortest-path methods repeatedly improve distance labels by relaxing edges, with algorithms chosen according to graph structure and edge signs.",
+      "formula": "Relax u→v: d[v]←min(d[v],d[u]+w(u,v))\nShortest distances: δ(v)≤δ(u)+w(u,v) when finite\nBellman–Ford: |V|−1 full passes, then test a reachable improving edge\nDAG: relax once in topological order; O(V+E)",
+      "assumptions": [
+        "The graph is finite and directed; unreachable distances are +∞. A negative cycle reachable from the source makes distances unbounded below for vertices reachable from that cycle. Relaxation must not treat +∞ plus a negative weight as finite."
+      ],
+      "derivation": [
+        "Initialize the source distance to zero and other labels to infinity.",
+        "Use topological order for a DAG or repeated Bellman–Ford passes for general signed edges.",
+        "After the main passes, check reachable negative cycles before reporting finite shortest paths."
+      ],
+      "example": "Edges are A→B:4,A→C:9,B→C:−2,C→D:3,B→D:8,D→E:1,C→E:7. From A the distances are (0,4,2,5,6). Adding D→B:−6 creates the reachable cycle B→C→D→B of weight −5, so finite shortest distances for those downstream vertices no longer exist.",
+      "pitfall": "Dijkstra can fail with negative edges; see the separate graph-traversal counterexample. A negative edge alone is not a negative cycle.",
+      "question": "Why is one topological pass enough for a DAG?",
+      "answer": "Every predecessor has already had its outgoing edges processed when a vertex is processed.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_shortest. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "max-flow-min-cut",
+      "title": "Maximum flow and minimum cut",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "A feasible flow respects capacities and conservation; residual edges describe how an augmentation can add or undo flow.",
+      "url": "/math/max-flow-min-cut/",
+      "alternative_names": [
+        "residual network",
+        "Edmonds Karp"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "residual network",
+        "Edmonds Karp"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "graph-traversal"
+        },
+        {
+          "type": "related",
+          "target": "linear-programming"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A feasible flow respects capacities and conservation; residual edges describe how an augmentation can add or undo flow.",
+      "formula": "0≤f(u,v)≤c(u,v); inflow=outflow except at s,t\nResidual forward capacity c−f; reverse capacity f\nFord–Fulkerson augments any residual s–t path\nEdmonds–Karp chooses a BFS path: O(VE²)\nMaximum flow value = minimum s–t cut capacity (stated)",
+      "assumptions": [
+        "Use a finite directed network with distinct source/sink and nonnegative capacities. Integral capacities give integral augmentations and termination of Ford–Fulkerson; irrational capacities with poor path choices can prevent termination or convergence to the optimum."
+      ],
+      "derivation": [
+        "Find a residual path and its bottleneck capacity.",
+        "Augment and update both forward and reverse residual edges.",
+        "When no path remains, use residual reachability to construct a cut and compare its capacity with the flow."
+      ],
+      "example": "Use s→a:7,s→b:4,a→b:3,a→t:5,b→t:6. Augment s-a-t by 5, s-b-t by 4, then s-a-b-t by 2, reaching value 11. The cut {s} has capacity 11, so the flow and cut certify optimality.",
+      "pitfall": "Reverse residual edges are essential: an earlier routing decision may need to be undone. Ignoring them can stop below the maximum.",
+      "question": "Can a residual edge exist where the original network has none?",
+      "answer": "Yes. A positive flow creates a reverse residual edge.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_flow. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "np-completeness-reductions",
+      "title": "NP-completeness and reductions",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Polynomial-time reductions transfer solvability and hardness between decision problems by preserving yes/no answers.",
+      "url": "/math/np-completeness-reductions/",
+      "alternative_names": [
+        "polynomial reduction"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "polynomial reduction"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "clique"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "boolean-logic"
+        },
+        {
+          "type": "related",
+          "target": "sat-subset-sum"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Polynomial-time reductions transfer solvability and hardness between decision problems by preserving yes/no answers.",
+      "formula": "A≤pB: transform any A instance to an equivalent B instance in polynomial time\nP⊆NP; NP-hard: every NP problem reduces to B\nNP-complete: NP-hard and in NP\nSAT≤p3-SAT≤pCLIQUE≤pVERTEX-COVER (chain stated)\nG has k-clique ⇔ complement(G) has vertex cover of size |V|−k",
+      "assumptions": [
+        "These are decision problems with finite encodings and polynomial-time many-one reductions. Certificates must have polynomial length and be verifiable in polynomial time for membership in NP. The clique-to-cover step uses the complement graph."
+      ],
+      "derivation": [
+        "State the source and target problems and the transformation direction.",
+        "Show how a certificate in the target represents a source solution, and vice versa.",
+        "Bound transformation size/time; separate NP membership from hardness."
+      ],
+      "example": "For clauses (x∨¬y∨z) and (¬x∨y∨¬z), create six vertices, one per literal occurrence. Join occurrences in different clauses unless they contradict. The assignment x=true,y=true,z=false satisfies both; choosing x from the first clause and y from the second gives a 2-clique. Its complement graph has a vertex cover of size 4.",
+      "pitfall": "To show B hard, reduce a known-hard A to B. A fast transformation from B to an easy problem would have the opposite implication.",
+      "question": "Does NP-hard alone imply membership in NP?",
+      "answer": "No. NP-completeness additionally requires polynomially verifiable certificates.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_reductions. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "parallel-work-depth",
+      "title": "Parallel work and depth",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Work counts total operations and depth counts the longest dependency chain; together they bound useful parallel speedup.",
+      "url": "/math/parallel-work-depth/",
+      "alternative_names": [
+        "work span",
+        "parallel scan"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "work span",
+        "parallel scan"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "dynamic-programming"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Work counts total operations and depth counts the longest dependency chain; together they bound useful parallel speedup.",
+      "formula": "Unit-cost DAG: W=number of operations, D=longest dependency path\nmax(W/p,D)≤T_p≤W/p+D for a greedy scheduler (stated)\nBalanced reduction n=2^k: W=n−1,D=k\nBlelloch exclusive scan: 2(n−1) additions in 2log₂n synchronized levels",
+      "assumptions": [
+        "Use p≥1 processors, unit-time operations and dependency-respecting greedy scheduling without communication costs. The scan count excludes assignments/swaps and counts synchronized addition levels, not every machine instruction. Non-power-of-two inputs can be padded."
+      ],
+      "derivation": [
+        "Draw operation dependencies and count work independently of the schedule.",
+        "Find the longest dependency chain or synchronized levels for the specified algorithm.",
+        "Simulate finite-processor scheduling and compare its makespan with the stated bounds."
+      ],
+      "example": "For (6,−3,11,2,−8,5,17,1), balanced reduction gives sum 31 with 7 additions and depth 3. Exclusive scan gives (0,6,3,14,16,8,13,30), using 14 additions over 6 synchronized levels. For the reduction at p=2, a greedy schedule finishes in 4 time units, within max(7/2,3) and 7/2+3.",
+      "pitfall": "Lower depth can require more work, and real communication or memory contention can invalidate an ideal unit-cost speedup estimate.",
+      "question": "Can more than W/D processors keep improving ideal asymptotic speedup?",
+      "answer": "Beyond that scale the depth lower bound dominates; additional processors cannot shorten the dependency chain.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_l.py: test_parallel. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
