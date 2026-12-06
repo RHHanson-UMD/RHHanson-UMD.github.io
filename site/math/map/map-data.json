@@ -534,6 +534,12 @@
     },
     {
       "from": "cauchy-schwarz",
+      "to": "inner-product-spaces",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cauchy-schwarz",
       "to": "orthogonal-projection",
       "type": "related",
       "why": ""
@@ -542,6 +548,12 @@
       "from": "cauchy-schwarz",
       "to": "vectors-in-the-plane",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "change-of-basis",
+      "to": "linear-transformations-kernel-range",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -894,6 +906,12 @@
     },
     {
       "from": "conic-sections",
+      "to": "symmetric-matrices-principal-axes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conic-sections",
       "to": "quadratic-functions",
       "type": "strict_prerequisite",
       "why": ""
@@ -1109,6 +1127,12 @@
       "why": ""
     },
     {
+      "from": "cramers-rule-adjugate",
+      "to": "determinants-inverses",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "curve-sketching-extrema",
       "to": "mean-value-theorem",
       "type": "strict_prerequisite",
@@ -1279,6 +1303,18 @@
     {
       "from": "dft-fft",
       "to": "roots-of-unity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "diagonalization",
+      "to": "markov-matrices-steady-state",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "diagonalization",
+      "to": "eigenvalues-eigenvectors",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -1460,6 +1496,18 @@
       "from": "eigenvalues-eigenvectors",
       "to": "toeplitz-matrices",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "elementary-matrices-lu",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "elementary-matrices-lu",
+      "to": "gaussian-elimination-rref",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -1871,6 +1919,18 @@
       "why": ""
     },
     {
+      "from": "fundamental-subspaces-rank-nullity",
+      "to": "gaussian-elimination-rref",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "fundamental-subspaces-rank-nullity",
+      "to": "span-basis-rank",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "fundamental-theorem-of-calculus",
       "to": "antiderivatives",
       "type": "related",
@@ -1891,6 +1951,18 @@
     {
       "from": "fundamental-theorem-of-calculus",
       "to": "riemann-sums-definite-integral",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gaussian-elimination-rref",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-elimination-rref",
+      "to": "systems-of-equations-elimination",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2041,6 +2113,24 @@
     {
       "from": "gradient-descent",
       "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gram-schmidt-qr",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gram-schmidt-qr",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gram-schmidt-qr",
+      "to": "inner-product-spaces",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2240,6 +2330,18 @@
       "from": "independence",
       "to": "probability-axioms",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "inner-product-spaces",
+      "to": "cauchy-schwarz",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "inner-product-spaces",
+      "to": "orthogonal-projection",
+      "type": "related",
       "why": ""
     },
     {
@@ -2622,6 +2724,12 @@
     },
     {
       "from": "least-squares",
+      "to": "gram-schmidt-qr",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
       "to": "lagrange-multipliers",
       "type": "related",
       "why": ""
@@ -2753,6 +2861,18 @@
       "why": ""
     },
     {
+      "from": "linear-independence",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-independence",
+      "to": "vector-spaces-subspaces",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "linear-odes",
       "to": "field-circuits",
       "type": "application",
@@ -2843,6 +2963,18 @@
       "why": ""
     },
     {
+      "from": "linear-transformations-kernel-range",
+      "to": "matrix-transformations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-transformations-kernel-range",
+      "to": "fundamental-subspaces-rank-nullity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "lines-planes-space",
       "to": "vectors-3d-dot-cross",
       "type": "strict_prerequisite",
@@ -2916,6 +3048,12 @@
     },
     {
       "from": "markov-chains",
+      "to": "markov-matrices-steady-state",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
       "to": "random-processes",
       "type": "related",
       "why": ""
@@ -2935,6 +3073,24 @@
     {
       "from": "markov-chains",
       "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "markov-matrices-steady-state",
+      "to": "diagonalization",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-matrices-steady-state",
+      "to": "markov-chains",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-matrices-steady-state",
+      "to": "eigenvalues-eigenvectors",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2995,6 +3151,12 @@
     {
       "from": "matrix-decompositions",
       "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "elementary-matrices-lu",
       "type": "related",
       "why": ""
     },
@@ -3091,6 +3253,12 @@
     {
       "from": "matrix-transformations",
       "to": "jacobian-change-of-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-transformations",
+      "to": "linear-transformations-kernel-range",
       "type": "related",
       "why": ""
     },
@@ -3523,6 +3691,18 @@
     {
       "from": "orthogonal-projection",
       "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "gram-schmidt-qr",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "inner-product-spaces",
       "type": "related",
       "why": ""
     },
@@ -3997,6 +4177,12 @@
     {
       "from": "quadratic-forms",
       "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "symmetric-matrices-principal-axes",
       "type": "related",
       "why": ""
     },
@@ -4536,6 +4722,12 @@
     },
     {
       "from": "span-basis-rank",
+      "to": "linear-independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
       "to": "matrix-decompositions",
       "type": "related",
       "why": ""
@@ -4555,6 +4747,12 @@
     {
       "from": "span-basis-rank",
       "to": "state-space-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "vector-spaces-subspaces",
       "type": "related",
       "why": ""
     },
@@ -4807,6 +5005,24 @@
     {
       "from": "subgradients-proximal",
       "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "symmetric-matrices-principal-axes",
+      "to": "conic-sections",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "symmetric-matrices-principal-axes",
+      "to": "quadratic-forms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "symmetric-matrices-principal-axes",
+      "to": "diagonalization",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -5111,6 +5327,18 @@
       "why": ""
     },
     {
+      "from": "vector-spaces-subspaces",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-spaces-subspaces",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "vector-valued-functions",
       "to": "arc-length-surface-area",
       "type": "related",
@@ -5150,6 +5378,12 @@
       "from": "vectors-in-the-plane",
       "to": "real-numbers-absolute-value",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "gaussian-elimination-rref",
+      "type": "related",
       "why": ""
     },
     {
@@ -5376,6 +5610,17 @@
     "cauchy-schwarz": [
       "cauchy-schwarz"
     ],
+    "change-of-basis": [
+      "real-numbers-absolute-value",
+      "vectors-matrices",
+      "linear-equations-inequalities",
+      "span-basis-rank",
+      "systems-of-equations-elimination",
+      "gaussian-elimination-rref",
+      "fundamental-subspaces-rank-nullity",
+      "linear-transformations-kernel-range",
+      "change-of-basis"
+    ],
     "characteristic-functions": [
       "set-theory",
       "probability-axioms",
@@ -5457,6 +5702,10 @@
       "maximum-likelihood",
       "cramer-rao-bound"
     ],
+    "cramers-rule-adjugate": [
+      "determinants-inverses",
+      "cramers-rule-adjugate"
+    ],
     "curve-sketching-extrema": [
       "limits-of-functions",
       "continuity-ivt",
@@ -5477,6 +5726,10 @@
       "fourier-transform",
       "roots-of-unity",
       "dft-fft"
+    ],
+    "diagonalization": [
+      "eigenvalues-eigenvectors",
+      "diagonalization"
     ],
     "directional-derivatives-tangent-planes": [
       "gradient",
@@ -5513,6 +5766,13 @@
     ],
     "eigenvalues-eigenvectors": [
       "eigenvalues-eigenvectors"
+    ],
+    "elementary-matrices-lu": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "systems-of-equations-elimination",
+      "gaussian-elimination-rref",
+      "elementary-matrices-lu"
     ],
     "entropy-mutual-information": [
       "conditional-probability",
@@ -5584,10 +5844,25 @@
       "linear-equations-inequalities",
       "functions-domain-range"
     ],
+    "fundamental-subspaces-rank-nullity": [
+      "real-numbers-absolute-value",
+      "vectors-matrices",
+      "linear-equations-inequalities",
+      "span-basis-rank",
+      "systems-of-equations-elimination",
+      "gaussian-elimination-rref",
+      "fundamental-subspaces-rank-nullity"
+    ],
     "fundamental-theorem-of-calculus": [
       "derivative-rules",
       "riemann-sums-definite-integral",
       "fundamental-theorem-of-calculus"
+    ],
+    "gaussian-elimination-rref": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "systems-of-equations-elimination",
+      "gaussian-elimination-rref"
     ],
     "gaussian-integrals": [
       "gaussian-integrals"
@@ -5603,6 +5878,10 @@
     "gradient-descent": [
       "gradient",
       "gradient-descent"
+    ],
+    "gram-schmidt-qr": [
+      "inner-product-spaces",
+      "gram-schmidt-qr"
     ],
     "graph-traversal": [
       "complexity-analysis",
@@ -5644,6 +5923,9 @@
       "set-theory",
       "probability-axioms",
       "independence"
+    ],
+    "inner-product-spaces": [
+      "inner-product-spaces"
     ],
     "integration-by-parts": [
       "integration-by-parts"
@@ -5760,6 +6042,11 @@
       "real-numbers-absolute-value",
       "linear-equations-inequalities"
     ],
+    "linear-independence": [
+      "vectors-matrices",
+      "vector-spaces-subspaces",
+      "linear-independence"
+    ],
     "linear-odes": [
       "complex-exponential",
       "derivative-rules",
@@ -5779,6 +6066,16 @@
       "convexity",
       "lagrange-multipliers",
       "linear-programming"
+    ],
+    "linear-transformations-kernel-range": [
+      "real-numbers-absolute-value",
+      "vectors-matrices",
+      "linear-equations-inequalities",
+      "span-basis-rank",
+      "systems-of-equations-elimination",
+      "gaussian-elimination-rref",
+      "fundamental-subspaces-rank-nullity",
+      "linear-transformations-kernel-range"
     ],
     "lines-planes-space": [
       "real-numbers-absolute-value",
@@ -5805,6 +6102,10 @@
       "conditional-probability",
       "vectors-matrices",
       "markov-chains"
+    ],
+    "markov-matrices-steady-state": [
+      "eigenvalues-eigenvectors",
+      "markov-matrices-steady-state"
     ],
     "master-theorem": [
       "complexity-analysis",
@@ -6200,6 +6501,11 @@
       "convexity",
       "subgradients-proximal"
     ],
+    "symmetric-matrices-principal-axes": [
+      "eigenvalues-eigenvectors",
+      "diagonalization",
+      "symmetric-matrices-principal-axes"
+    ],
     "systems-of-equations-elimination": [
       "real-numbers-absolute-value",
       "linear-equations-inequalities",
@@ -6272,6 +6578,10 @@
       "cauchy-schwarz",
       "vectors-matrices",
       "vector-norms-lp"
+    ],
+    "vector-spaces-subspaces": [
+      "vectors-matrices",
+      "vector-spaces-subspaces"
     ],
     "vector-valued-functions": [
       "real-numbers-absolute-value",
@@ -6482,6 +6792,14 @@
       "url": "../cauchy-schwarz/"
     },
     {
+      "category": "linear-algebra",
+      "id": "change-of-basis",
+      "kind": "concept",
+      "summary": "Changing basis changes coordinates, not the underlying vector or linear map.",
+      "title": "Change of basis",
+      "url": "../change-of-basis/"
+    },
+    {
       "category": "probability",
       "id": "characteristic-functions",
       "kind": "concept",
@@ -6626,6 +6944,14 @@
       "url": "../cramer-rao-bound/"
     },
     {
+      "category": "linear-algebra",
+      "id": "cramers-rule-adjugate",
+      "kind": "concept",
+      "summary": "Cofactor identities express an inverse and system solution through determinants, useful for small exact calculations.",
+      "title": "Cramer’s rule and the adjugate",
+      "url": "../cramers-rule-adjugate/"
+    },
+    {
       "category": "calculus",
       "id": "curve-sketching-extrema",
       "kind": "concept",
@@ -6664,6 +6990,14 @@
       "summary": "Use the FFT as a fast algorithm for a precisely normalized finite transform.",
       "title": "DFT, FFT and convolution",
       "url": "../dft-fft/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "diagonalization",
+      "kind": "concept",
+      "summary": "A matrix is diagonalizable when its space has a basis of eigenvectors, allowing powers to act independently on the eigenmodes.",
+      "title": "Diagonalization and matrix powers",
+      "url": "../diagonalization/"
     },
     {
       "category": "calculus",
@@ -6712,6 +7046,14 @@
       "summary": "Directions a matrix only stretches, found from det(A − λI) = 0; trace and determinant are the sum and product of the eigenvalues.",
       "title": "Eigenvalues and eigenvectors",
       "url": "../eigenvalues-eigenvectors/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "elementary-matrices-lu",
+      "kind": "concept",
+      "summary": "Elementary matrices encode row operations; elimination factors a matrix into triangular pieces, with permutations when pivots require swaps.",
+      "title": "Elementary matrices and LU",
+      "url": "../elementary-matrices-lu/"
     },
     {
       "category": "information-theory",
@@ -6966,12 +7308,28 @@
       "url": "../functions-domain-range/"
     },
     {
+      "category": "linear-algebra",
+      "id": "fundamental-subspaces-rank-nullity",
+      "kind": "concept",
+      "summary": "The column, row, null and left-null spaces describe a matrix’s image, constraints and orthogonal complements.",
+      "title": "Fundamental subspaces and rank–nullity",
+      "url": "../fundamental-subspaces-rank-nullity/"
+    },
+    {
       "category": "calculus",
       "id": "fundamental-theorem-of-calculus",
       "kind": "concept",
       "summary": "The fundamental theorem links accumulated area with differentiation and evaluates definite integrals through antiderivatives.",
       "title": "Fundamental theorem of calculus",
       "url": "../fundamental-theorem-of-calculus/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "gaussian-elimination-rref",
+      "kind": "concept",
+      "summary": "Elementary row operations transform a linear system to echelon form; reduced row-echelon form exposes pivots and free variables.",
+      "title": "Gaussian elimination and RREF",
+      "url": "../gaussian-elimination-rref/"
     },
     {
       "category": "calculus",
@@ -7004,6 +7362,14 @@
       "summary": "See why an update direction and a suitable step size must work together.",
       "title": "Gradient descent and step size",
       "url": "../gradient-descent/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "gram-schmidt-qr",
+      "kind": "concept",
+      "summary": "Gram–Schmidt removes projections to create an orthonormal basis for a column span, yielding a triangular factorization.",
+      "title": "Gram–Schmidt and QR factorization",
+      "url": "../gram-schmidt-qr/"
     },
     {
       "category": "graph-theory-algorithms",
@@ -7060,6 +7426,14 @@
       "summary": "Check joint factorization at the right level of information.",
       "title": "Independence and conditional independence",
       "url": "../independence/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "inner-product-spaces",
+      "kind": "concept",
+      "summary": "An inner product generalizes geometric alignment and induces a norm, angles and orthogonality.",
+      "title": "Inner-product spaces",
+      "url": "../inner-product-spaces/"
     },
     {
       "category": "calculus",
@@ -7230,6 +7604,14 @@
       "url": "../linear-equations-inequalities/"
     },
     {
+      "category": "linear-algebra",
+      "id": "linear-independence",
+      "kind": "concept",
+      "summary": "A set is linearly independent when only the zero coefficient combination gives the zero vector.",
+      "title": "Linear independence",
+      "url": "../linear-independence/"
+    },
+    {
       "category": "differential-difference-equations",
       "id": "linear-odes",
       "kind": "concept",
@@ -7252,6 +7634,14 @@
       "summary": "A linear program optimizes a linear objective over a polyhedron.",
       "title": "Linear programming and duality",
       "url": "../linear-programming/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "linear-transformations-kernel-range",
+      "kind": "concept",
+      "summary": "A linear map preserves linear combinations; its kernel describes lost directions and its range describes attainable outputs.",
+      "title": "Linear maps, kernel and range",
+      "url": "../linear-transformations-kernel-range/"
     },
     {
       "category": "linear-algebra",
@@ -7284,6 +7674,14 @@
       "summary": "Track transition structure before claiming stationary convergence.",
       "title": "Finite-state Markov chains",
       "url": "../markov-chains/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "markov-matrices-steady-state",
+      "kind": "concept",
+      "summary": "A column-stochastic matrix propagates probability column vectors; a steady state is a normalized nonnegative eigenvector for eigenvalue one.",
+      "title": "Markov matrices and steady states",
+      "url": "../markov-matrices-steady-state/"
     },
     {
       "category": "graph-theory-algorithms",
@@ -7862,6 +8260,14 @@
       "url": "../subgradients-proximal/"
     },
     {
+      "category": "linear-algebra",
+      "id": "symmetric-matrices-principal-axes",
+      "kind": "concept",
+      "summary": "A real symmetric matrix has an orthonormal eigenbasis; rotating into it removes mixed terms from a quadratic form.",
+      "title": "Symmetric matrices and principal axes",
+      "url": "../symmetric-matrices-principal-axes/"
+    },
+    {
       "category": "algebra",
       "id": "systems-of-equations-elimination",
       "kind": "concept",
@@ -7980,6 +8386,14 @@
       "summary": "A norm measures size with positivity, absolute homogeneity and the triangle inequality.",
       "title": "Vector norms and dual norms",
       "url": "../vector-norms-lp/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "vector-spaces-subspaces",
+      "kind": "concept",
+      "summary": "A vector space supports addition and scalar multiplication satisfying the field axioms; a subspace retains those operations inside a larger space.",
+      "title": "Vector spaces and subspaces",
+      "url": "../vector-spaces-subspaces/"
     },
     {
       "category": "calculus",

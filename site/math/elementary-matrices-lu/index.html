@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementary matrices and LU | Math Concepts | Learning Lab</title>
+<meta name="description" content="Elementary matrices encode row operations; elimination factors a matrix into triangular pieces, with permutations when pivots require swaps.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/math.css">
+<script src="../../assets/app.js" defer></script>
+<script type="module" src="../../assets/math.js"></script>
+</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-row">
+   <a class="brand" href="../../" aria-label="Learning Lab home"><span class="brand-mark">RH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
+   <nav class="site-nav" aria-label="Primary"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../resources.html">Learning Resources</a><a href="../../open-library.html">Open Library</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../about.html">About</a></nav>
+   <div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button><a class="nav-github" href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></div>
+ </div></header>
+<main id="main" class="container math-main"><p class="math-breadcrumb"><a href="../">Math Concepts</a> / <a href="../categories/linear-algebra/">Linear Algebra</a></p>
+<article class="concept-article"><header class="math-intro"><p class="section-label">Linear Algebra</p><h1>Elementary matrices and LU</h1><p>Elementary matrices encode row operations; elimination factors a matrix into triangular pieces, with permutations when pivots require swaps.</p></header>
+<nav class="concept-toc" aria-label="On this page"><a href="#definition">Definition</a><a href="#reasoning">Reasoning</a><a href="#example">Example</a><a href="#check">Self-check</a></nav>
+<p class="concept-meta">Introductory · Draft · Mathematics: cross checked · Last checked 2026-12-06</p>
+<p class="math-prerequisites"><strong>Prerequisites:</strong> <a href="../gaussian-elimination-rref/">Gaussian elimination and RREF</a></p><p><a href="../conventions/">Shared mathematical conventions</a></p>
+<section id="definition"><h2>Definition</h2><p>Elementary matrices encode row operations; elimination factors a matrix into triangular pieces, with permutations when pivots require swaps.</p><p class="math-formula">Row operation on A equals left multiplication EA
+[A|I]→[I|A⁻¹] for invertible A
+A=LU without swaps; PA=LU with row permutation P
+Solve Ly=Pb, then Ux=y</p><h3>Assumptions and conventions</h3><ul><li>Use square nonsingular matrices for an inverse or unique triangular solve. LU without pivoting requires suitable nonzero pivots; practical numerical algorithms normally pivot.</li></ul></section>
+<section id="reasoning"><h2>Reasoning</h2><details><summary>Study the derivation step by step</summary><ol><li>Record elimination multipliers and row swaps.</li><li>Collect them into L and P and verify the product.</li><li>Solve two triangular systems rather than explicitly forming an inverse.</li></ol></details></section>
+<section id="example"><h2>Worked example</h2><p>A=[[3,2,1],[6,5,4],[3,1,5]] has L=[[1,0,0],[2,1,0],[1,−1,1]] and U=[[3,2,1],[0,1,2],[0,0,6]]. For b=(2,8,16), the solution is (1,−2,3). For B=[[0,2],[3,1]], swapping rows gives PB=[[3,1],[0,2]], demonstrating why P may be needed.</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>A zero pivot does not automatically imply singularity; a row swap may expose a valid pivot.</p></aside></section>
+<section id="check"><h2>Check your understanding</h2><p>Where do elimination multipliers appear in L?</p><details><summary>Show reasoning</summary><p>Below its unit diagonal, with permutations accounted for consistently.</p></details></section>
+<section id="verification"><h2>Mathematical verification</h2><p>Independent standard-library checks in tests/test_math_batch_s.py: test_lu. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments.</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
+<section id="connections"><h2>Connections</h2><ul><li>Related: <a href="../matrix-decompositions/">Matrix decompositions</a></li></ul></section>
+<section id="references"><h2>References</h2><ul><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT OpenCourseWare: Linear Algebra</a>. Free public further reading; original exposition and examples, no source material reproduced.</li></ul></section></article></main>
+<footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../../#courses">Courses</a><a href="../../math/">Math Concepts</a><a href="../../resources.html">Resources</a><a href="../../open-library.html">Open Library</a><a href="../../quick-reference.html">Quick Reference</a><a href="../../about.html">About</a><a href="https://github.com/RHHanson-UMD" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><section class="container rights-notice" aria-labelledby="rights-title">
+<h2 id="rights-title">Copyright, attribution &amp; educational use</h2>
+<p>RHHanson-UMD Learning Lab is an independent, student-created educational resource, not affiliated with or endorsed by the University of Maryland, its instructors, publishers, or linked resource providers. Our teaching examples and visualizations are independently authored; third-party resources remain subject to their owners' rights and applicable licenses. We aim to credit sources and link to original materials. If you believe content requires attribution, correction, or removal, please <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> for review. Do not post confidential course material or personal data in public issues. <a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" target="_blank" rel="noopener noreferrer">Read our rights-review process</a>.</p>
+</section>
+</footer></body></html>
