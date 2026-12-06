@@ -84,7 +84,7 @@ def build_math(home):
     header = re.search(r'<header\b.*?</header>', home, re.S).group()
     footer = re.search(r'<footer>.*?</footer>', home, re.S).group()
 
-    def page(path, title, description, body):
+    def page(path, title, description, body, extra_head=""):
         depth = len(Path(path).parts) - 1
         base = '../' * depth
         shared = lambda text: re.sub(r'(href=")[#]', rf'\g<1>{base}#', text.replace('href="./', f'href="{base}'))
@@ -98,14 +98,14 @@ def build_math(home):
 <link rel="stylesheet" href="{base}assets/math.css">
 <script src="{base}assets/app.js" defer></script>
 <script type="module" src="{base}assets/math.js"></script>
-</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
+{extra_head}</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
 {shared(header)}
 <main id="main" class="container math-main">{body}</main>
 {shared(footer)}</body></html>
 '''
         target = SITE / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html, encoding='utf-8')
+        target.write_text(html, encoding='utf-8', newline='\n')
 
     def card(c, prefix):
         search = ' '.join([c['title'], c['summary'], categories[c['category']]['name']] + c['tags'] + c['alternative_names'] + c['abbreviations'] + c['notation']).lower()
@@ -119,6 +119,7 @@ def build_math(home):
     planned = ''.join(f'<li>{e(c["title"])} — Phase {e(c["phase"])}, planned</li>' for c in all_concepts.values() if c['publication_status'] == 'planned')
     body = f'''<div class="math-intro"><p class="section-label">MATHEMATICAL REFERENCE LIBRARY</p><h1>Math Concepts<span class="period">.</span></h1>
 <p>Follow the reasoning. Change an input. Check what holds.</p><p>Original explanations with assumptions, worked examples, counterexamples, and experiments. Course relevance is a general topic connection, not a claim about lecture coverage or examination scope.</p></div>
+<p><a href="./map/">Knowledge map →</a></p>
 <p><a href="./conventions/">Mathematical conventions</a> · <a href="./relationships/">Concept relationships</a></p>
 <nav class="math-taxonomy" aria-label="Mathematical categories">{category_links}</nav>
 <form class="math-filters" id="concept-filters" role="search"><label>Search concepts<input type="search" id="concept-search" placeholder="Try orthogonality, Bayes, or SAT" autocomplete="off"></label>
@@ -168,4 +169,6 @@ def build_math(home):
     page('math/conventions/index.html', 'Mathematical conventions', 'Notation, indexing, transforms, probability, and numerical conventions.', conventions)
     relation_rows = ''.join(f'<li data-relationship data-search="{e((c["title"] + " " + r["type"].replace("_", " ") + " " + all_concepts[r["target"]]["title"]).lower(),quote=True)}"><a href="../{c["id"]}/">{e(c["title"])}</a> — {e(r["type"].replace("_", " "))}: ' + (f'<a href="../{r["target"]}/">{e(concepts[r["target"]]["title"])}</a>' if r['target'] in concepts else f'{e(all_concepts[r["target"]]["title"])} (planned)') + '</li>' for c in concepts.values() for r in c['relationships'])
     page('math/relationships/index.html', 'Concept relationships', 'Explore typed mathematical connections.', f'<div class="math-intro"><h1>Concept relationships</h1><p>A strict prerequisite is required background. Recommended prerequisites are helpful background. Related ideas are connections, not requirements. Generalization, special case, equivalent, application, and computational method describe distinct mathematical relationships.</p></div><p><a href="../">Math Concepts directory</a></p><label>Find a connection <input type="search" id="relationship-search"></label><ul id="relationship-list">{relation_rows}</ul><p id="relationship-empty" hidden>No matching connections.</p>')
+    from build_map import build_map
+    build_map(data, page)
     print(f'Built Math Concepts: {len(categories)} categories, {len(concepts)} implemented concepts, {len(all_concepts)-len(concepts)} planned.')

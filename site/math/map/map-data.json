@@ -1,0 +1,5727 @@
+{
+  "categories": [
+    {
+      "description": "Broader mathematical structures and generalizations.",
+      "id": "abstract-advanced",
+      "name": "Abstract and Advanced Mathematics"
+    },
+    {
+      "description": "Numbers, equations, and algebraic structures.",
+      "id": "algebra",
+      "name": "Algebra"
+    },
+    {
+      "description": "Limits, derivatives, integrals, and local approximation.",
+      "id": "calculus",
+      "name": "Calculus"
+    },
+    {
+      "description": "Continuous and discrete evolution equations.",
+      "id": "differential-difference-equations",
+      "name": "Differential and Difference Equations"
+    },
+    {
+      "description": "Logic, sets, counting, and finite constructions.",
+      "id": "discrete-mathematics",
+      "name": "Discrete Mathematics and Logic"
+    },
+    {
+      "description": "Networks, certificates, algorithms, and complexity.",
+      "id": "graph-theory-algorithms",
+      "name": "Graph Theory and Algorithms"
+    },
+    {
+      "description": "Entropy, information, and coding.",
+      "id": "information-theory",
+      "name": "Information Theory"
+    },
+    {
+      "description": "Vectors, matrices, subspaces, and linear maps.",
+      "id": "linear-algebra",
+      "name": "Linear Algebra"
+    },
+    {
+      "description": "Approximation, stability, and computation errors.",
+      "id": "numerical-analysis",
+      "name": "Numerical Analysis"
+    },
+    {
+      "description": "Objectives, constraints, and iterative methods.",
+      "id": "optimization",
+      "name": "Optimization"
+    },
+    {
+      "description": "Random quantities, events, and conditioning.",
+      "id": "probability",
+      "name": "Probability"
+    },
+    {
+      "description": "Convolution, systems, sampling, and signal models.",
+      "id": "signals-systems",
+      "name": "Signal and Systems Mathematics"
+    },
+    {
+      "description": "Learning from observations and measuring uncertainty.",
+      "id": "statistics-estimation",
+      "name": "Statistics and Estimation"
+    },
+    {
+      "description": "Random quantities evolving over time.",
+      "id": "stochastic-processes",
+      "name": "Stochastic Processes"
+    },
+    {
+      "description": "Frequency representations and transform methods.",
+      "id": "transforms-harmonic-analysis",
+      "name": "Transforms and Harmonic Analysis"
+    },
+    {
+      "description": "Angles, coordinates, shapes, and rotations.",
+      "id": "trigonometry-geometry",
+      "name": "Trigonometry and Geometry"
+    }
+  ],
+  "edges": [
+    {
+      "from": "allpass-minimum-phase",
+      "to": "ar-ma-arma-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "allpass-minimum-phase",
+      "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "allpass-minimum-phase",
+      "to": "filter-banks-perfect-reconstruction",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "allpass-minimum-phase",
+      "to": "spectral-factorization",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "allpass-minimum-phase",
+      "to": "z-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "antiderivatives",
+      "to": "integration-techniques",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "antiderivatives",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "allpass-minimum-phase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "linear-prediction-levinson",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "power-spectral-density",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "spectral-factorization",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "lti-filtering-random-processes",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "ar-ma-arma-models",
+      "to": "z-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "correlation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "lti-filtering-random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "matched-filter",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "periodogram-welch",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "stationarity-ergodicity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "autocorrelation",
+      "to": "random-processes",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "bayes-rule",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Bayes updates convert evidence into conditional uncertainty."
+    },
+    {
+      "from": "bayes-rule",
+      "to": "conditional-independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayes-rule",
+      "to": "conditional-probability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayes-rule",
+      "to": "hypothesis-testing-neyman-pearson",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Posterior distributions combine a prior model with observation evidence."
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "entropy-mutual-information",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "kalman-filter",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "maximum-likelihood",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "bayes-rule",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "bayesian-estimation",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "block-inverse-woodbury",
+      "to": "determinants-inverses",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "block-inverse-woodbury",
+      "to": "kalman-filter",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "block-inverse-woodbury",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "block-inverse-woodbury",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bode-plots",
+      "to": "feedback-stability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bode-plots",
+      "to": "laplace-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bode-plots",
+      "to": "logarithm-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "bode-plots",
+      "to": "fourier-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "bode-plots",
+      "to": "logarithm-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "boolean-logic",
+      "to": "sat-subset-sum",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "boolean-logic",
+      "to": "set-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "borel-cantelli",
+      "to": "convergence-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "borel-cantelli",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "borel-cantelli",
+      "to": "sequences-limits",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "borel-cantelli",
+      "to": "series-and-sums",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "cantor-function",
+      "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cantor-function",
+      "to": "sequences-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cantor-function",
+      "to": "sequences-limits",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "cantor-function",
+      "to": "series-and-sums",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "cauchy-schwarz",
+      "to": "vectors-matrices",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "cauchy-schwarz",
+      "to": "correlation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cauchy-schwarz",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cauchy-schwarz",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "characteristic-functions",
+      "to": "convergence-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "characteristic-functions",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "characteristic-functions",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "characteristic-functions",
+      "to": "moment-generating-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "characteristic-functions",
+      "to": "independence",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "clique",
+      "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "clique",
+      "to": "sat-subset-sum",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "combinatorics",
+      "to": "set-theory",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "combinatorics",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "combinatorics",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "combinatorics",
+      "to": "set-theory",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-arithmetic",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "Complex amplitudes represent sinusoidal steady-state voltage and current."
+    },
+    {
+      "from": "complex-arithmetic",
+      "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-arithmetic",
+      "to": "residue-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-arithmetic",
+      "to": "roots-of-unity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-exponential",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Complex exponentials represent phase and oscillatory modes."
+    },
+    {
+      "from": "complex-exponential",
+      "to": "allpass-minimum-phase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-exponential",
+      "to": "complex-arithmetic",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-exponential",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-exponential",
+      "to": "exponent-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-exponential",
+      "to": "trig-identities",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Complexity estimates describe how resource use grows with input size."
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "series-and-sums",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complexity-analysis",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Conditional means minimize squared prediction error."
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "law-of-total-variance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "orthogonality-principle",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "conditional-expectation",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "conditional-independence",
+      "to": "bayes-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-independence",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-independence",
+      "to": "markov-chains",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-independence",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "conditional-independence",
+      "to": "independence",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "conditional-probability",
+      "to": "bayes-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-probability",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-probability",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conditional-probability",
+      "to": "probability-axioms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "borel-cantelli",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "characteristic-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "stationarity-ergodicity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "probability-axioms",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "convergence-of-random-variables",
+      "to": "sequences-limits",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "bayesian-estimation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "hessian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "lagrange-multipliers",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "maximum-likelihood",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "probability-inequalities",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "sparse-recovery",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "subgradients-proximal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "convexity",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "correlation",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "correlation",
+      "to": "cauchy-schwarz",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "correlation",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "correlation",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "correlation",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "cauchy-schwarz",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "gaussian-moments",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "quadratic-forms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "covariance",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "cramer-rao-bound",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Fisher information bounds unbiased estimation variance under regularity."
+    },
+    {
+      "from": "cramer-rao-bound",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cramer-rao-bound",
+      "to": "maximum-likelihood",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "cramer-rao-bound",
+      "to": "maximum-likelihood",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "cramer-rao-bound",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "moment-generating-functions",
+      "type": "application",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "logarithm-rules",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "gradient",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "linear-odes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "derivative-rules",
+      "to": "taylor-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "determinants-inverses",
+      "to": "vectors-matrices",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "determinants-inverses",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "determinants-inverses",
+      "to": "matrix-transformations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "The DFT represents finite sampled signals in frequency coordinates."
+    },
+    {
+      "from": "dft-fft",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "parseval-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "periodogram-welch",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "stft-spectrogram",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "fourier-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "dft-fft",
+      "to": "roots-of-unity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "correlation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "matched-filter",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "multirate-polyphase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "discrete-convolution",
+      "to": "z-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Acyclic subproblem dependencies allow reuse instead of repeated computation."
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "recurrence-relations",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "determinants-inverses",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "matrix-transformations",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "gaussian-integrals",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "markov-chains",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "matrix-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "restricted-isometry-compressed-sensing",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "eigenvalues-eigenvectors",
+      "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Mutual information measures dependence between channel inputs and outputs."
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Entropy quantifies uncertainty while mutual information quantifies dependence."
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "bayesian-estimation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "variance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "entropy-mutual-information",
+      "to": "logarithm-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "series-and-sums",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "characteristic-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "conditional-expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "conditional-probability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "convergence-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "cramer-rao-bound",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "law-of-total-variance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "probability-distributions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "probability-inequalities",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "expectation",
+      "to": "random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "exponent-rules",
+      "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "exponent-rules",
+      "to": "floor-ceiling-modulo",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "exponent-rules",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "feedback-stability",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "Closed-loop pole tests assess how feedback changes stability."
+    },
+    {
+      "from": "feedback-stability",
+      "to": "bode-plots",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "feedback-stability",
+      "to": "laplace-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "feedback-stability",
+      "to": "state-space-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "feedback-stability",
+      "to": "laplace-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "field-circuits",
+      "to": "field-physics-waves",
+      "type": "related",
+      "why": "Resonant circuits and wave models share oscillatory dynamics."
+    },
+    {
+      "from": "field-communications",
+      "to": "field-digital-signal-processing",
+      "type": "related",
+      "why": "Digital filters shape transmitted pulses and received samples."
+    },
+    {
+      "from": "field-communications",
+      "to": "field-information-theory",
+      "type": "related",
+      "why": "Information limits guide channel and coding models."
+    },
+    {
+      "from": "field-communications",
+      "to": "field-statistics",
+      "type": "related",
+      "why": "Detection and estimation translate noisy signals into decisions."
+    },
+    {
+      "from": "field-control-systems",
+      "to": "field-circuits",
+      "type": "related",
+      "why": "Circuit dynamics provide physical examples of feedback plants."
+    },
+    {
+      "from": "field-control-systems",
+      "to": "field-digital-signal-processing",
+      "type": "related",
+      "why": "Sampled controllers combine dynamical models with digital filters."
+    },
+    {
+      "from": "field-control-systems",
+      "to": "field-numerical-computing",
+      "type": "related",
+      "why": "State estimation and controller design require reliable numerical computations."
+    },
+    {
+      "from": "field-machine-learning",
+      "to": "field-algorithms-data-structures",
+      "type": "related",
+      "why": "Efficient data access and algorithms make model fitting practical."
+    },
+    {
+      "from": "field-machine-learning",
+      "to": "field-statistics",
+      "type": "related",
+      "why": "Statistical models describe uncertainty in learned predictions."
+    },
+    {
+      "from": "field-numerical-computing",
+      "to": "field-physics-waves",
+      "type": "related",
+      "why": "Wave models require controlled approximation when closed forms are unavailable."
+    },
+    {
+      "from": "filter-banks-perfect-reconstruction",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "Analysis and synthesis filters can split and reconstruct sampled signals."
+    },
+    {
+      "from": "filter-banks-perfect-reconstruction",
+      "to": "allpass-minimum-phase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "filter-banks-perfect-reconstruction",
+      "to": "multirate-polyphase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "filter-banks-perfect-reconstruction",
+      "to": "multirate-polyphase",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "filter-banks-perfect-reconstruction",
+      "to": "z-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "floor-ceiling-modulo",
+      "to": "exponent-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Frequency representations describe channels and modulation."
+    },
+    {
+      "from": "fourier-transform",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Fourier analysis resolves superposed wave frequencies."
+    },
+    {
+      "from": "fourier-transform",
+      "to": "complex-exponential",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "roots-of-unity",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "characteristic-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "correlation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "laplace-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "stft-spectrogram",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "window-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "fourier-transform",
+      "to": "z-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-integrals",
+      "to": "integration-techniques",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gaussian-integrals",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-integrals",
+      "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-integrals",
+      "to": "jacobian-change-of-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-integrals",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-moments",
+      "to": "gaussian-integrals",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gaussian-moments",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-moments",
+      "to": "laws-of-large-numbers-clt",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-moments",
+      "to": "moment-generating-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-moments",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gaussian-moments",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "gradient",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Gradient updates optimize differentiable model-fitting objectives."
+    },
+    {
+      "from": "gradient-descent",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "gradient",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "hessian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "iterative-shrinkage-ista",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "newton-method",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "sparse-recovery",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "subgradients-proximal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "gradient-descent",
+      "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "graph-traversal",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Graph searches organize reachability and path computations."
+    },
+    {
+      "from": "graph-traversal",
+      "to": "clique",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "graph-traversal",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "graph-traversal",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "graph-traversal",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "graph-traversal",
+      "to": "complexity-analysis",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "lagrange-multipliers",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "quadratic-forms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "taylor-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hessian",
+      "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Likelihood-ratio thresholds trade false alarms against detection probability."
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "bayes-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "matched-filter",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "maximum-likelihood",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "bayes-rule",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "hypothesis-testing-neyman-pearson",
+      "to": "probability-distributions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Independence is the reference case of no mutual information."
+    },
+    {
+      "from": "independence",
+      "to": "borel-cantelli",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "conditional-independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "conditional-probability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "correlation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "poisson-process",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "independence",
+      "to": "probability-axioms",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "integration-techniques",
+      "to": "antiderivatives",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "integration-techniques",
+      "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "integration-techniques",
+      "to": "antiderivatives",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "integration-techniques",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "convergence-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "gaussian-integrals",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "leibniz-integral-rule",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "interchanging-limits",
+      "to": "sequences-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "iterative-shrinkage-ista",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "iterative-shrinkage-ista",
+      "to": "sparse-recovery",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "iterative-shrinkage-ista",
+      "to": "subgradients-proximal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "iterative-shrinkage-ista",
+      "to": "vector-norms-lp",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "iterative-shrinkage-ista",
+      "to": "subgradients-proximal",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "jacobian-change-of-variables",
+      "to": "integration-techniques",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "jacobian-change-of-variables",
+      "to": "gaussian-integrals",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "jacobian-change-of-variables",
+      "to": "matrix-transformations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "jacobian-change-of-variables",
+      "to": "probability-distributions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "kalman-filter",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "Kalman filtering estimates a dynamical state from noisy observations."
+    },
+    {
+      "from": "kalman-filter",
+      "to": "bayesian-estimation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "kalman-filter",
+      "to": "block-inverse-woodbury",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "kalman-filter",
+      "to": "state-space-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "kalman-filter",
+      "to": "multivariate-gaussian",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "kalman-filter",
+      "to": "orthogonality-principle",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "hessian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "linear-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "convexity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "lagrange-multipliers",
+      "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "laplace-transform",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "Laplace transforms turn causal circuit dynamics into algebraic transfer relations."
+    },
+    {
+      "from": "laplace-transform",
+      "to": "bode-plots",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laplace-transform",
+      "to": "feedback-stability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laplace-transform",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laplace-transform",
+      "to": "linear-odes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laplace-transform",
+      "to": "z-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laplace-transform",
+      "to": "integration-techniques",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "law-of-total-variance",
+      "to": "conditional-expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "law-of-total-variance",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "law-of-total-variance",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "law-of-total-variance",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "laws-of-large-numbers-clt",
+      "to": "gaussian-moments",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laws-of-large-numbers-clt",
+      "to": "moment-generating-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "laws-of-large-numbers-clt",
+      "to": "convergence-of-random-variables",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "laws-of-large-numbers-clt",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Least squares turns overdetermined linear data fitting into a tractable problem."
+    },
+    {
+      "from": "least-squares",
+      "to": "orthogonal-projection",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "quadratic-forms",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "determinants-inverses",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "lagrange-multipliers",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "orthogonality-principle",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "least-squares",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lebesgue-decomposition",
+      "to": "cantor-function",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lebesgue-decomposition",
+      "to": "integration-techniques",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lebesgue-decomposition",
+      "to": "probability-axioms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lebesgue-decomposition",
+      "to": "probability-distributions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lebesgue-decomposition",
+      "to": "probability-distributions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "leibniz-integral-rule",
+      "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "leibniz-integral-rule",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-odes",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "Linear differential equations model idealized resistor-capacitor-inductor dynamics."
+    },
+    {
+      "from": "linear-odes",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Differential equations model damped oscillation and driven response."
+    },
+    {
+      "from": "linear-odes",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-odes",
+      "to": "laplace-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-odes",
+      "to": "matrix-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-odes",
+      "to": "complex-exponential",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-odes",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-prediction-levinson",
+      "to": "ar-ma-arma-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-prediction-levinson",
+      "to": "orthogonality-principle",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-prediction-levinson",
+      "to": "toeplitz-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-programming",
+      "to": "lagrange-multipliers",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-programming",
+      "to": "vector-norms-lp",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "linear-programming",
+      "to": "convexity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "linear-programming",
+      "to": "lagrange-multipliers",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "logarithm-rules",
+      "to": "bode-plots",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "logarithm-rules",
+      "to": "exponent-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "lti-filtering-random-processes",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lti-filtering-random-processes",
+      "to": "random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lti-filtering-random-processes",
+      "to": "stationarity-ergodicity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lti-filtering-random-processes",
+      "to": "z-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "lti-filtering-random-processes",
+      "to": "discrete-convolution",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "lti-filtering-random-processes",
+      "to": "power-spectral-density",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
+      "to": "conditional-independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
+      "to": "random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
+      "to": "random-walks",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
+      "to": "conditional-probability",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "markov-chains",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "master-theorem",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "master-theorem",
+      "to": "complexity-analysis",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "master-theorem",
+      "to": "recurrence-relations",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matched-filter",
+      "to": "field-communications",
+      "type": "application",
+      "why": "Matched filtering maximizes the sampled SNR of a known pulse in white noise."
+    },
+    {
+      "from": "matched-filter",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matched-filter",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matched-filter",
+      "to": "hypothesis-testing-neyman-pearson",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matched-filter",
+      "to": "cauchy-schwarz",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matched-filter",
+      "to": "discrete-convolution",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "determinants-inverses",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matrix-decompositions",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matrix-exponential",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "The matrix exponential propagates a continuous-time linear state."
+    },
+    {
+      "from": "matrix-exponential",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-exponential",
+      "to": "linear-odes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-exponential",
+      "to": "eigenvalues-eigenvectors",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matrix-exponential",
+      "to": "taylor-series",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matrix-transformations",
+      "to": "vectors-matrices",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "matrix-transformations",
+      "to": "determinants-inverses",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "matrix-transformations",
+      "to": "jacobian-change-of-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "field-statistics",
+      "type": "application",
+      "why": "Likelihood fitting estimates parameters under a specified probability model."
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "bayesian-estimation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "cramer-rao-bound",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "hypothesis-testing-neyman-pearson",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "maximum-likelihood",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "characteristic-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "gaussian-moments",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "laws-of-large-numbers-clt",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "probability-inequalities",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "moment-generating-functions",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "Polyphase decompositions reduce computation around rate changes."
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "filter-banks-perfect-reconstruction",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "roots-of-unity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "sampling-aliasing",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "discrete-convolution",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "multirate-polyphase",
+      "to": "z-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "block-inverse-woodbury",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "gaussian-integrals",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "gaussian-moments",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "orthogonality-principle",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "quadratic-forms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "covariance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "multivariate-gaussian",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "music-subspace-methods",
+      "to": "periodogram-welch",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "music-subspace-methods",
+      "to": "power-spectral-density",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "music-subspace-methods",
+      "to": "autocorrelation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "music-subspace-methods",
+      "to": "eigenvalues-eigenvectors",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "newton-method",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Newton steps solve local linear models of nonlinear equations."
+    },
+    {
+      "from": "newton-method",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "newton-method",
+      "to": "taylor-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "newton-method",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "newton-method",
+      "to": "hessian",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "numerical-errors",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Conditioning and rounding determine how much computed accuracy is meaningful."
+    },
+    {
+      "from": "numerical-errors",
+      "to": "derivative-rules",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "numerical-errors",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-errors",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "numerical-errors",
+      "to": "taylor-series",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-matching-pursuit",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-matching-pursuit",
+      "to": "sparse-recovery",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-matching-pursuit",
+      "to": "least-squares",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-matching-pursuit",
+      "to": "sparse-recovery",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "least-squares",
+      "type": "application",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "cauchy-schwarz",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "conditional-expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "gradient",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "orthogonal-matching-pursuit",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "quadratic-forms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonal-projection",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonality-principle",
+      "to": "conditional-expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonality-principle",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonality-principle",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "orthogonality-principle",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "orthogonality-principle",
+      "to": "orthogonal-projection",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "parseval-theorem",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parseval-theorem",
+      "to": "power-spectral-density",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parseval-theorem",
+      "to": "roots-of-unity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parseval-theorem",
+      "to": "fourier-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "periodogram-welch",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "periodogram-welch",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "periodogram-welch",
+      "to": "music-subspace-methods",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "periodogram-welch",
+      "to": "power-spectral-density",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "periodogram-welch",
+      "to": "power-spectral-density",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "periodogram-welch",
+      "to": "window-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "poisson-process",
+      "to": "independence",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "poisson-process",
+      "to": "random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "poisson-process",
+      "to": "probability-distributions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "poisson-process",
+      "to": "random-processes",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "covariance",
+      "type": "application",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "eigenvalues-eigenvectors",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "block-inverse-woodbury",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "hessian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "positive-semidefinite-matrices",
+      "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "ar-ma-arma-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "music-subspace-methods",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "parseval-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "periodogram-welch",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "window-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "autocorrelation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "power-spectral-density",
+      "to": "fourier-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
+      "to": "field-information-theory",
+      "type": "application",
+      "why": "Probability supplies the event model underlying uncertainty measures."
+    },
+    {
+      "from": "probability-axioms",
+      "to": "conditional-probability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
+      "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
+      "to": "sigma-fields-measurability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-axioms",
+      "to": "set-theory",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "probability-distributions",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-distributions",
+      "to": "jacobian-change-of-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-distributions",
+      "to": "lebesgue-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-distributions",
+      "to": "probability-axioms",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "probability-inequalities",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-inequalities",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-inequalities",
+      "to": "moment-generating-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "probability-inequalities",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "probability-inequalities",
+      "to": "variance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "gradient-descent",
+      "type": "application",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "positive-semidefinite-matrices",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "covariance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "hessian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "multivariate-gaussian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "quadratic-forms",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "expectation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "lti-filtering-random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "markov-chains",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "poisson-process",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "random-walks",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "stationarity-ergodicity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-processes",
+      "to": "covariance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "random-walks",
+      "to": "markov-chains",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-walks",
+      "to": "random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-walks",
+      "to": "variance",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "random-walks",
+      "to": "laws-of-large-numbers-clt",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "random-walks",
+      "to": "markov-chains",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "field-algorithms-data-structures",
+      "type": "application",
+      "why": "Recurrences express the work and results of recursive algorithms."
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "master-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
+      "to": "series-and-sums",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "residue-theorem",
+      "to": "field-physics-waves",
+      "type": "application",
+      "why": "Contour integrals evaluate transform inversions and frequency integrals."
+    },
+    {
+      "from": "residue-theorem",
+      "to": "complex-arithmetic",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "residue-theorem",
+      "to": "z-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "residue-theorem",
+      "to": "complex-arithmetic",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "residue-theorem",
+      "to": "series-and-sums",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "restricted-isometry-compressed-sensing",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "restricted-isometry-compressed-sensing",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "restricted-isometry-compressed-sensing",
+      "to": "sparse-recovery",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
+      "to": "discrete-convolution",
+      "type": "application",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
+      "to": "complex-arithmetic",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
+      "to": "complex-exponential",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
+      "to": "complex-arithmetic",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
+      "to": "multirate-polyphase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
+      "to": "parseval-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sampling-aliasing",
+      "to": "multirate-polyphase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sampling-aliasing",
+      "to": "window-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sampling-aliasing",
+      "to": "fourier-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "sat-subset-sum",
+      "to": "boolean-logic",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sat-subset-sum",
+      "to": "clique",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sequences-limits",
+      "to": "cantor-function",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sequences-limits",
+      "to": "interchanging-limits",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sequences-limits",
+      "to": "series-and-sums",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "exponent-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "moment-generating-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "numerical-errors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "probability-axioms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "set-theory",
+      "to": "boolean-logic",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "set-theory",
+      "to": "boolean-logic",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "set-theory",
+      "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sigma-fields-measurability",
+      "to": "probability-axioms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sigma-fields-measurability",
+      "to": "probability-axioms",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "sigma-fields-measurability",
+      "to": "set-theory",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Singular vectors expose low-dimensional structure in data matrices."
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "numerical-errors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "restricted-isometry-compressed-sensing",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "vector-norms-lp",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "eigenvalues-eigenvectors",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "singular-value-decomposition",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "least-squares",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "matrix-decompositions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "sparse-recovery",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "state-space-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "span-basis-rank",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Sparse models trade representation size against data fit."
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "iterative-shrinkage-ista",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "orthogonal-matching-pursuit",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "convexity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "sparse-recovery",
+      "to": "least-squares",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "field-digital-signal-processing",
+      "type": "application",
+      "why": "Spectral factors connect a power spectrum to shaping and whitening filters."
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "allpass-minimum-phase",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "ar-ma-arma-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "z-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "allpass-minimum-phase",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "spectral-factorization",
+      "to": "power-spectral-density",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "state-space-models",
+      "to": "field-circuits",
+      "type": "application",
+      "why": "State equations retain energy-storage variables and internal circuit modes."
+    },
+    {
+      "from": "state-space-models",
+      "to": "field-control-systems",
+      "type": "application",
+      "why": "State variables expose internal modes that an input/output transfer can hide."
+    },
+    {
+      "from": "state-space-models",
+      "to": "feedback-stability",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "state-space-models",
+      "to": "kalman-filter",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "state-space-models",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "state-space-models",
+      "to": "laplace-transform",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "state-space-models",
+      "to": "matrix-exponential",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "stationarity-ergodicity",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "stationarity-ergodicity",
+      "to": "convergence-of-random-variables",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "stationarity-ergodicity",
+      "to": "lti-filtering-random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "stationarity-ergodicity",
+      "to": "random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "stationarity-ergodicity",
+      "to": "covariance",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "stationarity-ergodicity",
+      "to": "random-processes",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "stft-spectrogram",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "stft-spectrogram",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "stft-spectrogram",
+      "to": "dft-fft",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "stft-spectrogram",
+      "to": "window-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "field-machine-learning",
+      "type": "application",
+      "why": "Proximal steps handle nonsmooth regularization penalties."
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "convexity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "gradient-descent",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "iterative-shrinkage-ista",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "vector-norms-lp",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "convexity",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "subgradients-proximal",
+      "to": "gradient",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
+      "to": "field-numerical-computing",
+      "type": "application",
+      "why": "Local expansions quantify approximation and truncation errors."
+    },
+    {
+      "from": "taylor-series",
+      "to": "derivative-rules",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
+      "to": "hessian",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
+      "to": "newton-method",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
+      "to": "numerical-errors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
+      "to": "derivative-rules",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "taylor-series",
+      "to": "series-and-sums",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "ar-ma-arma-models",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "autocorrelation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "dft-fft",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "eigenvalues-eigenvectors",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "positive-semidefinite-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "toeplitz-matrices",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "trig-identities",
+      "to": "series-and-sums",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "trig-identities",
+      "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "variance",
+      "to": "entropy-mutual-information",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "variance",
+      "to": "random-walks",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "variance",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "iterative-shrinkage-ista",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "linear-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "singular-value-decomposition",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "subgradients-proximal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "cauchy-schwarz",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "vector-norms-lp",
+      "to": "vectors-matrices",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "orthogonal-projection",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "span-basis-rank",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "toeplitz-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "vector-norms-lp",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "window-functions",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "window-functions",
+      "to": "power-spectral-density",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "window-functions",
+      "to": "sampling-aliasing",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "window-functions",
+      "to": "dft-fft",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "series-and-sums",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "discrete-convolution",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "fourier-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "laplace-transform",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "lti-filtering-random-processes",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "residue-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "z-transform",
+      "to": "spectral-factorization",
+      "type": "related",
+      "why": ""
+    }
+  ],
+  "learning_paths": {
+    "allpass-minimum-phase": [
+      "z-transform",
+      "allpass-minimum-phase"
+    ],
+    "antiderivatives": [
+      "derivative-rules",
+      "antiderivatives"
+    ],
+    "ar-ma-arma-models": [
+      "discrete-convolution",
+      "expectation",
+      "fourier-transform",
+      "z-transform",
+      "variance",
+      "covariance",
+      "random-processes",
+      "autocorrelation",
+      "power-spectral-density",
+      "lti-filtering-random-processes",
+      "ar-ma-arma-models"
+    ],
+    "autocorrelation": [
+      "expectation",
+      "variance",
+      "covariance",
+      "random-processes",
+      "autocorrelation"
+    ],
+    "bayes-rule": [
+      "bayes-rule"
+    ],
+    "bayesian-estimation": [
+      "bayes-rule",
+      "conditional-probability",
+      "expectation",
+      "bayesian-estimation"
+    ],
+    "block-inverse-woodbury": [
+      "block-inverse-woodbury"
+    ],
+    "bode-plots": [
+      "exponent-rules",
+      "fourier-transform",
+      "logarithm-rules",
+      "bode-plots"
+    ],
+    "boolean-logic": [
+      "boolean-logic"
+    ],
+    "borel-cantelli": [
+      "series-and-sums",
+      "sequences-limits",
+      "borel-cantelli"
+    ],
+    "cantor-function": [
+      "series-and-sums",
+      "sequences-limits",
+      "cantor-function"
+    ],
+    "cauchy-schwarz": [
+      "cauchy-schwarz"
+    ],
+    "characteristic-functions": [
+      "set-theory",
+      "probability-axioms",
+      "independence",
+      "characteristic-functions"
+    ],
+    "clique": [
+      "clique"
+    ],
+    "combinatorics": [
+      "combinatorics"
+    ],
+    "complex-arithmetic": [
+      "complex-arithmetic"
+    ],
+    "complex-exponential": [
+      "complex-exponential"
+    ],
+    "complexity-analysis": [
+      "complexity-analysis"
+    ],
+    "conditional-expectation": [
+      "conditional-probability",
+      "expectation",
+      "conditional-expectation"
+    ],
+    "conditional-independence": [
+      "conditional-probability",
+      "set-theory",
+      "probability-axioms",
+      "independence",
+      "conditional-independence"
+    ],
+    "conditional-probability": [
+      "conditional-probability"
+    ],
+    "convergence-of-random-variables": [
+      "series-and-sums",
+      "set-theory",
+      "probability-axioms",
+      "sequences-limits",
+      "convergence-of-random-variables"
+    ],
+    "convexity": [
+      "derivative-rules",
+      "convexity"
+    ],
+    "correlation": [
+      "correlation"
+    ],
+    "covariance": [
+      "expectation",
+      "variance",
+      "covariance"
+    ],
+    "cramer-rao-bound": [
+      "expectation",
+      "variance",
+      "maximum-likelihood",
+      "cramer-rao-bound"
+    ],
+    "derivative-rules": [
+      "derivative-rules"
+    ],
+    "determinants-inverses": [
+      "determinants-inverses"
+    ],
+    "dft-fft": [
+      "fourier-transform",
+      "roots-of-unity",
+      "dft-fft"
+    ],
+    "discrete-convolution": [
+      "discrete-convolution"
+    ],
+    "dynamic-programming": [
+      "series-and-sums",
+      "recurrence-relations",
+      "dynamic-programming"
+    ],
+    "eigenvalues-eigenvectors": [
+      "eigenvalues-eigenvectors"
+    ],
+    "entropy-mutual-information": [
+      "conditional-probability",
+      "expectation",
+      "exponent-rules",
+      "logarithm-rules",
+      "entropy-mutual-information"
+    ],
+    "expectation": [
+      "expectation"
+    ],
+    "exponent-rules": [
+      "exponent-rules"
+    ],
+    "feedback-stability": [
+      "derivative-rules",
+      "antiderivatives",
+      "integration-techniques",
+      "laplace-transform",
+      "feedback-stability"
+    ],
+    "filter-banks-perfect-reconstruction": [
+      "discrete-convolution",
+      "z-transform",
+      "multirate-polyphase",
+      "filter-banks-perfect-reconstruction"
+    ],
+    "floor-ceiling-modulo": [
+      "floor-ceiling-modulo"
+    ],
+    "fourier-transform": [
+      "fourier-transform"
+    ],
+    "gaussian-integrals": [
+      "gaussian-integrals"
+    ],
+    "gaussian-moments": [
+      "expectation",
+      "variance",
+      "gaussian-moments"
+    ],
+    "gradient": [
+      "gradient"
+    ],
+    "gradient-descent": [
+      "gradient",
+      "gradient-descent"
+    ],
+    "graph-traversal": [
+      "complexity-analysis",
+      "graph-traversal"
+    ],
+    "hessian": [
+      "gradient",
+      "hessian"
+    ],
+    "hypothesis-testing-neyman-pearson": [
+      "bayes-rule",
+      "set-theory",
+      "probability-axioms",
+      "probability-distributions",
+      "hypothesis-testing-neyman-pearson"
+    ],
+    "independence": [
+      "set-theory",
+      "probability-axioms",
+      "independence"
+    ],
+    "integration-techniques": [
+      "derivative-rules",
+      "antiderivatives",
+      "integration-techniques"
+    ],
+    "interchanging-limits": [
+      "interchanging-limits"
+    ],
+    "iterative-shrinkage-ista": [
+      "derivative-rules",
+      "gradient",
+      "convexity",
+      "subgradients-proximal",
+      "iterative-shrinkage-ista"
+    ],
+    "jacobian-change-of-variables": [
+      "jacobian-change-of-variables"
+    ],
+    "kalman-filter": [
+      "expectation",
+      "orthogonal-projection",
+      "orthogonality-principle",
+      "variance",
+      "covariance",
+      "multivariate-gaussian",
+      "kalman-filter"
+    ],
+    "lagrange-multipliers": [
+      "derivative-rules",
+      "gradient",
+      "convexity",
+      "lagrange-multipliers"
+    ],
+    "laplace-transform": [
+      "derivative-rules",
+      "antiderivatives",
+      "integration-techniques",
+      "laplace-transform"
+    ],
+    "law-of-total-variance": [
+      "conditional-probability",
+      "expectation",
+      "variance",
+      "law-of-total-variance"
+    ],
+    "laws-of-large-numbers-clt": [
+      "expectation",
+      "series-and-sums",
+      "set-theory",
+      "probability-axioms",
+      "sequences-limits",
+      "variance",
+      "convergence-of-random-variables",
+      "laws-of-large-numbers-clt"
+    ],
+    "least-squares": [
+      "least-squares"
+    ],
+    "lebesgue-decomposition": [
+      "set-theory",
+      "probability-axioms",
+      "probability-distributions",
+      "lebesgue-decomposition"
+    ],
+    "leibniz-integral-rule": [
+      "derivative-rules",
+      "leibniz-integral-rule"
+    ],
+    "linear-odes": [
+      "complex-exponential",
+      "derivative-rules",
+      "linear-odes"
+    ],
+    "linear-prediction-levinson": [
+      "expectation",
+      "orthogonal-projection",
+      "vectors-matrices",
+      "orthogonality-principle",
+      "toeplitz-matrices",
+      "linear-prediction-levinson"
+    ],
+    "linear-programming": [
+      "derivative-rules",
+      "gradient",
+      "convexity",
+      "lagrange-multipliers",
+      "linear-programming"
+    ],
+    "logarithm-rules": [
+      "exponent-rules",
+      "logarithm-rules"
+    ],
+    "lti-filtering-random-processes": [
+      "discrete-convolution",
+      "expectation",
+      "fourier-transform",
+      "variance",
+      "covariance",
+      "random-processes",
+      "autocorrelation",
+      "power-spectral-density",
+      "lti-filtering-random-processes"
+    ],
+    "markov-chains": [
+      "conditional-probability",
+      "vectors-matrices",
+      "markov-chains"
+    ],
+    "master-theorem": [
+      "complexity-analysis",
+      "series-and-sums",
+      "recurrence-relations",
+      "master-theorem"
+    ],
+    "matched-filter": [
+      "cauchy-schwarz",
+      "discrete-convolution",
+      "matched-filter"
+    ],
+    "matrix-decompositions": [
+      "determinants-inverses",
+      "vectors-matrices",
+      "matrix-decompositions"
+    ],
+    "matrix-exponential": [
+      "derivative-rules",
+      "eigenvalues-eigenvectors",
+      "series-and-sums",
+      "taylor-series",
+      "matrix-exponential"
+    ],
+    "matrix-transformations": [
+      "matrix-transformations"
+    ],
+    "maximum-likelihood": [
+      "expectation",
+      "variance",
+      "maximum-likelihood"
+    ],
+    "moment-generating-functions": [
+      "expectation",
+      "moment-generating-functions"
+    ],
+    "multirate-polyphase": [
+      "discrete-convolution",
+      "z-transform",
+      "multirate-polyphase"
+    ],
+    "multivariate-gaussian": [
+      "expectation",
+      "variance",
+      "covariance",
+      "multivariate-gaussian"
+    ],
+    "music-subspace-methods": [
+      "eigenvalues-eigenvectors",
+      "expectation",
+      "variance",
+      "covariance",
+      "random-processes",
+      "autocorrelation",
+      "music-subspace-methods"
+    ],
+    "newton-method": [
+      "derivative-rules",
+      "gradient",
+      "hessian",
+      "newton-method"
+    ],
+    "numerical-errors": [
+      "numerical-errors"
+    ],
+    "orthogonal-matching-pursuit": [
+      "derivative-rules",
+      "least-squares",
+      "convexity",
+      "sparse-recovery",
+      "orthogonal-matching-pursuit"
+    ],
+    "orthogonal-projection": [
+      "orthogonal-projection"
+    ],
+    "orthogonality-principle": [
+      "expectation",
+      "orthogonal-projection",
+      "orthogonality-principle"
+    ],
+    "parseval-theorem": [
+      "fourier-transform",
+      "parseval-theorem"
+    ],
+    "periodogram-welch": [
+      "expectation",
+      "fourier-transform",
+      "roots-of-unity",
+      "dft-fft",
+      "variance",
+      "covariance",
+      "window-functions",
+      "random-processes",
+      "autocorrelation",
+      "power-spectral-density",
+      "periodogram-welch"
+    ],
+    "poisson-process": [
+      "expectation",
+      "set-theory",
+      "probability-axioms",
+      "variance",
+      "covariance",
+      "probability-distributions",
+      "random-processes",
+      "poisson-process"
+    ],
+    "positive-semidefinite-matrices": [
+      "positive-semidefinite-matrices"
+    ],
+    "power-spectral-density": [
+      "expectation",
+      "fourier-transform",
+      "variance",
+      "covariance",
+      "random-processes",
+      "autocorrelation",
+      "power-spectral-density"
+    ],
+    "probability-axioms": [
+      "set-theory",
+      "probability-axioms"
+    ],
+    "probability-distributions": [
+      "set-theory",
+      "probability-axioms",
+      "probability-distributions"
+    ],
+    "probability-inequalities": [
+      "expectation",
+      "variance",
+      "probability-inequalities"
+    ],
+    "quadratic-forms": [
+      "quadratic-forms"
+    ],
+    "random-processes": [
+      "expectation",
+      "variance",
+      "covariance",
+      "random-processes"
+    ],
+    "random-walks": [
+      "conditional-probability",
+      "expectation",
+      "series-and-sums",
+      "set-theory",
+      "vectors-matrices",
+      "markov-chains",
+      "probability-axioms",
+      "sequences-limits",
+      "variance",
+      "convergence-of-random-variables",
+      "laws-of-large-numbers-clt",
+      "random-walks"
+    ],
+    "recurrence-relations": [
+      "series-and-sums",
+      "recurrence-relations"
+    ],
+    "residue-theorem": [
+      "complex-arithmetic",
+      "series-and-sums",
+      "residue-theorem"
+    ],
+    "restricted-isometry-compressed-sensing": [
+      "derivative-rules",
+      "least-squares",
+      "convexity",
+      "sparse-recovery",
+      "restricted-isometry-compressed-sensing"
+    ],
+    "roots-of-unity": [
+      "roots-of-unity"
+    ],
+    "sampling-aliasing": [
+      "fourier-transform",
+      "sampling-aliasing"
+    ],
+    "sat-subset-sum": [
+      "sat-subset-sum"
+    ],
+    "sequences-limits": [
+      "series-and-sums",
+      "sequences-limits"
+    ],
+    "series-and-sums": [
+      "series-and-sums"
+    ],
+    "set-theory": [
+      "set-theory"
+    ],
+    "sigma-fields-measurability": [
+      "set-theory",
+      "probability-axioms",
+      "sigma-fields-measurability"
+    ],
+    "singular-value-decomposition": [
+      "eigenvalues-eigenvectors",
+      "vectors-matrices",
+      "singular-value-decomposition"
+    ],
+    "span-basis-rank": [
+      "vectors-matrices",
+      "span-basis-rank"
+    ],
+    "sparse-recovery": [
+      "derivative-rules",
+      "least-squares",
+      "convexity",
+      "sparse-recovery"
+    ],
+    "spectral-factorization": [
+      "expectation",
+      "fourier-transform",
+      "z-transform",
+      "allpass-minimum-phase",
+      "variance",
+      "covariance",
+      "random-processes",
+      "autocorrelation",
+      "power-spectral-density",
+      "spectral-factorization"
+    ],
+    "state-space-models": [
+      "derivative-rules",
+      "eigenvalues-eigenvectors",
+      "series-and-sums",
+      "antiderivatives",
+      "taylor-series",
+      "integration-techniques",
+      "matrix-exponential",
+      "laplace-transform",
+      "state-space-models"
+    ],
+    "stationarity-ergodicity": [
+      "expectation",
+      "variance",
+      "covariance",
+      "random-processes",
+      "stationarity-ergodicity"
+    ],
+    "stft-spectrogram": [
+      "fourier-transform",
+      "roots-of-unity",
+      "dft-fft",
+      "window-functions",
+      "stft-spectrogram"
+    ],
+    "subgradients-proximal": [
+      "derivative-rules",
+      "gradient",
+      "convexity",
+      "subgradients-proximal"
+    ],
+    "taylor-series": [
+      "derivative-rules",
+      "series-and-sums",
+      "taylor-series"
+    ],
+    "toeplitz-matrices": [
+      "vectors-matrices",
+      "toeplitz-matrices"
+    ],
+    "trig-identities": [
+      "trig-identities"
+    ],
+    "variance": [
+      "expectation",
+      "variance"
+    ],
+    "vector-norms-lp": [
+      "cauchy-schwarz",
+      "vectors-matrices",
+      "vector-norms-lp"
+    ],
+    "vectors-matrices": [
+      "vectors-matrices"
+    ],
+    "window-functions": [
+      "fourier-transform",
+      "roots-of-unity",
+      "dft-fft",
+      "window-functions"
+    ],
+    "z-transform": [
+      "z-transform"
+    ]
+  },
+  "nodes": [
+    {
+      "category": "signals-systems",
+      "id": "allpass-minimum-phase",
+      "kind": "concept",
+      "summary": "An all-pass filter changes phase without changing unit-circle magnitude; minimum-phase factors place zeros where a stable causal inverse can exist.",
+      "title": "All-pass and minimum-phase systems",
+      "url": "../allpass-minimum-phase/"
+    },
+    {
+      "category": "calculus",
+      "id": "antiderivatives",
+      "kind": "concept",
+      "summary": "Recognize primitive functions and keep constants and domain intervals explicit.",
+      "title": "Antiderivatives",
+      "url": "../antiderivatives/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "ar-ma-arma-models",
+      "kind": "concept",
+      "summary": "ARMA models describe a process as the output of a rational filter driven by white noise, with AR and MA models as special cases.",
+      "title": "AR, MA and ARMA models",
+      "url": "../ar-ma-arma-models/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "autocorrelation",
+      "kind": "concept",
+      "summary": "R_X[k] = E[X[n + k] X*[n]]: its symmetry, its bound at lag 0, its positive semidefiniteness, and how to estimate it.",
+      "title": "Autocorrelation of a WSS process",
+      "url": "../autocorrelation/"
+    },
+    {
+      "category": "probability",
+      "id": "bayes-rule",
+      "kind": "concept",
+      "summary": "Update a prior probability after observing evidence.",
+      "title": "Bayes’ rule",
+      "url": "../bayes-rule/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "bayesian-estimation",
+      "kind": "concept",
+      "summary": "Combine evidence with a prior, then choose an estimator by its loss function.",
+      "title": "Bayesian estimation",
+      "url": "../bayesian-estimation/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "block-inverse-woodbury",
+      "kind": "concept",
+      "summary": "Invert a 2×2 block matrix through the Schur complement, and update an inverse after a low-rank change without recomputing it.",
+      "title": "Block inverses, Schur complements and Woodbury",
+      "url": "../block-inverse-woodbury/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "bode-plots",
+      "kind": "concept",
+      "summary": "A Bode plot shows frequency-response magnitude in decibels and phase against logarithmic frequency.",
+      "title": "Bode plots and stability margins",
+      "url": "../bode-plots/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "boolean-logic",
+      "kind": "concept",
+      "summary": "Evaluate propositions, distinguish implication from equivalence, and negate quantifiers correctly.",
+      "title": "Boolean logic",
+      "url": "../boolean-logic/"
+    },
+    {
+      "category": "probability",
+      "id": "borel-cantelli",
+      "kind": "concept",
+      "summary": "The limits of a sequence of events distinguish occurrence infinitely often from occurrence eventually at every index.",
+      "title": "Borel–Cantelli lemmas and limits of events",
+      "url": "../borel-cantelli/"
+    },
+    {
+      "category": "calculus",
+      "id": "cantor-function",
+      "kind": "concept",
+      "summary": "The Cantor function is a continuous nondecreasing function that increases by one while having derivative zero almost everywhere.",
+      "title": "Cantor set and Cantor function",
+      "url": "../cantor-function/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "cauchy-schwarz",
+      "kind": "concept",
+      "summary": "An inner product is bounded by the product of norms, with equality only for parallel vectors. The same inequality holds for integrals and for expectations.",
+      "title": "Inner products and the Cauchy–Schwarz inequality",
+      "url": "../cauchy-schwarz/"
+    },
+    {
+      "category": "probability",
+      "id": "characteristic-functions",
+      "kind": "concept",
+      "summary": "The characteristic function is a bounded transform of any real probability law, including laws without moments or a moment-generating function.",
+      "title": "Characteristic functions",
+      "url": "../characteristic-functions/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "clique",
+      "kind": "concept",
+      "summary": "Check whether every pair in a selected vertex set is connected.",
+      "title": "Cliques and verification",
+      "url": "../clique/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "combinatorics",
+      "kind": "concept",
+      "summary": "Count ordered choices and subsets, expand binomials, and bound factorial growth.",
+      "title": "Combinatorics",
+      "url": "../combinatorics/"
+    },
+    {
+      "category": "algebra",
+      "id": "complex-arithmetic",
+      "kind": "concept",
+      "summary": "Conjugate, modulus, reciprocal, polar form and integer powers of a complex number, including the four-cycle of powers of i.",
+      "title": "Complex-number operations",
+      "url": "../complex-arithmetic/"
+    },
+    {
+      "category": "algebra",
+      "id": "complex-exponential",
+      "kind": "concept",
+      "summary": "Compute with complex numbers and connect Euler’s formula with unit-circle rotation.",
+      "title": "Complex exponentials",
+      "url": "../complex-exponential/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "complexity-analysis",
+      "kind": "concept",
+      "summary": "Use quantified asymptotic bounds and identify the cost model before comparing algorithms.",
+      "title": "Complexity analysis",
+      "url": "../complexity-analysis/"
+    },
+    {
+      "category": "probability",
+      "id": "conditional-expectation",
+      "kind": "concept",
+      "summary": "Treat conditioning as a random variable and an orthogonal mean-square predictor.",
+      "title": "Conditional expectation as a predictor",
+      "url": "../conditional-expectation/"
+    },
+    {
+      "category": "probability",
+      "id": "conditional-independence",
+      "kind": "concept",
+      "summary": "Conditional independence factors a joint conditional law after the conditioning information is fixed.",
+      "title": "Conditional independence",
+      "url": "../conditional-independence/"
+    },
+    {
+      "category": "probability",
+      "id": "conditional-probability",
+      "kind": "concept",
+      "summary": "Probability updated by the knowledge that an event occurred, with the multiplication rule, total probability and independence.",
+      "title": "Conditional probability",
+      "url": "../conditional-probability/"
+    },
+    {
+      "category": "probability",
+      "id": "convergence-of-random-variables",
+      "kind": "concept",
+      "summary": "State the mode of convergence before exchanging limits or interpreting paths.",
+      "title": "Convergence of random variables",
+      "url": "../convergence-of-random-variables/"
+    },
+    {
+      "category": "optimization",
+      "id": "convexity",
+      "kind": "concept",
+      "summary": "Recognize global structure, distinguish smoothness from convexity, and solve a nonsmooth scalar problem.",
+      "title": "Convexity",
+      "url": "../convexity/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "correlation",
+      "kind": "concept",
+      "summary": "Slide one signal past another and sum the products; the peak lag estimates a delay.",
+      "title": "Cross-correlation of signals",
+      "url": "../correlation/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "covariance",
+      "kind": "concept",
+      "summary": "How two random variables vary together, the correlation coefficient, and the covariance matrix of a random vector.",
+      "title": "Covariance and covariance matrices",
+      "url": "../covariance/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "cramer-rao-bound",
+      "kind": "concept",
+      "summary": "Fisher information measures the squared score under a parameterized law; under regularity it bounds the variance of unbiased estimators.",
+      "title": "Fisher information and the Cramér–Rao bound",
+      "url": "../cramer-rao-bound/"
+    },
+    {
+      "category": "calculus",
+      "id": "derivative-rules",
+      "kind": "concept",
+      "summary": "Differentiate powers, compositions, inverse functions, and exponential moment kernels.",
+      "title": "Derivative rules",
+      "url": "../derivative-rules/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "determinants-inverses",
+      "kind": "concept",
+      "summary": "Determinant rules, the 2×2 inverse formula, invertibility, and the rank of BBᴴ.",
+      "title": "Determinants and inverses",
+      "url": "../determinants-inverses/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "dft-fft",
+      "kind": "concept",
+      "summary": "Use the FFT as a fast algorithm for a precisely normalized finite transform.",
+      "title": "DFT, FFT and convolution",
+      "url": "../dft-fft/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "discrete-convolution",
+      "kind": "concept",
+      "summary": "Combine shifted, weighted copies of a finite sequence.",
+      "title": "Discrete convolution",
+      "url": "../discrete-convolution/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "dynamic-programming",
+      "kind": "concept",
+      "summary": "Dynamic programming reuses overlapping subproblems whose optimal solutions combine through a valid recurrence.",
+      "title": "Dynamic programming",
+      "url": "../dynamic-programming/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "eigenvalues-eigenvectors",
+      "kind": "concept",
+      "summary": "Directions a matrix only stretches, found from det(A − λI) = 0; trace and determinant are the sum and product of the eigenvalues.",
+      "title": "Eigenvalues and eigenvectors",
+      "url": "../eigenvalues-eigenvectors/"
+    },
+    {
+      "category": "information-theory",
+      "id": "entropy-mutual-information",
+      "kind": "concept",
+      "summary": "Quantify discrete uncertainty and dependence while keeping differential entropy separate.",
+      "title": "Entropy and mutual information",
+      "url": "../entropy-mutual-information/"
+    },
+    {
+      "category": "probability",
+      "id": "expectation",
+      "kind": "concept",
+      "summary": "The probability-weighted average of a random variable, with linearity and the law of the unconscious statistician.",
+      "title": "Expectation",
+      "url": "../expectation/"
+    },
+    {
+      "category": "algebra",
+      "id": "exponent-rules",
+      "kind": "concept",
+      "summary": "Combine positive-base powers, simplify roots, and track the imaginary-unit cycle.",
+      "title": "Exponent rules",
+      "url": "../exponent-rules/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "feedback-stability",
+      "kind": "concept",
+      "summary": "Feedback changes closed-loop poles; Routh and Nyquist tests assess their location without assuming that open-loop stability persists at every gain.",
+      "title": "Feedback stability tests",
+      "url": "../feedback-stability/"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-algorithms-data-structures",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Algorithms and data structures — free further reading",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+        }
+      ],
+      "summary": "Algorithms organize computation and data structures organize access to information. Dependencies and complexity connect a correct method to its practical cost.",
+      "title": "Algorithms and data structures",
+      "url": "#field-algorithms-data-structures"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-circuits",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Circuits — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Electrical_network"
+        }
+      ],
+      "summary": "Circuit models relate voltages and currents through algebraic and dynamical constraints. Transform methods connect component behavior to frequency response.",
+      "title": "Circuits",
+      "url": "#field-circuits"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-communications",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Communications — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Telecommunication"
+        }
+      ],
+      "summary": "Communication systems encode, transmit and detect information through noisy channels. Probability and signal representations quantify their limits.",
+      "title": "Communications",
+      "url": "#field-communications"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-control-systems",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Control systems — free further reading",
+          "url": "https://fbsbook.org/"
+        }
+      ],
+      "summary": "Control uses models and measurements to shape the behavior of dynamical systems. Feedback links estimation, stability and optimization.",
+      "title": "Control systems",
+      "url": "#field-control-systems"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-digital-signal-processing",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Digital signal processing — free further reading",
+          "url": "https://www.dsprelated.com/freebooks/"
+        }
+      ],
+      "summary": "Digital signal processing represents and transforms sampled signals. Filtering, multirate systems and spectral methods reveal complementary structure.",
+      "title": "Digital signal processing",
+      "url": "#field-digital-signal-processing"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-information-theory",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Information theory — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Information_theory"
+        }
+      ],
+      "summary": "Information theory quantifies uncertainty, dependence and the limits of representation. Its abstractions connect compression, inference and communication.",
+      "title": "Information theory",
+      "url": "#field-information-theory"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-machine-learning",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Machine learning — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Machine_learning"
+        }
+      ],
+      "summary": "Machine learning fits models to data using statistical objectives and computational algorithms. Geometry and optimization help explain both models and their limitations.",
+      "title": "Machine learning",
+      "url": "#field-machine-learning"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-numerical-computing",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Numerical computing — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Numerical_analysis"
+        }
+      ],
+      "summary": "Numerical computing approximates mathematical operations with finite precision and finite work. Conditioning, stability and stopping criteria determine useful accuracy.",
+      "title": "Numerical computing",
+      "url": "#field-numerical-computing"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-physics-waves",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Physics: waves and oscillations — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Wave"
+        }
+      ],
+      "summary": "Wave and oscillation models describe propagation and repeated motion. Differential equations and transform methods connect time evolution to frequency structure.",
+      "title": "Physics: waves and oscillations",
+      "url": "#field-physics-waves"
+    },
+    {
+      "category": "disciplines",
+      "id": "field-statistics",
+      "kind": "discipline",
+      "references": [
+        {
+          "title": "Statistics — free further reading",
+          "url": "https://en.wikipedia.org/wiki/Statistics"
+        }
+      ],
+      "summary": "Statistics turns observations into estimates, uncertainty statements and decisions under explicit assumptions. Model checking is as important as a point estimate.",
+      "title": "Statistics",
+      "url": "#field-statistics"
+    },
+    {
+      "category": "signals-systems",
+      "id": "filter-banks-perfect-reconstruction",
+      "kind": "concept",
+      "summary": "A two-channel analysis–synthesis bank filters and downsamples into two subbands, then upsamples and synthesizes an output that may contain distortion and alias terms.",
+      "title": "Filter banks and perfect reconstruction",
+      "url": "../filter-banks-perfect-reconstruction/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "floor-ceiling-modulo",
+      "kind": "concept",
+      "summary": "Round toward integer bounds and define a nonnegative Euclidean remainder.",
+      "title": "Floor, ceiling, and modulo",
+      "url": "../floor-ceiling-modulo/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "fourier-transform",
+      "kind": "concept",
+      "summary": "The three Fourier transforms an engineer meets, their conventions, and how they relate.",
+      "title": "Fourier transforms: CTFT, DTFT and DFT",
+      "url": "../fourier-transform/"
+    },
+    {
+      "category": "calculus",
+      "id": "gaussian-integrals",
+      "kind": "concept",
+      "summary": "Normalize exponential tails and Gaussian kernels by parts and completing the square.",
+      "title": "Exponential and Gaussian integrals",
+      "url": "../gaussian-integrals/"
+    },
+    {
+      "category": "probability",
+      "id": "gaussian-moments",
+      "kind": "concept",
+      "summary": "Every moment of a Gaussian in closed form, and the fourth-moment rule for jointly Gaussian variables.",
+      "title": "Gaussian moments and Isserlis’ theorem",
+      "url": "../gaussian-moments/"
+    },
+    {
+      "category": "calculus",
+      "id": "gradient",
+      "kind": "concept",
+      "summary": "Read the first-order change of a scalar function from its partial derivatives.",
+      "title": "Gradient and directional derivative",
+      "url": "../gradient/"
+    },
+    {
+      "category": "optimization",
+      "id": "gradient-descent",
+      "kind": "concept",
+      "summary": "See why an update direction and a suitable step size must work together.",
+      "title": "Gradient descent and step size",
+      "url": "../gradient-descent/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "graph-traversal",
+      "kind": "concept",
+      "summary": "BFS explores a graph by distance layers; DFS explores deeply with discovery and finish times.",
+      "title": "Graph traversal and shortest paths",
+      "url": "../graph-traversal/"
+    },
+    {
+      "category": "calculus",
+      "id": "hessian",
+      "kind": "concept",
+      "summary": "Read second-order curvature without confusing a semidefinite test with a conclusion.",
+      "title": "Hessian",
+      "url": "../hessian/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "hypothesis-testing-neyman-pearson",
+      "kind": "concept",
+      "summary": "A likelihood-ratio test compares two simple hypotheses by thresholding their density ratio; its operating characteristics are conditional under each hypothesis.",
+      "title": "Neyman–Pearson tests and ROC curves",
+      "url": "../hypothesis-testing-neyman-pearson/"
+    },
+    {
+      "category": "probability",
+      "id": "independence",
+      "kind": "concept",
+      "summary": "Check joint factorization at the right level of information.",
+      "title": "Independence and conditional independence",
+      "url": "../independence/"
+    },
+    {
+      "category": "calculus",
+      "id": "integration-techniques",
+      "kind": "concept",
+      "summary": "Use substitution, parts, and endpoint tests to evaluate integrals responsibly.",
+      "title": "Integration techniques",
+      "url": "../integration-techniques/"
+    },
+    {
+      "category": "abstract-advanced",
+      "id": "interchanging-limits",
+      "kind": "concept",
+      "summary": "Use Tonelli, Fubini, and domination to justify changes in integration order or differentiation.",
+      "title": "Interchanging limits and integrals",
+      "url": "../interchanging-limits/"
+    },
+    {
+      "category": "optimization",
+      "id": "iterative-shrinkage-ista",
+      "kind": "concept",
+      "summary": "ISTA combines a smooth least-squares gradient with the proximal operator of an ℓ1 penalty; FISTA adds a specific extrapolation sequence.",
+      "title": "ISTA and FISTA",
+      "url": "../iterative-shrinkage-ista/"
+    },
+    {
+      "category": "calculus",
+      "id": "jacobian-change-of-variables",
+      "kind": "concept",
+      "summary": "Transform area and densities with absolute determinants, inverse branches, and support.",
+      "title": "Jacobian change of variables",
+      "url": "../jacobian-change-of-variables/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "kalman-filter",
+      "kind": "concept",
+      "summary": "The Kalman filter recursively computes Gaussian conditional means and error covariances for a linear state-space model.",
+      "title": "Kalman filtering and innovations",
+      "url": "../kalman-filter/"
+    },
+    {
+      "category": "optimization",
+      "id": "lagrange-multipliers",
+      "kind": "concept",
+      "summary": "Multipliers express constrained first-order stationarity when the constraint gradients satisfy a regularity condition.",
+      "title": "Lagrange multipliers and KKT conditions",
+      "url": "../lagrange-multipliers/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "laplace-transform",
+      "kind": "concept",
+      "summary": "The Laplace transform weights a time function by a complex exponential; its region of convergence is part of the transform description.",
+      "title": "Laplace transforms",
+      "url": "../laplace-transform/"
+    },
+    {
+      "category": "probability",
+      "id": "law-of-total-variance",
+      "kind": "concept",
+      "summary": "Split a variance into the average conditional variance plus the variance of the conditional mean.",
+      "title": "Law of total variance and the tower rule",
+      "url": "../law-of-total-variance/"
+    },
+    {
+      "category": "probability",
+      "id": "laws-of-large-numbers-clt",
+      "kind": "concept",
+      "summary": "Separate consistency of averages from the scale and assumptions of normal approximations.",
+      "title": "Laws of large numbers and the CLT",
+      "url": "../laws-of-large-numbers-clt/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "least-squares",
+      "kind": "concept",
+      "summary": "Choose x to minimize ‖y − Ax‖²: the normal equations, the projection picture, and why QR is preferred numerically.",
+      "title": "Least squares",
+      "url": "../least-squares/"
+    },
+    {
+      "category": "probability",
+      "id": "lebesgue-decomposition",
+      "kind": "concept",
+      "summary": "A probability law splits uniquely into discrete, absolutely continuous and singular-continuous submeasures.",
+      "title": "Lebesgue decomposition of a probability law",
+      "url": "../lebesgue-decomposition/"
+    },
+    {
+      "category": "calculus",
+      "id": "leibniz-integral-rule",
+      "kind": "concept",
+      "summary": "Separate moving-boundary contributions from changes inside an integral.",
+      "title": "Leibniz integral rule",
+      "url": "../leibniz-integral-rule/"
+    },
+    {
+      "category": "differential-difference-equations",
+      "id": "linear-odes",
+      "kind": "concept",
+      "summary": "A constant-coefficient linear ODE combines a homogeneous solution determined by characteristic roots with a particular solution for the forcing.",
+      "title": "Constant-coefficient linear ODEs",
+      "url": "../linear-odes/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "linear-prediction-levinson",
+      "kind": "concept",
+      "summary": "One-step forward prediction uses previous samples to minimize the power of a linear residual, exploiting a Hermitian-Toeplitz covariance structure.",
+      "title": "Linear prediction and Levinson–Durbin",
+      "url": "../linear-prediction-levinson/"
+    },
+    {
+      "category": "optimization",
+      "id": "linear-programming",
+      "kind": "concept",
+      "summary": "A linear program optimizes a linear objective over a polyhedron.",
+      "title": "Linear programming and duality",
+      "url": "../linear-programming/"
+    },
+    {
+      "category": "algebra",
+      "id": "logarithm-rules",
+      "kind": "concept",
+      "summary": "Convert multiplication into addition with explicit positive-argument domains.",
+      "title": "Logarithm rules",
+      "url": "../logarithm-rules/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "lti-filtering-random-processes",
+      "kind": "concept",
+      "summary": "A stable discrete-time LTI filter transforms a WSS process through its impulse response, propagating correlations and spectra without revealing phase from output power alone.",
+      "title": "LTI filtering of random processes",
+      "url": "../lti-filtering-random-processes/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "markov-chains",
+      "kind": "concept",
+      "summary": "Track transition structure before claiming stationary convergence.",
+      "title": "Finite-state Markov chains",
+      "url": "../markov-chains/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "master-theorem",
+      "kind": "concept",
+      "summary": "Compare divide-and-conquer level costs with the leaf exponent and check applicability first.",
+      "title": "Master theorem",
+      "url": "../master-theorem/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "matched-filter",
+      "kind": "concept",
+      "summary": "A matched filter maximizes the sampled output signal-to-noise ratio for a known pulse in white noise.",
+      "title": "Matched filtering",
+      "url": "../matched-filter/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "matrix-decompositions",
+      "kind": "concept",
+      "summary": "Factor a real matrix into simpler pieces for stable solves, least squares and spectral reasoning.",
+      "title": "Matrix decompositions",
+      "url": "../matrix-decompositions/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "matrix-exponential",
+      "kind": "concept",
+      "summary": "The matrix exponential propagates a linear constant-coefficient state equation and is defined even when the matrix has no eigenvector basis.",
+      "title": "The matrix exponential",
+      "url": "../matrix-exponential/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "matrix-transformations",
+      "kind": "concept",
+      "summary": "A matrix acts on the plane by sending basis vectors to its columns; composition is a product, and |det| scales area.",
+      "title": "Matrix transformations",
+      "url": "../matrix-transformations/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "maximum-likelihood",
+      "kind": "concept",
+      "summary": "Fit a probability model while checking boundaries, existence and the limits of information bounds.",
+      "title": "Maximum likelihood estimation",
+      "url": "../maximum-likelihood/"
+    },
+    {
+      "category": "probability",
+      "id": "moment-generating-functions",
+      "kind": "concept",
+      "summary": "E[e^{tX}]: derivatives at 0 give moments, and independent sums multiply.",
+      "title": "Moment-generating functions",
+      "url": "../moment-generating-functions/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "multirate-polyphase",
+      "kind": "concept",
+      "summary": "Move filtering to a lower rate while keeping aliasing and index phases explicit.",
+      "title": "Multirate filtering and polyphase decomposition",
+      "url": "../multirate-polyphase/"
+    },
+    {
+      "category": "probability",
+      "id": "multivariate-gaussian",
+      "kind": "concept",
+      "summary": "Separate joint Gaussian structure, singular covariance and conditional regression.",
+      "title": "Multivariate Gaussian vectors",
+      "url": "../multivariate-gaussian/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "music-subspace-methods",
+      "kind": "concept",
+      "summary": "MUSIC separates signal and noise covariance eigenspaces and searches for steering vectors orthogonal to the noise subspace.",
+      "title": "MUSIC and subspace frequency estimation",
+      "url": "../music-subspace-methods/"
+    },
+    {
+      "category": "numerical-analysis",
+      "id": "newton-method",
+      "kind": "concept",
+      "summary": "Newton iteration linearizes a root equation, or solves a local quadratic model for optimization.",
+      "title": "Newton iteration and damping",
+      "url": "../newton-method/"
+    },
+    {
+      "category": "numerical-analysis",
+      "id": "numerical-errors",
+      "kind": "concept",
+      "summary": "Separate approximation, rounding, conditioning, and stability when interpreting computed values.",
+      "title": "Numerical approximation errors",
+      "url": "../numerical-errors/"
+    },
+    {
+      "category": "optimization",
+      "id": "orthogonal-matching-pursuit",
+      "kind": "concept",
+      "summary": "OMP greedily selects residual-correlated columns and reprojects the observations onto the entire selected span.",
+      "title": "Orthogonal matching pursuit",
+      "url": "../orthogonal-matching-pursuit/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "orthogonal-projection",
+      "kind": "concept",
+      "summary": "Split a vector into a component along a direction and an orthogonal residual.",
+      "title": "Orthogonal projection",
+      "url": "../orthogonal-projection/"
+    },
+    {
+      "category": "statistics-estimation",
+      "id": "orthogonality-principle",
+      "kind": "concept",
+      "summary": "The affine linear MMSE predictor is the projection of a scalar target onto the span of a data vector and a constant.",
+      "title": "The linear estimation orthogonality principle",
+      "url": "../orthogonality-principle/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "parseval-theorem",
+      "kind": "concept",
+      "summary": "Energy computed in time equals energy computed in frequency, with the right constant for each transform.",
+      "title": "Parseval’s theorem",
+      "url": "../parseval-theorem/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "periodogram-welch",
+      "kind": "concept",
+      "summary": "A periodogram estimates a stationary process spectrum from one finite segment.",
+      "title": "Periodogram, Bartlett and Welch estimation",
+      "url": "../periodogram-welch/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "poisson-process",
+      "kind": "concept",
+      "summary": "A homogeneous Poisson process counts arrivals with independent stationary increments and a constant positive rate.",
+      "title": "Homogeneous Poisson processes",
+      "url": "../poisson-process/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "positive-semidefinite-matrices",
+      "kind": "concept",
+      "summary": "Hermitian matrices with vᴴRv ≥ 0 for every v: nonnegative eigenvalues, square-root factors, and every covariance matrix.",
+      "title": "Positive semidefinite and definite matrices",
+      "url": "../positive-semidefinite-matrices/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "power-spectral-density",
+      "kind": "concept",
+      "summary": "The DTFT of the autocorrelation: how a WSS process distributes its power over frequency, and how filters reshape it.",
+      "title": "Power spectral density",
+      "url": "../power-spectral-density/"
+    },
+    {
+      "category": "probability",
+      "id": "probability-axioms",
+      "kind": "concept",
+      "summary": "Build probability from measurable events and distinguish finite from countable closure.",
+      "title": "Probability axioms and event limits",
+      "url": "../probability-axioms/"
+    },
+    {
+      "category": "probability",
+      "id": "probability-distributions",
+      "kind": "concept",
+      "summary": "Handle atoms and continuous mass without mixing endpoint conventions.",
+      "title": "Distribution functions, densities and quantiles",
+      "url": "../probability-distributions/"
+    },
+    {
+      "category": "probability",
+      "id": "probability-inequalities",
+      "kind": "concept",
+      "summary": "Probability inequalities bound tails or expectations without determining the whole law.",
+      "title": "Probability inequalities",
+      "url": "../probability-inequalities/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "quadratic-forms",
+      "kind": "concept",
+      "summary": "Complete the square in a Hermitian quadratic to read off its minimizer R⁻¹p and its minimum value.",
+      "title": "Quadratic forms and completing the square",
+      "url": "../quadratic-forms/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "random-processes",
+      "kind": "concept",
+      "summary": "A random process is an indexed family of random variables; stationarity says its statistics do not depend on time.",
+      "title": "Random processes and stationarity",
+      "url": "../random-processes/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "random-walks",
+      "kind": "concept",
+      "summary": "A random walk accumulates independent identically distributed increments.",
+      "title": "Random walks and ruin probabilities",
+      "url": "../random-walks/"
+    },
+    {
+      "category": "differential-difference-equations",
+      "id": "recurrence-relations",
+      "kind": "concept",
+      "summary": "Expand recursive definitions with base cases, level costs, and inductive verification.",
+      "title": "Recurrence relations",
+      "url": "../recurrence-relations/"
+    },
+    {
+      "category": "abstract-advanced",
+      "id": "residue-theorem",
+      "kind": "concept",
+      "summary": "A residue is the coefficient of (z−z₀)^−1 in a Laurent expansion; sums of residues evaluate integrals around isolated poles.",
+      "title": "Residues and contour integrals",
+      "url": "../residue-theorem/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "restricted-isometry-compressed-sensing",
+      "kind": "concept",
+      "summary": "RIP bounds the distortion of every sparse vector by a matrix, equivalently the eigenvalue deviations of small column Gram matrices.",
+      "title": "Restricted isometry and compressed sensing",
+      "url": "../restricted-isometry-compressed-sensing/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "roots-of-unity",
+      "kind": "concept",
+      "summary": "Sums of M-th roots of unity vanish unless every term equals one. The same geometric series gives the closed form of a finite exponential sum.",
+      "title": "Roots of unity and finite exponential sums",
+      "url": "../roots-of-unity/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "sampling-aliasing",
+      "kind": "concept",
+      "summary": "Sampling repeats the spectrum every f_s; frequencies above f_s/2 fold back as aliases.",
+      "title": "Sampling and aliasing",
+      "url": "../sampling-aliasing/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "sat-subset-sum",
+      "kind": "concept",
+      "summary": "Explore a fixed place-value construction that encodes clauses without carries.",
+      "title": "From 3-CNF-SAT to subset sum",
+      "url": "../sat-subset-sum/"
+    },
+    {
+      "category": "calculus",
+      "id": "sequences-limits",
+      "kind": "concept",
+      "summary": "Use tail behavior and the Cauchy criterion instead of consecutive differences.",
+      "title": "Sequences, limits and completeness",
+      "url": "../sequences-limits/"
+    },
+    {
+      "category": "algebra",
+      "id": "series-and-sums",
+      "kind": "concept",
+      "summary": "Evaluate finite sums exactly and state convergence conditions for infinite series.",
+      "title": "Series and sums",
+      "url": "../series-and-sums/"
+    },
+    {
+      "category": "discrete-mathematics",
+      "id": "set-theory",
+      "kind": "concept",
+      "summary": "Use membership to reason about unions, intersections, complements, products, and counting.",
+      "title": "Set theory",
+      "url": "../set-theory/"
+    },
+    {
+      "category": "probability",
+      "id": "sigma-fields-measurability",
+      "kind": "concept",
+      "summary": "A sigma-field is a collection of events closed under complement and countable union; measurability makes a map compatible with the events that can be observed.",
+      "title": "Sigma-fields and measurability",
+      "url": "../sigma-fields-measurability/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "singular-value-decomposition",
+      "kind": "concept",
+      "summary": "Use orthogonal singular directions to measure rank, approximation error and minimum-norm least squares.",
+      "title": "Singular value decomposition",
+      "url": "../singular-value-decomposition/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "span-basis-rank",
+      "kind": "concept",
+      "summary": "Describe all solutions and count free directions using rank–nullity.",
+      "title": "Span, bases and the four subspaces",
+      "url": "../span-basis-rank/"
+    },
+    {
+      "category": "optimization",
+      "id": "sparse-recovery",
+      "kind": "concept",
+      "summary": "Sparse recovery seeks a vector with few nonzero coordinates, often from an underdetermined linear system.",
+      "title": "Sparse recovery and convex surrogates",
+      "url": "../sparse-recovery/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "spectral-factorization",
+      "kind": "concept",
+      "summary": "Spectral factorization represents a positive spectrum as the magnitude squared of a causal minimum-phase filter driven by innovations.",
+      "title": "Spectral factorization and whitening",
+      "url": "../spectral-factorization/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "state-space-models",
+      "kind": "concept",
+      "summary": "A state-space model represents internal dynamics and input/output behavior with matrices, retaining modes that a transfer function can hide.",
+      "title": "State-space models",
+      "url": "../state-space-models/"
+    },
+    {
+      "category": "stochastic-processes",
+      "id": "stationarity-ergodicity",
+      "kind": "concept",
+      "summary": "Strict-sense stationarity preserves all finite-dimensional laws under shifts; wide-sense stationarity preserves a finite mean and correlations depending only on lag.",
+      "title": "Stationarity and mean ergodicity",
+      "url": "../stationarity-ergodicity/"
+    },
+    {
+      "category": "signals-systems",
+      "id": "stft-spectrogram",
+      "kind": "concept",
+      "summary": "The short-time Fourier transform analyzes overlapping windowed pieces of a signal.",
+      "title": "Short-time Fourier transform and spectrogram",
+      "url": "../stft-spectrogram/"
+    },
+    {
+      "category": "optimization",
+      "id": "subgradients-proximal",
+      "kind": "concept",
+      "summary": "A subgradient supports a convex function from below.",
+      "title": "Subgradients and proximal steps",
+      "url": "../subgradients-proximal/"
+    },
+    {
+      "category": "calculus",
+      "id": "taylor-series",
+      "kind": "concept",
+      "summary": "Control a local polynomial approximation and distinguish smoothness from analyticity.",
+      "title": "Taylor series and conditioning",
+      "url": "../taylor-series/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "toeplitz-matrices",
+      "kind": "concept",
+      "summary": "A Toeplitz matrix is constant along each diagonal; a circulant also wraps those diagonals periodically.",
+      "title": "Toeplitz and circulant matrices",
+      "url": "../toeplitz-matrices/"
+    },
+    {
+      "category": "trigonometry-geometry",
+      "id": "trig-identities",
+      "kind": "concept",
+      "summary": "Connect real trigonometry and complex exponentials without changing angle conventions.",
+      "title": "Trigonometric identities",
+      "url": "../trig-identities/"
+    },
+    {
+      "category": "probability",
+      "id": "variance",
+      "kind": "concept",
+      "summary": "The mean squared deviation from the mean: its shortcut formula, scaling, and how it adds for sums.",
+      "title": "Variance",
+      "url": "../variance/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "vector-norms-lp",
+      "kind": "concept",
+      "summary": "A norm measures size with positivity, absolute homogeneity and the triangle inequality.",
+      "title": "Vector norms and dual norms",
+      "url": "../vector-norms-lp/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "vectors-matrices",
+      "kind": "concept",
+      "summary": "Matrix products, the identity, and the reverse-order rules for transposes, conjugate transposes and inverses.",
+      "title": "Vectors and matrices",
+      "url": "../vectors-matrices/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "window-functions",
+      "kind": "concept",
+      "summary": "Measure leakage and resolution under an explicit window convention.",
+      "title": "Window functions and time-frequency analysis",
+      "url": "../window-functions/"
+    },
+    {
+      "category": "transforms-harmonic-analysis",
+      "id": "z-transform",
+      "kind": "concept",
+      "summary": "A power series in z⁻¹ that turns convolution into multiplication; the region of convergence is part of the answer.",
+      "title": "The z-transform and its region of convergence",
+      "url": "../z-transform/"
+    }
+  ]
+}

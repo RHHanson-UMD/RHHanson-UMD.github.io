@@ -16,7 +16,7 @@ from verify_site import check_local_links, LocalLinks
 class MathTests(unittest.TestCase):
     def test_all_math_pages_and_local_links(self):
         data = load_catalog()
-        expected = {'math/index.html', 'math/conventions/index.html', 'math/relationships/index.html'}
+        expected = {'math/index.html', 'math/conventions/index.html', 'math/relationships/index.html', 'math/map/index.html'}
         expected.update(f'math/{c["id"]}/index.html' for c in data['concepts'] if c['publication_status'] != 'planned')
         expected.update(f'math/categories/{c["id"]}/index.html' for c in data['categories'])
         actual = {p.relative_to(ROOT / 'site').as_posix() for p in (ROOT / 'site/math').rglob('*.html')}
