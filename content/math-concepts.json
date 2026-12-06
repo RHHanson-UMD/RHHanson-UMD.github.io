@@ -248,6 +248,10 @@
         {
           "type": "related",
           "target": "derivative-rules"
+        },
+        {
+          "type": "related",
+          "target": "partial-derivatives"
         }
       ],
       "references": [
@@ -1145,6 +1149,10 @@
         {
           "type": "related",
           "target": "matrix-transformations"
+        },
+        {
+          "type": "related",
+          "target": "vectors-3d-dot-cross"
         }
       ],
       "references": [
@@ -5227,6 +5235,10 @@
         {
           "type": "related",
           "target": "probability-distributions"
+        },
+        {
+          "type": "related",
+          "target": "multivariable-chain-rule"
         }
       ],
       "references": [
@@ -7522,6 +7534,10 @@
         {
           "type": "related",
           "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "multivariable-extrema"
         }
       ],
       "courses": [
@@ -11559,6 +11575,10 @@
         {
           "type": "related",
           "target": "parametric-equations"
+        },
+        {
+          "type": "related",
+          "target": "double-integrals"
         }
       ],
       "courses": [],
@@ -12579,6 +12599,10 @@
         {
           "type": "related",
           "target": "parametric-equations"
+        },
+        {
+          "type": "related",
+          "target": "vector-valued-functions"
         }
       ],
       "courses": [],
@@ -13074,6 +13098,626 @@
       "question": "Does differentiation always keep endpoint convergence?",
       "answer": "No. Only the radius is preserved in general.",
       "verification": "Independent standard-library checks in tests/test_math_batch_p.py: test_power_series. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "vectors-3d-dot-cross",
+      "title": "Three-dimensional dot and cross products",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Three-dimensional vectors use dot products for alignment and cross products for oriented area.",
+      "url": "/math/vectors-3d-dot-cross/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-in-the-plane"
+        },
+        {
+          "type": "related",
+          "target": "determinants-inverses"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Three-dimensional vectors use dot products for alignment and cross products for oriented area.",
+      "formula": "u·v=Σu_i v_i; u×v=(u₂v₃−u₃v₂,u₃v₁−u₁v₃,u₁v₂−u₂v₁)\nParallelogram area=||u×v||; parallelepiped volume=|w·(u×v)|",
+      "assumptions": [
+        "Use a right-handed orthonormal frame in ℝ³. The cross product changes sign when its inputs are exchanged; volume takes the absolute value."
+      ],
+      "derivation": [
+        "Compute components using a consistent orientation.",
+        "Check the cross product is perpendicular to both inputs.",
+        "Use its magnitude or a scalar triple product for area or volume."
+      ],
+      "example": "For u=(2,−1,3), v=(1,4,−2), u·v=−8 and u×v=(−10,7,9). The parallelogram area is √230. With w=(3,2,1), the signed triple product is −7 and the volume is 7.",
+      "pitfall": "The cross product is a vector, whereas the scalar triple product is a number. Reversing the frame or input order reverses orientation.",
+      "question": "What does a zero cross product imply for two nonzero vectors?",
+      "answer": "They are parallel.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_cross. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "lines-planes-space",
+      "title": "Lines and planes in space",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "Lines use a point and direction; planes use a point and a nonzero normal, with distances determined by orthogonal projections.",
+      "url": "/math/lines-planes-space/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-3d-dot-cross"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Lines use a point and direction; planes use a point and a nonzero normal, with distances determined by orthogonal projections.",
+      "formula": "Line r=p+tu; symmetric (x−p₁)/u₁=(y−p₂)/u₂=(z−p₃)/u₃ when denominators are nonzero\nPlane n·(r−q)=0\nPoint–plane distance=|n·(p−q)|/||n||\nSkew-line distance=|(q−p)·(u×v)|/||u×v||",
+      "assumptions": [
+        "Directions and plane normals are nonzero. The skew-line formula assumes u×v≠0; parallel lines need a separate projection formula. Zero direction components remain fixed coordinates rather than divisions by zero."
+      ],
+      "derivation": [
+        "Write the point-direction or point-normal description.",
+        "Project displacement onto a normal direction.",
+        "Check special cases such as parallel lines or an intersection before applying a formula."
+      ],
+      "example": "The plane through (2,0,−1) with normal (3,−1,2) is 3x−y+2z−4=0. The point p=(1,−2,3) is at distance 7/√14. Lines p+t(2,1,−1) and (−1,2,4)+s(1,−1,2) are skew with distance 25/√35, attained at t=−2/7,s=5/7.",
+      "pitfall": "A direction vector is not a plane normal unless the geometry says so. Intersecting planes do not make their lines of intersection unique without more data.",
+      "question": "When is a line parallel to a plane?",
+      "answer": "Its direction has zero dot product with the plane normal.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_distances. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "vector-valued-functions",
+      "title": "Vector-valued curves and curvature",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A vector-valued function describes a spatial curve; derivatives give velocity, acceleration and the rate of turning.",
+      "url": "/math/vector-valued-functions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-3d-dot-cross"
+        },
+        {
+          "type": "related",
+          "target": "arc-length-surface-area"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A vector-valued function describes a spatial curve; derivatives give velocity, acceleration and the rate of turning.",
+      "formula": "v=r′, a=r″, speed=||r′||\nL=∫||r′(t)||dt; T=r′/||r′||\nκ=||r′×r″||/||r′||³ when r′≠0",
+      "assumptions": [
+        "Use a twice differentiable regular spatial curve for the curvature formula. A zero velocity makes the displayed tangent normalization invalid. Parameter speed and geometric curvature are different quantities."
+      ],
+      "derivation": [
+        "Differentiate the position componentwise.",
+        "Normalize velocity for the unit tangent and integrate its magnitude for length.",
+        "Compare turning per unit arc length with the cross-product curvature formula."
+      ],
+      "example": "r(t)=(3cos2t,3sin2t,4t) has constant speed 2√13, curvature 3/13 and length 2π√13 over 0≤t≤π. Its acceleration is (−12cos2t,−12sin2t,0), perpendicular to velocity.",
+      "pitfall": "Constant speed does not mean zero acceleration; direction may change.",
+      "question": "Is curvature a measure of how fast the parameter runs?",
+      "answer": "No. It measures geometric turning per unit arc length.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_curvature. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "partial-derivatives",
+      "title": "Partial derivatives and linearization",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A partial derivative changes one input while holding the others fixed; differentiability requires a joint linear approximation.",
+      "url": "/math/partial-derivatives/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-definition"
+        },
+        {
+          "type": "related",
+          "target": "gradient"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A partial derivative changes one input while holding the others fixed; differentiability requires a joint linear approximation.",
+      "formula": "f_x=lim_h (f(x+h,y)−f(x,y))/h, similarly f_y\nL=f(a,b)+f_x(a,b)(x−a)+f_y(a,b)(y−b)\nContinuous mixed second partials near a point ⇒ f_xy=f_yx (Clairaut)",
+      "assumptions": [
+        "Partial derivatives alone do not ensure differentiability. Continuous first partials in a neighbourhood are sufficient; mixed-partial equality needs its stated regularity."
+      ],
+      "derivation": [
+        "Hold other coordinates fixed when differentiating.",
+        "Evaluate the partials at the base point.",
+        "Use a justified differentiability hypothesis before forming a tangent plane."
+      ],
+      "example": "f(x,y)=x²y+3xy² has value 2 at (2,−1), with f_x=−1,f_y=−8. Its tangent plane is z=2−(x−2)−8(y+1). Both mixed second partials equal −2 there.",
+      "pitfall": "Computing along coordinate directions is weaker than checking all joint approaches to a point.",
+      "question": "What does holding y fixed mean in a partial derivative?",
+      "answer": "It is treated as a constant throughout the x derivative.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_partials. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "multivariable-chain-rule",
+      "title": "Multivariable chain rule",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "The multivariable chain rule sums contributions through all dependency paths.",
+      "url": "/math/multivariable-chain-rule/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "partial-derivatives"
+        },
+        {
+          "type": "related",
+          "target": "jacobian-change-of-variables"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The multivariable chain rule sums contributions through all dependency paths.",
+      "formula": "d/dt f(x(t),y(t))=f_x x′+f_y y′\nJacobian composition: D(f∘g)=Df(g)Dg\nF(x,y,z)=0, F_z≠0 ⇒ z_x=−F_x/F_z, z_y=−F_y/F_z",
+      "assumptions": [
+        "Use differentiable maps with compatible dimensions. Partial-derivative existence alone is insufficient for the general chain rule. Implicit formulas assume a valid differentiable local branch."
+      ],
+      "derivation": [
+        "Identify every path from the parameter to the output.",
+        "Multiply derivatives along each path and add the contributions.",
+        "For implicit relations collect the dependent-variable derivative before dividing."
+      ],
+      "example": "For f=x²+xy, x=t²+1,y=e^t, the derivative is (2x+y)2t+xe^t; at t=0 it equals 1. For x²+y²+z²=14 near (1,2,3), z_x=−1/3 and z_y=−2/3.",
+      "pitfall": "Missing one dependency path loses a term. Matrix multiplication order matters in Jacobian composition.",
+      "question": "Why evaluate Df at g rather than at the original input?",
+      "answer": "The outer map receives g(input), so its derivative is taken at that intermediate value.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_chain. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "directional-derivatives-tangent-planes",
+      "title": "Directional derivatives and level-set tangents",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "A directional derivative measures change along a unit direction; the gradient determines steepest ascent and level-set normals.",
+      "url": "/math/directional-derivatives-tangent-planes/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "partial-derivatives"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A directional derivative measures change along a unit direction; the gradient determines steepest ascent and level-set normals.",
+      "formula": "D_u f=∇f·u, ||u||=1\nMaximum unit-direction rate=||∇f||\nLevel set f=f(a): tangent normal ∇f(a) when ∇f(a)≠0",
+      "assumptions": [
+        "Assume differentiability at the point. Direction must be normalized for a rate per unit distance. A zero gradient does not provide a nonzero level-set normal."
+      ],
+      "derivation": [
+        "Compute the gradient at the point of interest.",
+        "Normalize the chosen direction before taking a dot product.",
+        "Use the gradient as a normal for a regular level curve or surface."
+      ],
+      "example": "For f=2x²+xy+4y at (1,−2), ∇f=(2,5). Along u=(3/5,4/5), the directional derivative is 26/5. The steepest unit-direction rate is √29, and the level-curve tangent is 2(x−1)+5(y+2)=0.",
+      "pitfall": "Using a direction of length other than one changes the rate by that length.",
+      "question": "What direction gives steepest descent at a nonstationary point?",
+      "answer": "The negative normalized gradient.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_directional. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "multivariable-extrema",
+      "title": "Extrema of multivariable functions",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Multivariable extrema require interior stationary-point classification plus boundary analysis for a closed region.",
+      "url": "/math/multivariable-extrema/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "lagrange-multipliers"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Multivariable extrema require interior stationary-point classification plus boundary analysis for a closed region.",
+      "formula": "Critical point: ∇f=0 or derivative fails\nTwo-variable D=f_xx f_yy−f_xy²\nD>0,f_xx>0: local minimum; D>0,f_xx<0: maximum; D<0: saddle\nD=0: inconclusive",
+      "assumptions": [
+        "The Hessian test assumes continuous second derivatives near a stationary point. Absolute extrema on a compact region require continuity and boundary checks, including corners."
+      ],
+      "derivation": [
+        "Solve the gradient equations for feasible interior points.",
+        "Classify with a justified Hessian test.",
+        "Optimize along each boundary piece and compare all candidate values."
+      ],
+      "example": "f=2(x−1)²+2(x−1)(y+2)+3(y+2)²+4 has Hessian [[4,2],[2,6]] with determinant 20. On [0,2]×[−3,−1], its minimum is 4 at (1,−2); its maximum is 11 at (0,−3) and (2,−1).",
+      "pitfall": "A positive Hessian determinant alone does not distinguish a maximum from a minimum. Boundary extrema need not satisfy the unconstrained gradient equations.",
+      "question": "What does a zero determinant tell you?",
+      "answer": "Only that this second-derivative test does not decide the classification.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_extrema. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "double-integrals",
+      "title": "Double and iterated integrals",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Double integrals accumulate a density over a planar region; iterated bounds describe that region in a chosen slicing order.",
+      "url": "/math/double-integrals/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "riemann-sums-definite-integral"
+        },
+        {
+          "type": "related",
+          "target": "polar-coordinates"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Double integrals accumulate a density over a planar region; iterated bounds describe that region in a chosen slicing order.",
+      "formula": "Type I: ∫_a^b ∫_(g₁(x))^(g₂(x)) f(x,y)dy dx\nType II: integrate x between functions of y\nPolar: dA=r dr dθ\nFubini permits exchanging order for integrable functions under its hypotheses",
+      "assumptions": [
+        "Continuous functions on bounded regular regions suffice here. More generally absolute integrability justifies changing order; conditionally improper cases need care. Coordinate Jacobians are absolute area factors."
+      ],
+      "derivation": [
+        "Describe the region independently of the integrand.",
+        "Derive new bounds when reversing order, splitting if necessary.",
+        "Evaluate both forms or compare with a separate numerical estimate."
+      ],
+      "example": "For D={0≤x≤2,x≤y≤3}, ∫∫_D(x+2y)dA=56/3. Reversing gives 0≤y≤2,0≤x≤y plus 2≤y≤3,0≤x≤2. As a polar example, ∫_(x²+y²≤4)(x²+y²)dA=8π.",
+      "pitfall": "Changing the integration order without changing the bounds usually changes the region.",
+      "question": "Why does polar area include r?",
+      "answer": "A small angular width spans physical length r dθ.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_double. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "triple-integrals-cylindrical-spherical",
+      "title": "Triple integrals in cylindrical and spherical coordinates",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Triple integrals accumulate volume density; cylindrical and spherical coordinates simplify rotational geometry through their volume factors.",
+      "url": "/math/triple-integrals-cylindrical-spherical/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "double-integrals"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "jacobian-change-of-variables"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Triple integrals accumulate volume density; cylindrical and spherical coordinates simplify rotational geometry through their volume factors.",
+      "formula": "Cylindrical: x=r cosθ,y=r sinθ,z=z; dV=r dr dθ dz\nSpherical: x=ρsinφ cosθ,y=ρsinφ sinθ,z=ρcosφ\ndV=ρ²sinφ dρ dφ dθ; φ measured from +z\nMass=∫density dV; centroid=(∫position·density dV)/mass",
+      "assumptions": [
+        "Use r,ρ≥0, azimuth θ, and polar angle 0≤φ≤π. State angular conventions because other texts interchange names. Centroid formulas require positive finite total mass."
+      ],
+      "derivation": [
+        "Choose coordinates that simplify the region and state all bounds.",
+        "Insert the volume factor and any density.",
+        "Compute mass and first moments consistently in the same coordinates."
+      ],
+      "example": "A cylinder r≤2,0≤z≤3 with constant density 2 has mass 24π and centroid (0,0,3/2). A ball ρ≤3 with density 1 has mass 36π using the spherical factor ρ²sinφ.",
+      "pitfall": "Leaving out r or ρ²sinφ changes the measure, not just a convenient scaling.",
+      "question": "Why are the cylinder’s horizontal centroid coordinates zero?",
+      "answer": "Rotational symmetry cancels the corresponding first moments.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_triple. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "line-integrals-conservative-fields",
+      "title": "Line integrals and conservative fields",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Line integrals accumulate scalar density along length or vector work along an oriented path; a potential makes work depend only on endpoints.",
+      "url": "/math/line-integrals-conservative-fields/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "vector-valued-functions"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Line integrals accumulate scalar density along length or vector work along an oriented path; a potential makes work depend only on endpoints.",
+      "formula": "∫_C f ds=∫f(r(t))||r′(t)||dt\n∫_C F·dr=∫F(r(t))·r′(t)dt\nF=∇φ ⇒ work=φ(end)−φ(start)\nIn a simply connected planar domain with C¹ field: Q_x=P_y ⇒ conservative",
+      "assumptions": [
+        "Paths are piecewise smooth. The curl test needs domain hypotheses; a hole can prevent global path independence. Reversing a path reverses vector work but not an unsigned scalar length integral."
+      ],
+      "derivation": [
+        "Parameterize the path with its orientation.",
+        "Compute ds or dr according to which integral is requested.",
+        "When a valid potential exists, compare the work with its endpoint difference."
+      ],
+      "example": "φ=x²y+2y² gives F=(2xy,x²+4y). Along r(t)=(t,1+t²),0≤t≤2, the work is φ(2,5)−φ(0,1)=70−2=68. Direct parameter quadrature gives the same result.",
+      "pitfall": "Zero curl away from a missing point alone does not prove a global potential on a punctured domain.",
+      "question": "What is the work of a conservative field around a closed path?",
+      "answer": "Zero, when the path lies in the potential’s domain.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_line. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "greens-theorem",
+      "title": "Green’s theorem",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "Green’s theorem relates an oriented planar boundary integral to a double integral of a derivative over the enclosed region.",
+      "url": "/math/greens-theorem/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "line-integrals-conservative-fields"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "double-integrals"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Green’s theorem relates an oriented planar boundary integral to a double integral of a derivative over the enclosed region.",
+      "formula": "CCW boundary: ∮(P dx+Q dy)=∫∫(Q_x−P_y)dA\nOutward flux: ∮(P dy−Q dx)=∫∫(P_x+Q_y)dA\nArea=½∮(x dy−y dx)",
+      "assumptions": [
+        "Use a bounded regular planar region and a positively oriented piecewise-smooth boundary, with C¹ field on a neighbourhood of the region. Holes require clockwise inner boundaries. A simply connected region avoids those additional boundary components but is not necessary for the general form."
+      ],
+      "derivation": [
+        "State the region and boundary orientation.",
+        "Compute the appropriate scalar curl or divergence.",
+        "Compare boundary parameterization with the area integral, including every boundary component."
+      ],
+      "example": "For F=(−2y,3x) on the rectangle −1≤x≤2,0≤y≤4, the scalar curl is 5 and area is 12, giving CCW circulation 60. Divergence is zero, so outward flux is zero. The area boundary formula gives 12.",
+      "pitfall": "Reversing orientation changes circulation sign. Applying the theorem across a field singularity violates its hypotheses.",
+      "question": "How are boundaries around holes oriented?",
+      "answer": "Clockwise when the outer boundary is counterclockwise.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_green. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "divergence-stokes-theorems",
+      "title": "Divergence and Stokes theorems",
+      "category": "calculus",
+      "secondary_categories": [],
+      "summary": "The divergence theorem converts closed-surface flux into a volume integral; Stokes converts boundary circulation into oriented surface curl flux.",
+      "url": "/math/divergence-stokes-theorems/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "greens-theorem"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "triple-integrals-cylindrical-spherical"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Calculus Volume 3 (free textbook)",
+          "url": "https://openstax.org/details/books/calculus-volume-3",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The divergence theorem converts closed-surface flux into a volume integral; Stokes converts boundary circulation into oriented surface curl flux.",
+      "formula": "∯_(∂V) F·n dS=∭_V ∇·F dV, outward n\n∮_(∂S) F·dr=∬_S (∇×F)·n dS\nBoundary orientation follows the right-hand rule",
+      "assumptions": [
+        "Use piecewise-smooth regions/surfaces and C¹ fields on suitable neighbourhoods. Divergence requires a closed boundary with outward normal; Stokes requires a consistent surface normal and induced boundary direction."
+      ],
+      "derivation": [
+        "Identify whether the boundary is closed surface or an oriented curve.",
+        "Compute divergence or curl and the corresponding integration element.",
+        "Check orientation by an independent direct face or boundary calculation."
+      ],
+      "example": "F=(2x,−y,4z) on 0≤x≤2,−1≤y≤1,0≤z≤3 has divergence 5 and outward flux 60. Separately A=(−3y/2,3x/2,0) has curl (0,0,3); on the upward rectangle −1≤x≤2,0≤y≤4,z=1 its CCW boundary circulation and curl flux are both 36.",
+      "pitfall": "Using Stokes with a reversed boundary but the same normal changes one side’s sign. An open surface is not the closed boundary required by divergence.",
+      "question": "What changes when the Stokes surface normal is reversed?",
+      "answer": "The induced boundary direction and both integral signs reverse.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_q.py: test_surface. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
