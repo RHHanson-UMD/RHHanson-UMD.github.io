@@ -599,6 +599,10 @@
         {
           "type": "related",
           "target": "orthogonal-projection"
+        },
+        {
+          "type": "related",
+          "target": "newton-method"
         }
       ],
       "references": [
@@ -761,6 +765,10 @@
         {
           "type": "related",
           "target": "roots-of-unity"
+        },
+        {
+          "type": "related",
+          "target": "residue-theorem"
         }
       ],
       "references": [
@@ -1175,6 +1183,10 @@
         {
           "type": "related",
           "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "matrix-exponential"
         }
       ],
       "references": [
@@ -2353,6 +2365,10 @@
         {
           "type": "related",
           "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "laplace-transform"
         }
       ],
       "references": [
@@ -3756,6 +3772,10 @@
         {
           "type": "related",
           "target": "master-theorem"
+        },
+        {
+          "type": "related",
+          "target": "dynamic-programming"
         }
       ],
       "references": [
@@ -3839,6 +3859,10 @@
         {
           "type": "related",
           "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "graph-traversal"
         }
       ],
       "references": [
@@ -4059,6 +4083,10 @@
         {
           "type": "strict_prerequisite",
           "target": "exponent-rules"
+        },
+        {
+          "type": "related",
+          "target": "bode-plots"
         }
       ],
       "references": [
@@ -4149,6 +4177,10 @@
         {
           "type": "related",
           "target": "taylor-series"
+        },
+        {
+          "type": "related",
+          "target": "linear-odes"
         }
       ],
       "references": [
@@ -6570,6 +6602,10 @@
         {
           "type": "related",
           "target": "bayesian-estimation"
+        },
+        {
+          "type": "related",
+          "target": "state-space-models"
         }
       ],
       "courses": [
@@ -8385,6 +8421,653 @@
       "question": "What changes in the ruin formula when p=q?",
       "answer": "Take the continuous limit, giving upper-exit probability i/N.",
       "verification": "Independent standard-library checks in tests/test_math_batch_j.py: test_walks. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "laplace-transform",
+      "title": "Laplace transforms",
+      "category": "transforms-harmonic-analysis",
+      "secondary_categories": [],
+      "summary": "The Laplace transform weights a time function by a complex exponential; its region of convergence is part of the transform description.",
+      "url": "/math/laplace-transform/",
+      "alternative_names": [
+        "ROC",
+        "unilateral transform"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "ROC",
+        "unilateral transform"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "integration-techniques"
+        },
+        {
+          "type": "related",
+          "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "feedback-stability"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The Laplace transform weights a time function by a complex exponential; its region of convergence is part of the transform description.",
+      "formula": "Unilateral F(s)=∫_(0−)^∞ f(t)e^−st dt\nL{f′}=sF−f(0−); L{∫₀^t f(τ)dτ}=F/s\nf(0+)=lim_(s→+∞) sF(s); lim_(t→∞) f(t)=lim_(s→0) sF(s) under the stated conditions\nContinuous mode e^(s₀t) samples to z₀=e^(s₀T)",
+      "assumptions": [
+        "Use causal ordinary piecewise-continuous functions of exponential order for a right-half-plane ROC. Derivative rules require the relevant initial values and transform existence. The initial-value statement assumes a finite right limit and no impulse at zero.",
+        "The final-value theorem for rational transforms requires all poles of sF(s) strictly in the left half-plane; boundary poles invalidate this sufficient condition. Bilateral transforms can have strips of convergence. The sampling relation maps modes, not the full Laplace transform into a z-transform by substitution."
+      ],
+      "derivation": [
+        "Find the ROC as well as the rational expression.",
+        "Use initial values explicitly when transforming an ODE.",
+        "Factor the denominator and invert partial fractions, checking the resulting time function and theorem hypotheses."
+      ],
+      "example": "For f(t)=e^−2t−e^−3t on t≥0, F(s)=1/((s+2)(s+3)) for Re s>−2. The partial fractions 1/(s+2)−1/(s+3) recover f. Its initial and final values are both zero. At sampling period T=.2 the two mode poles map to e^−.4 and e^−.6.",
+      "pitfall": "For f(t)=sin t, sF(s)=s/(s²+1) has imaginary-axis poles; its zero limit at s=0 does not imply a time-domain final value.",
+      "question": "Does the rational expression alone specify a bilateral transform?",
+      "answer": "No. Different ROCs can correspond to different time-domain support.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_laplace. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-odes",
+      "title": "Constant-coefficient linear ODEs",
+      "category": "differential-difference-equations",
+      "secondary_categories": [],
+      "summary": "A constant-coefficient linear ODE combines a homogeneous solution determined by characteristic roots with a particular solution for the forcing.",
+      "url": "/math/linear-odes/",
+      "alternative_names": [
+        "characteristic equation"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "characteristic equation"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "complex-exponential"
+        },
+        {
+          "type": "related",
+          "target": "laplace-transform"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A constant-coefficient linear ODE combines a homogeneous solution determined by characteristic roots with a particular solution for the forcing.",
+      "formula": "Σ_(j=0)^m a_j y^(j)=u(t), a_m≠0\ny=y_h+y_p; characteristic polynomial Σ_j a_j r^j=0\nRoot r of multiplicity m: e^rt,t e^rt,…,t^(m−1)e^rt\nComplex pair α±jβ: e^αt cosβt, e^αt sinβt",
+      "assumptions": [
+        "Use real constant coefficients, a specified forcing and m initial conditions. Solve on intervals where forcing is continuous and match appropriate state continuity at ordinary step changes. Impulsive forcing needs distributional jump conditions."
+      ],
+      "derivation": [
+        "Find characteristic roots including multiplicities.",
+        "Choose a particular solution compatible with the forcing, adjusting for resonance.",
+        "Use initial conditions to determine homogeneous coefficients and substitute back into the equation."
+      ],
+      "example": "Solve y″+5y′+6y=4 for t≥0 with y(0)=y′(0)=0, corresponding to a causal step input. Roots are −2,−3 and y(t)=2/3−2e^−2t+(4/3)e^−3t. Differentiating verifies both initial conditions and the constant forcing.",
+      "pitfall": "When forcing e^rt matches a characteristic root of multiplicity m, multiply the trial particular term by t^m. Reusing a homogeneous term cannot produce that forcing.",
+      "question": "What changes for a repeated real root?",
+      "answer": "Include polynomial factors in t up to one below the multiplicity.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_odes. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "matrix-exponential",
+      "title": "The matrix exponential",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "The matrix exponential propagates a linear constant-coefficient state equation and is defined even when the matrix has no eigenvector basis.",
+      "url": "/math/matrix-exponential/",
+      "alternative_names": [
+        "state transition"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "state transition"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "taylor-series"
+        },
+        {
+          "type": "related",
+          "target": "linear-odes"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The matrix exponential propagates a linear constant-coefficient state equation and is defined even when the matrix has no eigenvector basis.",
+      "formula": "e^(At)=Σ_(k≥0) (At)^k/k!; x(t)=e^(At)x(0) for x′=Ax\nA=VΛV⁻¹ ⇒ e^(At)=V diag(e^(λ_i t)) V⁻¹\nJordan block λI+N, N^m=0: e^(λt)Σ_(k=0)^(m−1) t^kN^k/k! (stated)\nAB=BA ⇒ e^(A+B)=e^A e^B",
+      "assumptions": [
+        "A is a finite square real or complex matrix and t is real. The series converges for every t. Diagonalization requires an invertible eigenvector matrix; general matrices need the series or another stable algorithm. Commutation is sufficient for splitting exponentials; noncommuting matrices do not permit it in general."
+      ],
+      "derivation": [
+        "Choose a series, diagonalization or Jordan form appropriate to the matrix.",
+        "Compute the propagator and check its initial value I and derivative A e^(At).",
+        "Keep matrix products in order and check commutation before splitting sums."
+      ],
+      "example": "For A=[[-2,1],[0,−4]], e^(At)=[[e^−2t,(e^−2t−e^−4t)/2],[0,e^−4t]]. Eigenvectors can be columns of V=[[1,−1/2],[0,1]]. For a separate counterexample U=[[0,2],[0,0]], W=[[0,0],[1/2,0]], e^U e^W=[[2,2],[1/2,1]], whereas e^(U+W)=cosh(1)I+sinh(1)(U+W).",
+      "pitfall": "Exponentiating matrix entries separately is incorrect. The commutative scalar exponential rule is not a general matrix identity.",
+      "question": "What is e^(A·0)?",
+      "answer": "The identity matrix, including for singular or defective A.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_matrix_exponential. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "state-space-models",
+      "title": "State-space models",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "A state-space model represents internal dynamics and input/output behavior with matrices, retaining modes that a transfer function can hide.",
+      "url": "/math/state-space-models/",
+      "alternative_names": [
+        "controllability",
+        "observability"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "controllability",
+        "observability"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "matrix-exponential"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "kalman-filter"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Feedback Systems (free online book)",
+          "url": "https://fbsbook.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A state-space model represents internal dynamics and input/output behavior with matrices, retaining modes that a transfer function can hide.",
+      "formula": "x′=Ax+Bu; y=Cx+Du\nDiscrete time: x[n+1]=Ax[n]+Bu[n]; y[n]=Cx[n]+Du[n]\nG(s)=C(sI−A)⁻¹B+D (zero initial state)\nControllability rank [B,AB,…,A^(n−1)B]=n\nObservability rank [C;CA;…;CA^(n−1)]=n (tests stated)",
+      "assumptions": [
+        "Finite-dimensional continuous-time LTI systems are asymptotically internally stable exactly when all eigenvalues of A have negative real parts; discrete-time counterparts require modulus below one. Zero-input asymptotic stability is stronger than bounded marginal behavior.",
+        "Rank tests are for the full finite-dimensional realization. Under x=Tz, use A_z=T⁻¹AT, B_z=T⁻¹B, C_z=CT, D_z=D with invertible T."
+      ],
+      "derivation": [
+        "Specify states, input and output dimensions and the continuous/discrete convention.",
+        "Compute the transfer function and internal eigenvalues separately.",
+        "Check controllability/observability and invariance under a state-coordinate change."
+      ],
+      "example": "Use A=[[-2,1],[0,−4]], B=(0,1)ᵀ, C=(1,2), D=.1. Then G(s)=(2s+5)/((s+2)(s+4))+.1. Controllability [[0,1],[1,−4]] has determinant −1; observability [[1,2],[−2,−7]] has determinant −3, so both ranks are 2. T=[[1,1],[0,1]] changes coordinates without changing G.",
+      "pitfall": "A=diag(1,−2), B=(0,1)ᵀ, C=(0,1) gives G=1/(s+2) while the hidden first state is unstable. Input/output pole cancellation does not certify internal stability.",
+      "question": "Does similarity change the physical transfer function?",
+      "answer": "No, when B,C are transformed consistently and initial-state conventions match.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_state_space. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "bode-plots",
+      "title": "Bode plots and stability margins",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "A Bode plot shows frequency-response magnitude in decibels and phase against logarithmic frequency.",
+      "url": "/math/bode-plots/",
+      "alternative_names": [
+        "gain margin",
+        "phase margin"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "gain margin",
+        "phase margin"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "logarithm-rules"
+        },
+        {
+          "type": "related",
+          "target": "laplace-transform"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Feedback Systems (free online book)",
+          "url": "https://fbsbook.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A Bode plot shows frequency-response magnitude in decibels and phase against logarithmic frequency.",
+      "formula": "M(ω)=20log₁₀|G(jω)|; phase=arg G(jω), ω>0 rad/time\nFirst-order pole: −20 dB/decade above its corner; zero: +20\nSingle pole at its corner: −10log₁₀2≈−3.0103 dB\nPM=180°+arg L(jω_gc), |L(jω_gc)|=1\nGM_dB=−20log₁₀|L(jω_pc)|, phase L(jω_pc)=−180°",
+      "assumptions": [
+        "Margins here use the open-loop transfer L of a standard negative-feedback loop and a continuous phase branch. Multiple crossings or unstable open-loop poles require a full stability analysis; a missing crossing can give no finite margin. Use 20log for amplitude, not 10log."
+      ],
+      "derivation": [
+        "Factor gains, poles and zeros and identify the corner frequencies.",
+        "Add asymptotic slopes and compare with the exact complex response.",
+        "Locate the relevant gain/phase crossings and interpret margins under the feedback assumptions."
+      ],
+      "example": "Take G(s)=3(1+s/5)/((1+s/2)(1+s/20)). The low-frequency level is 20log₁₀3. Slopes change from 0 to −20 at 2, to 0 at 5 and to −20 dB/decade at 20 rad/time. Exact phase is atan(ω/5)−atan(ω/2)−atan(ω/20). Replacing the zero with 1−s/5 leaves magnitude unchanged and adds phase lag.",
+      "pitfall": "A right-half-plane zero is nonminimum phase even when its Bode magnitude matches a left-half-plane zero. The 3 dB corner correction refers to a single factor, not the total response with nearby corners.",
+      "question": "What is the magnitude contribution of doubling a constant gain?",
+      "answer": "20log₁₀2≈6.0206 dB.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_bode. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "feedback-stability",
+      "title": "Feedback stability tests",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "Feedback changes closed-loop poles; Routh and Nyquist tests assess their location without assuming that open-loop stability persists at every gain.",
+      "url": "/math/feedback-stability/",
+      "alternative_names": [
+        "Routh Hurwitz",
+        "Nyquist",
+        "root locus"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Routh Hurwitz",
+        "Nyquist",
+        "root locus"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "laplace-transform"
+        },
+        {
+          "type": "related",
+          "target": "bode-plots"
+        },
+        {
+          "type": "related",
+          "target": "state-space-models"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Feedback Systems (free online book)",
+          "url": "https://fbsbook.org/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Feedback changes closed-loop poles; Routh and Nyquist tests assess their location without assuming that open-loop stability persists at every gain.",
+      "formula": "Negative feedback T=G/(1+GH); L=GH\nRouth: no imaginary-axis roots and no sign changes in the first column ⇒ all roots in the left half-plane (stated)\nNyquist: Z=N+P, N clockwise encirclements of −1, P unstable open-loop poles (stated)\np(s)=s³+7s²+14s+8+K\nRouth rows: s³ [1,14]; s² [7,8+K]; s¹ [(90−K)/7,0]; s⁰ [8+K]",
+      "assumptions": [
+        "Routh applies to real polynomials with nonzero leading coefficient. A zero first-column pivot requires a limiting ε treatment; an entire zero row requires an auxiliary polynomial and derivative. Boundary/imaginary roots need separate handling.",
+        "Nyquist assumes a consistent contour orientation, pole multiplicities and indentation of contour poles. P and Z count open/closed-loop right-half-plane poles. Root-locus intuition follows roots as gain varies, not a replacement for these counts."
+      ],
+      "derivation": [
+        "Form the closed-loop characteristic polynomial before testing signs.",
+        "Build every Routh row and identify strict inequalities for the first column.",
+        "Check boundary cases and confirm pole locations; use the stated Nyquist count when a frequency response is available."
+      ],
+      "example": "For unity feedback G=K/((s+1)(s+2)(s+4)), the characteristic polynomial is the displayed p(s). Its complete Routh table gives −8<K<90 for strict stability; for nonnegative gain use 0≤K<90. At K=90 the roots include ±j√14 and −7. Increasing K past 90 destabilizes an initially stable loop.",
+      "pitfall": "A positive gain alone does not guarantee stable negative feedback. Ignoring a zero Routh row can miss imaginary-axis roots.",
+      "question": "Is K=90 included in the strict stability interval?",
+      "answer": "No. Its imaginary-axis pair prevents asymptotic stability.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_feedback. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "residue-theorem",
+      "title": "Residues and contour integrals",
+      "category": "abstract-advanced",
+      "secondary_categories": [],
+      "summary": "A residue is the coefficient of (z−z₀)^−1 in a Laurent expansion; sums of residues evaluate integrals around isolated poles.",
+      "url": "/math/residue-theorem/",
+      "alternative_names": [
+        "Laurent series",
+        "contour integration"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Laurent series",
+        "contour integration"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complex-arithmetic"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "z-transform"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Complex Variables with Applications",
+          "url": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A residue is the coefficient of (z−z₀)^−1 in a Laurent expansion; sums of residues evaluate integrals around isolated poles.",
+      "formula": "f analytic ⇔ complex differentiable in a neighbourhood\nf(z)=Σ_(k∈ℤ) a_k(z−z₀)^k; Res(f,z₀)=a_−1\nSimple pole: Res=lim_(z→z₀)(z−z₀)f(z)\nOrder m: Res=(1/(m−1)!) [d^(m−1)/dz^(m−1) ((z−z₀)^m f(z))]_(z₀)\n∮_Γ f(z)dz=2πjΣ_(inside) Res(f,z_k)\nx[n]=(1/(2πj))∮_Γ X(z)z^(n−1)dz for Γ in the ROC",
+      "assumptions": [
+        "Use positively oriented simple closed contours, a meromorphic function inside and on the contour, finitely many enclosed poles and none on the contour. Higher-order formulas require the indicated isolated pole order. Real-integral closures need a vanishing arc contribution."
+      ],
+      "derivation": [
+        "Identify all poles and choose a contour that avoids them.",
+        "Compute residues at exactly the enclosed poles and sum with orientation.",
+        "For a real integral justify the arc limit; for inverse z-transforms keep the contour in the ROC."
+      ],
+      "example": "For ∫_ℝ dx/((x²+4)(x²+25)), close in the upper half-plane. Residues at 2j and 5j are −j/84 and j/210, summing to −j/140. The arc vanishes because of fourth-order decay, giving the real integral π/70.",
+      "pitfall": "A pole on the contour invalidates the ordinary theorem. An indentation or principal-value prescription is a separate problem, and a finite principal value need not exist.",
+      "question": "Does a clockwise contour keep the same sign?",
+      "answer": "No. Reversing orientation reverses the integral sign.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_residues. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "newton-method",
+      "title": "Newton iteration and damping",
+      "category": "numerical-analysis",
+      "secondary_categories": [],
+      "summary": "Newton iteration linearizes a root equation, or solves a local quadratic model for optimization.",
+      "url": "/math/newton-method/",
+      "alternative_names": [
+        "quadratic convergence"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "quadratic convergence"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "derivative-rules"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "taylor-series"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Differential Equations",
+          "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Newton iteration linearizes a root equation, or solves a local quadratic model for optimization.",
+      "formula": "Root: x_(k+1)=x_k−f(x_k)/f′(x_k)\nOptimization: H(x_k)p_k=−∇f(x_k); x_(k+1)=x_k+α_k p_k\nNear a simple root with sufficient smoothness: |e_(k+1)|≤C|e_k|² (stated)",
+      "assumptions": [
+        "The scalar derivative must be nonzero at each evaluated iterate. Local quadratic convergence assumes a simple root, continuous second derivative near it and a sufficiently close start. Optimization Newton steps require a solvable Hessian system; positive definiteness provides a descent direction."
+      ],
+      "derivation": [
+        "Evaluate the function and derivative (or gradient and Hessian) at the current point.",
+        "Solve the local linear system without explicitly inverting a large Hessian.",
+        "Use damping/line search and a residual-based stopping test; inspect local error ratios rather than assuming global convergence."
+      ],
+      "example": "For f(x)=x²−5 and x₀=2.4, Newton uses (x+5/x)/2 and converges to √5 with quadratic local error. A separate polynomial g(x)=x³−8x+16 cycles from 0 to 2 and back to 0 exactly: neither start approaches a root.",
+      "pitfall": "A small or zero derivative can launch a large step or make the update undefined. An indefinite Hessian may give a non-descent optimization direction; damping alone does not repair that direction.",
+      "question": "Why use a line search in optimization?",
+      "answer": "To choose a step length with suitable decrease rather than always accepting the full local-model step.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_newton. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "graph-traversal",
+      "title": "Graph traversal and shortest paths",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "BFS explores a graph by distance layers; DFS explores deeply with discovery and finish times.",
+      "url": "/math/graph-traversal/",
+      "alternative_names": [
+        "BFS",
+        "DFS",
+        "Dijkstra"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "BFS",
+        "DFS",
+        "Dijkstra"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "clique"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "BFS explores a graph by distance layers; DFS explores deeply with discovery and finish times. Their traversal structures support shortest paths and ordering algorithms.",
+      "formula": "Adjacency lists: O(V+E) storage/traversal; adjacency matrix: O(V²) storage\nBFS on unweighted graphs: d(v)=minimum edge count from the start\nDAG topological order: decreasing DFS finish time\nDijkstra: repeatedly settle the smallest tentative distance; requires nonnegative edge weights (stated)",
+      "assumptions": [
+        "Graphs are finite; directed/undirected conventions and neighbour order must be explicit. The O(V+E) bound assumes adjacency lists. DFS must detect back edges before claiming a topological order. Heap Dijkstra typically costs O((V+E)log V), distinct from unweighted traversal cost."
+      ],
+      "derivation": [
+        "Build the adjacency representation and specify a start vertex.",
+        "Use a queue for BFS or recursion/stack for DFS, marking visits and recording times.",
+        "For weighted paths choose an algorithm with valid weight assumptions and verify distances or every ordering edge."
+      ],
+      "example": "Use DAG edges A→B,A→C,B→D,C→D,C→E,D→F,E→F, visiting neighbours alphabetically. BFS from A gives distances (0,1,1,2,2,3) in A…F order. With corresponding weights (3,1,2,4,2,1,3), shortest distances are (0,3,1,5,3,6). DFS finish times give a valid topological ordering.",
+      "pitfall": "Negative-edge counterexample: A→B=2,A→C=5,C→B=−6,B→D=2,C→D=4. Dijkstra that never reopens settled vertices returns D=4, while A→C→B→D has cost 1. Acyclicity alone does not validate Dijkstra.",
+      "question": "Can BFS find minimum total weight when edges have unequal weights?",
+      "answer": "Not generally. It minimizes edge count, so use an appropriate weighted algorithm.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_graphs. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Dynamic programming",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Dynamic programming reuses overlapping subproblems whose optimal solutions combine through a valid recurrence.",
+      "url": "/math/dynamic-programming/",
+      "alternative_names": [
+        "memoization",
+        "weighted interval scheduling"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "memoization",
+        "weighted interval scheduling"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "graph-traversal"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Introduction to Algorithms",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Dynamic programming reuses overlapping subproblems whose optimal solutions combine through a valid recurrence.",
+      "formula": "Weighted intervals sorted by finish: M(j)=max(M(j−1),w_j+M(p(j))), M(0)=0\np(j)=last earlier interval ending no later than start_j\nMemoization: compute demanded states once; bottom-up: compute in dependency order\nAcyclic dependency graph ⇒ topological evaluation; max reward corresponds to negative-cost shortest paths in a DAG",
+      "assumptions": [
+        "Intervals are half-open, with compatibility finish≤start. Weights are nonnegative in the example, and empty selection is permitted. The recurrence requires optimal substructure; state must retain all information needed by future decisions."
+      ],
+      "derivation": [
+        "Define a state and justify its choices and dependencies before coding.",
+        "Evaluate each state once in a memoized or bottom-up order.",
+        "Recover a maximizing choice and check it against exhaustive enumeration on small instances."
+      ],
+      "example": "Use intervals (start,finish,weight): (0,3,5),(1,4,6),(3,5,4),(4,7,8),(5,8,7),(7,9,3). The table values are 0,5,6,9,14,16,17. The optimum selects (1,4,6),(4,7,8),(7,9,3), value 17. Greedy earliest-finish selects weights 5,4,7, only 16.",
+      "pitfall": "A greedy rule for unweighted interval count need not maximize weighted reward. A recurrence that omits necessary state can cache the wrong subproblem.",
+      "question": "Does memoization change the recurrence?",
+      "answer": "No. It changes evaluation order and avoids repeated work; the same state definition and transitions are required.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_k.py: test_dp. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
