@@ -18,7 +18,7 @@ framework, package installation, or mathematical library is introduced.
 - The Shared Mathematics Library Development Directive was supplied and read
   during implementation. The latest repository/deployment constraints override
   any earlier separate-site plan. The registry establishes all 16 requested
-  categories. After batches F and G, the current registry has 74 implemented draft
+  categories. After batches F, G and H, the current registry has 87 implemented draft
   concepts and zero planned records; this count does not imply completion of
   future additions or independent review of every phase in the directive.
 
@@ -299,4 +299,8 @@ and issue #31 are not completed by this work.
 Batch G adds 14 text-only semester-support records (probability foundations,
 random-variable limits, Gaussian vectors, Markov chains, analysis, subspaces
 and signal-processing methods), with independent checks in
-`tests/test_math_batch_g.py`; the registry now has 74 implemented draft records.
+`tests/test_math_batch_g.py`; the registry then had 74 implemented draft records.
+
+Batch H adds 13 text-only estimation, random-process, optimization and filter-bank
+records, checked in `tests/test_math_batch_h.py`; the registry now has 87
+implemented draft records.

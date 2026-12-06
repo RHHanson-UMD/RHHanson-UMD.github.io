@@ -918,6 +918,10 @@
         {
           "type": "related",
           "target": "span-basis-rank"
+        },
+        {
+          "type": "related",
+          "target": "toeplitz-matrices"
         }
       ],
       "references": [
@@ -1570,6 +1574,14 @@
         {
           "type": "related",
           "target": "conditional-expectation"
+        },
+        {
+          "type": "related",
+          "target": "probability-inequalities"
+        },
+        {
+          "type": "related",
+          "target": "characteristic-functions"
         }
       ],
       "references": [
@@ -2559,6 +2571,14 @@
         {
           "type": "related",
           "target": "markov-chains"
+        },
+        {
+          "type": "related",
+          "target": "stationarity-ergodicity"
+        },
+        {
+          "type": "related",
+          "target": "lti-filtering-random-processes"
         }
       ],
       "references": [
@@ -2731,6 +2751,10 @@
         {
           "type": "related",
           "target": "parseval-theorem"
+        },
+        {
+          "type": "related",
+          "target": "ar-ma-arma-models"
         }
       ],
       "references": [
@@ -2813,6 +2837,10 @@
         {
           "type": "related",
           "target": "determinants-inverses"
+        },
+        {
+          "type": "related",
+          "target": "orthogonality-principle"
         }
       ],
       "references": [
@@ -3110,6 +3138,14 @@
         {
           "type": "related",
           "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "lagrange-multipliers"
+        },
+        {
+          "type": "related",
+          "target": "sparse-recovery"
         }
       ],
       "courses": [
@@ -5870,6 +5906,10 @@
         {
           "type": "related",
           "target": "roots-of-unity"
+        },
+        {
+          "type": "related",
+          "target": "filter-banks-perfect-reconstruction"
         }
       ],
       "courses": [
@@ -5912,6 +5952,975 @@
       "question": "For an 18-tap FIR followed by decimation by 3, what is the ideal steady-state multiply count per original input sample?",
       "answer": "About 18/3=6 instead of 18 for full-rate filtering of all outputs. Each retained output still requires about 18 multiplies; boundary effects and specialized zero coefficients change exact counts.",
       "verification": "Independent standard-library fixtures in tests/test_math_batch_g.py: test_multirate_polyphase. Exact enumeration, independent numerical methods or fixed-seed samples check the stated formula families and examples; tolerances and finite-horizon limits are documented there. Finite tests support the reasoning, not proofs of general limit theorems."
+    },
+    {
+      "id": "probability-inequalities",
+      "title": "Probability inequalities",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "Probability inequalities bound tails or expectations without determining the whole law.",
+      "url": "/math/probability-inequalities/",
+      "alternative_names": [
+        "Markov bound",
+        "Cantelli",
+        "Chernoff bound",
+        "Jensen"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Markov bound",
+        "Cantelli",
+        "Chernoff bound",
+        "Jensen"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "variance"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "convexity"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Probability inequalities bound tails or expectations without determining the whole law. Different bounds use different information, so their numerical ordering depends on the distribution and threshold.",
+      "formula": "Markov: X≥0, a>0 ⇒ P(X≥a)≤E[X]/a\nChebyshev: P(|X−μ|≥t)≤σ²/t², t>0\nCantelli: P(X−μ≥t)≤σ²/(σ²+t²), t>0\nChernoff: P(X≥a)≤inf_(s>0, M_X(s)<∞) e^(−sa)M_X(s)\nJensen: convex φ ⇒ φ(E[X])≤E[φ(X)]",
+      "assumptions": [
+        "Markov assumes a finite nonnegative mean; Chebyshev and Cantelli require a real variable with finite variance. Tail probability bounds may be clipped at 1.",
+        "Chernoff requires a finite MGF at the chosen positive s; an optimum may be approached at s=0 rather than attained for s>0. Jensen here assumes integrability of X and φ(X) and a convex domain containing their relevant values."
+      ],
+      "derivation": [
+        "Choose a bound matching the available information: positivity, variance, exponential moments or convexity.",
+        "For an upper tail above the mean, compare one-sided Cantelli with two-sided Chebyshev instead of treating them as identical.",
+        "Optimize the exponential bound only within the finite-MGF domain, then compare with an exact tail when a benchmark law is available."
+      ],
+      "example": "Let X have Gamma shape 4 and scale 3/2, so μ=6, σ²=9 and M(s)=(1−3s/2)^−4 for s<2/3. At a=15 the exact tail is (683/3)e^−10. Markov gives 2/5, Chebyshev gives 1/9, Cantelli gives 1/10, and Chernoff at s=2/5 gives (5/2)^4 e^−6. These are bounds, not estimates of equal accuracy.",
+      "pitfall": "A bound above 1 is vacuous. An MGF that is infinite at an unconstrained numerical minimizer cannot justify Chernoff. Jensen reverses for concave functions.",
+      "question": "Can Cantelli bound a lower tail?",
+      "answer": "Yes. Apply it to −X: P(X−μ≤−t)≤σ²/(σ²+t²) for t>0.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_probability_inequalities. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "characteristic-functions",
+      "title": "Characteristic functions",
+      "category": "probability",
+      "secondary_categories": [],
+      "summary": "The characteristic function is a bounded transform of any real probability law, including laws without moments or a moment-generating function.",
+      "url": "/math/characteristic-functions/",
+      "alternative_names": [
+        "CF",
+        "Fourier probability transform",
+        "continuity theorem"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "CF",
+        "Fourier probability transform",
+        "continuity theorem"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "independence"
+        },
+        {
+          "type": "related",
+          "target": "moment-generating-functions"
+        },
+        {
+          "type": "related",
+          "target": "fourier-transform"
+        },
+        {
+          "type": "related",
+          "target": "convergence-of-random-variables"
+        }
+      ],
+      "courses": [
+        "ENEE-620"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The characteristic function is a bounded transform of any real probability law, including laws without moments or a moment-generating function.",
+      "formula": "φ_X(u)=E[e^(juX)], u∈ℝ; φ_X(0)=1; |φ_X(u)|≤1\nφ_(aX+b)(u)=e^(jub)φ_X(au)\nIndependent X,Y: φ_(X+Y)(u)=φ_X(u)φ_Y(u)\nE|X|^k<∞ ⇒ φ_X^(k)(0)=j^k E[X^k]\nφ_X integrable ⇒ f_X(x)=(1/2π)∫_ℝ φ_X(u)e^(−jux)du\nSymmetry about 0 ⇔ φ_X is real and even",
+      "assumptions": [
+        "a,b,u are real. Every characteristic function exists and is uniformly continuous; derivatives encode moments only under the stated moment assumptions.",
+        "Uniqueness is stated: equal characteristic functions imply equal laws. The inversion formula above assumes φ∈L¹ and yields a continuous density.",
+        "Continuity theorem (stated): pointwise convergence φ_n→φ with φ continuous at 0 implies φ is a characteristic function and the laws converge in distribution; distribution convergence conversely implies pointwise CF convergence."
+      ],
+      "derivation": [
+        "Evaluate the expectation as a mass sum or density integral, using a positive j exponent and an inverse with negative j exponent.",
+        "For affine maps or independent sums apply the displayed transform rules and check normalization and magnitude.",
+        "Before differentiating or inverting, check the required moment or integrability conditions. Use the stated uniqueness and continuity results rather than identifying a law from a few sampled frequencies."
+      ],
+      "example": "Put mass 1/5, 1/2, 3/10 at −17/10, 2/5, 13/5. Then φ(u)=(1/5)e^(−17ju/10)+(1/2)e^(2ju/5)+(3/10)e^(13ju/5). Its mean is 16/25 and its second moment is 1343/500. The first two derivatives at zero are j·16/25 and −1343/500.",
+      "pitfall": "The standard Cauchy law has φ(u)=e^−|u| but no finite MGF away from zero and no first moment. A law symmetric about a nonzero center has a phase factor; “real and even” characterizes symmetry about zero specifically.",
+      "question": "If X and Y are independent copies, is φ_(X−Y) real?",
+      "answer": "Yes. It is φ_X(u)φ_X(−u)=|φ_X(u)|², real, even and nonnegative.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_characteristic_functions. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "stationarity-ergodicity",
+      "title": "Stationarity and mean ergodicity",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "Strict-sense stationarity preserves all finite-dimensional laws under shifts; wide-sense stationarity preserves a finite mean and correlations depending only on lag.",
+      "url": "/math/stationarity-ergodicity/",
+      "alternative_names": [
+        "WSS",
+        "SSS",
+        "mean ergodicity"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "WSS",
+        "SSS",
+        "mean ergodicity"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "random-processes"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "convergence-of-random-variables"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Strict-sense stationarity preserves all finite-dimensional laws under shifts; wide-sense stationarity preserves a finite mean and correlations depending only on lag. Mean ergodicity asks whether time averages approach the ensemble mean in mean square.",
+      "formula": "WSS: E[X[n]]=μ; r[k]=E[X[n+k]X*[n]]; C[k]=r[k]−|μ|²\nr[−k]=r*[k]; |r[k]|≤r[0]; [r[i−j]]⪰0\nVar(X̄_N)=(1/N)Σ_(|k|<N)(1−|k|/N)C[k]\nMean ergodic ⇔ Var(X̄_N)→0; C[k]→0 is sufficient",
+      "assumptions": [
+        "Indices are integers and ω, when used, is rad/sample. WSS assumes finite second moments. SSS implies WSS when those moments exist; the reverse need not hold.",
+        "The displayed ergodicity criterion concerns the mean in L² only, not every time statistic or full ergodicity of a dynamical system."
+      ],
+      "derivation": [
+        "Check the definition at the required level: identical mean/covariance is weaker than equality of joint laws.",
+        "Compute the time-average variance from all N² covariance pairs or from the equivalent weighted-lag expression.",
+        "Use its limiting value to test mean ergodicity. Vanishing lag covariance is a sufficient criterion; a random constant is an immediate counterexample to a blanket stationary-implies-ergodic claim."
+      ],
+      "example": "For a zero-mean stationary AR(1) with coefficient 47/100 and white-noise variance 4/5, C[k]=(4/5)(47/100)^|k|/(1−(47/100)²) tends to zero, so the process is mean ergodic. In contrast let V take −2,1,3 with masses 1/5,1/2,3/10 and set X[n]=V: every time average equals V and has variance 3, despite strict stationarity.",
+      "pitfall": "WSS need not imply SSS: make independent coordinates standard Gaussian except at n=0, where values −2 and 1/2 have probabilities 1/5 and 4/5. All coordinates have mean 0 and variance 1, so r[k]=δ[k], but the marginal law changes at the distinguished index.",
+      "question": "Does C[k]→0 prove ergodicity of every nonlinear statistic?",
+      "answer": "No. The stated sufficient condition establishes convergence of the sample mean in mean square, not all notions of ergodicity.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_stationarity_ergodicity. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "lti-filtering-random-processes",
+      "title": "LTI filtering of random processes",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "A stable discrete-time LTI filter transforms a WSS process through its impulse response, propagating correlations and spectra without revealing phase from output power alone.",
+      "url": "/math/lti-filtering-random-processes/",
+      "alternative_names": [
+        "random filtering",
+        "cross spectrum",
+        "output power"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "random filtering",
+        "cross spectrum",
+        "output power"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "power-spectral-density"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "discrete-convolution"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        },
+        {
+          "type": "related",
+          "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "stationarity-ergodicity"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A stable discrete-time LTI filter transforms a WSS process through its impulse response, propagating correlations and spectra without revealing phase from output power alone.",
+      "formula": "y[n]=Σ_m h[m]x[n−m]; μ_y=H(0)μ_x\nr_yx[k]=E[y[n+k]x*[n]]=(h*r_x)[k]\nh̃[n]=h*[−n]; r_y=h*h̃*r_x\nS_yx(ω)=H(ω)S_x(ω); S_xy(ω)=H*(ω)S_x(ω)\nS_y(ω)=|H(ω)|²S_x(ω); E|y|²=(1/2π)∫_(−π)^π S_y(ω)dω",
+      "assumptions": [
+        "Assume WSS input of finite power and BIBO-stable h, Σ|h[n]|<∞, to justify mean-square filtering and correlation rearrangements.",
+        "The ordinary continuous PSD formulas here use zero-mean input with absolutely summable correlations. For nonzero mean, use centered covariance spectra, or include the DC spectral line as a measure. ω is rad/sample; cross-correlation orientation is explicitly y first, x second."
+      ],
+      "derivation": [
+        "Fix the correlation orientation before substituting the filter sum; conjugating and reversing h produces h̃.",
+        "Compute output correlations by the direct double sum as a check on the convolution expression.",
+        "Evaluate the DTFTs and integrate the output spectrum to obtain power; retain H rather than |H| when a cross-spectrum is required."
+      ],
+      "example": "Filter zero-mean white noise of variance 8/5 with h=[7/10,−1/4+3j/20,3/25]. Output power is (8/5)(49/100+17/200+9/625)=0.94304. The positive-lag correlations are r_y[1]=−0.328+0.1392j and r_y[2]=0.1344; negative lags are their conjugates.",
+      "pitfall": "Output PSD depends only on |H|², so two filters differing by an all-pass factor can have identical output PSDs and different input/output phases. A non-WSS input or an unstable filter is outside these sufficient hypotheses.",
+      "question": "What happens to the mean when the filter has zero DC gain?",
+      "answer": "It becomes zero for any constant input mean under the stability assumption.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_lti_filtering. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "ar-ma-arma-models",
+      "title": "AR, MA and ARMA models",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "ARMA models describe a process as the output of a rational filter driven by white noise, with AR and MA models as special cases.",
+      "url": "/math/ar-ma-arma-models/",
+      "alternative_names": [
+        "autoregression",
+        "moving average",
+        "Yule Walker"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "autoregression",
+        "moving average",
+        "Yule Walker"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "z-transform"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "lti-filtering-random-processes"
+        },
+        {
+          "type": "related",
+          "target": "power-spectral-density"
+        },
+        {
+          "type": "related",
+          "target": "toeplitz-matrices"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Introduction to Digital Filters (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/filters/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "ARMA models describe a process as the output of a rational filter driven by white noise, with AR and MA models as special cases.",
+      "formula": "A(z)x=B(z)w; A(z)=1+Σ_(i=1)^p a_i z^−i; B(z)=1+Σ_(i=1)^q b_i z^−i\nS_x(ω)=σ_w²|B(e^jω)|²/|A(e^jω)|²\nAR Yule–Walker: r[k]+Σ_(i=1)^p a_i r[k−i]=0, k≥1\nr[0]+Σ_i a_i r[−i]=σ_w²\nMA(q): r[k]=σ_w²Σ_j b[j+k]b*[j], and r[k]=0 for |k|>q",
+      "assumptions": [
+        "Use real zero-mean white innovations of variance σ_w²>0 and monic, coprime real A,B. In a minimal model, a stable causal WSS solution exists exactly when all poles (zeros of A in the z-plane) are strictly inside the unit circle.",
+        "Stable causal invertibility similarly requires zeros of B inside the unit circle. Cancelled factors do not establish pole constraints on the actual process. The AR equations shown assume a pure AR model (B=1); general ARMA forcing terms differ. ω is rad/sample.",
+        "Another common AR sign convention writes x[n]=Σ_i c_i x[n−i]+w[n]. For the same model, c_i=−a_i under the denominator convention A(z)=1+Σ_i a_i z^−i used here."
+      ],
+      "derivation": [
+        "Identify p,q, the sign convention for A and any cancellations before classifying the model.",
+        "For a causal stable model evaluate the filter spectrum and use the input white-noise power.",
+        "Solve the AR covariance equations or accumulate the MA impulse-response products; these are independent ways to check a computed PSD."
+      ],
+      "example": "Choose an AR(2) with poles 0.378±0.504j, radius 0.63 and angle arccos(3/5). Then A(z)=1−0.756z^−1+0.3969z^−2. With innovation variance 0.7, its first three correlations solve r₁−0.756r₀+0.3969r₁=0, r₂−0.756r₁+0.3969r₀=0 and r₀−0.756r₁+0.3969r₂=0.7.",
+      "pitfall": "Different MA factors can have the same PSD. B=1−(7/4)z^−1 with variance 1 and B_min=1−(4/7)z^−1 with variance 49/16 have equal power spectra; the first is not minimum phase. Causal stability is a statement about z-plane poles, not zeros of a polynomial in a separately named inverse variable.",
+      "question": "What does MA(0) represent under this convention?",
+      "answer": "White noise itself: B=1, A=1 and the PSD is the innovation variance.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_arma_models. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "orthogonality-principle",
+      "title": "The linear estimation orthogonality principle",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "The affine linear MMSE predictor is the projection of a scalar target onto the span of a data vector and a constant.",
+      "url": "/math/orthogonality-principle/",
+      "alternative_names": [
+        "LMMSE",
+        "Wiener Hopf",
+        "normal equations"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "LMMSE",
+        "Wiener Hopf",
+        "normal equations"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "orthogonal-projection"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "related",
+          "target": "conditional-expectation"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "multivariate-gaussian"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The affine linear MMSE predictor is the projection of a scalar target onto the span of a data vector and a constant.",
+      "formula": "ŷ=μ_Y+R_YX R_X⁻¹(X−μ_X)\nE[(Y−ŷ)(X−μ_X)ᴴ]=0; E[Y−ŷ]=0\nMMSE_linear=R_Y−R_YX R_X⁻¹R_XY\nFIR Wiener–Hopf: Σ_j h[j]r_x[i−j]=r_dx[i]",
+      "assumptions": [
+        "Real or proper notation-consistent complex variables have finite second moments. R_X=E[(X−μ_X)(X−μ_X)ᴴ] is positive definite for the inverse formula; singular data require a pseudoinverse and may have nonunique coefficients.",
+        "For the FIR equation above use the real lag-data vector and r_dx[i]=E[d[n]x[n−i]]. For complex lag-data coefficient orientation/conjugation must be aligned with the displayed covariance formulation.",
+        "Joint Gaussianity guarantees that the conditional expectation is affine. It is sufficient, not necessary; outside that class linear MMSE need not equal unrestricted MMSE."
+      ],
+      "derivation": [
+        "Center the variables and assemble the data covariance and target/data cross-covariance.",
+        "Solve the normal equations and verify the residual is orthogonal to the data and constant term.",
+        "Compare the linear residual power with conditional-expectation MSE when nonlinear prediction is available; an FIR Wiener filter uses a finite lag vector as its data."
+      ],
+      "example": "Let X take −2,1,3 with masses 1/5,1/2,3/10 and Y=X². Then μ_X=1, μ_Y=4, Var X=3, Cov(Y,X)=3 and Var Y=12. The affine predictor is ŷ=X+3 with MSE 9; the conditional mean X² has MSE zero. This supplies a non-Gaussian gap without a Gaussian-regression assumption.",
+      "pitfall": "Orthogonality to linear functions establishes optimality within the linear span, not within all measurable functions. Uncorrelated residuals are not generally independent of the observations.",
+      "question": "Can redundant data coordinates change the unique best predicted random variable?",
+      "answer": "No, if they leave the same span; they may make coefficient vectors nonunique, requiring a pseudoinverse representation.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_orthogonality_principle. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "linear-prediction-levinson",
+      "title": "Linear prediction and Levinson–Durbin",
+      "category": "stochastic-processes",
+      "secondary_categories": [],
+      "summary": "One-step forward prediction uses previous samples to minimize the power of a linear residual, exploiting a Hermitian-Toeplitz covariance structure.",
+      "url": "/math/linear-prediction-levinson/",
+      "alternative_names": [
+        "reflection coefficient",
+        "Durbin recursion",
+        "lattice predictor"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "reflection coefficient",
+        "Durbin recursion",
+        "lattice predictor"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "toeplitz-matrices"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "orthogonality-principle"
+        },
+        {
+          "type": "related",
+          "target": "ar-ma-arma-models"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "One-step forward prediction uses previous samples to minimize the power of a linear residual, exploiting a Hermitian-Toeplitz covariance structure.",
+      "formula": "e_m[n]=x[n]+Σ_(j=1)^m a_j^(m)x[n−j]; x̂[n]=−Σ_j a_j^(m)x[n−j]\nΣ_(j=1)^m r[i−j]a_j=−r[i], i=1,…,m\nP₀=r[0]; k_m=−(r[m]+Σ_(j=1)^(m−1)a_j^(m−1)r[m−j])/P_(m−1)\na_m^(m)=k_m; a_j^(m)=a_j^(m−1)+k_m conjugate(a_(m−j)^(m−1))\nP_m=P_(m−1)(1−|k_m|²)\nb_m[n]=x[n−m]+Σ_(j=1)^m conjugate(a_j^(m))x[n−m+j]",
+      "assumptions": [
+        "The process is centered, WSS, real or complex, with r[k]=E[x[n+k]x*[n]]. Require the (m+1)×(m+1) autocorrelation matrix positive definite.",
+        "For a positive-definite sequence, |k_m|<1 and P_m>0; this result is stated and numerically checked, not proved here. Breakdown or a nonpositive pivot invalidates the recursion.",
+        "The lattice combines forward and shifted backward residuals: e_m=e_(m−1)+k_m b_(m−1)[n−1], b_m=b_(m−1)[n−1]+k_m*e_(m−1). Complexity is O(m²) versus a generic O(m³) dense solve."
+      ],
+      "derivation": [
+        "Specify the residual sign and lag convention, then form the direct Toeplitz normal equations as a benchmark.",
+        "Starting from r[0], update the reflection coefficient, mirrored coefficients and error power one order at a time.",
+        "Check reflection magnitudes and positive error powers against a direct solve. View the backward residual as prediction in the opposite time direction; the paired updates form a lattice."
+      ],
+      "example": "For r[0]=2, r[1]=3/5, r[2]=1/10, the first coefficient is k₁=−3/10 and P₁=91/50. The next is k₂=4/91, giving a₁^(2)=−57/182 and a₂^(2)=4/91. These are residual coefficients, so the predictor uses their negatives.",
+      "pitfall": "The fabricated sequence r[0]=1,r[1]=6/5 gives k₁=−6/5 and negative P₁=−11/25; its 2×2 Toeplitz matrix has a negative eigenvalue. Do not repair it by silently clipping |k| or reporting a negative error as a variance.",
+      "question": "What must be checked before dividing by P_(m−1)?",
+      "answer": "That it is finite and strictly positive under the model assumptions; a zero or negative pivot requires handling singular/invalid data separately.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_levinson. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "kalman-filter",
+      "title": "Kalman filtering and innovations",
+      "category": "statistics-estimation",
+      "secondary_categories": [],
+      "summary": "The Kalman filter recursively computes Gaussian conditional means and error covariances for a linear state-space model.",
+      "url": "/math/kalman-filter/",
+      "alternative_names": [
+        "Riccati recursion",
+        "innovation",
+        "state estimation"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "Riccati recursion",
+        "innovation",
+        "state estimation"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "orthogonality-principle"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "multivariate-gaussian"
+        },
+        {
+          "type": "related",
+          "target": "block-inverse-woodbury"
+        },
+        {
+          "type": "related",
+          "target": "bayesian-estimation"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Random Processes for Engineers (free online book)",
+          "url": "https://hajek.ece.illinois.edu/ECE534Notes.html",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The Kalman filter recursively computes Gaussian conditional means and error covariances for a linear state-space model.",
+      "formula": "x_(n+1)=Fx_n+v_n; y_n=Hx_n+w_n\nx̂_n⁻=F x̂_(n−1); P_n⁻=F P_(n−1)Fᴴ+Q\nν_n=y_n−H x̂_n⁻; S_n=H P_n⁻Hᴴ+R; K_n=P_n⁻HᴴS_n⁻¹\nx̂_n=x̂_n⁻+K_nν_n\nP_n=(I−K_nH)P_n⁻(I−K_nH)ᴴ+K_n R K_nᴴ\nScalar steady posterior P: P=R(F²P+Q)/(H²(F²P+Q)+R), H=1 in the example",
+      "assumptions": [
+        "Assume zero-mean temporally white Gaussian v,w, mutually independent and independent of the Gaussian initial state. Q⪰0, R≻0 and finite prior covariance ensure invertible innovation covariance. Formulas permit real or complex matrices with compatible dimensions.",
+        "Innovations are mutually uncorrelated (and independent for the Gaussian model), with covariance S_n, under the correct model. The covariance recursion is data-independent only when model parameters are fixed.",
+        "Wrong noise covariances can preserve unbiased point estimates under a correct mean model but lose MMSE optimality and make reported uncertainty inconsistent. Statistical consistency is not guaranteed."
+      ],
+      "derivation": [
+        "Propagate the previous posterior through the state model to obtain the prior mean and covariance.",
+        "Compute the innovation and its covariance, then update with the gain and the Joseph covariance expression.",
+        "Compare the recursion with a finite-horizon batch Gaussian conditional mean. For a stable scalar model, iterate the Riccati map and compare with its positive fixed point."
+      ],
+      "example": "Use a scalar thermal-deviation model F=3/5,H=1,Q=2/5,R=7/10. The steady posterior P solves (9/25)P²+(106/125)P−7/25=0; choose the positive root. The steady gain is K=( (9/25)P+2/5 )/( (9/25)P+11/10 ). This is a scalar relaxation model, not a motion-tracking example.",
+      "pitfall": "P_n is not inferred from the observed innovation magnitude in the fixed-parameter filter. An unexpectedly large residual does not change the Riccati recursion unless the model itself is deliberately adapted. Misstated covariances do not justify calling the reported error bars calibrated.",
+      "question": "Does whiteness of innovations mean identical innovation variances during startup?",
+      "answer": "No. S_n may vary while the filter covariance approaches steady state; whiteness concerns zero cross-covariance at different times.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_kalman_filter. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "toeplitz-matrices",
+      "title": "Toeplitz and circulant matrices",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A Toeplitz matrix is constant along each diagonal; a circulant also wraps those diagonals periodically.",
+      "url": "/math/toeplitz-matrices/",
+      "alternative_names": [
+        "circulant",
+        "persymmetry",
+        "exchange matrix"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "circulant",
+        "persymmetry",
+        "exchange matrix"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "eigenvalues-eigenvectors"
+        },
+        {
+          "type": "related",
+          "target": "positive-semidefinite-matrices"
+        },
+        {
+          "type": "related",
+          "target": "dft-fft"
+        },
+        {
+          "type": "related",
+          "target": "autocorrelation"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A Toeplitz matrix is constant along each diagonal; a circulant also wraps those diagonals periodically.",
+      "formula": "T_ij=t[i−j]; Hermitian: t[−k]=conjugate(t[k])\nAutocorrelation T=[r[i−j]]⪰0\nCirculant C_ij=c[(i−j) mod N]; eigenvalues λ_k=DFT(c)[k]\ness inf S≤λ_i(T)≤ess sup S for bounded autocorrelation PSD S\nJ_ij=1 if i+j=N−1, 0 otherwise; JTᵀJ=T\nHermitian Toeplitz: J conjugate(T) J=T",
+      "assumptions": [
+        "Indices for matrices are 0,…,N−1. The PSD eigenvalue bounds assume r comes from a bounded spectral density S(ω), ω in rad/sample; use essential extrema when needed. Arbitrary Toeplitz matrices need not be nonnegative definite.",
+        "DFT eigenvectors use v_k[n]=exp(j2πkn/N) under the site’s negative-exponent forward DFT. Persymmetry means transpose with reversal, not JTJ=T for every complex Toeplitz matrix."
+      ],
+      "derivation": [
+        "Build diagonals from the lag sequence and check the required Hermitian symmetry.",
+        "For a circulant, compare direct matrix/eigenvector products with the DFT of the first column.",
+        "For an autocorrelation matrix compare computed eigenvalues or Rayleigh quotients with the PSD extrema; state the spectral bound without deriving an optimality theorem."
+      ],
+      "example": "Take r[0]=2,r[±1]=2/5 and r[k]=0 for |k|≥2. Then S(ω)=2+(4/5)cosω lies between 6/5 and 14/5. The 3×3 Toeplitz eigenvalues are 2 and 2±(2/5)√2, all within those bounds. Its top-right entry is zero, so it is not the circulant generated by first column (2,2/5,0).",
+      "pitfall": "Products and inverses of Toeplitz matrices are generally not Toeplitz: boundary effects change diagonal entries. Do not replace a finite Toeplitz solve by circular convolution without a justified embedding.",
+      "question": "For real symmetric Toeplitz T, does JTJ=T hold?",
+      "answer": "Yes, because Tᵀ=T. For complex Hermitian T the conjugation in J conjugate(T) J=T is essential.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_toeplitz. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "lagrange-multipliers",
+      "title": "Lagrange multipliers and KKT conditions",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "Multipliers express constrained first-order stationarity when the constraint gradients satisfy a regularity condition.",
+      "url": "/math/lagrange-multipliers/",
+      "alternative_names": [
+        "KKT",
+        "complementary slackness",
+        "equality constraints"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "KKT",
+        "complementary slackness",
+        "equality constraints"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "gradient"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "convexity"
+        },
+        {
+          "type": "related",
+          "target": "hessian"
+        },
+        {
+          "type": "related",
+          "target": "least-squares"
+        }
+      ],
+      "courses": [
+        "ENEE-620",
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Multipliers express constrained first-order stationarity when the constraint gradients satisfy a regularity condition.",
+      "formula": "Equality g_i(x)=0: ∇f=Σ_i λ_i∇g_i (free-sign multipliers)\nFor inequalities g≤0 and equalities h=0, use L=f+λᵀg+νᵀh:\n∇_x L=0; g≤0; h=0; λ≥0; λ_i g_i=0\nQ=Qᴴ≻0, a≠0: min_(aᴴx=1) xᴴQx\nx*=Q⁻¹a/(aᴴQ⁻¹a); minimum=1/(aᴴQ⁻¹a)",
+      "assumptions": [
+        "Differentiable real equality constraints require independent active gradients (or another appropriate constraint qualification) for the multiplier necessity statement. KKT is stated, not automatically sufficient for arbitrary nonconvex problems.",
+        "For convex differentiable f and convex g with affine h, KKT is sufficient; Slater-type hypotheses supply the usual necessity/duality guarantees. The complex quadratic equality is interpreted through real and imaginary parts."
+      ],
+      "derivation": [
+        "Choose a consistent Lagrangian sign convention; equality multiplier signs can be relabelled without changing the stationary set.",
+        "Solve stationarity together with feasibility, then check multiplier signs and complementary slackness for inequalities.",
+        "Compare constrained candidates with the actual objective or a convexity certificate; first-order equations alone do not classify an extremum."
+      ],
+      "example": "For Q=[[5,1],[1,3]] and a=(2,−1), Q⁻¹a=(1/2,−1/2), so x*=(1/3,−1/3) and the minimum is 2/3. Separately, the closest point to (1,2) on 2x−y=5 is (3,1), obtained by adding a multiple of the normal (2,−1).",
+      "pitfall": "A Lagrangian stationary point can be a maximum. For example −x²−y² on x+y=0 is maximal at zero. Regularity also matters: minimizing f(x)=x under x²=0 has the unique feasible minimizer 0 but no multiplier satisfying 1=λ·0.",
+      "question": "Is a negative inequality multiplier allowed for a minimization problem with g≤0 under L=f+λg?",
+      "answer": "No. Dual feasibility requires λ≥0 under this sign convention.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_lagrange_kkt. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "sparse-recovery",
+      "title": "Sparse recovery and convex surrogates",
+      "category": "optimization",
+      "secondary_categories": [],
+      "summary": "Sparse recovery seeks a vector with few nonzero coordinates, often from an underdetermined linear system.",
+      "url": "/math/sparse-recovery/",
+      "alternative_names": [
+        "basis pursuit",
+        "LASSO",
+        "ISTA",
+        "OMP",
+        "coherence",
+        "spark"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "basis pursuit",
+        "LASSO",
+        "ISTA",
+        "OMP",
+        "coherence",
+        "spark"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "convexity"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "least-squares"
+        },
+        {
+          "type": "related",
+          "target": "gradient-descent"
+        },
+        {
+          "type": "related",
+          "target": "span-basis-rank"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Convex Optimization (free online book)",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Compressed sensing: definitions and recovery conditions",
+          "url": "https://en.wikipedia.org/wiki/Compressed_sensing",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Sparse recovery seeks a vector with few nonzero coordinates, often from an underdetermined linear system.",
+      "formula": "Basis pursuit: min ||x||₁ subject to Ax=b; sparsest recovery replaces ||x||₁ by ||x||₀\nLASSO: min ½||Ax−b||₂²+λ||x||₁, λ≥0\nsoft_t(u)=sign(u)max(|u|−t,0)\nISTA: x⁺=soft_(λ/L)(x−Aᵀ(Ax−b)/L), L=||A||₂²>0\nμ(A)=max_(i≠j)|a_iᴴa_j|/(||a_i||₂||a_j||₂)\nspark(A)=minimum number of dependent columns\n||x||₀<spark(A)/2 ⇒ uniqueness of that sparse solution\n||x||₀<(1+1/μ)/2 ⇒ noiseless OMP/BP exact recovery (stated)",
+      "assumptions": [
+        "Use real matrices for ISTA/soft thresholding here; coherence may use complex columns. Dictionary columns are nonzero and normalized for the OMP implementation. Recovery conditions are sufficient, not necessary, and concern exact noiseless data.",
+        "The coherence bound uses μ>0, with the orthogonal-column case treated separately. OMP selects the largest residual correlation, refits least squares on the active set and repeats. LASSO is a penalized problem, not identical to constrained basis pursuit for arbitrary λ."
+      ],
+      "derivation": [
+        "Identify whether equality-constrained recovery or noisy penalized fitting is intended.",
+        "For LASSO, compute the least-squares gradient and apply the soft-threshold proximal step with a valid Lipschitz step bound.",
+        "For OMP, normalize atoms, select a correlation, refit and test the residual. Check stated coherence/spark conditions rather than asserting recovery for every dictionary."
+      ],
+      "example": "Construct a 7×8 simplex dictionary by scaling each column of the orthonormal Helmert contrast rows by √(8/7): row r=1,…,7 has 1/√(r(r+1)) in its first r positions, −r/√(r(r+1)) in position r+1 and zero afterward. Columns then have coherence 1/7. Plant values 1.1,−0.6,0.35 at coordinates 2,5,7 (one-based). Its sparsity 3 is below (1+7)/2=4, so the stated noiseless recovery condition applies.",
+      "pitfall": "ℓ1 is not ℓ0. In A=[1,2], b=1, both (1,0) and (0,1/2) are one-sparse, but ℓ1 favors (0,1/2); coherent or unnormalized dictionaries can defeat a desired support interpretation. A positive recovery guarantee must state its hypotheses.",
+      "question": "Why does OMP refit every active coefficient instead of only subtracting the latest atom?",
+      "answer": "Refitting enforces residual orthogonality to the full selected span, avoiding accumulated coefficient errors from correlated atoms.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_sparse_recovery. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "filter-banks-perfect-reconstruction",
+      "title": "Filter banks and perfect reconstruction",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "A two-channel analysis–synthesis bank filters and downsamples into two subbands, then upsamples and synthesizes an output that may contain distortion and alias terms.",
+      "url": "/math/filter-banks-perfect-reconstruction/",
+      "alternative_names": [
+        "alias cancellation",
+        "polyphase matrix",
+        "paraunitary",
+        "PR bank"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "alias cancellation",
+        "polyphase matrix",
+        "paraunitary",
+        "PR bank"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "multirate-polyphase"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "allpass-minimum-phase"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "MIT OpenCourseWare: Discrete-Time Signal Processing",
+          "url": "https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Introduction to Digital Filters (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/filters/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A two-channel analysis–synthesis bank filters and downsamples into two subbands, then upsamples and synthesizes an output that may contain distortion and alias terms.",
+      "formula": "Y(z)=T(z)X(z)+A_alias(z)X(−z)\nT=½(F₀H₀+F₁H₁); A_alias=½(F₀H₀(−z)+F₁H₁(−z))\nF₀=H₁(−z), F₁=−H₀(−z) cancels alias\nPR: A_alias=0 and T=cz^−d, c≠0\nConsistent block phases: R(z)E(z)=cz^−d I (d low-rate blocks)\nParaunitary: E(z)Eᴴ(1/z*)=cI on the unit circle",
+      "assumptions": [
+        "All displayed transfer functions use a consistent z convention, with finite FIR examples and ω in rad/sample. A block delay in a two-channel polyphase description is two full-rate samples; an odd full-rate delay may instead require a phase permutation.",
+        "For the test convention, analysis phase streams are x_e[n]=x[2n] and x_o[n]=x[2n−1]. E rows are the even/odd analysis filters; R rows are even synthesis filters and z^−1 times the odd synthesis filters.",
+        "In an M-channel bank, M phase streams and an M×M analysis/synthesis matrix replace the two-channel form; all alias components must cancel and the distortion must be gain/delay only."
+      ],
+      "derivation": [
+        "Separate the output into distortion and alias terms before claiming PR.",
+        "Test alias cancellation and then check whether the remaining distortion is a pure gain and delay.",
+        "Choose consistent polyphase stream delays. Verify the matrix product at sample z values and the end-to-end impulse response; paraunitary analysis permits a scaled delayed paraconjugate synthesis."
+      ],
+      "example": "The Haar analysis pair is H₀=(1+z^−1)/√2, H₁=(1−z^−1)/√2. The displayed alias-cancelling synthesis gives T=z^−1; adding one common synthesis delay gives a two-sample delay and R E=z^−1 I. For a second original lifting pair choose s=2/5,t=−3/7: H₀=1+sz^−1, H₁=z^−1+tz^−2+stz^−3, F₀=z^−2−tz^−3+stz^−4, F₁=z^−1−sz^−2. Its alias term is zero and T=z^−2.",
+      "pitfall": "Alias-free is not sufficient: multiplying both synthesis filters of a PR bank by 1+z^−1/5 preserves zero alias but adds frequency-dependent distortion. Do not confuse a low-rate block delay with a full-rate sample delay.",
+      "question": "Must a PR analysis bank be paraunitary?",
+      "answer": "No. An invertible lifting construction can have a suitable synthesis inverse without being paraunitary; PR requires the complete analysis/synthesis product.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_filter_banks. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "allpass-minimum-phase",
+      "title": "All-pass and minimum-phase systems",
+      "category": "signals-systems",
+      "secondary_categories": [],
+      "summary": "An all-pass filter changes phase without changing unit-circle magnitude; minimum-phase factors place zeros where a stable causal inverse can exist.",
+      "url": "/math/allpass-minimum-phase/",
+      "alternative_names": [
+        "all pass",
+        "spectral factorization",
+        "group delay"
+      ],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "all pass",
+        "spectral factorization",
+        "group delay"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "z-transform"
+        },
+        {
+          "type": "related",
+          "target": "ar-ma-arma-models"
+        },
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        }
+      ],
+      "courses": [
+        "ENEE-630"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Introduction to Digital Filters (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/filters/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Spectral Audio Signal Processing (free online book)",
+          "url": "https://www.dsprelated.com/freebooks/sasp/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An all-pass filter changes phase without changing unit-circle magnitude; minimum-phase factors place zeros where a stable causal inverse can exist.",
+      "formula": "H_a(z)=(z^−1−a*)/(1−az^−1), |a|<1\n|H_a(e^jω)|=1; τ(ω)=(1−|a|²)/|1−ae^−jω|²>0\nH=H_min H_ap (under the stated factorization assumptions)\nS(z)=σ² B(z)B*(1/z*), B minimum phase\nEqual magnitudes: Σ_(k=0)^n |h_min[k]|² ≥ Σ_(k=0)^n |h[k]|² (minimum-energy-delay result, stated)",
+      "assumptions": [
+        "Use causal stable rational nonzero systems with no zeros on the unit circle for a strictly minimum-phase factor with stable inverse. Delays belong to the all-pass factor; unit-circle zeros require a boundary-case treatment rather than the strict statement.",
+        "Spectral factorization here assumes a strictly positive rational spectrum with the usual real/Hermitian symmetry and a suitable causal spectral factor. Factor gain and innovation variance must be normalized consistently.",
+        "The energy-delay comparison is for causal equal-magnitude stable systems with matched gain and no extra advance. It is stated and checked numerically, not proved here."
+      ],
+      "derivation": [
+        "Inspect pole/zero locations and reflect exterior zeros to construct the minimum-phase factor, preserving magnitude with an all-pass factor and gain.",
+        "Check magnitude and numerical phase derivatives to verify an all-pass section and its group delay.",
+        "Compare impulse responses and partial energies of equal-magnitude factors without inferring equal phase or sample timing."
+      ],
+      "example": "For H(z)=1−(7/4)z^−1, use H_min(z)=7/4−z^−1 and H_ap(z)=((4/7)−z^−1)/(1−(4/7)z^−1). Their product equals H and |H_ap|=1. The minimum-phase impulse has energy 49/16 at sample zero versus 1 for H; after sample one both have total energy 65/16.",
+      "pitfall": "Equal magnitude does not identify phase or impulse shape. The phrase “every stable rational filter has a strictly minimum-phase factor” needs the unit-circle-zero exception and delay convention; otherwise the claimed stable inverse can fail.",
+      "question": "Can a pure causal delay be all-pass?",
+      "answer": "Yes. z^−d has unit magnitude on the unit circle for integer d≥0 and adds d samples of group delay.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_h.py: test_allpass_minimum_phase. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }
