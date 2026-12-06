@@ -11297,7 +11297,7 @@
         "Isolate a radical and apply the required power.",
         "Solve the resulting equation and substitute every candidate into the original."
       ],
-      "example": "For √(3x+4)=x, require x≥0. Squaring gives x²−3x−4=0, with candidates 4 and −1. The value 4 works since √16=4; −1 fails since √1=1, not −1.",
+      "example": "For √(2x+3)=x, require x≥0. Squaring gives x²−2x−3=0, with candidates 3 and −1. The value 3 works since √9=3; −1 fails since √1=1, not −1.",
       "pitfall": "An extraneous candidate can satisfy every squared equation while failing the original sign requirement.",
       "question": "Is √(x²)=x for every real x?",
       "answer": "No. The principal root is |x|.",
