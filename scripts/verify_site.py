@@ -69,6 +69,9 @@ def check_page(filename):
 
 
 def main():
+    from static_checks import check_all
+    problems = check_all(SITE)
+    require(not problems, "Static structure checks failed:\n" + "\n".join(problems))
     resources = json.loads((ROOT / "content/resources.json").read_text())
     courses = json.loads((ROOT / "content/courses.json").read_text())
     home = check_page("index.html")
