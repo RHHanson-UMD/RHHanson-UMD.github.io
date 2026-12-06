@@ -764,6 +764,10 @@
         {
           "type": "related",
           "target": "trig-identities"
+        },
+        {
+          "type": "related",
+          "target": "complex-polar-de-moivre"
         }
       ],
       "references": [
@@ -953,6 +957,10 @@
         {
           "type": "related",
           "target": "parseval-theorem"
+        },
+        {
+          "type": "related",
+          "target": "complex-polar-de-moivre"
         }
       ],
       "references": [
@@ -1047,6 +1055,10 @@
         {
           "type": "related",
           "target": "systems-of-equations-elimination"
+        },
+        {
+          "type": "related",
+          "target": "vectors-in-the-plane"
         }
       ],
       "references": [
@@ -1498,6 +1510,10 @@
         {
           "type": "related",
           "target": "covariance"
+        },
+        {
+          "type": "related",
+          "target": "vectors-in-the-plane"
         }
       ],
       "references": [
@@ -5270,6 +5286,10 @@
         {
           "type": "related",
           "target": "binomial-theorem"
+        },
+        {
+          "type": "related",
+          "target": "arithmetic-geometric-sequences"
         }
       ],
       "references": [
@@ -5346,6 +5366,14 @@
         {
           "type": "recommended_prerequisite",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "unit-circle-radian-measure"
+        },
+        {
+          "type": "related",
+          "target": "trig-equations"
         }
       ],
       "references": [
@@ -10711,6 +10739,10 @@
         {
           "type": "strict_prerequisite",
           "target": "functions-domain-range"
+        },
+        {
+          "type": "related",
+          "target": "trig-function-graphs"
         }
       ],
       "courses": [],
@@ -11190,6 +11222,574 @@
       "question": "What is the sum of the coefficients in (a+b)^n?",
       "answer": "Set a=b=1 to get 2^n.",
       "verification": "Independent standard-library checks in tests/test_math_batch_m.py: test_binomial. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "unit-circle-radian-measure",
+      "title": "Unit circle and radian measure",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "Radian measure compares an arc length with its radius; unit-circle coordinates define sine and cosine for every real angle.",
+      "url": "/math/unit-circle-radian-measure/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "real-numbers-absolute-value"
+        },
+        {
+          "type": "related",
+          "target": "trig-identities"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Radian measure compares an arc length with its radius; unit-circle coordinates define sine and cosine for every real angle.",
+      "formula": "θ=s/r; s=rθ\n(cosθ,sinθ) is the unit-circle point; tanθ=sinθ/cosθ when cosθ≠0\nAngles 0,π/6,π/4,π/3,π/2 have sine 0,1/2,√2/2,√3/2,1 and cosine 1,√3/2,√2/2,1/2,0",
+      "assumptions": [
+        "Angles in formulas are radians unless degrees are explicitly marked. Radius r>0. Reference angles are acute angles to the horizontal axis; quadrant signs still matter."
+      ],
+      "derivation": [
+        "Convert a degree measure using π radians per 180 degrees.",
+        "Find a unit-circle point from its reference angle and quadrant.",
+        "Scale by the radius to obtain an arc length or Cartesian position."
+      ],
+      "example": "At θ=7π/6, the unit point is (−√3/2,−1/2). On a circle of radius 9/2, the corresponding arc length is 21π/4. The tangent there is 1/√3.",
+      "pitfall": "Substituting degrees into a formula derived for radians changes the scale. A reference-angle magnitude alone does not determine signs.",
+      "question": "What is one complete revolution in radians?",
+      "answer": "2π, because circumference divided by radius is 2π.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_circle. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "trig-function-graphs",
+      "title": "Graphs of trigonometric functions",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "Sinusoidal transformations separate amplitude, period, phase shift and midline; reciprocal and tangent functions additionally have excluded inputs and asymptotes.",
+      "url": "/math/trig-function-graphs/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "unit-circle-radian-measure"
+        },
+        {
+          "type": "related",
+          "target": "function-transformations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Sinusoidal transformations separate amplitude, period, phase shift and midline; reciprocal and tangent functions additionally have excluded inputs and asymptotes.",
+      "formula": "y=A sin(Bx−C)+D: amplitude |A|, period 2π/|B|, shift C/B\ntan(Bx) has period π/|B|; sec=1/cos, csc=1/sin, cot=cos/sin",
+      "assumptions": [
+        "A,B,C,D are real and B≠0; nonconstant sinusoidal amplitude assumes A≠0. Reciprocal functions exclude denominator zeros. Negative A reflects the waveform."
+      ],
+      "derivation": [
+        "Factor the inside expression to identify the horizontal shift.",
+        "Locate one period and the midline, maximum and minimum values.",
+        "For tangent or reciprocal graphs also mark all undefined points."
+      ],
+      "example": "y=−2sin(3x−π/2)+4 has amplitude 2, period 2π/3, shift π/6 and midline 4. At x=π/6 the value is 4; at x=π/3 it is 2. Its range is [2,6]. The graph tan(3x) has asymptotes x=π/6+kπ/3.",
+      "pitfall": "The coefficient C is not itself the phase shift unless B=1. A vertical translation does not change amplitude.",
+      "question": "Can tangent have a finite global maximum?",
+      "answer": "No. It is unbounded on each full interval between asymptotes.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_graphs. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "inverse-trig-functions",
+      "title": "Inverse trigonometric functions",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "Inverse trigonometric functions use restricted one-to-one branches to assign a principal angle.",
+      "url": "/math/inverse-trig-functions/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "function-composition-inverses"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "unit-circle-radian-measure"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Inverse trigonometric functions use restricted one-to-one branches to assign a principal angle.",
+      "formula": "arcsin:[−1,1]→[−π/2,π/2]; arccos:[−1,1]→[0,π]\narctan:ℝ→(−π/2,π/2)\nsin(arccos x)=√(1−x²), −1≤x≤1",
+      "assumptions": [
+        "The listed principal branches use real angles in radians. A reciprocal such as 1/sin x is not arcsin x. Inverse compositions depend on the branch domain."
+      ],
+      "derivation": [
+        "Identify the inverse function’s input domain and principal output interval.",
+        "Use a right-triangle identity with signs fixed by that interval.",
+        "Check whether an outer inverse can undo the original angle or only its principal representative."
+      ],
+      "example": "sin(arccos(−3/5))=4/5 because arccos returns a second-quadrant angle. Also arcsin(sin(5π/6))=π/6, not 5π/6, since the principal sine-inverse range is [−π/2,π/2].",
+      "pitfall": "Inverse notation does not remove periodic ambiguity outside the restricted branch.",
+      "question": "Is arccos x negative for a real x in its domain?",
+      "answer": "No. Its principal values lie in [0,π].",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_inverse_trig. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "trig-equations",
+      "title": "Solving trigonometric equations",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "Trigonometric equations combine algebraic possibilities with periodic families of angles.",
+      "url": "/math/trig-equations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "inverse-trig-functions"
+        },
+        {
+          "type": "related",
+          "target": "trig-identities"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Trigonometric equations combine algebraic possibilities with periodic families of angles.",
+      "formula": "sin x=s ⇒ x=arcsin s+2πk or π−arcsin s+2πk\ncos x=c ⇒ x=±arccos c+2πk\ntan x=t ⇒ x=arctan t+πk; k∈ℤ",
+      "assumptions": [
+        "Use real angles and validate that inverse inputs lie in their domains. Restrict integer k only after writing the general solution. Factoring identities retain all branches, while division by a possibly zero factor can discard solutions."
+      ],
+      "derivation": [
+        "Factor or simplify using an identity.",
+        "Solve every resulting basic trigonometric condition with its period.",
+        "Filter by the specified interval and substitute into the original expression."
+      ],
+      "example": "2sin²x−sin x−1=(2sin x+1)(sin x−1). On [0,2π), solutions are π/2,7π/6,11π/6. The full real solution adds 2πk to each representative.",
+      "pitfall": "Dividing by sin x or cos x without separately checking its zeros can remove valid solutions.",
+      "question": "Why is +πk used for tangent?",
+      "answer": "Its period is π rather than the 2π period of sine and cosine.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_equations. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "law-of-sines-cosines",
+      "title": "Sine and cosine laws for triangles",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "The sine and cosine laws relate sides to opposite angles in a nondegenerate triangle.",
+      "url": "/math/law-of-sines-cosines/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "unit-circle-radian-measure"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "The sine and cosine laws relate sides to opposite angles in a nondegenerate triangle.",
+      "formula": "a/sin A=b/sin B=c/sin C; A+B+C=π\nc²=a²+b²−2ab cos C\nArea=½ab sin C",
+      "assumptions": [
+        "Sides are positive and angles lie strictly between 0 and π. The angle C is included between sides a,b. An SSA input can produce zero, one or two triangles."
+      ],
+      "derivation": [
+        "Identify which side is opposite each known angle.",
+        "Use the cosine law for an included angle or the sine law for an opposite pair.",
+        "For SSA test both supplementary candidates and reject nonpositive remaining angles."
+      ],
+      "example": "For A=35°, a=8 and b=11, sin B=11sin35°/8. Both B=arcsin(11sin35°/8) and 180°−arcsin(11sin35°/8) give valid triangles. For each choose C=145°−B and c=8sin C/sin35°; their areas are 44sin C.",
+      "pitfall": "The inverse-sine calculator returns only one candidate; the supplement may also satisfy the geometric data.",
+      "question": "When can a computed triangle angle be rejected immediately?",
+      "answer": "When it is nonpositive or makes the angle sum at least π before the remaining angle is included.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_triangles. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "polar-coordinates",
+      "title": "Polar coordinates",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "Polar coordinates locate a point by a signed radial distance and an angle; several coordinate pairs can represent the same point.",
+      "url": "/math/polar-coordinates/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "unit-circle-radian-measure"
+        },
+        {
+          "type": "related",
+          "target": "parametric-equations"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Polar coordinates locate a point by a signed radial distance and an angle; several coordinate pairs can represent the same point.",
+      "formula": "x=r cosθ; y=r sinθ\nr²=x²+y²; θ=atan2(y,x) when r≥0\n(r,θ)=(r,θ+2πk)=(−r,θ+π) as points",
+      "assumptions": [
+        "Angles are radians. The origin has no unique angle, and atan2 is used for the correct quadrant. A negative radius points opposite the stated angle."
+      ],
+      "derivation": [
+        "Convert with sine and cosine, retaining the radius sign.",
+        "For a polar curve evaluate sample angles and account for repeated points.",
+        "Check geometric features in Cartesian coordinates rather than assuming r is always positive."
+      ],
+      "example": "(r,θ)=(−4,π/3) gives (x,y)=(−2,−2√3), also represented by (4,4π/3). The cardioid r=2(1+cosθ) passes through (0,2) at θ=π/2. The rose r=3cos(2θ) has four petals.",
+      "pitfall": "arctan(y/x) alone loses quadrant information and fails when x=0.",
+      "question": "Is a polar representation unique away from the origin?",
+      "answer": "No. Adding full turns or reversing the radius gives equivalent representations.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_polar. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "parametric-equations",
+      "title": "Parametric curves",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "A parametric curve gives position as a function of a parameter and can retain orientation information lost by eliminating it.",
+      "url": "/math/parametric-equations/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "functions-domain-range"
+        },
+        {
+          "type": "related",
+          "target": "polar-coordinates"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A parametric curve gives position as a function of a parameter and can retain orientation information lost by eliminating it.",
+      "formula": "Position (x(t),y(t)), t∈I\nIf x(t) is invertible, substitute t=t(x) into y(t)\nProjectile model: x=x₀+v_xt, y=y₀+v_yt−gt²/2",
+      "assumptions": [
+        "The parameter interval is part of the curve description. For a projectile model assume constant gravity, a flat reference level and no drag. Units of position and time must match the chosen acceleration."
+      ],
+      "derivation": [
+        "Evaluate a few parameter values to determine direction of travel.",
+        "Eliminate the parameter only where the inversion is valid.",
+        "Retain the parameter interval to avoid adding an unintended branch."
+      ],
+      "example": "x(t)=1+6t, y(t)=2+9t−4t², t≥0 until landing at y=0. Eliminating t gives y=2+(3/2)(x−1)−(x−1)²/9. The highest point occurs at t=9/8, with x=31/4 and y=113/16. Landing is at t=(9+√113)/8.",
+      "pitfall": "A Cartesian curve equation alone may include points outside the stated time interval and does not specify travel direction.",
+      "question": "Does reversing the parameter direction necessarily change the curve’s point set?",
+      "answer": "No. It can preserve the point set while reversing orientation.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_parametric. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "conic-sections",
+      "title": "Conic sections",
+      "category": "trigonometry-geometry",
+      "secondary_categories": [],
+      "summary": "Conics describe points satisfying quadratic relations and include parabolas, ellipses and hyperbolas with focus-distance interpretations.",
+      "url": "/math/conic-sections/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "quadratic-functions"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Conics describe points satisfying quadratic relations and include parabolas, ellipses and hyperbolas with focus-distance interpretations.",
+      "formula": "Ellipse: (x−h)²/a²+(y−k)²/b²=1, a≥b>0; c²=a²−b², e=c/a\nHyperbola: (x−h)²/a²−(y−k)²/b²=1; c²=a²+b², e=c/a\nParabola: (y−k)²=4p(x−h); focus (h+p,k), directrix x=h−p",
+      "assumptions": [
+        "These forms assume axis-aligned, nondegenerate conics. General quadratic equations may require a rotation and can also represent degenerate sets. Distance sums define ellipses; absolute distance differences define hyperbolas."
+      ],
+      "derivation": [
+        "Complete the square and normalize the constant term.",
+        "Identify the center or vertex and the positive squared scale parameters.",
+        "Compute foci and verify the defining distance relation at sample points."
+      ],
+      "example": "(x−2)²/25+(y+1)²/9=1 has foci (−2,−1),(6,−1) and eccentricity 4/5; its focus-distance sum is 10. The hyperbola (x+1)²/16−(y−2)²/9=1 has foci (−6,2),(4,2). The parabola (y−1)²=12(x+2) has focus (1,1) and directrix x=−5.",
+      "pitfall": "The parameter c satisfies a difference for an ellipse but a sum for a hyperbola. Swapping those formulas misplaces the foci.",
+      "question": "Can an ellipse’s eccentricity exceed one?",
+      "answer": "No. A nondegenerate ellipse has 0≤e<1.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_conics. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "vectors-in-the-plane",
+      "title": "Vectors in the plane",
+      "category": "linear-algebra",
+      "secondary_categories": [],
+      "summary": "A plane vector specifies magnitude and direction independently of its position; dot products measure alignment and projections.",
+      "url": "/math/vectors-in-the-plane/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "real-numbers-absolute-value"
+        },
+        {
+          "type": "related",
+          "target": "vectors-matrices"
+        },
+        {
+          "type": "related",
+          "target": "cauchy-schwarz"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A plane vector specifies magnitude and direction independently of its position; dot products measure alignment and projections.",
+      "formula": "||v||=√(v₁²+v₂²); unit vector v/||v|| for v≠0\nu·v=||u||||v||cosθ\nproj_v u=((u·v)/(v·v))v, v≠0",
+      "assumptions": [
+        "Use Euclidean real two-dimensional vectors. Zero vectors have no direction or unit normalization. An angle requires both vectors nonzero."
+      ],
+      "derivation": [
+        "Resolve components in a stated coordinate frame.",
+        "Compute magnitude and normalize only a nonzero vector.",
+        "Use a dot product to compute an angle or an orthogonal projection."
+      ],
+      "example": "A force F=(−6,8) has magnitude 10 and unit direction (−3/5,4/5). For v=(7,2), F·v=−26 and proj_v F=(−26/53)(7,2). Their angle is arccos(−26/(10√53)).",
+      "pitfall": "A projection coefficient is a scalar, whereas the projection itself is a vector. Changing axis orientation changes components, not the underlying magnitude.",
+      "question": "What is orthogonal to the projection direction?",
+      "answer": "The residual u−proj_v u has zero dot product with v.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_vectors. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "complex-polar-de-moivre",
+      "title": "Complex polar form and De Moivre",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Polar form represents complex multiplication as magnitude scaling and angle addition; powers and roots follow by tracking all angle representatives.",
+      "url": "/math/complex-polar-de-moivre/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "complex-arithmetic"
+        },
+        {
+          "type": "related",
+          "target": "roots-of-unity"
+        },
+        {
+          "type": "related",
+          "target": "complex-exponential"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Polar form represents complex multiplication as magnitude scaling and angle addition; powers and roots follow by tracking all angle representatives.",
+      "formula": "z=r(cosθ+i sinθ), r≥0\n(r cisθ)(s cisφ)=rs cis(θ+φ)\nz^n=r^n cis(nθ); nth roots=r^(1/n)cis((θ+2πk)/n), k=0,…,n−1",
+      "assumptions": [
+        "For the root formula take z≠0 and positive integer n. Angles are radians and are defined modulo 2π. Zero has one root as a distinct value, not n different polar directions."
+      ],
+      "derivation": [
+        "Convert to magnitude and argument using the correct quadrant.",
+        "Add angles when multiplying or multiply the angle for an integer power.",
+        "For roots list every k before identifying distinct points."
+      ],
+      "example": "Let z=2cis(.7), w=3cis(−.4). Their product is 6cis(.3), and z⁴=16cis(2.8). The three cube roots of z have magnitude 2^(1/3) and arguments (.7+2πk)/3 for k=0,1,2.",
+      "pitfall": "Taking only the principal angle divided by n misses the other roots.",
+      "question": "How far apart are successive nth-root angles?",
+      "answer": "They differ by 2π/n.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_complex. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "arithmetic-geometric-sequences",
+      "title": "Arithmetic and geometric sequences",
+      "category": "algebra",
+      "secondary_categories": [],
+      "summary": "Arithmetic sequences have a constant difference; geometric sequences have a constant ratio and a convergent infinite sum only under a magnitude restriction.",
+      "url": "/math/arithmetic-geometric-sequences/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "introductory",
+      "tags": [],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        }
+      ],
+      "courses": [],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Precalculus 2e (free textbook)",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Arithmetic sequences have a constant difference; geometric sequences have a constant ratio and a convergent infinite sum only under a magnitude restriction.",
+      "formula": "Arithmetic: a_n=a₁+(n−1)d; S_n=n(a₁+a_n)/2\nGeometric: a_n=a₁r^(n−1); S_n=a₁(1−r^n)/(1−r), r≠1\n|r|<1 ⇒ Σ_(k=0)^∞ a₁r^k=a₁/(1−r)",
+      "assumptions": [
+        "Index n begins at one and is a positive integer. For r=1 use S_n=na₁. The nonzero infinite geometric series converges only when |r|<1; the all-zero sequence is a separate degenerate case."
+      ],
+      "derivation": [
+        "Identify the constant difference or ratio from consecutive terms.",
+        "Match the starting index before using a term or sum formula.",
+        "For an infinite sum check convergence rather than merely substituting into a denominator."
+      ],
+      "example": "With a₁=7,d=−3, the eighth arithmetic term is −14 and the first eight sum to −28. With a₁=5,r=−.4, the first six geometric terms sum to 3.5568 and the infinite sum is 25/7.",
+      "pitfall": "A negative ratio alternates signs; convergence depends on |r|, not on r being less than one without an absolute value.",
+      "question": "What happens to a nonzero geometric series with r=−1?",
+      "answer": "Its partial sums oscillate rather than converge.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_n.py: test_sequences. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
     }
   ]
 }

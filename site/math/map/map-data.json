@@ -179,6 +179,12 @@
       "why": ""
     },
     {
+      "from": "arithmetic-geometric-sequences",
+      "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "autocorrelation",
       "to": "correlation",
       "type": "related",
@@ -467,6 +473,12 @@
       "why": ""
     },
     {
+      "from": "cauchy-schwarz",
+      "to": "vectors-in-the-plane",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "characteristic-functions",
       "to": "convergence-of-random-variables",
       "type": "related",
@@ -612,6 +624,12 @@
     },
     {
       "from": "complex-exponential",
+      "to": "complex-polar-de-moivre",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-exponential",
       "to": "discrete-convolution",
       "type": "related",
       "why": ""
@@ -626,6 +644,24 @@
       "from": "complex-exponential",
       "to": "trig-identities",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-polar-de-moivre",
+      "to": "complex-exponential",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-polar-de-moivre",
+      "to": "roots-of-unity",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "complex-polar-de-moivre",
+      "to": "complex-arithmetic",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -782,6 +818,12 @@
       "from": "conditional-probability",
       "to": "probability-axioms",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "conic-sections",
+      "to": "quadratic-functions",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -1608,6 +1650,12 @@
     },
     {
       "from": "function-transformations",
+      "to": "trig-function-graphs",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "function-transformations",
       "to": "functions-domain-range",
       "type": "strict_prerequisite",
       "why": ""
@@ -1991,6 +2039,18 @@
       "why": ""
     },
     {
+      "from": "inverse-trig-functions",
+      "to": "function-composition-inverses",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "inverse-trig-functions",
+      "to": "unit-circle-radian-measure",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "iterative-shrinkage-ista",
       "to": "gradient-descent",
       "type": "related",
@@ -2155,6 +2215,12 @@
     {
       "from": "laplace-transform",
       "to": "integration-techniques",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "law-of-sines-cosines",
+      "to": "unit-circle-radian-measure",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3077,6 +3143,18 @@
       "why": ""
     },
     {
+      "from": "parametric-equations",
+      "to": "polar-coordinates",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "parametric-equations",
+      "to": "functions-domain-range",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "parseval-theorem",
       "to": "dft-fft",
       "type": "related",
@@ -3157,6 +3235,18 @@
     {
       "from": "poisson-process",
       "to": "random-processes",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "polar-coordinates",
+      "to": "parametric-equations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "polar-coordinates",
+      "to": "unit-circle-radian-measure",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3624,6 +3714,12 @@
     },
     {
       "from": "roots-of-unity",
+      "to": "complex-polar-de-moivre",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "roots-of-unity",
       "to": "multirate-polyphase",
       "type": "related",
       "why": ""
@@ -3698,6 +3794,12 @@
       "from": "sequences-limits",
       "to": "series-and-sums",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "series-and-sums",
+      "to": "arithmetic-geometric-sequences",
+      "type": "related",
       "why": ""
     },
     {
@@ -4211,6 +4313,30 @@
       "why": ""
     },
     {
+      "from": "trig-equations",
+      "to": "trig-identities",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-equations",
+      "to": "inverse-trig-functions",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "trig-function-graphs",
+      "to": "function-transformations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-function-graphs",
+      "to": "unit-circle-radian-measure",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "trig-identities",
       "to": "series-and-sums",
       "type": "recommended_prerequisite",
@@ -4220,6 +4346,30 @@
       "from": "trig-identities",
       "to": "complex-exponential",
       "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-identities",
+      "to": "trig-equations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "trig-identities",
+      "to": "unit-circle-radian-measure",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "unit-circle-radian-measure",
+      "to": "trig-identities",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "unit-circle-radian-measure",
+      "to": "real-numbers-absolute-value",
+      "type": "strict_prerequisite",
       "why": ""
     },
     {
@@ -4295,6 +4445,24 @@
       "why": ""
     },
     {
+      "from": "vectors-in-the-plane",
+      "to": "cauchy-schwarz",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-in-the-plane",
+      "to": "vectors-matrices",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-in-the-plane",
+      "to": "real-numbers-absolute-value",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "vectors-matrices",
       "to": "orthogonal-projection",
       "type": "related",
@@ -4321,6 +4489,12 @@
     {
       "from": "vectors-matrices",
       "to": "vector-norms-lp",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "vectors-matrices",
+      "to": "vectors-in-the-plane",
       "type": "related",
       "why": ""
     },
@@ -4417,6 +4591,9 @@
       "lti-filtering-random-processes",
       "ar-ma-arma-models"
     ],
+    "arithmetic-geometric-sequences": [
+      "arithmetic-geometric-sequences"
+    ],
     "autocorrelation": [
       "expectation",
       "variance",
@@ -4488,6 +4665,10 @@
     "complex-exponential": [
       "complex-exponential"
     ],
+    "complex-polar-de-moivre": [
+      "complex-arithmetic",
+      "complex-polar-de-moivre"
+    ],
     "complexity-analysis": [
       "complexity-analysis"
     ],
@@ -4505,6 +4686,14 @@
     ],
     "conditional-probability": [
       "conditional-probability"
+    ],
+    "conic-sections": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "function-transformations",
+      "quadratic-functions",
+      "conic-sections"
     ],
     "convergence-of-random-variables": [
       "series-and-sums",
@@ -4650,6 +4839,14 @@
     "interchanging-limits": [
       "interchanging-limits"
     ],
+    "inverse-trig-functions": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "unit-circle-radian-measure",
+      "functions-domain-range",
+      "function-composition-inverses",
+      "inverse-trig-functions"
+    ],
     "iterative-shrinkage-ista": [
       "derivative-rules",
       "gradient",
@@ -4680,6 +4877,11 @@
       "antiderivatives",
       "integration-techniques",
       "laplace-transform"
+    ],
+    "law-of-sines-cosines": [
+      "real-numbers-absolute-value",
+      "unit-circle-radian-measure",
+      "law-of-sines-cosines"
     ],
     "law-of-total-variance": [
       "conditional-probability",
@@ -4852,6 +5054,12 @@
       "complexity-analysis",
       "parallel-work-depth"
     ],
+    "parametric-equations": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "functions-domain-range",
+      "parametric-equations"
+    ],
     "parseval-theorem": [
       "fourier-transform",
       "parseval-theorem"
@@ -4878,6 +5086,11 @@
       "probability-distributions",
       "random-processes",
       "poisson-process"
+    ],
+    "polar-coordinates": [
+      "real-numbers-absolute-value",
+      "unit-circle-radian-measure",
+      "polar-coordinates"
     ],
     "polynomial-division-roots": [
       "real-numbers-absolute-value",
@@ -5081,8 +5294,26 @@
       "vectors-matrices",
       "toeplitz-matrices"
     ],
+    "trig-equations": [
+      "real-numbers-absolute-value",
+      "linear-equations-inequalities",
+      "unit-circle-radian-measure",
+      "functions-domain-range",
+      "function-composition-inverses",
+      "inverse-trig-functions",
+      "trig-equations"
+    ],
+    "trig-function-graphs": [
+      "real-numbers-absolute-value",
+      "unit-circle-radian-measure",
+      "trig-function-graphs"
+    ],
     "trig-identities": [
       "trig-identities"
+    ],
+    "unit-circle-radian-measure": [
+      "real-numbers-absolute-value",
+      "unit-circle-radian-measure"
     ],
     "universal-hashing": [
       "complexity-analysis",
@@ -5096,6 +5327,10 @@
       "cauchy-schwarz",
       "vectors-matrices",
       "vector-norms-lp"
+    ],
+    "vectors-in-the-plane": [
+      "real-numbers-absolute-value",
+      "vectors-in-the-plane"
     ],
     "vectors-matrices": [
       "vectors-matrices"
@@ -5142,6 +5377,14 @@
       "summary": "ARMA models describe a process as the output of a rational filter driven by white noise, with AR and MA models as special cases.",
       "title": "AR, MA and ARMA models",
       "url": "../ar-ma-arma-models/"
+    },
+    {
+      "category": "algebra",
+      "id": "arithmetic-geometric-sequences",
+      "kind": "concept",
+      "summary": "Arithmetic sequences have a constant difference; geometric sequences have a constant ratio and a convergent infinite sum only under a magnitude restriction.",
+      "title": "Arithmetic and geometric sequences",
+      "url": "../arithmetic-geometric-sequences/"
     },
     {
       "category": "stochastic-processes",
@@ -5280,6 +5523,14 @@
       "url": "../complex-exponential/"
     },
     {
+      "category": "algebra",
+      "id": "complex-polar-de-moivre",
+      "kind": "concept",
+      "summary": "Polar form represents complex multiplication as magnitude scaling and angle addition; powers and roots follow by tracking all angle representatives.",
+      "title": "Complex polar form and De Moivre",
+      "url": "../complex-polar-de-moivre/"
+    },
+    {
       "category": "graph-theory-algorithms",
       "id": "complexity-analysis",
       "kind": "concept",
@@ -5310,6 +5561,14 @@
       "summary": "Probability updated by the knowledge that an event occurred, with the multiplication rule, total probability and independence.",
       "title": "Conditional probability",
       "url": "../conditional-probability/"
+    },
+    {
+      "category": "trigonometry-geometry",
+      "id": "conic-sections",
+      "kind": "concept",
+      "summary": "Conics describe points satisfying quadratic relations and include parabolas, ellipses and hyperbolas with focus-distance interpretations.",
+      "title": "Conic sections",
+      "url": "../conic-sections/"
     },
     {
       "category": "probability",
@@ -5708,6 +5967,14 @@
       "url": "../interchanging-limits/"
     },
     {
+      "category": "trigonometry-geometry",
+      "id": "inverse-trig-functions",
+      "kind": "concept",
+      "summary": "Inverse trigonometric functions use restricted one-to-one branches to assign a principal angle.",
+      "title": "Inverse trigonometric functions",
+      "url": "../inverse-trig-functions/"
+    },
+    {
       "category": "optimization",
       "id": "iterative-shrinkage-ista",
       "kind": "concept",
@@ -5746,6 +6013,14 @@
       "summary": "The Laplace transform weights a time function by a complex exponential; its region of convergence is part of the transform description.",
       "title": "Laplace transforms",
       "url": "../laplace-transform/"
+    },
+    {
+      "category": "trigonometry-geometry",
+      "id": "law-of-sines-cosines",
+      "kind": "concept",
+      "summary": "The sine and cosine laws relate sides to opposite angles in a nondegenerate triangle.",
+      "title": "Sine and cosine laws for triangles",
+      "url": "../law-of-sines-cosines/"
     },
     {
       "category": "probability",
@@ -5996,6 +6271,14 @@
       "url": "../parallel-work-depth/"
     },
     {
+      "category": "trigonometry-geometry",
+      "id": "parametric-equations",
+      "kind": "concept",
+      "summary": "A parametric curve gives position as a function of a parameter and can retain orientation information lost by eliminating it.",
+      "title": "Parametric curves",
+      "url": "../parametric-equations/"
+    },
+    {
       "category": "transforms-harmonic-analysis",
       "id": "parseval-theorem",
       "kind": "concept",
@@ -6018,6 +6301,14 @@
       "summary": "A homogeneous Poisson process counts arrivals with independent stationary increments and a constant positive rate.",
       "title": "Homogeneous Poisson processes",
       "url": "../poisson-process/"
+    },
+    {
+      "category": "trigonometry-geometry",
+      "id": "polar-coordinates",
+      "kind": "concept",
+      "summary": "Polar coordinates locate a point by a signed radial distance and an angle; several coordinate pairs can represent the same point.",
+      "title": "Polar coordinates",
+      "url": "../polar-coordinates/"
     },
     {
       "category": "algebra",
@@ -6309,11 +6600,35 @@
     },
     {
       "category": "trigonometry-geometry",
+      "id": "trig-equations",
+      "kind": "concept",
+      "summary": "Trigonometric equations combine algebraic possibilities with periodic families of angles.",
+      "title": "Solving trigonometric equations",
+      "url": "../trig-equations/"
+    },
+    {
+      "category": "trigonometry-geometry",
+      "id": "trig-function-graphs",
+      "kind": "concept",
+      "summary": "Sinusoidal transformations separate amplitude, period, phase shift and midline; reciprocal and tangent functions additionally have excluded inputs and asymptotes.",
+      "title": "Graphs of trigonometric functions",
+      "url": "../trig-function-graphs/"
+    },
+    {
+      "category": "trigonometry-geometry",
       "id": "trig-identities",
       "kind": "concept",
       "summary": "Connect real trigonometry and complex exponentials without changing angle conventions.",
       "title": "Trigonometric identities",
       "url": "../trig-identities/"
+    },
+    {
+      "category": "trigonometry-geometry",
+      "id": "unit-circle-radian-measure",
+      "kind": "concept",
+      "summary": "Radian measure compares an arc length with its radius; unit-circle coordinates define sine and cosine for every real angle.",
+      "title": "Unit circle and radian measure",
+      "url": "../unit-circle-radian-measure/"
     },
     {
       "category": "graph-theory-algorithms",
@@ -6338,6 +6653,14 @@
       "summary": "A norm measures size with positivity, absolute homogeneity and the triangle inequality.",
       "title": "Vector norms and dual norms",
       "url": "../vector-norms-lp/"
+    },
+    {
+      "category": "linear-algebra",
+      "id": "vectors-in-the-plane",
+      "kind": "concept",
+      "summary": "A plane vector specifies magnitude and direction independently of its position; dot products measure alignment and projections.",
+      "title": "Vectors in the plane",
+      "url": "../vectors-in-the-plane/"
     },
     {
       "category": "linear-algebra",

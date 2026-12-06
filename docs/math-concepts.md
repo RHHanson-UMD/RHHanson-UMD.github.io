@@ -18,7 +18,7 @@ framework, package installation, or mathematical library is introduced.
 - The Shared Mathematics Library Development Directive was supplied and read
   during implementation. The latest repository/deployment constraints override
   any earlier separate-site plan. The registry establishes all 16 requested
-  categories. After batches F, G, H, I, J and K, the current registry has 139 implemented draft
+  categories. After batches F, G, H, I, J and K, the current registry has 150 implemented draft
   concepts and zero planned records; this count does not imply completion of
   future additions or independent review of every phase in the directive.
 
@@ -340,3 +340,5 @@ Batch L adds 10 core algorithm records, checked in `tests/test_math_batch_l.py`;
 the registry then had 127 implemented draft records.
 
 Batch M adds 12 college-algebra records (`tests/test_math_batch_m.py`); 139 implemented draft records.
+
+Batch N adds 11 precalculus and trigonometry records (`tests/test_math_batch_n.py`); 150 implemented draft records.
