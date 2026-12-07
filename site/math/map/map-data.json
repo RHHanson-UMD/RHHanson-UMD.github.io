@@ -114,12 +114,6 @@
     },
     {
       "from": "allpass-minimum-phase",
-      "to": "spectral-factorization",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "allpass-minimum-phase",
       "to": "z-transform",
       "type": "strict_prerequisite",
       "why": ""
@@ -151,12 +145,6 @@
     {
       "from": "antiderivatives",
       "to": "integration-by-parts",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "antiderivatives",
-      "to": "integration-techniques",
       "type": "related",
       "why": ""
     },
@@ -354,6 +342,12 @@
     },
     {
       "from": "bayes-decision-theory",
+      "to": "multivariate-gaussian",
+      "type": "recommended_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "bayes-decision-theory",
       "to": "classifier-evaluation",
       "type": "related",
       "why": ""
@@ -383,12 +377,6 @@
       "why": ""
     },
     {
-      "from": "bayes-decision-theory",
-      "to": "multivariate-gaussian",
-      "type": "strict_prerequisite",
-      "why": ""
-    },
-    {
       "from": "bayes-rule",
       "to": "field-information-theory",
       "type": "application",
@@ -403,12 +391,6 @@
     {
       "from": "bayes-rule",
       "to": "conditional-probability",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "bayes-rule",
-      "to": "hypothesis-testing-neyman-pearson",
       "type": "related",
       "why": ""
     },
@@ -522,12 +504,6 @@
     },
     {
       "from": "bode-plots",
-      "to": "logarithm-rules",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "bode-plots",
       "to": "fourier-transform",
       "type": "strict_prerequisite",
       "why": ""
@@ -541,12 +517,6 @@
     {
       "from": "boolean-logic",
       "to": "sat-subset-sum",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "boolean-logic",
-      "to": "set-theory",
       "type": "related",
       "why": ""
     },
@@ -577,12 +547,6 @@
     {
       "from": "cantor-function",
       "to": "lebesgue-decomposition",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "cantor-function",
-      "to": "sequences-limits",
       "type": "related",
       "why": ""
     },
@@ -731,12 +695,6 @@
       "why": ""
     },
     {
-      "from": "combinatorics",
-      "to": "set-theory",
-      "type": "related",
-      "why": ""
-    },
-    {
       "from": "comparison-sorting-lower-bound",
       "to": "combinatorics",
       "type": "related",
@@ -775,18 +733,6 @@
     {
       "from": "complex-arithmetic",
       "to": "quadratic-functions",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "complex-arithmetic",
-      "to": "residue-theorem",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "complex-arithmetic",
-      "to": "roots-of-unity",
       "type": "related",
       "why": ""
     },
@@ -888,12 +834,6 @@
     },
     {
       "from": "complexity-analysis",
-      "to": "graph-traversal",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "complexity-analysis",
       "to": "minimum-spanning-trees",
       "type": "related",
       "why": ""
@@ -911,22 +851,10 @@
       "why": ""
     },
     {
-      "from": "complexity-analysis",
-      "to": "series-and-sums",
-      "type": "related",
-      "why": ""
-    },
-    {
       "from": "conditional-expectation",
       "to": "field-statistics",
       "type": "application",
       "why": "Conditional means minimize squared prediction error."
-    },
-    {
-      "from": "conditional-expectation",
-      "to": "expectation",
-      "type": "related",
-      "why": ""
     },
     {
       "from": "conditional-expectation",
@@ -961,12 +889,6 @@
     {
       "from": "conditional-independence",
       "to": "bayes-rule",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "conditional-independence",
-      "to": "independence",
       "type": "related",
       "why": ""
     },
@@ -1110,12 +1032,6 @@
     },
     {
       "from": "convexity",
-      "to": "lagrange-multipliers",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "convexity",
       "to": "least-squares",
       "type": "related",
       "why": ""
@@ -1129,18 +1045,6 @@
     {
       "from": "convexity",
       "to": "probability-inequalities",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "convexity",
-      "to": "sparse-recovery",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "convexity",
-      "to": "subgradients-proximal",
       "type": "related",
       "why": ""
     },
@@ -1206,12 +1110,6 @@
     },
     {
       "from": "covariance",
-      "to": "multivariate-gaussian",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "covariance",
       "to": "positive-semidefinite-matrices",
       "type": "related",
       "why": ""
@@ -1243,12 +1141,6 @@
     {
       "from": "cramer-rao-bound",
       "to": "expectation",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "cramer-rao-bound",
-      "to": "maximum-likelihood",
       "type": "related",
       "why": ""
     },
@@ -1338,12 +1230,6 @@
     },
     {
       "from": "derivative-rules",
-      "to": "linear-odes",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "derivative-rules",
       "to": "ode-classification-solutions",
       "type": "related",
       "why": ""
@@ -1351,12 +1237,6 @@
     {
       "from": "derivative-rules",
       "to": "symbolic-differentiation-algorithm",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "derivative-rules",
-      "to": "taylor-series",
       "type": "related",
       "why": ""
     },
@@ -1410,12 +1290,6 @@
     },
     {
       "from": "dft-fft",
-      "to": "fourier-transform",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "dft-fft",
       "to": "parseval-theorem",
       "type": "related",
       "why": ""
@@ -1423,12 +1297,6 @@
     {
       "from": "dft-fft",
       "to": "periodogram-welch",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "dft-fft",
-      "to": "stft-spectrogram",
       "type": "related",
       "why": ""
     },
@@ -1501,18 +1369,6 @@
     {
       "from": "discrete-convolution",
       "to": "laplace-step-impulse-convolution",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "discrete-convolution",
-      "to": "matched-filter",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "discrete-convolution",
-      "to": "multirate-polyphase",
       "type": "related",
       "why": ""
     },
@@ -1614,12 +1470,6 @@
     },
     {
       "from": "dynamic-programming",
-      "to": "recurrence-relations",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "dynamic-programming",
       "to": "single-source-shortest-paths",
       "type": "related",
       "why": ""
@@ -1657,18 +1507,6 @@
     {
       "from": "eigenvalues-eigenvectors",
       "to": "matrix-decompositions",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "eigenvalues-eigenvectors",
-      "to": "matrix-exponential",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "eigenvalues-eigenvectors",
-      "to": "positive-semidefinite-matrices",
       "type": "related",
       "why": ""
     },
@@ -1770,12 +1608,6 @@
     },
     {
       "from": "expectation",
-      "to": "conditional-expectation",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "expectation",
       "to": "conditional-probability",
       "type": "related",
       "why": ""
@@ -1813,12 +1645,6 @@
     {
       "from": "expectation",
       "to": "probability-distributions",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "expectation",
-      "to": "probability-inequalities",
       "type": "related",
       "why": ""
     },
@@ -1879,12 +1705,6 @@
     {
       "from": "feedback-stability",
       "to": "bode-plots",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "feedback-stability",
-      "to": "laplace-transform",
       "type": "related",
       "why": ""
     },
@@ -1975,12 +1795,6 @@
     {
       "from": "filter-banks-perfect-reconstruction",
       "to": "multirate-polyphase",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "filter-banks-perfect-reconstruction",
-      "to": "multirate-polyphase",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -2065,12 +1879,6 @@
     {
       "from": "fourier-transform",
       "to": "correlation",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "fourier-transform",
-      "to": "dft-fft",
       "type": "related",
       "why": ""
     },
@@ -2292,12 +2100,6 @@
     },
     {
       "from": "gradient",
-      "to": "gradient-descent",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "gradient",
       "to": "orthogonal-projection",
       "type": "related",
       "why": ""
@@ -2317,12 +2119,6 @@
     {
       "from": "gradient-descent",
       "to": "convexity",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "gradient-descent",
-      "to": "gradient",
       "type": "related",
       "why": ""
     },
@@ -2407,12 +2203,6 @@
     {
       "from": "graph-traversal",
       "to": "clique",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "graph-traversal",
-      "to": "complexity-analysis",
       "type": "related",
       "why": ""
     },
@@ -2532,12 +2322,6 @@
     },
     {
       "from": "hypothesis-testing-neyman-pearson",
-      "to": "bayes-rule",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "hypothesis-testing-neyman-pearson",
       "to": "classifier-evaluation",
       "type": "related",
       "why": ""
@@ -2610,12 +2394,6 @@
     },
     {
       "from": "independence",
-      "to": "conditional-independence",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "independence",
       "to": "conditional-probability",
       "type": "related",
       "why": ""
@@ -2683,12 +2461,6 @@
     {
       "from": "integration-by-parts",
       "to": "integration-techniques",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "integration-techniques",
-      "to": "antiderivatives",
       "type": "related",
       "why": ""
     },
@@ -2785,12 +2557,6 @@
     {
       "from": "iterative-shrinkage-ista",
       "to": "sparse-recovery",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "iterative-shrinkage-ista",
-      "to": "subgradients-proximal",
       "type": "related",
       "why": ""
     },
@@ -2922,12 +2688,6 @@
     },
     {
       "from": "lagrange-multipliers",
-      "to": "convexity",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "lagrange-multipliers",
       "to": "hessian",
       "type": "related",
       "why": ""
@@ -2935,12 +2695,6 @@
     {
       "from": "lagrange-multipliers",
       "to": "least-squares",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "lagrange-multipliers",
-      "to": "linear-programming",
       "type": "related",
       "why": ""
     },
@@ -2983,12 +2737,6 @@
     {
       "from": "laplace-transform",
       "to": "bode-plots",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "laplace-transform",
-      "to": "feedback-stability",
       "type": "related",
       "why": ""
     },
@@ -3163,12 +2911,6 @@
     {
       "from": "lebesgue-decomposition",
       "to": "probability-distributions",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "lebesgue-decomposition",
-      "to": "probability-distributions",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -3294,12 +3036,6 @@
     },
     {
       "from": "linear-odes",
-      "to": "derivative-rules",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "linear-odes",
       "to": "laplace-transform",
       "type": "related",
       "why": ""
@@ -3348,12 +3084,6 @@
     },
     {
       "from": "linear-programming",
-      "to": "lagrange-multipliers",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "linear-programming",
       "to": "max-flow-min-cut",
       "type": "related",
       "why": ""
@@ -3392,12 +3122,6 @@
       "from": "lines-planes-space",
       "to": "vectors-3d-dot-cross",
       "type": "strict_prerequisite",
-      "why": ""
-    },
-    {
-      "from": "logarithm-rules",
-      "to": "bode-plots",
-      "type": "related",
       "why": ""
     },
     {
@@ -3486,12 +3210,6 @@
     },
     {
       "from": "markov-chains",
-      "to": "random-walks",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "markov-chains",
       "to": "conditional-probability",
       "type": "strict_prerequisite",
       "why": ""
@@ -3534,12 +3252,6 @@
     },
     {
       "from": "master-theorem",
-      "to": "recurrence-relations",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "master-theorem",
       "to": "recurrence-substitution-recursion-tree",
       "type": "related",
       "why": ""
@@ -3565,12 +3277,6 @@
     {
       "from": "matched-filter",
       "to": "autocorrelation",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "matched-filter",
-      "to": "discrete-convolution",
       "type": "related",
       "why": ""
     },
@@ -3672,12 +3378,6 @@
     },
     {
       "from": "matrix-exponential",
-      "to": "eigenvalues-eigenvectors",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "matrix-exponential",
       "to": "linear-odes",
       "type": "related",
       "why": ""
@@ -3751,12 +3451,6 @@
     {
       "from": "maximum-likelihood",
       "to": "convexity",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "maximum-likelihood",
-      "to": "cramer-rao-bound",
       "type": "related",
       "why": ""
     },
@@ -3876,18 +3570,6 @@
     },
     {
       "from": "multirate-polyphase",
-      "to": "discrete-convolution",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "multirate-polyphase",
-      "to": "filter-banks-perfect-reconstruction",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "multirate-polyphase",
       "to": "roots-of-unity",
       "type": "related",
       "why": ""
@@ -3937,12 +3619,6 @@
     {
       "from": "multivariate-gaussian",
       "to": "block-inverse-woodbury",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "multivariate-gaussian",
-      "to": "covariance",
       "type": "related",
       "why": ""
     },
@@ -4170,12 +3846,6 @@
     },
     {
       "from": "orthogonal-matching-pursuit",
-      "to": "sparse-recovery",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "orthogonal-matching-pursuit",
       "to": "least-squares",
       "type": "strict_prerequisite",
       "why": ""
@@ -4381,12 +4051,6 @@
     {
       "from": "periodogram-welch",
       "to": "power-spectral-density",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "periodogram-welch",
-      "to": "power-spectral-density",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -4405,12 +4069,6 @@
     {
       "from": "poisson-process",
       "to": "independence",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "poisson-process",
-      "to": "random-processes",
       "type": "related",
       "why": ""
     },
@@ -4488,12 +4146,6 @@
     },
     {
       "from": "positive-semidefinite-matrices",
-      "to": "eigenvalues-eigenvectors",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "positive-semidefinite-matrices",
       "to": "hessian",
       "type": "related",
       "why": ""
@@ -4555,12 +4207,6 @@
     {
       "from": "power-spectral-density",
       "to": "parseval-theorem",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "power-spectral-density",
-      "to": "periodogram-welch",
       "type": "related",
       "why": ""
     },
@@ -4644,12 +4290,6 @@
     },
     {
       "from": "probability-axioms",
-      "to": "sigma-fields-measurability",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "probability-axioms",
       "to": "universal-hashing",
       "type": "related",
       "why": ""
@@ -4674,12 +4314,6 @@
     },
     {
       "from": "probability-distributions",
-      "to": "lebesgue-decomposition",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "probability-distributions",
       "to": "random-variables-pmf-pdf-cdf",
       "type": "related",
       "why": ""
@@ -4693,12 +4327,6 @@
     {
       "from": "probability-inequalities",
       "to": "convexity",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "probability-inequalities",
-      "to": "expectation",
       "type": "related",
       "why": ""
     },
@@ -4812,19 +4440,7 @@
     },
     {
       "from": "random-processes",
-      "to": "poisson-process",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "random-processes",
       "to": "random-walks",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "random-processes",
-      "to": "stationarity-ergodicity",
       "type": "related",
       "why": ""
     },
@@ -4843,12 +4459,6 @@
     {
       "from": "random-variables-pmf-pdf-cdf",
       "to": "probability-distributions",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "random-walks",
-      "to": "markov-chains",
       "type": "related",
       "why": ""
     },
@@ -4920,19 +4530,7 @@
     },
     {
       "from": "recurrence-relations",
-      "to": "dynamic-programming",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "recurrence-relations",
       "to": "graph-traversal",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "recurrence-relations",
-      "to": "master-theorem",
       "type": "related",
       "why": ""
     },
@@ -5010,12 +4608,6 @@
     },
     {
       "from": "residue-theorem",
-      "to": "complex-arithmetic",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "residue-theorem",
       "to": "z-transform",
       "type": "related",
       "why": ""
@@ -5084,12 +4676,6 @@
       "from": "roots-of-unity",
       "to": "complex-exponential",
       "type": "recommended_prerequisite",
-      "why": ""
-    },
-    {
-      "from": "roots-of-unity",
-      "to": "complex-arithmetic",
-      "type": "related",
       "why": ""
     },
     {
@@ -5172,12 +4758,6 @@
     },
     {
       "from": "sequences-limits",
-      "to": "cantor-function",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "sequences-limits",
       "to": "interchanging-limits",
       "type": "related",
       "why": ""
@@ -5209,12 +4789,6 @@
     {
       "from": "series-and-sums",
       "to": "combinatorics",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "series-and-sums",
-      "to": "complexity-analysis",
       "type": "related",
       "why": ""
     },
@@ -5280,18 +4854,6 @@
     },
     {
       "from": "set-theory",
-      "to": "boolean-logic",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "set-theory",
-      "to": "combinatorics",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "set-theory",
       "to": "functions-injective-surjective",
       "type": "related",
       "why": ""
@@ -5305,12 +4867,6 @@
     {
       "from": "set-theory",
       "to": "predicate-logic-quantifiers",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "sigma-fields-measurability",
-      "to": "probability-axioms",
       "type": "related",
       "why": ""
     },
@@ -5461,12 +5017,6 @@
     {
       "from": "span-basis-rank",
       "to": "vectors-matrices",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "span-basis-rank",
-      "to": "vectors-matrices",
       "type": "strict_prerequisite",
       "why": ""
     },
@@ -5478,12 +5028,6 @@
     },
     {
       "from": "sparse-recovery",
-      "to": "convexity",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "sparse-recovery",
       "to": "gradient-descent",
       "type": "related",
       "why": ""
@@ -5491,12 +5035,6 @@
     {
       "from": "sparse-recovery",
       "to": "iterative-shrinkage-ista",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "sparse-recovery",
-      "to": "orthogonal-matching-pursuit",
       "type": "related",
       "why": ""
     },
@@ -5523,12 +5061,6 @@
       "to": "field-digital-signal-processing",
       "type": "application",
       "why": "Spectral factors connect a power spectrum to shaping and whitening filters."
-    },
-    {
-      "from": "spectral-factorization",
-      "to": "allpass-minimum-phase",
-      "type": "related",
-      "why": ""
     },
     {
       "from": "spectral-factorization",
@@ -5628,12 +5160,6 @@
     },
     {
       "from": "stationarity-ergodicity",
-      "to": "random-processes",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "stationarity-ergodicity",
       "to": "covariance",
       "type": "strict_prerequisite",
       "why": ""
@@ -5642,12 +5168,6 @@
       "from": "stationarity-ergodicity",
       "to": "random-processes",
       "type": "strict_prerequisite",
-      "why": ""
-    },
-    {
-      "from": "stft-spectrogram",
-      "to": "dft-fft",
-      "type": "related",
       "why": ""
     },
     {
@@ -5676,19 +5196,7 @@
     },
     {
       "from": "subgradients-proximal",
-      "to": "convexity",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "subgradients-proximal",
       "to": "gradient-descent",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "subgradients-proximal",
-      "to": "iterative-shrinkage-ista",
       "type": "related",
       "why": ""
     },
@@ -5814,12 +5322,6 @@
     },
     {
       "from": "taylor-series",
-      "to": "derivative-rules",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "taylor-series",
       "to": "hessian",
       "type": "related",
       "why": ""
@@ -5887,12 +5389,6 @@
     {
       "from": "toeplitz-matrices",
       "to": "positive-semidefinite-matrices",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "toeplitz-matrices",
-      "to": "vectors-matrices",
       "type": "related",
       "why": ""
     },
@@ -6084,12 +5580,6 @@
     },
     {
       "from": "vector-norms-lp",
-      "to": "vectors-matrices",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "vector-norms-lp",
       "to": "cauchy-schwarz",
       "type": "strict_prerequisite",
       "why": ""
@@ -6168,25 +5658,7 @@
     },
     {
       "from": "vectors-matrices",
-      "to": "span-basis-rank",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "vectors-matrices",
       "to": "systems-of-equations-elimination",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "vectors-matrices",
-      "to": "toeplitz-matrices",
-      "type": "related",
-      "why": ""
-    },
-    {
-      "from": "vectors-matrices",
-      "to": "vector-norms-lp",
       "type": "related",
       "why": ""
     },
@@ -6351,10 +5823,6 @@
     ],
     "bayes-decision-theory": [
       "bayes-rule",
-      "expectation",
-      "variance",
-      "covariance",
-      "multivariate-gaussian",
       "bayes-decision-theory"
     ],
     "bayes-rule": [

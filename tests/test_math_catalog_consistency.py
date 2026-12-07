@@ -99,6 +99,19 @@ def problems(rule,data,site=None,today=None):
         actual={p.parent.name for p in math.glob('*/index.html') if p.parent.name not in RESERVED}
         for key in sorted(ids-actual):error(key,'page','missing site/math/<id>/index.html')
         for key in sorted(actual-ids):error(key,'page','stale concept page')
+    if rule==9:
+        by_id={r['id']:r for r in rows}
+        rank={'introductory':0,'intermediate':1,'advanced':2}
+        for r in rows:
+            for e in r['relationships']:
+                if e['type'] in ('strict_prerequisite','recommended_prerequisite') and e['target'] in by_id:
+                    target=by_id[e['target']]
+                    if rank[target['difficulty']]>rank[r['difficulty']]:error(r['id'],'difficulty',f"prerequisite {target['id']} is harder ({target['difficulty']})")
+    if rule==10:
+        for r in rows:
+            prerequisites={e['target'] for e in r['relationships'] if e['type'] in ('strict_prerequisite','recommended_prerequisite')}
+            related={e['target'] for e in r['relationships'] if e['type']=='related'}
+            for target in sorted(prerequisites & related):error(r['id'],'relationships',f'related and prerequisite -> {target}')
     return out
 
 class CatalogConsistencyTests(unittest.TestCase):
@@ -125,6 +138,18 @@ class CatalogConsistencyTests(unittest.TestCase):
     def test_6_aliases(self):self.check(6,lambda d,s:d['concepts'][0].update(alternative_names=['same','Same']))
     def test_7_courses(self):self.check(7,lambda d,s:d['concepts'][0].update(courses=['UNKNOWN']))
     def test_8_generated_pages(self):self.check(8,lambda d,s:(s/'math'/d['concepts'][0]['id']/'index.html').unlink())
+    def test_9_difficulty_order(self):
+        for typ in ('strict_prerequisite','recommended_prerequisite'):
+            for easy,hard in (('introductory','intermediate'),('intermediate','advanced'),('introductory','advanced')):
+                with self.subTest(type=typ,easy=easy,hard=hard):
+                    def mutate(d,s):
+                        a,b=d['concepts'];a['difficulty']=easy;b['difficulty']=hard
+                        a['relationships']=[{'type':typ,'target':b['id']}]
+                    self.check(9,mutate)
+    def test_10_no_overlapping_types(self):
+        for typ in ('strict_prerequisite','recommended_prerequisite'):
+            with self.subTest(type=typ):
+                self.check(10,lambda d,s:d['concepts'][0]['relationships'].append({'type':typ,'target':d['concepts'][1]['id']}))
     def test_cross_field_aliases_and_reference_hosts(self):
         d=deepcopy(self.data);record=d['concepts'][0]
         record.update(alternative_names=['shared'],abbreviations=['SHARED'])
