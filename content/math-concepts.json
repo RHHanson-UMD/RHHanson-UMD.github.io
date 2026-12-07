@@ -4349,6 +4349,10 @@
         {
           "type": "related",
           "target": "mathematical-induction"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-substitution-recursion-tree"
         }
       ],
       "references": [
@@ -5470,6 +5474,10 @@
         {
           "type": "related",
           "target": "series-convergence-tests"
+        },
+        {
+          "type": "related",
+          "target": "summation-bounds"
         }
       ],
       "references": [
@@ -5707,6 +5715,18 @@
         {
           "type": "related",
           "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "asymptotic-notation"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-substitution-recursion-tree"
+        },
+        {
+          "type": "related",
+          "target": "divide-and-conquer"
         }
       ],
       "references": [
@@ -10164,6 +10184,14 @@
         {
           "type": "related",
           "target": "parallel-work-depth"
+        },
+        {
+          "type": "related",
+          "target": "greedy-exchange-argument"
+        },
+        {
+          "type": "related",
+          "target": "all-pairs-shortest-paths"
         }
       ],
       "courses": [
@@ -10226,6 +10254,10 @@
         {
           "type": "related",
           "target": "selection-median-of-medians"
+        },
+        {
+          "type": "related",
+          "target": "randomized-quicksort-select"
         }
       ],
       "courses": [
@@ -10530,6 +10562,14 @@
         {
           "type": "related",
           "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "greedy-exchange-argument"
+        },
+        {
+          "type": "related",
+          "target": "approximation-algorithms"
         }
       ],
       "courses": [
@@ -10590,6 +10630,10 @@
         {
           "type": "related",
           "target": "dynamic-programming"
+        },
+        {
+          "type": "related",
+          "target": "all-pairs-shortest-paths"
         }
       ],
       "courses": [
@@ -10716,6 +10760,10 @@
         {
           "type": "related",
           "target": "complexity-analysis"
+        },
+        {
+          "type": "related",
+          "target": "approximation-algorithms"
         }
       ],
       "courses": [
@@ -12031,6 +12079,10 @@
         {
           "type": "related",
           "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "summation-bounds"
         }
       ],
       "courses": [],
@@ -12079,6 +12131,10 @@
         {
           "type": "related",
           "target": "sequences-limits"
+        },
+        {
+          "type": "related",
+          "target": "asymptotic-notation"
         }
       ],
       "courses": [],
@@ -15319,6 +15375,10 @@
         {
           "type": "strict_prerequisite",
           "target": "predicate-logic-quantifiers"
+        },
+        {
+          "type": "related",
+          "target": "loop-invariants"
         }
       ],
       "courses": [],
@@ -15371,6 +15431,10 @@
         {
           "type": "related",
           "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "loop-invariants"
         }
       ],
       "courses": [],
@@ -16814,6 +16878,645 @@
       "question": "Can a stable continuous decay diverge numerically?",
       "answer": "Yes. For explicit Euler, y′=λy has multiplier 1+hλ, which must lie in the stability region.",
       "verification": "Independent standard-library checks in tests/test_math_batch_v.py: test_odes. Exact tables, independent solves, direct sums, quadrature or fixed-seed simulations check the stated fixtures. Tolerances and finite-horizon limits are documented in the tests. General theorems are stated, not proved by numerical experiments."
+    },
+    {
+      "id": "asymptotic-notation",
+      "title": "Asymptotic notation",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Asymptotic notation compares eventually nonnegative functions by growth for all sufficiently large inputs, using explicit constants and thresholds.",
+      "url": "/math/asymptotic-notation/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "asymptotic notation"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "master-theorem"
+        },
+        {
+          "type": "related",
+          "target": "limits-of-functions"
+        },
+        {
+          "type": "related",
+          "target": "summation-bounds"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Asymptotic notation — further reading",
+          "url": "https://en.wikipedia.org/wiki/Big_O_notation",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Asymptotic notation compares eventually nonnegative functions by growth for all sufficiently large inputs, using explicit constants and thresholds.",
+      "formula": "f∈O(g): ∃C>0,n₀ ∀n≥n₀: 0≤f(n)≤Cg(n)\nf∈Ω(g): ∃c>0,n₀ ∀n≥n₀: 0≤cg(n)≤f(n)\nf∈Θ(g): ∃c,C>0,n₀ ∀n≥n₀: cg(n)≤f(n)≤Cg(n)\nf∈o(g): ∀ε>0 ∃n₀ ∀n≥n₀: 0≤f(n)≤εg(n)\nf∈ω(g): ∀M>0 ∃n₀ ∀n≥n₀: f(n)≥Mg(n)≥0\nIf g>0 and lim f/g=L exists: L=0 ⇒ o(g); 0<L<∞ ⇒ Θ(g); L=∞ ⇒ ω(g).",
+      "assumptions": [
+        "n ranges over positive integers; g is eventually positive. Limit tests are sufficient: a ratio need not converge for Θ to hold. Logarithms have a fixed base greater than one."
+      ],
+      "derivation": [
+        "Choose the comparison function and separate constants from input-dependent factors.",
+        "Find constants and a threshold making the bounds hold for every larger input.",
+        "Use a ratio limit when it exists; distinguish eventual bounds from isolated measurements.",
+        "For fixed k,ε>0 and a>1, logarithmic powers grow slower than n^ε, and n^k grows slower than a^n."
+      ],
+      "example": "For f(n)=7n²+5n+11 and g(n)=n², 7n²≤f(n)≤9n² for all integer n≥4. At n=4, f=143 and the bounds are 112 and 144; at n=20, f=2911 and f/g=7.2775. Thus f∈Θ(n²), with ratio limit 7. Also n log n∈o(n²) and n²∈o(2ⁿ).",
+      "pitfall": "Writing f=O(g) is shorthand for membership in a function class, not symmetric equality. It does not imply g=O(f), nor does an O bound need to be tight.",
+      "question": "Does n∈O(n²) imply n∈Θ(n²)?",
+      "answer": "No. The ratio 1/n tends to zero, giving little-o rather than a positive eventual lower multiple.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_asymptotic. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "summation-bounds",
+      "title": "Summation bounds",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Summation bounds estimate accumulated costs through exact identities, integral comparison and splits into ranges where different terms dominate.",
+      "url": "/math/summation-bounds/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "summation bounds"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "series-and-sums"
+        },
+        {
+          "type": "related",
+          "target": "arithmetic-geometric-sequences"
+        },
+        {
+          "type": "related",
+          "target": "asymptotic-notation"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-substitution-recursion-tree"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Summation bounds — further reading",
+          "url": "https://en.wikipedia.org/wiki/Harmonic_number",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Summation bounds estimate accumulated costs through exact identities, integral comparison and splits into ranges where different terms dominate.",
+      "formula": "Σᵢ₌₁ⁿi=n(n+1)/2; Σⱼ₌₀ᵏarʲ=a(r^(k+1)−1)/(r−1), r≠1\nHₙ=Σᵢ₌₁ⁿ1/i; ln(n+1)≤Hₙ≤1+ln n, so Hₙ=ln n+O(1)\nFor decreasing nonnegative f: ∫₁ⁿ⁺¹f≤Σᵢ₌₁ⁿf(i)≤f(1)+∫₁ⁿf\nΣᵢ₌₁ⁿmin(i,m)=m(m+1)/2+(n−m)m, 1≤m≤n",
+      "assumptions": [
+        "n,m are positive integers. Integral comparison requires the stated monotonicity and integrability. At r=1 the geometric sum is a(k+1), not the displayed quotient."
+      ],
+      "derivation": [
+        "Look for an exact arithmetic or geometric identity.",
+        "Place unit-width rectangles above and below a monotone curve.",
+        "Split at a threshold where the summand changes form and evaluate or bound each range."
+      ],
+      "example": "At n=14, Σi=105. The eight terms Σⱼ₌₀⁷3·2ʲ sum to 765. H₆=49/20=2.45 lies between ln 7 and 1+ln 6. For n=20,m=5, split Σmin(i,5) after i=5: the pieces are 15 and 75, giving 90.",
+      "pitfall": "For increasing f, the decreasing-function rectangle bounds do not apply in that orientation. Bounding every harmonic term by one gives O(n), losing the tight logarithmic order.",
+      "question": "What is Σⱼ₌₀⁷3·1ʲ?",
+      "answer": "24, since there are eight terms of size 3.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_summations. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "loop-invariants",
+      "title": "Loop invariants",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "A loop invariant is a statement at a chosen program point that connects initialization, each update and the exit condition to correctness.",
+      "url": "/math/loop-invariants/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "loop invariants"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "mathematical-induction"
+        },
+        {
+          "type": "related",
+          "target": "proof-techniques"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Loop invariants — further reading",
+          "url": "https://en.wikipedia.org/wiki/Loop_invariant",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A loop invariant is a statement at a chosen program point that connects initialization, each update and the exit condition to correctness.",
+      "formula": "Initialization + maintenance + termination\nInsertion sort before iteration j: a[0:j] is sorted and preserves the original prefix multiset\nBinary search on [lo,hi): any occurrence of the target remains in the interval; hi−lo strictly decreases",
+      "assumptions": [
+        "Insertion shifts only strictly larger keys, preserving equal-key order. Binary search assumes a sorted array and mid=⌊(lo+hi)/2⌋ in a half-open interval. A decreasing nonnegative integer variant proves termination."
+      ],
+      "derivation": [
+        "Establish the invariant before the first iteration.",
+        "Show insertion preserves both sortedness and the prefix multiset; show binary search excludes only positions that cannot hold the target.",
+        "Prove the variant decreases, then combine the invariant and exit condition.",
+        "This is induction over iterations: initialization gives the base case and maintenance the inductive step."
+      ],
+      "example": "Insertion sort on (18,5,13,5,9) ends at (5,5,9,13,18). Before outer iterations j=1,2,3,4, the sorted prefix lengths are 1,2,3,4; shifting strictly larger keys retains the original order of the two 5s. On (2,7,11,19,23,31), searching for 19 succeeds immediately at mid=3. Searching for 17 visits [0,6), [0,3), [2,3), then [3,3), proving absence.",
+      "pitfall": "A sorted prefix could still have lost or duplicated keys, so its multiset matters. An invariant alone does not prove termination; lo=mid instead of mid+1 can stall a half-open search.",
+      "question": "Why may binary search discard mid after a failed equality check?",
+      "answer": "If a[mid] is below the target, all positions through mid are excluded, so lo=mid+1; if above, hi=mid.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_invariants. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "recurrence-substitution-recursion-tree",
+      "title": "Substitution and recursion trees",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "A recursion tree sums work by levels, while substitution proves a candidate bound by induction with constants and base cases chosen to survive the recurrence.",
+      "url": "/math/recurrence-substitution-recursion-tree/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "substitution and recursion trees"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "master-theorem"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-relations"
+        },
+        {
+          "type": "related",
+          "target": "summation-bounds"
+        },
+        {
+          "type": "related",
+          "target": "divide-and-conquer"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Substitution and recursion trees — further reading",
+          "url": "https://en.wikipedia.org/wiki/Recurrence_relation",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A recursion tree sums work by levels, while substitution proves a candidate bound by induction with constants and base cases chosen to survive the recurrence.",
+      "formula": "T(1)=1; T(n)=T(⌊n/2⌋)+T(⌈n/2⌉)+n\nFor n=2ᵏ: T(n)=n(1+log₂n)\nFor all n≥1: T(n)=n(⌈log₂n⌉+2)−2^⌈log₂n⌉\nR(1)=1; R(n)=R(⌊n/2⌋)+R(⌈n/2⌉)+1=2n−1",
+      "assumptions": [
+        "The recurrences apply to integer n≥2, with base n=1. Every child must shrink. A tree sketch suggests growth but does not replace checking the full induction and boundary cases."
+      ],
+      "derivation": [
+        "Expand levels and account for internal tolls and leaf costs.",
+        "Guess growth from level costs and tree height.",
+        "Retain floors and ceilings in substitution, using their sum n.",
+        "For R, the hypothesis R(n)≤cn gives an unabsorbed +1. Strengthen to R(n)≤cn−1: two child bounds contribute −2, absorbing the toll; c≥2 handles the base."
+      ],
+      "example": "For T, n=13 has k=⌈log₂13⌉=4 and T(13)=13·6−16=62; T(16)=16·5=80. For the unit-toll recurrence R at n=13, R(13)=25. The stronger bound R(n)≤2n−1 holds with equality even for odd splits.",
+      "pitfall": "Replacing both children by ⌈n/2⌉ changes an exact recurrence. It may preserve an asymptotic order while invalidating an exact formula.",
+      "question": "Why does subtracting one help in the induction for R?",
+      "answer": "The two child bounds contribute −2; the +1 toll leaves the desired −1 at the parent.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_recurrences. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "indicator-random-variables",
+      "title": "Indicator random variables",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "An indicator turns an event into a zero-or-one variable, letting a count become a sum whose expectation is evaluated one event at a time.",
+      "url": "/math/indicator-random-variables/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "indicator random variables"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "expectation"
+        },
+        {
+          "type": "strict_prerequisite",
+          "target": "probability-axioms"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Indicator random variables — further reading",
+          "url": "https://en.wikipedia.org/wiki/Indicator_function",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An indicator turns an event into a zero-or-one variable, letting a count become a sum whose expectation is evaluated one event at a time.",
+      "formula": "I_A=1 on A, 0 otherwise; E[I_A]=P(A)\nE[ΣᵢIᵢ]=ΣᵢP(Iᵢ=1), without independence\nUniform permutation: E[left-to-right maxima]=Hₙ; E[fixed points]=1, n≥1",
+      "assumptions": [
+        "Permutations are uniform over n! orders of distinct keys. A left-to-right maximum exceeds all earlier keys; position one counts. A fixed point equals its one-based position. All sums here are finite."
+      ],
+      "derivation": [
+        "Write the count as a sum of indicators.",
+        "The maximum at position i has probability 1/i by symmetry among the first i positions.",
+        "A fixed point at position i has probability 1/n, and n such terms sum to one.",
+        "Apply linearity without imposing independence; dependence matters for products and variances."
+      ],
+      "example": "Among all 720 permutations of (1,2,3,4,5,6), the total number of left-to-right maxima is 1764, giving mean 49/20=H₆. The fixed-point total is 720, giving mean 1. For three keys, the events that the first is below the second and the second below the third each have probability 1/2 but intersect with probability 1/6; their indicator sum still has expectation 1.",
+      "pitfall": "Linearity does not imply E[IJ]=E[I]E[J]. In the three-key example the product expectation is 1/6 rather than 1/4.",
+      "question": "What is the expected fixed-point count for a uniform permutation of 9 keys?",
+      "answer": "1: nine indicators each have mean 1/9.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_indicators. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "randomized-quicksort-select",
+      "title": "Randomized quicksort and selection",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Random pivot choices give expected performance bounds for every fixed input, while an unlucky choice sequence can still cause quadratic work.",
+      "url": "/math/randomized-quicksort-select/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "randomized quicksort and selection"
+      ],
+      "relationships": [
+        {
+          "type": "strict_prerequisite",
+          "target": "indicator-random-variables"
+        },
+        {
+          "type": "related",
+          "target": "comparison-sorting-lower-bound"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Randomized quicksort and selection — further reading",
+          "url": "https://en.wikipedia.org/wiki/Quicksort",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Random pivot choices give expected performance bounds for every fixed input, while an unlucky choice sequence can still cause quadratic work.",
+      "formula": "For n distinct keys: E[quicksort comparisons]=Σ₁≤i<j≤n2/(j−i+1)=2(n+1)Hₙ−4n\nRandomized selection: expected Θ(n) comparisons for each requested rank; worst case Θ(n²)\nQuicksort worst-case comparisons=n(n−1)/2",
+      "assumptions": [
+        "Each partition compares its pivot once with every other key. Distinct keys and uniform independent pivot choices are assumed. Selection uses one-based rank and recurses only into its containing side. The expectation is over internal randomness, not a presumed distribution of inputs."
+      ],
+      "derivation": [
+        "Label keys by sorted rank and define an indicator for each pair comparison.",
+        "Ranks i,j are compared exactly when the first pivot among ranks i through j is an endpoint, with probability 2/(j−i+1).",
+        "Sum pair probabilities to obtain the harmonic expression.",
+        "For selection, a middle-half pivot shrinks the surviving problem by a constant factor with constant probability. Expected work over geometrically shrinking stages sums to a linear bound."
+      ],
+      "example": "For n=6, averaging all 720 distinct pivot-priority orders gives quicksort total 7416 comparisons and mean 103/10=10.3, matching 2·7·H₆−24. Always choosing an extreme gives 15 comparisons instead. Selection of rank 3 from (14,3,27,8,19,5) returns 8 regardless of pivot choices, while processing only one recursive side.",
+      "pitfall": "An expected bound does not hold for every run. Quicksort does not become expected linear merely because selection is: quicksort must process both sides.",
+      "question": "How much can selection discard if its pivot is the minimum while it seeks the maximum?",
+      "answer": "Only the pivot. Repeated extreme choices can leave sizes n−1,n−2,… and quadratic cost.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_randomized_sort_select. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "greedy-exchange-argument",
+      "title": "Greedy exchange arguments",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "A greedy exchange argument replaces part of an optimum with a local choice without worsening quality, then applies optimal substructure to the remaining problem.",
+      "url": "/math/greedy-exchange-argument/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "greedy exchange arguments"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "dynamic-programming"
+        },
+        {
+          "type": "related",
+          "target": "minimum-spanning-trees"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Greedy exchange arguments — further reading",
+          "url": "https://en.wikipedia.org/wiki/Huffman_coding",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "A greedy exchange argument replaces part of an optimum with a local choice without worsening quality, then applies optimal substructure to the remaining problem.",
+      "formula": "Unweighted interval scheduling: choose the compatible interval with earliest finish\nHuffman coding: merge two least weights; weighted path length=Σᵢwᵢdepthᵢ\nA greedy-choice property plus optimal substructure justifies the algorithm",
+      "assumptions": [
+        "Intervals are half-open [start,finish), with start<finish; maximize their count, not their weights. Huffman weights are positive and the code is a binary prefix code. Coin systems include denomination 1."
+      ],
+      "derivation": [
+        "Replace the first interval of an optimal schedule by the earliest-finishing interval; its no-later finish preserves all subsequent choices.",
+        "Apply the same reasoning to the residual suffix.",
+        "In an optimal full binary prefix tree, exchanges can place the two least weights at deepest sibling leaves without increasing cost.",
+        "Contract those siblings to their summed weight; expanding an optimum of the reduced instance gives an optimum of the original. Check whether a different problem actually has this exchange property."
+      ],
+      "example": "For intervals (0,4),(1,3),(3,5),(4,7),(5,8),(7,9), earliest finish chooses (1,3),(3,5),(5,8), achieving optimum count 3. Huffman weights (4,7,10,15,20) merge as 11,21,35,56; weighted path length is 123=4·3+7·3+10·2+15·2+20·2. For denominations (1,6,10), greedy change for 12 uses (10,1,1), while (6,6) uses only two coins.",
+      "pitfall": "Earliest finish need not maximize interval weights. Largest-denomination-first need not minimize coin count. A proof for one objective does not establish another.",
+      "question": "What extra cost arises on expanding the contracted Huffman siblings?",
+      "answer": "Their weight sum: both leaves gain exactly one unit of depth, independently of the rest of the tree.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_greedy. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "divide-and-conquer",
+      "title": "Divide and conquer",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "Divide and conquer solves smaller instances recursively and combines the results; child sizes and the combine cost determine the recurrence.",
+      "url": "/math/divide-and-conquer/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "divide and conquer"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "master-theorem"
+        },
+        {
+          "type": "related",
+          "target": "recurrence-substitution-recursion-tree"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Divide and conquer — further reading",
+          "url": "https://en.wikipedia.org/wiki/Karatsuba_algorithm",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "Divide and conquer solves smaller instances recursively and combines the results; child sizes and the combine cost determine the recurrence.",
+      "formula": "Worst-case merge-sort comparisons: C(n)=C(⌊n/2⌋)+C(⌈n/2⌉)+n−1; C(1)=0\nC(n)=n⌈log₂n⌉−2^⌈log₂n⌉+1=Θ(n log n)\nKaratsuba: xy=acB²+[(a+b)(c+d)−ac−bd]B+bd\nT(n)=3T(⌈n/2⌉)+O(n)=Θ(n^log₂3)\n2T(n/2)+Θ(n²)=Θ(n²)",
+      "assumptions": [
+        "Merge sort uses balanced splits and stable merging. Karatsuba treats n-digit nonnegative integers in a fixed base, with O(n) addition and shifting. Extra carry digits and rounding are absorbed in the asymptotic analysis. The algebraic identity is exact."
+      ],
+      "derivation": [
+        "Confirm that child problems shrink.",
+        "Merge sorted halves using at most n−1 comparisons.",
+        "Compute ac, bd and the product of sums, replacing four half-size multiplications with three.",
+        "For 2T(n/2)+n², level tolls shrink geometrically, so root-level combining dominates."
+      ],
+      "example": "Merge sorting (19,2,31,7,14,5) gives (2,5,7,14,19,31); the worst-case comparison bound at n=13 is 37. For 314·267, choose B=100 and (a,b,c,d)=(3,14,2,67): ac=6, bd=938 and (a+b)(c+d)=1173. The cross term is 229, so the product is 60000+22900+938=83838.",
+      "pitfall": "Smaller child instances alone do not guarantee a speedup. Overlapping subproblems can repeat work, and an expensive combine operation can dominate.",
+      "question": "Why is the Karatsuba cross term ad+bc?",
+      "answer": "Expand the product of sums and subtract ac and bd.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_divide_conquer. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "all-pairs-shortest-paths",
+      "title": "All-pairs shortest paths",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "All-pairs shortest-path algorithms compute distances for every ordered vertex pair; dynamic programming and potential reweighting handle negative edges when no negative cycle exists.",
+      "url": "/math/all-pairs-shortest-paths/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "all-pairs shortest paths"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "single-source-shortest-paths"
+        },
+        {
+          "type": "related",
+          "target": "dynamic-programming"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "All-pairs shortest paths — further reading",
+          "url": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "All-pairs shortest-path algorithms compute distances for every ordered vertex pair; dynamic programming and potential reweighting handle negative edges when no negative cycle exists.",
+      "formula": "Floyd–Warshall: D⁽ᵏ⁾[i,j]=min(D⁽ᵏ⁻¹⁾[i,j],D⁽ᵏ⁻¹⁾[i,k]+D⁽ᵏ⁻¹⁾[k,j])\nD⁽⁰⁾[i,i]=0; direct-edge weights elsewhere, +∞ for missing edges\nJohnson: w′(u,v)=w(u,v)+h(u)−h(v)≥0\nd(u,v)=d′(u,v)−h(u)+h(v); negative D[i,i] detects a negative cycle",
+      "assumptions": [
+        "Graphs are finite and directed. Parallel edges use their minimum weight. The initial diagonal is the minimum of zero and any self-loop weight. Negative cycles make affected distances unbounded below; finite shortest-path identities assume none. Floyd–Warshall keeps k as the outer loop. Johnson potentials come from Bellman–Ford with a super-source connected to all vertices by zero-weight edges."
+      ],
+      "derivation": [
+        "Allow intermediate vertices only in the first k positions. An eligible shortest path avoids k or splits there.",
+        "Initialize direct distances and empty paths, then add each intermediate-vertex stage.",
+        "The shortest-path inequalities h(v)≤h(u)+w(u,v) make reweighted edges nonnegative.",
+        "Potentials telescope along a u-to-v path to h(u)−h(v), preserving ordering among paths with those endpoints."
+      ],
+      "example": "Use vertices A,B,C,D and edges A→B:4, A→C:8, B→C:−3, B→D:6, C→D:2, D→B:3. Distances from A to (A,B,C,D) are (0,4,1,3). Super-source potentials are (0,0,−3,−1); reweighted edges in that order are (4,11,0,7,0,2). Adding D→A:−4 creates cycle A→B→C→D→A of weight −1, detected by a negative diagonal.",
+      "pitfall": "Changing loop order can destroy the stage invariant. Dijkstra has no general guarantee on the original negative-edge graph. Reweighting preserves path ordering for fixed endpoints, not arbitrary endpoint pairs.",
+      "question": "Convert reweighted A-to-D distance 4 when h(A)=0,h(D)=−1.",
+      "answer": "The original distance is 4−0+(−1)=3.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_all_pairs. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
+    },
+    {
+      "id": "approximation-algorithms",
+      "title": "Approximation algorithms",
+      "category": "graph-theory-algorithms",
+      "secondary_categories": [],
+      "summary": "An approximation algorithm returns a feasible solution with an objective provably within a specified factor of the optimum on every valid instance.",
+      "url": "/math/approximation-algorithms/",
+      "alternative_names": [],
+      "abbreviations": [],
+      "notation": [],
+      "difficulty": "intermediate",
+      "tags": [
+        "approximation algorithms"
+      ],
+      "relationships": [
+        {
+          "type": "related",
+          "target": "np-completeness-reductions"
+        },
+        {
+          "type": "related",
+          "target": "minimum-spanning-trees"
+        }
+      ],
+      "courses": [
+        "ENEE-641"
+      ],
+      "engine": null,
+      "demo": null,
+      "demonstrations": [],
+      "publication_status": "draft",
+      "verification_status": "cross_checked",
+      "last_verified": "2026-12-06",
+      "references": [
+        {
+          "title": "Algorithms (free book)",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        },
+        {
+          "title": "Approximation algorithms — further reading",
+          "url": "https://en.wikipedia.org/wiki/Approximation_algorithm",
+          "role": "Free public further reading; original exposition and examples, no source material reproduced."
+        }
+      ],
+      "definition": "An approximation algorithm returns a feasible solution with an objective provably within a specified factor of the optimum on every valid instance.",
+      "formula": "Minimization α-approximation: ALG≤α·OPT, α≥1\nUnweighted vertex cover: endpoints of a maximal matching give a 2-approximation\nMetric TSP: doubled MST walk and shortcuts give cost≤2·MST≤2·OPT\nGreedy unweighted set cover: Hₙ-approximation for n universe elements (stated)",
+      "assumptions": [
+        "Vertex cover uses finite simple undirected graphs and unit vertex weights. A maximal matching need not be maximum. Metric TSP is complete, undirected and nonnegative, with symmetric distances satisfying the triangle inequality. Set cover must cover its universe; greedy selects the set covering the most uncovered elements."
+      ],
+      "derivation": [
+        "Find a feasible output and a computable lower bound on the optimum.",
+        "Disjoint matching edges each require a separate chosen endpoint; taking both endpoints covers all edges if the matching is maximal.",
+        "Removing one edge from an optimum tour gives a spanning tree, so MST≤OPT.",
+        "Double tree edges, take an Euler walk and shortcut repeats without increasing cost, using the triangle inequality."
+      ],
+      "example": "For vertices 0,…,5 and edges (0,1),(1,2),(2,3),(3,0),(3,4),(4,5), maximal matching (0,1),(2,3),(4,5) returns all 6 vertices; an optimum cover has size 3, attaining ratio 2. For Manhattan distances among (0,0),(3,0),(3,4),(0,4),(1,2), an MST weighs 12. The doubled walk costs 24; a preorder shortcut tour costs 20 while the optimum tour costs 16, so 20≤24≤32.",
+      "pitfall": "An arbitrary nonmaximal matching can leave edges uncovered. TSP shortcuts can increase cost without the triangle inequality. A multiplicative ratio is not a fixed additive error.",
+      "question": "Why does a matching lower-bound the optimum cover size?",
+      "answer": "Its edges share no endpoints, so covering each requires a distinct chosen vertex.",
+      "verification": "Independent standard-library checks in tests/test_math_batch_w.py: test_approximation. Exact arithmetic, exhaustive small instances and independently computed reference results check the original examples. Fixed seeds make random fixtures reproducible. Finite checks do not prove the general asymptotic or approximation guarantees."
     }
   ]
 }
