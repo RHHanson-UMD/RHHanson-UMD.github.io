@@ -17378,7 +17378,7 @@
         }
       ],
       "definition": "Divide and conquer solves smaller instances recursively and combines the results; child sizes and the combine cost determine the recurrence.",
-      "formula": "Merge-sort comparisons: C(n)=C(⌊n/2⌋)+C(⌈n/2⌉)+n−1; C(1)=0\nC(n)=n⌈log₂n⌉−2^⌈log₂n⌉+1=Θ(n log n)\nKaratsuba: xy=acB²+[(a+b)(c+d)−ac−bd]B+bd\nT(n)=3T(⌈n/2⌉)+O(n)=Θ(n^log₂3)\n2T(n/2)+Θ(n²)=Θ(n²)",
+      "formula": "Worst-case merge-sort comparisons: C(n)=C(⌊n/2⌋)+C(⌈n/2⌉)+n−1; C(1)=0\nC(n)=n⌈log₂n⌉−2^⌈log₂n⌉+1=Θ(n log n)\nKaratsuba: xy=acB²+[(a+b)(c+d)−ac−bd]B+bd\nT(n)=3T(⌈n/2⌉)+O(n)=Θ(n^log₂3)\n2T(n/2)+Θ(n²)=Θ(n²)",
       "assumptions": [
         "Merge sort uses balanced splits and stable merging. Karatsuba treats n-digit nonnegative integers in a fixed base, with O(n) addition and shifting. Extra carry digits and rounding are absorbed in the asymptotic analysis. The algebraic identity is exact."
       ],

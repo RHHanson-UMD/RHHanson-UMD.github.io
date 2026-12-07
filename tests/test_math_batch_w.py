@@ -363,6 +363,7 @@ class BatchWTests(unittest.TestCase):
         self.assertEqual((greedy, dp[12]), ([10, 1, 1], 2))
 
     def test_divide_conquer(self):
+        self.assertIn('Worst-case merge-sort comparisons:', self.records['divide-and-conquer']['formula'])
         self.assertEqual(merge_sort([19, 2, 31, 7, 14, 5])[0], [2, 5, 7, 14, 19, 31])
         def worst_input(values):
             if len(values) <= 1:
