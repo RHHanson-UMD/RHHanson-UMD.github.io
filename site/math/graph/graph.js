@@ -1,7 +1,7 @@
 // Interactive concept graph. Pure graph logic lives in graph-core.mjs; this file owns the DOM.
 // No idle animation: frames are requested only while a drag relaxes or labels need placing.
 import {buildIndex, createFilter, vertexVisible, edgeVisible, neighbourhood, shortestPath, search,
-  parseQuery, toQuery, neighbourInDirection, relaxStep, PREREQ} from './graph-core.mjs';
+  parseQuery, toQuery, neighbourInDirection, relaxStep, countOf, labelStart, PREREQ} from './graph-core.mjs';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -111,7 +111,9 @@ async function init() {
   let labelFrame = 0;
   function scheduleLabels() { if (!labelFrame) labelFrame = requestAnimationFrame(() => { labelFrame = 0; placeLabels(); }); }
   function placeLabels() {
-    const unit = pxPerUnit(), font = 12 / unit, zoomed = view.k >= 1.8;
+    const unit = pxPerUnit(), font = 12 / unit, zoomed = view.k >= 1.8, gap = 3 / unit, pad = 4 / unit;
+    // The part of the graph inside the view box, in graph units: labels are kept inside it.
+    const left = -view.x / view.k + pad, right = (VW - view.x) / view.k - pad;
     const must = new Set([state.selected, state.focus, ...(state.path ?? [])].filter(Boolean));
     if (state.focus) for (const i of incident.get(state.focus)) { const e = data.edges[i]; must.add(e.from === state.focus ? e.to : e.from); }
     const order = [...visible].sort((a, b) => (must.has(b) - must.has(a)) || index.byId.get(b).degree - index.byId.get(a).degree || (a < b ? -1 : 1));
@@ -121,9 +123,10 @@ async function init() {
     for (const id of order) {
       if (!must.has(id) && count >= limit) break;
       const v = index.byId.get(id), p = positions.get(id), r = radius(v);
-      const box = {x: p.x + r, y: p.y - font * 0.8, w: v.title.length * font * 0.56 + 4 / unit, h: font * 1.1};
+      const w = v.title.length * font * 0.56, start = labelStart(p.x, r, w, gap, left, right);
+      const box = {x: start - 2 / unit, y: p.y - font * 0.8, w: w + 4 / unit, h: font * 1.1};
       if (!must.has(id) && placed.some(q => box.x < q.x + q.w && q.x < box.x + box.w && box.y < q.y + q.h && q.y < box.y + box.h)) continue;
-      placed.push(box); labelEls.get(id).classList.add('is-shown'); count++;
+      placed.push(box); const label = labelEls.get(id); label.setAttribute('x', start); label.classList.add('is-shown'); count++;
     }
   }
 
@@ -143,7 +146,7 @@ async function init() {
   }
   function setFocus(id, announce = false) {
     state.focus = id; highlight(id); showTip(id);
-    if (announce && id) { const v = index.byId.get(id); status.textContent = `${v.title}, ${subjectName(v)}, ${v.degree} connections. Enter selects.`; }
+    if (announce && id) { const v = index.byId.get(id); status.textContent = `${v.title}, ${subjectName(v)}, ${countOf(v.degree, 'connection')}. Enter selects.`; }
   }
   const LISTS = [['needs', 'Needs first'], ['helps', 'Helps to know first'], ['leads', 'Leads to'], ['related', 'Related']];
   function renderPanel() {
@@ -179,7 +182,7 @@ async function init() {
     state.path = shortestPath(index, from, to);
     renderPanel(); applyVisibility(); updateUrl();
     const [a, b] = [from, to].map(x => index.byId.get(x).title);
-    status.textContent = state.path ? `Path from ${a} to ${b}: ${state.path.length - 1} steps.` : `No connection in the catalog yet between ${a} and ${b}.`;
+    status.textContent = state.path ? `Path from ${a} to ${b}: ${countOf(state.path.length - 1, 'step')}.` : `No connection in the catalog yet between ${a} and ${b}.`;
     if (state.path) fitTo(state.path);
   }
   panel.addEventListener('click', ev => { const b = ev.target.closest('[data-select]'); if (b) select(b.dataset.select, {centre: true}); });
