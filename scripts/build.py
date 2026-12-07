@@ -15,7 +15,7 @@ def replace_block(html, marker, text):
 def course_card(c):
     code=escape(c['id'])
     tags=''.join(f'<span class="course-tag">{escape(t)}</span>' for t in c['features'])
-    return f'<a class="course-card {escape(c["class"])}" href="https://rhhanson-umd.github.io/{code}/" aria-label="Open {code} site"><div class="course-card-top"><span class="course-number">{code.replace("-"," ")}</span><span class="course-arrow" aria-hidden="true">&nearr;</span></div><h3>{escape(c["name"])}</h3><p>{escape(c["description"])}</p><div class="course-tags">{tags}</div></a>'
+    return f'<a class="course-card {escape(c["class"])}" href="https://rhhanson-umd.github.io/{code}/"><div class="course-card-top"><span class="course-number">{code.replace("-"," ")}</span><span class="course-arrow" aria-hidden="true">&nearr;</span></div><h3>{escape(c["name"])}</h3><p>{escape(c["description"])}</p><div class="course-tags">{tags}</div></a>'
 
 def card(r):
     search=(r['name']+' '+r['desc']+' '+' '.join(r['tags'])).lower()
@@ -101,10 +101,15 @@ print(f'Built concept graph: {len(concept_graph["vertices"])} concepts, {len(con
 # Hand-written pages keep their own body but take the brand mark from the homepage, so the mark has one source.
 MARK=re.compile(r'<span class="brand-mark">[^<]*<span>\.</span></span>')
 home_mark=MARK.search(html).group(0)
+BRAND=re.compile(r'<a class="brand" href="\./"[^>]*>');THEME=re.compile(r'<button class="theme-button" id="theme-toggle"[^>]*>')
+home_brand=BRAND.search(html).group(0);home_theme=THEME.search(html).group(0)
 for name in ('quick-reference.html',):
     path=ROOT/'site'/name;text=path.read_text(encoding='utf-8')
     synced,n=MARK.subn(home_mark,text)
     if n<1: raise RuntimeError(f'{name}: no brand mark to sync')
+    # The brand link and theme button tags (their accessible names) come from the homepage too.
+    synced,b=BRAND.subn(home_brand,synced);synced,t=THEME.subn(home_theme,synced)
+    if b!=1 or t!=1: raise RuntimeError(f'{name}: brand link or theme button not found')
     path.write_text(synced,encoding='utf-8',newline='\n')
 
 print(f'Built portal: {len(courses)} course cards, {len(resources["resources"])} reference links, {len(library["sources"])} open sources, {math_count} math concepts, 3 standalone pages.')

@@ -28,9 +28,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="container nav-row">
-<a class="brand" href="./" aria-label="Learning Lab home"><span class="brand-mark">RHH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
+<a class="brand" href="./"><span class="brand-mark">RHH<span>.</span></span><span class="brand-label"><strong>LEARNING LAB</strong><small>RHHanson / UMD</small></span></a>
 <nav class="site-nav" aria-label="Primary"><a href="./#courses">Courses</a><a href="./math/">Math Concepts</a><a href="./resources.html">Learning Resources</a><a href="./open-library.html">Open Library</a><a href="./quick-reference.html" aria-current="page">Quick Reference</a><a href="./about.html">About</a></nav>
-<div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button></div>
+<div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Dark theme: switch to light" title="Dark theme: switch to light" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">&#9790;</span><span class="theme-label">Dark</span></button></div>
 </div></header>
 <main id="main" class="container">
 <section class="reference-hero"><div class="section-label">SHARED TOOLBOX / FIELD NOTES</div><h1>Forgot how?<br><em style="font-style:normal;color:var(--mint)">Start here.</em></h1><p>A practical recall guide for techniques that are easy to forget between courses. Each reminder includes the key procedure, a small check or example, and a route back to a fuller reference.</p></section>
@@ -99,7 +99,7 @@ for x, y in zip(xs, ys):
 const root=document.documentElement, toggle=document.getElementById('theme-toggle');
 let saved=null;try{saved=localStorage.getItem('learning-lab-theme')}catch{}
 root.dataset.theme=saved==='light'?'light':'dark';
-function updateTheme(){const dark=root.dataset.theme==='dark';toggle.querySelector('.theme-symbol').textContent=dark?'☾':'☀';toggle.querySelector('.theme-label').textContent=dark?'Dark':'Light';toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');toggle.setAttribute('aria-pressed',String(dark))}
+function updateTheme(){const dark=root.dataset.theme==='dark';toggle.querySelector('.theme-symbol').textContent=dark?'☾':'☀';toggle.querySelector('.theme-label').textContent=dark?'Dark':'Light';toggle.setAttribute('aria-label',dark?'Dark theme: switch to light':'Light theme: switch to dark');toggle.setAttribute('title',dark?'Dark theme: switch to light':'Light theme: switch to dark');toggle.setAttribute('aria-pressed',String(dark))}
 updateTheme();
 toggle.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('learning-lab-theme',root.dataset.theme)}catch{}updateTheme()});
 const search=document.getElementById('quick-search'),sections=[...document.querySelectorAll('.quick-section')],cards=[...document.querySelectorAll('.reminder')],count=document.getElementById('quick-count'),empty=document.getElementById('no-results');
