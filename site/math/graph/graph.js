@@ -13,17 +13,28 @@ async function init() {
   const index = buildIndex(data), subjects = new Map(data.subjects.map(s => [s.id, s]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const [, , VW, VH] = data.viewBox;
-  const base = new Map(data.vertices.map(v => [v.id, {x: v.x, y: v.y}]));
+  // A container taller than wide (phones) gets the layout transposed, so the graph fills it instead of a flat band.
+  // Transposing keeps every distance, so the build's minimum spacing still holds.
+  let portrait = false;
+  const oriented = () => new Map(data.vertices.map(v => [v.id, portrait ? {x: v.y, y: v.x} : {x: v.x, y: v.y}]));
+  let base = oriented();
   let positions = new Map([...base].map(([id, p]) => [id, {...p}]));
   const filter = createFilter(data);
   const state = {selected: null, focus: null, path: null, hood: 0};
   let view = {x: 0, y: 0, k: 1};
-  // The SVG's coordinate box follows the shape of its container (VW wide), so fitting and zooming use the whole area.
+  // The SVG's coordinate box follows the shape of its container, so fitting and zooming use the whole area. Returns
+  // true when the orientation flipped (the caller then refits).
   const vb = {w: VW, h: VH};
   function syncBox() {
     const r = svg.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) vb.h = VW * r.height / r.width;
+    let flipped = false;
+    if (r.width > 0 && r.height > 0) {
+      const tall = r.height > r.width;
+      if (tall !== portrait) { portrait = tall; base = oriented(); positions = new Map([...base].map(([id, p]) => [id, {...p}])); flipped = true; }
+      vb.w = portrait ? VH : VW; vb.h = vb.w * r.height / r.width;
+    }
     svg.setAttribute('viewBox', `0 0 ${vb.w} ${vb.h}`);
+    return flipped;
   }
 
   // ---- build the interactive SVG in place of the static one ----
@@ -45,7 +56,7 @@ async function init() {
     c.dataset.id = v.id;
     vertexLayer.append(c); vertexEls.set(v.id, c);
     const t = document.createElementNS(NS, 'text');
-    t.setAttribute('class', 'vertex-label'); t.textContent = v.title;
+    t.setAttribute('class', 'vertex-label'); t.dataset.id = v.id; t.textContent = v.title;
     labelLayer.append(t); labelEls.set(v.id, t);
   }
   svg.setAttribute('tabindex', '0');
@@ -119,25 +130,34 @@ async function init() {
   let labelFrame = 0;
   function scheduleLabels() { if (!labelFrame) labelFrame = requestAnimationFrame(() => { labelFrame = 0; placeLabels(); }); }
   function placeLabels() {
-    // Labels: the 15 best-connected concepts, plus the hovered or focused one, the selection, their neighbours and the
-    // path; every label once zoomed in past 1.5x.
-    const unit = pxPerUnit(), font = 12 / unit, zoomed = view.k >= 1.5, gap = 3 / unit, pad = 4 / unit;
-    // The part of the graph inside the view box, in graph units: labels are kept inside it.
+    // Labels in priority order: the selection, the path, the hovered or focused concept, their neighbours, then the
+    // best-connected concepts (15, or 7 on screens under 600 px; all once zoomed past 1.5x). With a selection or path
+    // active, only those concepts and their neighbours are labelled, at any zoom. A label whose box would overlap one
+    // already placed is left out. Runs after every zoom, pan, selection and filter change.
+    const unit = pxPerUnit(), gap = 3 / unit, pad = 4 / unit, zoomed = view.k >= 1.5;
     const left = -view.x / view.k + pad, right = (vb.w - view.x) / view.k - pad;
-    const must = new Set([state.selected, state.focus, ...(state.path ?? [])].filter(Boolean));
-    for (const hub of [state.focus, state.selected]) if (hub) for (const i of incident.get(hub)) { const e = data.edges[i]; must.add(e.from === hub ? e.to : e.from); }
-    const order = [...visible].sort((a, b) => (must.has(b) - must.has(a)) || index.byId.get(b).degree - index.byId.get(a).degree || (a < b ? -1 : 1));
-    const limit = zoomed ? Infinity : 15, placed = [];
+    const narrow = svg.getBoundingClientRect().width < 600, degree = id => index.byId.get(id).degree;
+    const tier = new Map(), add = (id, t) => { if (id && visible.has(id) && !(tier.get(id) <= t)) tier.set(id, t); };
+    add(state.selected, 0); for (const id of state.path ?? []) add(id, 1); add(state.focus, 2);
+    for (const [hub, t] of [[state.selected, 3], [state.focus, 4]]) if (hub) for (const i of incident.get(hub)) { const e = data.edges[i]; add(e.from === hub ? e.to : e.from, t); }
+    const first = [...tier.keys()].sort((a, b) => tier.get(a) - tier.get(b) || degree(b) - degree(a) || (a < b ? -1 : 1));
+    const restricted = !!(state.selected || state.path);
+    const rest = restricted ? [] : [...visible].filter(id => !tier.has(id)).sort((a, b) => degree(b) - degree(a) || (a < b ? -1 : 1));
+    const limit = zoomed ? Infinity : narrow ? 7 : 15;
     for (const label of labelEls.values()) label.classList.remove('is-shown');
+    const placed = [];
+    const place = id => {
+      const p = positions.get(id), r = radius(index.byId.get(id)), label = labelEls.get(id);
+      label.classList.add('is-shown');
+      const start = labelStart(p.x, r, label.getComputedTextLength(), gap, left, right);
+      label.setAttribute('x', start);
+      const b = label.getBBox(), box = {x: b.x - 1 / unit, y: b.y, w: b.width + 2 / unit, h: b.height};
+      if (placed.some(q => box.x < q.x + q.w && q.x < box.x + box.w && box.y < q.y + q.h && q.y < box.y + box.h)) { label.classList.remove('is-shown'); return false; }
+      placed.push(box); return true;
+    };
+    for (const id of first) place(id);
     let count = 0;
-    for (const id of order) {
-      if (!must.has(id) && count >= limit) break;
-      const v = index.byId.get(id), p = positions.get(id), r = radius(v);
-      const w = v.title.length * font * 0.56, start = labelStart(p.x, r, w, gap, left, right);
-      const box = {x: start - 2 / unit, y: p.y - font * 0.8, w: w + 4 / unit, h: font * 1.1};
-      if (!must.has(id) && placed.some(q => box.x < q.x + q.w && q.x < box.x + box.w && box.y < q.y + q.h && q.y < box.y + box.h)) continue;
-      placed.push(box); const label = labelEls.get(id); label.setAttribute('x', start); label.classList.add('is-shown'); count++;
-    }
+    for (const id of rest) { if (count >= limit) break; if (place(id)) count++; }
   }
 
   // ---- tooltip, announcements and panel ----
@@ -351,7 +371,7 @@ async function init() {
   }
 
   // ---- start: deep link or whole graph ----
-  addEventListener('resize', () => { syncBox(); applyView(); });
+  addEventListener('resize', () => { if (syncBox()) fitTo([...visible]); else applyView(); });
   syncBox(); renderPanel(); applyVisibility(); fitTo([...visible]);
   const q = parseQuery(location.search, index);
   if (q.from && q.to) { $('graph-from').value = index.byId.get(q.from).title; $('graph-to').value = index.byId.get(q.to).title; findPath(q.from, q.to); }
