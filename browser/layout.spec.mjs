@@ -6,3 +6,6 @@ for(const file of PAGES)test(`${file}: content alignment at 1280 px`,async({page
  expect(edges.brand).not.toBeNull();expect(edges.main).not.toBeNull();
  expect(Math.abs(edges.main-edges.brand)>1,`${file}: content boxes ${JSON.stringify(edges)}`).toBe(!!SITE.known.align[file]);
 });
+
+// Optional local-only fallback when the sandbox cannot reach the font provider. CI never sets this.
+if(process.env.LOCAL_OFFLINE_FONTS==='1'&&!process.env.GITHUB_ACTIONS)test.beforeEach(async({page})=>{await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({contentType:'text/css',body:''}));});
