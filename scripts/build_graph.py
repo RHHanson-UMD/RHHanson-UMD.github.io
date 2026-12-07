@@ -4,11 +4,17 @@ iteration count, with a weak pull toward a per-subject anchor). Python 3 standar
 from collections import deque
 import math
 
-W,H=1600,1000          # layout view box
+W,H=1800,1000          # layout view box: the shape of the full-width graph area
 MARGIN=40
 SEED=20261206
 ITERATIONS=200
 PREREQ=('strict_prerequisite','recommended_prerequisite')
+MIN_SEPARATION=2.5     # no two centres closer than this many radii of the larger circle
+
+
+def vertex_radius(degree):
+    """Circle radius in layout units, as drawn in the static picture."""
+    return 5+1.8*math.sqrt(degree)
 
 def graph_edges(catalog):
     """Edges between published concepts. Prerequisites point from the concept learned first
@@ -68,7 +74,8 @@ def _rng(seed):
     return nxt
 
 def layout(vertices,edges,subject_ids):
-    """Deterministic Fruchterman-Reingold layout with a weak pull toward each subject's anchor."""
+    """Deterministic Fruchterman-Reingold layout with a weak pull toward each subject's anchor, scaled to the view box,
+    then separated so no two centres are closer than MIN_SEPARATION radii of the larger circle."""
     n=len(vertices);index={v['id']:i for i,v in enumerate(vertices)};rand=_rng(SEED)
     cx,cy=W/2,H/2;rx,ry=W*0.36,H*0.36
     anchors={s:(cx+rx*math.cos(2*math.pi*i/len(subject_ids)-math.pi/2),cy+ry*math.sin(2*math.pi*i/len(subject_ids)-math.pi/2)) for i,s in enumerate(subject_ids)}
@@ -76,7 +83,7 @@ def layout(vertices,edges,subject_ids):
     for i,v in enumerate(vertices):
         a=anchors[v['category']];ax[i],ay[i]=a;xs[i]=a[0]+(rand()-0.5)*120;ys[i]=a[1]+(rand()-0.5)*120
     pairs=sorted({tuple(sorted((index[e['from']],index[e['to']]))) for e in edges})
-    k=math.sqrt(W*H/n)*0.6;k2=k*k;t0=W/12;pull=0.035
+    k=math.sqrt(W*H/n)*0.85;k2=k*k;t0=W/12;pull=0.035
     for it in range(ITERATIONS):
         dx_=[0.0]*n;dy_=[0.0]*n
         for i in range(n):
@@ -97,9 +104,30 @@ def layout(vertices,edges,subject_ids):
             d=math.sqrt(gx*gx+gy*gy)
             if d>0:s=min(d,t)/d;xs[i]+=gx*s;ys[i]+=gy*s
     minx,maxx,miny,maxy=min(xs),max(xs),min(ys),max(ys)
-    sx=(W-2*MARGIN)/((maxx-minx) or 1);sy=(H-2*MARGIN)/((maxy-miny) or 1);s=min(sx,sy)
-    ox=(W-(maxx-minx)*s)/2;oy=(H-(maxy-miny)*s)/2
-    return {v['id']:(round(ox+(xs[i]-minx)*s,1),round(oy+(ys[i]-miny)*s,1)) for i,v in enumerate(vertices)}
+    # Stretch each axis to the view box, so the layout fills the wide graph area instead of a narrow middle band.
+    sx=(W-2*MARGIN)/((maxx-minx) or 1);sy=(H-2*MARGIN)/((maxy-miny) or 1)
+    xs=[MARGIN+(x-minx)*sx for x in xs];ys=[MARGIN+(y-miny)*sy for y in ys]
+    separate(xs,ys,[vertex_radius(v['degree']) for v in vertices])
+    return {v['id']:(round(xs[i],1),round(ys[i],1)) for i,v in enumerate(vertices)}
+
+def separate(xs,ys,radii,rounds=400):
+    """Push overlapping pairs apart, half each way, until every pair of centres is at least MIN_SEPARATION radii of
+    the larger circle apart (plus 0.2 for rounding to one decimal), keeping centres inside the margins."""
+    n=len(xs)
+    for _ in range(rounds):
+        moved=False
+        for i in range(n):
+            for j in range(i+1,n):
+                need=MIN_SEPARATION*max(radii[i],radii[j])+0.2
+                dx=xs[j]-xs[i];dy=ys[j]-ys[i];d=math.hypot(dx,dy)
+                if d>=need-1e-6:continue
+                if d<1e-6:dx,dy,d=1.0,0.0,1.0
+                push=(need-d)/2+0.005;ux=dx/d;uy=dy/d   # a small overshoot, so settled pairs stay settled
+                xs[i]-=ux*push;ys[i]-=uy*push;xs[j]+=ux*push;ys[j]+=uy*push;moved=True
+        for i in range(n):
+            xs[i]=min(W-MARGIN,max(MARGIN,xs[i]));ys[i]=min(H-MARGIN,max(MARGIN,ys[i]))
+        if not moved:return
+    raise RuntimeError('layout: overlapping circles remain after separation')
 
 def make_graph(catalog):
     concepts=sorted((c for c in catalog['concepts'] if c['publication_status']!='planned'),key=lambda c:c['id'])
@@ -113,7 +141,7 @@ def make_graph(catalog):
     for v in vertices:v['x'],v['y']=pos[v['id']]
     counts={s['id']:0 for s in subjects}
     for c in concepts:counts[c['category']]+=1
-    return {'viewBox':[0,0,W,H],'layout':{'algorithm':'fruchterman-reingold','seed':SEED,'iterations':ITERATIONS},
+    return {'viewBox':[0,0,W,H],'layout':{'algorithm':'fruchterman-reingold','seed':SEED,'iterations':ITERATIONS,'min_separation':MIN_SEPARATION},
             'subjects':[{'id':s['id'],'name':s['name'],'slot':slot[s['id']],'count':counts[s['id']]} for s in subjects],
             'vertices':vertices,'edges':edges}
 
@@ -126,7 +154,7 @@ ROOT=Path(__file__).resolve().parents[1]
 INTRO=('Every circle is a mathematical idea; every line is a link between two ideas. Solid arrows mean one '
        'idea is usually learned first; dashed lines mean the two are related. Drag, zoom, or pick two ideas '
        'to see how they connect.')
-STATIC_LABELS=14
+STATIC_LABELS=15
 LISTS=(('needs','Needs first'),('helps','Helps to know first'),('leads','Leads to'),('related','Related'))
 
 def relation_lists(graph):
@@ -142,7 +170,7 @@ def relation_lists(graph):
 def static_svg(graph):
     """The build-time layout as a plain SVG, readable without JavaScript."""
     by={v['id']:v for v in graph['vertices']};slot={s['id']:s['slot'] for s in graph['subjects']}
-    r=lambda v:round(5+1.8*math.sqrt(v['degree']),1)
+    r=lambda v:round(vertex_radius(v['degree']),1)
     lines=[]
     for x in graph['edges']:
         a,b=by[x['from']],by[x['to']];dx,dy=b['x']-a['x'],b['y']-a['y'];d=math.hypot(dx,dy) or 1
@@ -178,20 +206,23 @@ def page_body(graph,catalog):
     titles=''.join(f'<option value="{e(v["title"],quote=True)}"></option>' for v in sorted(graph['vertices'],key=lambda v:v['title'].casefold()))
     return f'''<p class="math-breadcrumb"><a href="../">Math Concepts</a> / Concept graph</p>
 <div class="math-intro"><h1>Math concept graph</h1><p>{e(INTRO)}</p></div>
-<p><a href="../map/">Knowledge map</a> · <a href="#concepts-by-subject">Concepts by subject</a></p>
+<p><a href="#concepts-by-subject">Concepts by subject</a></p>
 <section id="graph-tools" class="graph-tools" aria-label="Graph controls" hidden>
-<div class="graph-search"><label for="graph-search">Find a concept</label><input id="graph-search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="graph-results"><ul id="graph-results" role="listbox" aria-label="Matching concepts" hidden></ul></div>
-<div><label for="graph-difficulty">Difficulty</label><select id="graph-difficulty"><option value="all">All levels</option>{''.join(f'<option value="{d}">{d.title()}</option>' for d in difficulties)}</select></div>
-<div><label for="graph-edgetype">Lines</label><select id="graph-edgetype"><option value="all">All</option><option value="prerequisites">Prerequisites</option><option value="related">Related</option></select></div>
-<div><label for="graph-hood">Show neighbourhood</label><select id="graph-hood"><option value="0">Whole graph</option><option value="1">1 step from the selection</option><option value="2">2 steps from the selection</option></select></div>
-<form id="graph-path-form" aria-label="Path between two concepts"><div><label for="graph-from">Path from</label><input id="graph-from" list="graph-titles" autocomplete="off"></div><div><label for="graph-to">to</label><input id="graph-to" list="graph-titles" autocomplete="off"></div><button type="submit">Find path</button><button type="button" id="graph-path-clear">Clear</button></form>
+<div class="graph-row">
+<div class="graph-search graph-field"><label for="graph-search">Find a concept</label><input id="graph-search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="graph-results"><ul id="graph-results" role="listbox" aria-label="Matching concepts" hidden></ul></div>
+<div class="graph-field"><label for="graph-difficulty">Difficulty</label><select id="graph-difficulty"><option value="all">All levels</option>{''.join(f'<option value="{d}">{d.title()}</option>' for d in difficulties)}</select></div>
+<div class="graph-field"><label for="graph-edgetype">Lines</label><select id="graph-edgetype"><option value="all">All</option><option value="prerequisites">Prerequisites</option><option value="related">Related</option></select></div>
+<div class="graph-field"><label for="graph-hood">Show</label><select id="graph-hood"><option value="0">Whole graph</option><option value="1">1 step from the selection</option><option value="2">2 steps from the selection</option></select></div>
+</div>
+<form id="graph-path-form" class="graph-row" aria-label="Path between two concepts"><div class="graph-field"><label for="graph-from">Path from</label><input id="graph-from" list="graph-titles" autocomplete="off"></div><div class="graph-field"><label for="graph-to">to</label><input id="graph-to" list="graph-titles" autocomplete="off"></div><button type="submit">Find path</button><button type="button" id="graph-path-clear">Clear</button></form>
 <datalist id="graph-titles">{titles}</datalist>
-<div class="graph-zoom" role="group" aria-label="Zoom and layout"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-fit">Fit</button><button type="button" id="layout-reset">Reset layout</button></div>
 </section>
 <p id="graph-status" class="graph-status" role="status" aria-live="polite"></p>
-<div class="graph-layout"><figure class="graph-figure">{static_svg(graph)}<div id="graph-tooltip" role="tooltip" hidden></div>
-<figcaption><ul id="graph-legend" class="graph-legend" aria-label="Subjects: select to show or hide">{legend}</ul><p class="graph-key">Solid arrow: usually learned first, pointing to the idea that builds on it. Dashed line: related ideas. Larger circles have more connections.</p></figcaption></figure>
-<aside id="graph-panel" class="graph-panel" aria-labelledby="graph-panel-title"><h2 id="graph-panel-title">Selected concept</h2><p>Select a circle, search for a concept, or choose two concepts to find a path between them.</p></aside></div>
+<figure id="graph-figure" class="graph-figure"><div class="graph-stage">{static_svg(graph)}
+<div class="graph-zoom" role="group" aria-label="Zoom and view" hidden><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-fit">Fit</button><button type="button" id="layout-reset">Reset layout</button><button type="button" id="graph-fullscreen" aria-pressed="false" hidden>Full screen</button></div>
+<div id="graph-tooltip" role="tooltip" hidden></div>
+<aside id="graph-panel" class="graph-panel" aria-labelledby="graph-panel-title" hidden><h2 id="graph-panel-title">Selected concept</h2></aside></div>
+<figcaption><ul id="graph-legend" class="graph-legend" aria-label="Subjects: select to show or hide">{legend}</ul><p class="graph-key">Solid arrow: usually learned first, pointing to the idea that builds on it. Dashed line: related ideas. Larger circles have more connections. Select a circle, search, or choose two concepts to find a path; details open in a card over the graph.</p></figcaption></figure>
 <noscript><p>The interactive graph needs JavaScript. The picture above shows the same layout, and every concept and connection is listed below.</p></noscript>
 {text_alternative(graph,catalog)}'''
 

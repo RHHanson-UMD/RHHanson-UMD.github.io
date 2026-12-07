@@ -7,26 +7,37 @@
 .s8{fill:var(--g8);--swatch:var(--g8)}.s9{fill:var(--g9);--swatch:var(--g9)}.s10{fill:var(--g10);--swatch:var(--g10)}.s11{fill:var(--g11);--swatch:var(--g11)}
 .s12{fill:var(--g12);--swatch:var(--g12)}.s13{fill:var(--g13);--swatch:var(--g13)}.s14{fill:var(--g14);--swatch:var(--g14)}.s15{fill:var(--g15);--swatch:var(--g15)}
 
-.graph-tools{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem 1.25rem;margin:1.5rem 0 1rem}
-.graph-tools label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.25rem}
-.graph-tools input,.graph-tools select,.graph-tools button,.graph-legend button,.graph-panel button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:.4rem;padding:.45rem .6rem;max-width:100%}
-.graph-tools button,.graph-legend button,.graph-panel button{cursor:pointer}
-.graph-tools button:hover,.graph-legend button:hover,.graph-panel button:hover{border-color:var(--mint)}
-.graph-search{position:relative;min-width:min(18rem,100%)}
-.graph-search input{width:100%}
-#graph-results{position:absolute;z-index:5;left:0;right:0;margin:.25rem 0 0;padding:.25rem;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:.4rem;max-height:18rem;overflow:auto}
+/* Controls: two compact rows above the graph (find and filters; path), labels beside their fields. */
+.graph-tools{display:flex;flex-direction:column;gap:.5rem;margin:.75rem 0 .4rem}
+.graph-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0}
+.graph-field{display:flex;align-items:center;gap:.4rem;min-width:0}
+.graph-field label{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.graph-tools input,.graph-tools select,.graph-tools button,.graph-legend button,.graph-panel button,.graph-zoom button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .55rem;max-width:100%}
+.graph-tools button,.graph-legend button,.graph-panel button,.graph-zoom button{cursor:pointer}
+.graph-tools button:hover,.graph-legend button:hover,.graph-panel button:hover,.graph-zoom button:hover{border-color:var(--mint)}
+.graph-search{position:relative}
+.graph-search input{width:min(16rem,60vw)}
+#graph-results{position:absolute;z-index:6;left:0;right:0;top:100%;min-width:16rem;margin:.25rem 0 0;padding:.25rem;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:.4rem;max-height:18rem;overflow:auto}
 #graph-results li{padding:.4rem .5rem;border-radius:.3rem;cursor:pointer}
 #graph-results li span{color:var(--muted);font-size:.8rem;margin-left:.35rem}
 #graph-results li[aria-selected="true"],#graph-results li:hover{background:var(--surface2)}
-#graph-path-form{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem}
-.graph-zoom{display:flex;flex-wrap:wrap;gap:.4rem}
+.graph-status{min-height:1.4em;color:var(--muted);font-size:.9rem;margin:.25rem 0 .4rem}
 
-.graph-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,22rem);gap:1.25rem;align-items:start}
-.graph-figure{position:relative;margin:0;min-width:0}
-#graph-svg{display:block;width:100%;height:auto;max-height:78vh;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;touch-action:none;user-select:none;-webkit-user-select:none}
+/* The graph: the full column, clamp(560px, 85vh, 900px) tall; at least 70vh on narrow screens. */
+.graph-figure{margin:0;min-width:0}
+.graph-stage{position:relative}
+#graph-svg{display:block;width:100%;height:clamp(560px,85vh,900px);background:var(--surface);border:1px solid var(--line);border-radius:.6rem;touch-action:none;user-select:none;-webkit-user-select:none}
 #graph-svg:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-.edge{stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55}
-.edge-rel{stroke-dasharray:4 4;opacity:.45}
+.graph-zoom{position:absolute;z-index:3;top:.5rem;left:.5rem;display:flex;flex-wrap:wrap;gap:.3rem}
+.graph-zoom button{padding:.2rem .5rem;font-size:.8rem;background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.graph-zoom button:focus-visible,.graph-panel button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.graph-figure:fullscreen{display:flex;flex-direction:column;background:var(--bg);padding:.5rem;overflow:auto}
+.graph-figure:fullscreen .graph-stage{flex:1;min-height:0}
+.graph-figure:fullscreen #graph-svg{height:100%}
+
+/* Lines stay faint until something is selected or hovered; then its own lines stand out and the rest fade. */
+.edge{stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.28}
+.edge-rel{stroke-dasharray:4 4;opacity:.2}
 #graph-arrow path{fill:var(--faint)}
 .vertex{stroke:var(--surface);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
 .vertex.is-selected{stroke:var(--ink);stroke-width:2.5}
@@ -34,8 +45,10 @@
 .vertex-label.is-shown,.static-label{display:inline}
 .static-label{fill:var(--ink);font-size:18px;paint-order:stroke;stroke:var(--surface);stroke-width:4px}
 .is-hidden{display:none}
-#graph-svg.has-focus .vertex:not(.is-focus):not(.is-near),#graph-svg.has-focus .edge:not(.is-near),#graph-svg.has-focus .vertex-label:not(.is-focus):not(.is-near){opacity:.15}
-#graph-svg.has-path .vertex:not(.on-path),#graph-svg.has-path .edge:not(.on-path){opacity:.15}
+#graph-svg.has-focus .vertex:not(.is-focus):not(.is-near),#graph-svg.has-focus .vertex-label:not(.is-focus):not(.is-near){opacity:.25}
+#graph-svg.has-focus .edge:not(.is-near){opacity:.1}
+#graph-svg.has-path .vertex:not(.on-path){opacity:.25}
+#graph-svg.has-path .edge:not(.on-path){opacity:.1}
 .edge.is-near,.edge.on-path{opacity:1;stroke:var(--ink)}
 .edge.on-path{stroke-width:2.5}
 .vertex.is-focus{stroke:var(--ink);stroke-width:2.5}
@@ -43,20 +56,21 @@
 #graph-tooltip strong,#graph-tooltip span{display:block}
 #graph-tooltip span:first-of-type{color:var(--muted);margin-bottom:.25rem}
 
-.graph-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;padding:0;list-style:none}
+.graph-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0;padding:0;list-style:none}
 .graph-legend button{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.3rem .55rem}
 .graph-legend button::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:var(--swatch)}
 .graph-legend button[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
 .graph-legend button:disabled{cursor:default;opacity:1;text-decoration:none}
 .graph-key{color:var(--muted);font-size:.85rem;margin:.5rem 0 0}
 
-.graph-panel{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;min-width:0;overflow-wrap:anywhere}
-.graph-panel h2{font-size:1.2rem;margin:0 0 .35rem}.graph-panel h3{font-size:.9rem;margin:1rem 0 .35rem;color:var(--muted)}
+/* Selected concept: a dismissible card over the graph's top-right corner; below the graph on narrow screens. */
+.graph-panel{position:absolute;z-index:5;top:.5rem;right:.5rem;width:min(21rem,40%);max-height:calc(100% - 1rem);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;box-shadow:0 8px 28px rgba(0,0,0,.3);overflow-wrap:anywhere}
+.graph-panel h2{font-size:1.15rem;margin:0 1.8rem .35rem 0}.graph-panel h3{font-size:.9rem;margin:1rem 0 .35rem;color:var(--muted)}
 .graph-panel ul,.graph-panel ol{margin:0;padding-left:1.1rem}.graph-panel li{margin:.25rem 0}
 .graph-panel button{padding:.15rem .45rem;font-size:.85rem;text-align:left}
+.graph-panel .graph-panel-close{position:absolute;top:.5rem;right:.5rem;padding:.1rem .45rem;font-size:1rem;line-height:1.2}
 .graph-meta{color:var(--muted);font-size:.85rem}
 .graph-open{color:var(--mint);font-weight:600}
-.graph-status{min-height:1.4em;color:var(--muted);font-size:.9rem;margin:.5rem 0}
 
 #concepts-by-subject{margin-top:2.5rem}
 #concepts-by-subject details{border-bottom:1px solid var(--line);padding:.6rem 0}
@@ -66,9 +80,9 @@
 #concepts-by-subject li p a{color:var(--ink)}
 
 @media(max-width:860px){
- .graph-layout{grid-template-columns:minmax(0,1fr)}
- #graph-svg{height:70vh;max-height:none}
- .graph-tools{align-items:stretch}
- .graph-tools>*{flex:1 1 100%}
+ #graph-svg{height:max(70vh,420px)}
+ .graph-panel{position:static;width:auto;max-height:none;margin-top:.75rem;box-shadow:none}
+ .graph-search input{width:100%}
+ .graph-search{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){.graph-tools *,.graph-legend *{transition:none}}
