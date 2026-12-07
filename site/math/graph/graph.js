@@ -18,6 +18,13 @@ async function init() {
   const filter = createFilter(data);
   const state = {selected: null, focus: null, path: null, hood: 0};
   let view = {x: 0, y: 0, k: 1};
+  // The SVG's coordinate box follows the shape of its container (VW wide), so fitting and zooming use the whole area.
+  const vb = {w: VW, h: VH};
+  function syncBox() {
+    const r = svg.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) vb.h = VW * r.height / r.width;
+    svg.setAttribute('viewBox', `0 0 ${vb.w} ${vb.h}`);
+  }
 
   // ---- build the interactive SVG in place of the static one ----
   const arrow = $('graph-arrow'), viewGroup = $('graph-view'), edgeLayer = $('graph-edges'), vertexLayer = $('graph-vertices'), labelLayer = $('graph-labels');
@@ -46,10 +53,11 @@ async function init() {
   svg.setAttribute('aria-roledescription', 'concept graph');
   svg.setAttribute('aria-label', 'Concept graph. Arrow keys move between connected concepts, Enter selects, Escape clears.');
   $('graph-tools').hidden = false;
+  document.querySelector('.graph-zoom').hidden = false;
   for (const b of document.querySelectorAll('#graph-legend button')) b.disabled = false;
 
   // ---- geometry ----
-  const pxPerUnit = () => (svg.getBoundingClientRect().width / VW) * view.k || 1;
+  const pxPerUnit = () => (svg.getBoundingClientRect().width / vb.w) * view.k || 1;
   const radius = v => (3 + 1.25 * Math.sqrt(v.degree)) / pxPerUnit();
   function placeEdge(i) {
     const e = data.edges[i], a = positions.get(e.from), b = positions.get(e.to), line = edgeEls[i];
@@ -87,7 +95,7 @@ async function init() {
     });
     for (const [id, c] of vertexEls) { c.classList.toggle('on-path', onPath.has(id)); c.classList.toggle('is-selected', id === state.selected); }
     svg.classList.toggle('has-path', !!state.path);
-    highlight(state.focus);
+    highlight(state.focus ?? state.selected);
     scheduleLabels();
   }
   function pathEdgeSet() {
@@ -111,13 +119,15 @@ async function init() {
   let labelFrame = 0;
   function scheduleLabels() { if (!labelFrame) labelFrame = requestAnimationFrame(() => { labelFrame = 0; placeLabels(); }); }
   function placeLabels() {
-    const unit = pxPerUnit(), font = 12 / unit, zoomed = view.k >= 1.8, gap = 3 / unit, pad = 4 / unit;
+    // Labels: the 15 best-connected concepts, plus the hovered or focused one, the selection, their neighbours and the
+    // path; every label once zoomed in past 1.5x.
+    const unit = pxPerUnit(), font = 12 / unit, zoomed = view.k >= 1.5, gap = 3 / unit, pad = 4 / unit;
     // The part of the graph inside the view box, in graph units: labels are kept inside it.
-    const left = -view.x / view.k + pad, right = (VW - view.x) / view.k - pad;
+    const left = -view.x / view.k + pad, right = (vb.w - view.x) / view.k - pad;
     const must = new Set([state.selected, state.focus, ...(state.path ?? [])].filter(Boolean));
-    if (state.focus) for (const i of incident.get(state.focus)) { const e = data.edges[i]; must.add(e.from === state.focus ? e.to : e.from); }
+    for (const hub of [state.focus, state.selected]) if (hub) for (const i of incident.get(hub)) { const e = data.edges[i]; must.add(e.from === hub ? e.to : e.from); }
     const order = [...visible].sort((a, b) => (must.has(b) - must.has(a)) || index.byId.get(b).degree - index.byId.get(a).degree || (a < b ? -1 : 1));
-    const limit = zoomed ? Infinity : 28, placed = [];
+    const limit = zoomed ? Infinity : 15, placed = [];
     for (const label of labelEls.values()) label.classList.remove('is-shown');
     let count = 0;
     for (const id of order) {
@@ -145,16 +155,22 @@ async function init() {
     tip.style.top = `${sy + 14 + h > box.height ? Math.max(4, sy - h - 12) : sy + 14}px`;
   }
   function setFocus(id, announce = false) {
-    state.focus = id; highlight(id); showTip(id);
+    state.focus = id; highlight(id ?? state.selected); showTip(id);
     if (announce && id) { const v = index.byId.get(id); status.textContent = `${v.title}, ${subjectName(v)}, ${countOf(v.degree, 'connection')}. Enter selects.`; }
   }
   const LISTS = [['needs', 'Needs first'], ['helps', 'Helps to know first'], ['leads', 'Leads to'], ['related', 'Related']];
   function renderPanel() {
     const id = state.selected;
-    if (!id) { panel.innerHTML = '<h2 id="graph-panel-title">Selected concept</h2><p>Select a circle, search for a concept, or choose two concepts to find a path between them.</p>'; renderPath(); return; }
+    const close = '<button type="button" class="graph-panel-close" aria-label="Close details">×</button>';
+    if (!id) {
+      panel.hidden = !state.pathEnds;
+      panel.innerHTML = state.pathEnds ? `${close}<h2 id="graph-panel-title">Path</h2>` : '<h2 id="graph-panel-title">Selected concept</h2>';
+      renderPath(); return;
+    }
+    panel.hidden = false;
     const v = index.byId.get(id), lists = index.lists.get(id);
     const block = ([key, label]) => lists[key].length ? `<h3>${label}</h3><ul>${lists[key].map(n => `<li><button type="button" data-select="${n}">${esc(index.byId.get(n).title)}</button></li>`).join('')}</ul>` : '';
-    panel.innerHTML = `<h2 id="graph-panel-title">${esc(v.title)}</h2><p class="graph-meta">${esc(subjectName(v))} · ${esc(v.difficulty[0].toUpperCase() + v.difficulty.slice(1))}</p><p>${esc(v.summary)}</p>${LISTS.map(block).join('')}<p><a class="graph-open" href="${esc(v.url)}">Open concept page</a></p><div id="graph-path-result"></div>`;
+    panel.innerHTML = `${close}<h2 id="graph-panel-title">${esc(v.title)}</h2><p class="graph-meta">${esc(subjectName(v))} · ${esc(v.difficulty[0].toUpperCase() + v.difficulty.slice(1))}</p><p>${esc(v.summary)}</p>${LISTS.map(block).join('')}<p><a class="graph-open" href="${esc(v.url)}">Open concept page</a></p><div id="graph-path-result"></div>`;
     renderPath();
   }
   function renderPath() {
@@ -185,7 +201,10 @@ async function init() {
     status.textContent = state.path ? `Path from ${a} to ${b}: ${countOf(state.path.length - 1, 'step')}.` : `No connection in the catalog yet between ${a} and ${b}.`;
     if (state.path) fitTo(state.path);
   }
-  panel.addEventListener('click', ev => { const b = ev.target.closest('[data-select]'); if (b) select(b.dataset.select, {centre: true}); });
+  panel.addEventListener('click', ev => {
+    if (ev.target.closest('.graph-panel-close')) { panel.hidden = true; status.textContent = 'Details closed.'; svg.focus(); return; }
+    const b = ev.target.closest('[data-select]'); if (b) select(b.dataset.select, {centre: true});
+  });
 
   // ---- view: zoom, pan, fit ----
   function zoomAt(factor, cx, cy) {
@@ -194,17 +213,22 @@ async function init() {
     applyView();
   }
   function toUser(clientX, clientY) { const pt = new DOMPoint(clientX, clientY).matrixTransform(svg.getScreenCTM().inverse()); return {x: pt.x, y: pt.y}; }
+  // Width of the graph not covered by the details card, in graph units (the card overlays the right side when wide).
+  function usableWidth() {
+    if (panel.hidden || getComputedStyle(panel).position !== 'absolute') return vb.w;
+    return vb.w * Math.max(0.45, 1 - (panel.offsetWidth + 16) / svg.getBoundingClientRect().width);
+  }
   function fitTo(ids) {
     const pts = ids.map(id => positions.get(id));
     if (!pts.length) return;
     const minx = Math.min(...pts.map(p => p.x)), maxx = Math.max(...pts.map(p => p.x)), miny = Math.min(...pts.map(p => p.y)), maxy = Math.max(...pts.map(p => p.y));
-    const k = Math.min(6, Math.max(0.4, Math.min((VW - 80) / ((maxx - minx) || 1), (VH - 80) / ((maxy - miny) || 1))));
-    view = {k, x: VW / 2 - k * (minx + maxx) / 2, y: VH / 2 - k * (miny + maxy) / 2};
+    const uw = usableWidth(), k = Math.min(6, Math.max(0.4, Math.min((uw - 80) / ((maxx - minx) || 1), (vb.h - 80) / ((maxy - miny) || 1))));
+    view = {k, x: uw / 2 - k * (minx + maxx) / 2, y: vb.h / 2 - k * (miny + maxy) / 2};
     applyView();
   }
-  function centreOn(id) { const p = positions.get(id), k = Math.max(view.k, 1.8); view = {k, x: VW / 2 - k * p.x, y: VH / 2 - k * p.y}; applyView(); }
-  $('zoom-in').addEventListener('click', () => zoomAt(1.3, VW / 2, VH / 2));
-  $('zoom-out').addEventListener('click', () => zoomAt(1 / 1.3, VW / 2, VH / 2));
+  function centreOn(id) { const p = positions.get(id), k = Math.max(view.k, 1.8); view = {k, x: usableWidth() / 2 - k * p.x, y: vb.h / 2 - k * p.y}; applyView(); }
+  $('zoom-in').addEventListener('click', () => zoomAt(1.3, vb.w / 2, vb.h / 2));
+  $('zoom-out').addEventListener('click', () => zoomAt(1 / 1.3, vb.w / 2, vb.h / 2));
   $('zoom-fit').addEventListener('click', () => fitTo([...visible]));
   $('layout-reset').addEventListener('click', () => { positions = new Map([...base].map(([id, p]) => [id, {...p}])); fitTo([...visible]); status.textContent = 'Layout reset.'; });
   svg.addEventListener('wheel', ev => { ev.preventDefault(); const p = toUser(ev.clientX, ev.clientY); zoomAt(Math.exp(-ev.deltaY * 0.0015), p.x, p.y); }, {passive: false});
@@ -273,8 +297,8 @@ async function init() {
       if (next) setFocus(next, true); else status.textContent = 'No connected concept in that direction.';
     } else if ((ev.key === 'Enter' || ev.key === ' ') && state.focus) { ev.preventDefault(); select(state.focus); }
     else if (ev.key === 'Escape') { state.pathEnds = null; state.path = null; setFocus(null); select(null); }
-    else if (ev.key === '+' || ev.key === '=') zoomAt(1.3, VW / 2, VH / 2);
-    else if (ev.key === '-') zoomAt(1 / 1.3, VW / 2, VH / 2);
+    else if (ev.key === '+' || ev.key === '=') zoomAt(1.3, vb.w / 2, vb.h / 2);
+    else if (ev.key === '-') zoomAt(1 / 1.3, vb.w / 2, vb.h / 2);
   });
 
   // ---- search ----
@@ -314,9 +338,21 @@ async function init() {
   });
   $('graph-path-clear').addEventListener('click', () => { $('graph-from').value = ''; $('graph-to').value = ''; state.pathEnds = null; state.path = null; renderPanel(); applyVisibility(); updateUrl(); status.textContent = 'Path cleared.'; });
 
+  // ---- full screen: the graph and its controls; Escape leaves (browser default) ----
+  const figure = $('graph-figure'), full = $('graph-fullscreen');
+  if (document.fullscreenEnabled && figure.requestFullscreen) {
+    full.hidden = false;
+    full.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else figure.requestFullscreen().catch(() => { status.textContent = 'Full screen is not available here.'; }); });
+    document.addEventListener('fullscreenchange', () => {
+      const on = document.fullscreenElement === figure;
+      full.textContent = on ? 'Exit full screen' : 'Full screen'; full.setAttribute('aria-pressed', String(on));
+      syncBox(); fitTo([...visible]);
+    });
+  }
+
   // ---- start: deep link or whole graph ----
-  addEventListener('resize', () => applyView());
-  renderPanel(); applyView(); applyVisibility();
+  addEventListener('resize', () => { syncBox(); applyView(); });
+  syncBox(); renderPanel(); applyVisibility(); fitTo([...visible]);
   const q = parseQuery(location.search, index);
   if (q.from && q.to) { $('graph-from').value = index.byId.get(q.from).title; $('graph-to').value = index.byId.get(q.to).title; findPath(q.from, q.to); }
   else if (q.concept) select(q.concept, {centre: true});

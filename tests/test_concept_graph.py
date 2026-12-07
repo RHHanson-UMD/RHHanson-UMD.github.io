@@ -75,6 +75,16 @@ class ConceptGraphTests(unittest.TestCase):
             self.assertTrue(math.isfinite(v['x']) and math.isfinite(v['y']))
             self.assertTrue(0<=v['x']<=w and 0<=v['y']<=h,v['id'])
 
+    def test_layout_keeps_circles_apart(self):
+        # No two centres closer than MIN_SEPARATION radii of the larger circle, in the committed layout.
+        vs=self.graph['vertices'];worst=None
+        for i,a in enumerate(vs):
+            for b in vs[i+1:]:
+                d=math.hypot(a['x']-b['x'],a['y']-b['y']);need=bg.MIN_SEPARATION*max(bg.vertex_radius(a['degree']),bg.vertex_radius(b['degree']))
+                if worst is None or d/need<worst[0]:worst=(d/need,a['id'],b['id'])
+        self.assertGreaterEqual(worst[0],1,worst)
+        self.assertEqual(self.graph['layout']['min_separation'],bg.MIN_SEPARATION)
+
     def test_shortest_paths_are_shortest_and_match_graph_core(self):
         for a,b in PAIRS:
             path=bg.shortest_path(self.adj,a,b)
