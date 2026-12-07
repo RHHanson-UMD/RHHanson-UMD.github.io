@@ -25,6 +25,17 @@ python -m http.server 8000 -d site
 
 Visit http://localhost:8000/.
 
+## Weekly link check
+
+The Monday 09:00 UTC scheduled workflow (or manual dispatch after merge) checks
+outside links with a polite standard-library client and maintains one
+`link-check` issue for broken links. It never runs on PRs or pushes and never
+blocks deployment. Unverified and redirected URLs are reported separately.
+Run `python3 scripts/check_external_links.py --report report.md --json result.json`
+for a network report, or add `--offline-fixtures tests/fixtures/link_check` for a
+fully offline dry run. Normal runs exit zero; `--strict` fails on broken links.
+The header-only `scripts/link_check_ignore.txt` accepts explicit URL prefixes.
+
 ## Deployment
 
 This repository deploys with GitHub Actions. On GitHub choose Settings > Pages >
