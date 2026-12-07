@@ -98,4 +98,13 @@ math_page,math_data=build_math(html)
 from build_graph import build_graph
 concept_graph=build_graph(math_data,math_page)
 print(f'Built concept graph: {len(concept_graph["vertices"])} concepts, {len(concept_graph["edges"])} connections.')
+# Hand-written pages keep their own body but take the brand mark from the homepage, so the mark has one source.
+MARK=re.compile(r'<span class="brand-mark">[^<]*<span>\.</span></span>')
+home_mark=MARK.search(html).group(0)
+for name in ('quick-reference.html',):
+    path=ROOT/'site'/name;text=path.read_text(encoding='utf-8')
+    synced,n=MARK.subn(home_mark,text)
+    if n<1: raise RuntimeError(f'{name}: no brand mark to sync')
+    path.write_text(synced,encoding='utf-8',newline='\n')
+
 print(f'Built portal: {len(courses)} course cards, {len(resources["resources"])} reference links, {len(library["sources"])} open sources, {math_count} math concepts, 3 standalone pages.')
