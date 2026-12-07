@@ -83,6 +83,18 @@
   ],
   "edges": [
     {
+      "from": "all-pairs-shortest-paths",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "all-pairs-shortest-paths",
+      "to": "single-source-shortest-paths",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "allpass-minimum-phase",
       "to": "ar-ma-arma-models",
       "type": "related",
@@ -173,6 +185,18 @@
       "why": ""
     },
     {
+      "from": "approximation-algorithms",
+      "to": "minimum-spanning-trees",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "approximation-algorithms",
+      "to": "np-completeness-reductions",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "ar-ma-arma-models",
       "to": "allpass-minimum-phase",
       "type": "related",
@@ -241,6 +265,30 @@
     {
       "from": "arithmetic-geometric-sequences",
       "to": "series-and-sums",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "arithmetic-geometric-sequences",
+      "to": "summation-bounds",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "asymptotic-notation",
+      "to": "limits-of-functions",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "asymptotic-notation",
+      "to": "master-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "asymptotic-notation",
+      "to": "summation-bounds",
       "type": "related",
       "why": ""
     },
@@ -691,6 +739,12 @@
     {
       "from": "comparison-sorting-lower-bound",
       "to": "combinatorics",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "comparison-sorting-lower-bound",
+      "to": "randomized-quicksort-select",
       "type": "related",
       "why": ""
     },
@@ -1499,6 +1553,18 @@
       "why": ""
     },
     {
+      "from": "divide-and-conquer",
+      "to": "master-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "divide-and-conquer",
+      "to": "recurrence-substitution-recursion-tree",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "double-integrals",
       "to": "polar-coordinates",
       "type": "related",
@@ -1518,6 +1584,12 @@
     },
     {
       "from": "dynamic-programming",
+      "to": "all-pairs-shortest-paths",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
       "to": "complexity-analysis",
       "type": "related",
       "why": ""
@@ -1525,6 +1597,12 @@
     {
       "from": "dynamic-programming",
       "to": "graph-traversal",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "dynamic-programming",
+      "to": "greedy-exchange-argument",
       "type": "related",
       "why": ""
     },
@@ -2363,6 +2441,18 @@
       "why": ""
     },
     {
+      "from": "greedy-exchange-argument",
+      "to": "dynamic-programming",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "greedy-exchange-argument",
+      "to": "minimum-spanning-trees",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "greens-theorem",
       "to": "double-integrals",
       "type": "strict_prerequisite",
@@ -2556,6 +2646,18 @@
     },
     {
       "from": "independence",
+      "to": "probability-axioms",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "indicator-random-variables",
+      "to": "expectation",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "indicator-random-variables",
       "to": "probability-axioms",
       "type": "strict_prerequisite",
       "why": ""
@@ -3102,6 +3204,12 @@
     },
     {
       "from": "limits-of-functions",
+      "to": "asymptotic-notation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "limits-of-functions",
       "to": "sequences-limits",
       "type": "related",
       "why": ""
@@ -3305,6 +3413,18 @@
       "why": ""
     },
     {
+      "from": "loop-invariants",
+      "to": "mathematical-induction",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "loop-invariants",
+      "to": "proof-techniques",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "lti-filtering-random-processes",
       "to": "autocorrelation",
       "type": "related",
@@ -3402,7 +3522,25 @@
     },
     {
       "from": "master-theorem",
+      "to": "asymptotic-notation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "master-theorem",
+      "to": "divide-and-conquer",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "master-theorem",
       "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "master-theorem",
+      "to": "recurrence-substitution-recursion-tree",
       "type": "related",
       "why": ""
     },
@@ -3452,6 +3590,12 @@
       "from": "matched-filter",
       "to": "discrete-convolution",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "mathematical-induction",
+      "to": "loop-invariants",
+      "type": "related",
       "why": ""
     },
     {
@@ -3648,7 +3792,19 @@
     },
     {
       "from": "minimum-spanning-trees",
+      "to": "approximation-algorithms",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "minimum-spanning-trees",
       "to": "complexity-analysis",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "minimum-spanning-trees",
+      "to": "greedy-exchange-argument",
       "type": "related",
       "why": ""
     },
@@ -3896,6 +4052,12 @@
       "from": "newton-method",
       "to": "hessian",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "np-completeness-reductions",
+      "to": "approximation-algorithms",
+      "type": "related",
       "why": ""
     },
     {
@@ -4560,6 +4722,12 @@
     },
     {
       "from": "proof-techniques",
+      "to": "loop-invariants",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "proof-techniques",
       "to": "predicate-logic-quantifiers",
       "type": "strict_prerequisite",
       "why": ""
@@ -4709,6 +4877,18 @@
       "why": ""
     },
     {
+      "from": "randomized-quicksort-select",
+      "to": "comparison-sorting-lower-bound",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "randomized-quicksort-select",
+      "to": "indicator-random-variables",
+      "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
       "from": "rational-functions-asymptotes",
       "to": "polynomial-division-roots",
       "type": "strict_prerequisite",
@@ -4776,8 +4956,38 @@
     },
     {
       "from": "recurrence-relations",
+      "to": "recurrence-substitution-recursion-tree",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-relations",
       "to": "series-and-sums",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "recurrence-substitution-recursion-tree",
+      "to": "divide-and-conquer",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-substitution-recursion-tree",
+      "to": "master-theorem",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-substitution-recursion-tree",
+      "to": "recurrence-relations",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "recurrence-substitution-recursion-tree",
+      "to": "summation-bounds",
+      "type": "related",
       "why": ""
     },
     {
@@ -5039,6 +5249,12 @@
       "why": ""
     },
     {
+      "from": "series-and-sums",
+      "to": "summation-bounds",
+      "type": "related",
+      "why": ""
+    },
+    {
       "from": "series-convergence-tests",
       "to": "improper-integrals",
       "type": "related",
@@ -5108,6 +5324,12 @@
       "from": "sigma-fields-measurability",
       "to": "set-theory",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "single-source-shortest-paths",
+      "to": "all-pairs-shortest-paths",
+      "type": "related",
       "why": ""
     },
     {
@@ -5486,6 +5708,30 @@
       "from": "subgradients-proximal",
       "to": "gradient",
       "type": "strict_prerequisite",
+      "why": ""
+    },
+    {
+      "from": "summation-bounds",
+      "to": "arithmetic-geometric-sequences",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "summation-bounds",
+      "to": "asymptotic-notation",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "summation-bounds",
+      "to": "recurrence-substitution-recursion-tree",
+      "type": "related",
+      "why": ""
+    },
+    {
+      "from": "summation-bounds",
+      "to": "series-and-sums",
+      "type": "related",
       "why": ""
     },
     {
@@ -6030,6 +6276,9 @@
     }
   ],
   "learning_paths": {
+    "all-pairs-shortest-paths": [
+      "all-pairs-shortest-paths"
+    ],
     "allpass-minimum-phase": [
       "z-transform",
       "allpass-minimum-phase"
@@ -6052,6 +6301,9 @@
       "mean-value-theorem",
       "curve-sketching-extrema",
       "applied-optimization"
+    ],
+    "approximation-algorithms": [
+      "approximation-algorithms"
     ],
     "ar-ma-arma-models": [
       "discrete-convolution",
@@ -6082,6 +6334,9 @@
     ],
     "arithmetic-geometric-sequences": [
       "arithmetic-geometric-sequences"
+    ],
+    "asymptotic-notation": [
+      "asymptotic-notation"
     ],
     "autocorrelation": [
       "expectation",
@@ -6307,6 +6562,9 @@
       "greens-theorem",
       "divergence-stokes-theorems"
     ],
+    "divide-and-conquer": [
+      "divide-and-conquer"
+    ],
     "double-integrals": [
       "riemann-sums-definite-integral",
       "double-integrals"
@@ -6476,6 +6734,9 @@
       "complexity-analysis",
       "graph-traversal"
     ],
+    "greedy-exchange-argument": [
+      "greedy-exchange-argument"
+    ],
     "greens-theorem": [
       "gradient",
       "real-numbers-absolute-value",
@@ -6525,6 +6786,12 @@
       "set-theory",
       "probability-axioms",
       "independence"
+    ],
+    "indicator-random-variables": [
+      "expectation",
+      "set-theory",
+      "probability-axioms",
+      "indicator-random-variables"
     ],
     "inner-product-spaces": [
       "inner-product-spaces"
@@ -6701,6 +6968,9 @@
     "logarithm-rules": [
       "exponent-rules",
       "logarithm-rules"
+    ],
+    "loop-invariants": [
+      "loop-invariants"
     ],
     "lti-filtering-random-processes": [
       "discrete-convolution",
@@ -7016,6 +7286,13 @@
       "laws-of-large-numbers-clt",
       "random-walks"
     ],
+    "randomized-quicksort-select": [
+      "expectation",
+      "set-theory",
+      "probability-axioms",
+      "indicator-random-variables",
+      "randomized-quicksort-select"
+    ],
     "rational-functions-asymptotes": [
       "real-numbers-absolute-value",
       "linear-equations-inequalities",
@@ -7031,6 +7308,9 @@
     "recurrence-relations": [
       "series-and-sums",
       "recurrence-relations"
+    ],
+    "recurrence-substitution-recursion-tree": [
+      "recurrence-substitution-recursion-tree"
     ],
     "related-rates": [
       "derivative-rules",
@@ -7170,6 +7450,9 @@
       "gradient",
       "convexity",
       "subgradients-proximal"
+    ],
+    "summation-bounds": [
+      "summation-bounds"
     ],
     "sums-of-random-variables": [
       "conditional-probability",
@@ -7313,6 +7596,14 @@
   },
   "nodes": [
     {
+      "category": "graph-theory-algorithms",
+      "id": "all-pairs-shortest-paths",
+      "kind": "concept",
+      "summary": "All-pairs shortest-path algorithms compute distances for every ordered vertex pair; dynamic programming and potential reweighting handle negative edges when no negative cycle exists.",
+      "title": "All-pairs shortest paths",
+      "url": "../all-pairs-shortest-paths/"
+    },
+    {
       "category": "signals-systems",
       "id": "allpass-minimum-phase",
       "kind": "concept",
@@ -7353,6 +7644,14 @@
       "url": "../applied-optimization/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "approximation-algorithms",
+      "kind": "concept",
+      "summary": "An approximation algorithm returns a feasible solution with an objective provably within a specified factor of the optimum on every valid instance.",
+      "title": "Approximation algorithms",
+      "url": "../approximation-algorithms/"
+    },
+    {
       "category": "stochastic-processes",
       "id": "ar-ma-arma-models",
       "kind": "concept",
@@ -7383,6 +7682,14 @@
       "summary": "Arithmetic sequences have a constant difference; geometric sequences have a constant ratio and a convergent infinite sum only under a magnitude restriction.",
       "title": "Arithmetic and geometric sequences",
       "url": "../arithmetic-geometric-sequences/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "asymptotic-notation",
+      "kind": "concept",
+      "summary": "Asymptotic notation compares eventually nonnegative functions by growth for all sufficiently large inputs, using explicit constants and thresholds.",
+      "title": "Asymptotic notation",
+      "url": "../asymptotic-notation/"
     },
     {
       "category": "stochastic-processes",
@@ -7751,6 +8058,14 @@
       "summary": "The divergence theorem converts closed-surface flux into a volume integral; Stokes converts boundary circulation into oriented surface curl flux.",
       "title": "Divergence and Stokes theorems",
       "url": "../divergence-stokes-theorems/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "divide-and-conquer",
+      "kind": "concept",
+      "summary": "Divide and conquer solves smaller instances recursively and combines the results; child sizes and the combine cost determine the recurrence.",
+      "title": "Divide and conquer",
+      "url": "../divide-and-conquer/"
     },
     {
       "category": "calculus",
@@ -8149,6 +8464,14 @@
       "url": "../graph-traversal/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "greedy-exchange-argument",
+      "kind": "concept",
+      "summary": "A greedy exchange argument replaces part of an optimum with a local choice without worsening quality, then applies optimal substructure to the remaining problem.",
+      "title": "Greedy exchange arguments",
+      "url": "../greedy-exchange-argument/"
+    },
+    {
       "category": "calculus",
       "id": "greens-theorem",
       "kind": "concept",
@@ -8211,6 +8534,14 @@
       "summary": "Check joint factorization at the right level of information.",
       "title": "Independence and conditional independence",
       "url": "../independence/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "indicator-random-variables",
+      "kind": "concept",
+      "summary": "An indicator turns an event into a zero-or-one variable, letting a count become a sum whose expectation is evaluated one event at a time.",
+      "title": "Indicator random variables",
+      "url": "../indicator-random-variables/"
     },
     {
       "category": "linear-algebra",
@@ -8475,6 +8806,14 @@
       "summary": "Convert multiplication into addition with explicit positive-argument domains.",
       "title": "Logarithm rules",
       "url": "../logarithm-rules/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "loop-invariants",
+      "kind": "concept",
+      "summary": "A loop invariant is a statement at a chosen program point that connects initialization, each update and the exit condition to correctness.",
+      "title": "Loop invariants",
+      "url": "../loop-invariants/"
     },
     {
       "category": "stochastic-processes",
@@ -8925,6 +9264,14 @@
       "url": "../random-walks/"
     },
     {
+      "category": "graph-theory-algorithms",
+      "id": "randomized-quicksort-select",
+      "kind": "concept",
+      "summary": "Random pivot choices give expected performance bounds for every fixed input, while an unlucky choice sequence can still cause quadratic work.",
+      "title": "Randomized quicksort and selection",
+      "url": "../randomized-quicksort-select/"
+    },
+    {
       "category": "algebra",
       "id": "rational-functions-asymptotes",
       "kind": "concept",
@@ -8947,6 +9294,14 @@
       "summary": "Expand recursive definitions with base cases, level costs, and inductive verification.",
       "title": "Recurrence relations",
       "url": "../recurrence-relations/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "recurrence-substitution-recursion-tree",
+      "kind": "concept",
+      "summary": "A recursion tree sums work by levels, while substitution proves a candidate bound by induction with constants and base cases chosen to survive the recurrence.",
+      "title": "Substitution and recursion trees",
+      "url": "../recurrence-substitution-recursion-tree/"
     },
     {
       "category": "calculus",
@@ -9163,6 +9518,14 @@
       "summary": "A subgradient supports a convex function from below.",
       "title": "Subgradients and proximal steps",
       "url": "../subgradients-proximal/"
+    },
+    {
+      "category": "graph-theory-algorithms",
+      "id": "summation-bounds",
+      "kind": "concept",
+      "summary": "Summation bounds estimate accumulated costs through exact identities, integral comparison and splits into ranges where different terms dominate.",
+      "title": "Summation bounds",
+      "url": "../summation-bounds/"
     },
     {
       "category": "probability",
