@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildIndex, createFilter, vertexVisible, edgeVisible, neighbourhood, shortestPath, search, parseQuery, toQuery,
-  neighbourInDirection, relaxStep} from '../site/math/graph/graph-core.mjs';
+  neighbourInDirection, relaxStep, countOf, labelStart} from '../site/math/graph/graph-core.mjs';
 
 // a -> b -> c (prerequisites), c ~ d (related), e isolated
 const fixture = {
@@ -102,4 +102,27 @@ test('generated graph data is consistent', () => {
   assert.equal(i.byId.size, data.vertices.length);
   assert.equal(data.subjects.length, 16);
   for (const v of data.vertices) assert.equal(i.adjacent.get(v.id).length, v.degree, v.id);
+});
+
+test('counts are pluralised properly', () => {
+  assert.equal(countOf(1, 'step'), '1 step');
+  assert.equal(countOf(0, 'step'), '0 steps');
+  assert.equal(countOf(2, 'step'), '2 steps');
+  assert.equal(countOf(1, 'match', 'matches'), '1 match');
+  assert.equal(countOf(3, 'match', 'matches'), '3 matches');
+});
+
+test('labels stay inside the view: right of the dot, flipped left, or clamped', () => {
+  // room on the right: starts just right of the dot
+  assert.equal(labelStart(100, 5, 50, 3, 0, 1000), 108);
+  // near the right edge: flips to end just left of the dot
+  assert.equal(labelStart(980, 5, 50, 3, 0, 1000), 922);
+  // dot partly off the left edge: the label is pulled inside rather than cut off
+  assert.equal(labelStart(-20, 5, 50, 3, 0, 1000), 0);
+  // too wide for either side: clamped so it starts at the left edge of the view
+  assert.equal(labelStart(500, 5, 2000, 3, 0, 1000), 0);
+  for (const cx of [-50, 0, 10, 500, 990, 1050]) {
+    const s = labelStart(cx, 6, 120, 3, 4, 996);
+    assert.ok(s >= 4 && s + 120 <= 996, `cx ${cx}`);
+  }
 });

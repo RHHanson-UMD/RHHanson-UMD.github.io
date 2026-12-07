@@ -3,6 +3,21 @@ export const PREREQ = new Set(['strict_prerequisite', 'recommended_prerequisite'
 export const EDGE_MODES = ['all', 'prerequisites', 'related'];
 
 /** Index vertices and edges: adjacency ignoring direction, plus the typed lists for the panel. */
+/** "1 step", "2 steps": a count with its noun, singular only for exactly one. */
+export function countOf(n, one, many = `${one}s`) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+/**
+ * Where a label of width `w` should start so it stays inside [min, max]: to the right of a dot at
+ * `cx` with radius `r` if it fits, otherwise to the left, and clamped into the range as a last resort.
+ */
+export function labelStart(cx, r, w, gap, min, max) {
+  let start = cx + r + gap;
+  if (start + w > max) start = cx - r - gap - w;
+  return Math.max(min, Math.min(start, max - w));
+}
+
 export function buildIndex(data) {
   const byId = new Map(data.vertices.map(v => [v.id, v]));
   const adjacent = new Map(data.vertices.map(v => [v.id, []]));
