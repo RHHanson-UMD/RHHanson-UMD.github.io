@@ -8,7 +8,7 @@ permissions:
   contents: read
 # A newer push to the same pull request supersedes the running suite; runs on main are never cancelled.
 concurrency:
-  group: browser-${{ github.ref }}
+  group: browser-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   browser:
