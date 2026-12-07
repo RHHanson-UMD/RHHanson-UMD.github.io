@@ -62,3 +62,11 @@ The verifier checks local anchors, unique IDs, script literal-ID lookups and for
 labels, plus non-vendor JavaScript syntax using Node on stdin. Missing Node emits
 a visible syntax-check skip. Shared-script optional features are documented in
 `scripts/static_checks.py`; these checks do not replace browser review.
+
+## Browser tests
+
+`npm ci`, `npx playwright install --with-deps chromium`, then `npm run test:browser`
+runs Chromium checks on every non-redirect HTML page at 375 and 1280 px: clean
+loads, overflow, content alignment, sampled axe accessibility, keyboard focus,
+theme persistence, and graph/map interactions. The `browser` CI check always
+runs on PRs. Exact existing defects and reasons live in `browser/site.config.mjs`.
