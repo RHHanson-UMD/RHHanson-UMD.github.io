@@ -71,6 +71,16 @@
       }
     },
     {
+      "figure_id": "math-graph-index-html-svg-id-graph-svg",
+      "page": "math/graph/index.html",
+      "basis": "original-computed",
+      "generator": "scripts/build_graph.py; site/math/graph/graph.js; site/math/graph/graph-core.mjs",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code (computed layout of content/math-concepts.json); owner confirmation pending"
+      }
+    },
+    {
       "figure_id": "math-orthogonal-projection-index-html-demo-projection",
       "page": "math/orthogonal-projection/index.html",
       "basis": "original-computed",

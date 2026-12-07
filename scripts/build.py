@@ -94,5 +94,8 @@ make_page(html,'open-library.html','Open Library','Open textbooks, courseware, p
 make_page(html,'about.html','About','What the RHHanson-UMD Learning Lab is, how it is built, and how sources are used.',(PAGES/'about.html').read_text(encoding='utf-8'))
 
 from build_math import build_math
-build_math(html)
+math_page,math_data=build_math(html)
+from build_graph import build_graph
+concept_graph=build_graph(math_data,math_page)
+print(f'Built concept graph: {len(concept_graph["vertices"])} concepts, {len(concept_graph["edges"])} connections.')
 print(f'Built portal: {len(courses)} course cards, {len(resources["resources"])} reference links, {len(library["sources"])} open sources, {math_count} math concepts, 3 standalone pages.')

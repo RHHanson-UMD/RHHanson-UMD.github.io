@@ -378,3 +378,7 @@ pages' track and previous/next links. The index groups tracks by stage; step
 notes link strict prerequisites from earlier tracks. No completion state or
 additional JavaScript is required. Run `tests/test_math_tracks.py` through
 unittest discovery along with the full suite before committing generated pages.
+
+## Concept graph
+
+`/math/graph/` draws every published concept as one circle and every concept-to-concept relationship as one line. Prerequisites become solid arrows from the concept learned first, and related or application links become one dashed line per pair. Discipline nodes from the knowledge map are left out. `scripts/build_graph.py`, called from `scripts/build.py`, writes `site/math/graph/graph-data.json` and the page: the positions come from a seeded Fruchterman–Reingold layout with a fixed iteration count and a weak pull toward each subject's anchor, so every build gives byte-identical output. A static SVG of that layout and a "Concepts by subject" list keep the page readable without JavaScript. The browser code is split into `graph-core.mjs` (pure graph logic, tested with `node --test`) and `graph.js` (the DOM). The graph changes only when `content/math-concepts.json` does, so fix a surprising line in the catalog, not in the graph.

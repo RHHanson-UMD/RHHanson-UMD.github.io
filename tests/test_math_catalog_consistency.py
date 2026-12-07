@@ -18,7 +18,7 @@ TYPES={'strict_prerequisite','recommended_prerequisite','related','application'}
 # requires an explicit editorial update here as well as generator validation.
 PUBLICATION={'draft'}
 VERIFICATION={'cross_checked'}
-RESERVED={'categories','conventions','relationships','map','tracks'}
+RESERVED={'categories','conventions','relationships','map','graph','tracks'}
 
 def asymmetric(data):
     rows={r['id']:r for r in data['concepts']}
