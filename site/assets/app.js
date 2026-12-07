@@ -7,8 +7,10 @@ function refreshThemeButton() {
   const dark = root.dataset.theme === 'dark';
   toggle.querySelector('.theme-symbol').textContent = dark ? '\u263e' : '\u2600';
   toggle.querySelector('.theme-label').textContent = dark ? 'Dark' : 'Light';
-  toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  toggle.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  // The name starts with the visible word (Dark or Light), so speech users can say what they see (WCAG 2.5.3).
+  const name = dark ? 'Dark theme: switch to light' : 'Light theme: switch to dark';
+  toggle.setAttribute('aria-label', name);
+  toggle.setAttribute('title', name);
   toggle.setAttribute('aria-pressed', String(dark));
 }
 refreshThemeButton();
