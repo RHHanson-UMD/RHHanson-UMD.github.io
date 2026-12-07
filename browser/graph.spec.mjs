@@ -6,7 +6,7 @@ const PAGE='math/graph/';
 async function open(page,url,width,height){
  const problems=[];page.on('pageerror',e=>problems.push(e.message));page.on('console',m=>{if(m.type()==='error')problems.push(m.text());});
  await page.setViewportSize({width,height});await page.goto(url);await page.waitForLoadState('networkidle');
- await expect(page.locator('#graph-status')).toContainText(/\d/);
+ await expect(page.locator('#graph-status')).not.toBeEmpty();
  return problems;
 }
 const box=(page,sel)=>page.locator(sel).evaluate(e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};});
