@@ -2,6 +2,7 @@
 from html import escape as e
 import json
 from pathlib import Path
+import posixpath
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +77,23 @@ def load_catalog():
     return data
 
 
+# The Math Concepts sub-menu, under the header on every page in math/ (and nowhere else): the same bar as the course
+# sites' study tools. A link is current only on its own page, so concept, category and track pages mark nothing.
+MATH_MENU = [('All concepts', 'math/'), ('Knowledge map', 'math/map/'), ('Concept graph', 'math/graph/'),
+             ('Learning tracks', 'math/tracks/'), ('Mathematical conventions', 'math/conventions/'),
+             ('Concept relationships', 'math/relationships/')]
+
+
+def math_menu(path):
+    here = posixpath.dirname(path)
+    def link(label, target):
+        rel = posixpath.relpath(target.rstrip('/'), here)
+        href = './' if rel == '.' else (rel if rel.startswith('..') else './' + rel) + '/'
+        current = ' aria-current="page"' if path == target + 'index.html' else ''
+        return f'<a href="{href}"{current}>{e(label)}</a>'
+    return '<nav class="study-tools container" aria-label="Math Concepts">' + ''.join(link(*x) for x in MATH_MENU) + '</nav>'
+
+
 def build_math(home):
     data = load_catalog()
     from build_tracks import load_tracks, concept_tracks, build_tracks
@@ -88,6 +106,7 @@ def build_math(home):
 
     def page(path, title, description, body, extra_head=""):
         depth = len(Path(path).parts) - 1
+        menu = math_menu(path)
         base = '../' * depth
         shared = lambda text: re.sub(r'(href=")[#]', rf'\g<1>{base}#', text.replace('href="./', f'href="{base}'))
         html = f'''<!doctype html>
@@ -102,6 +121,7 @@ def build_math(home):
 <script type="module" src="{base}assets/math.js"></script>
 {extra_head}</head><body class="math-page"><a class="skip-link" href="#main">Skip to content</a>
 {shared(header)}
+{menu}
 <main id="main" class="container math-main">{body}</main>
 {shared(footer)}</body></html>
 '''
@@ -121,8 +141,6 @@ def build_math(home):
     planned = ''.join(f'<li>{e(c["title"])} — Phase {e(c["phase"])}, planned</li>' for c in all_concepts.values() if c['publication_status'] == 'planned')
     body = f'''<div class="math-intro"><p class="section-label">MATHEMATICAL REFERENCE LIBRARY</p><h1>Math Concepts<span class="period">.</span></h1>
 <p>Follow the reasoning. Change an input. Check what holds.</p><p>Original explanations with assumptions, worked examples, counterexamples, and experiments. Course relevance is a general topic connection, not a claim about lecture coverage or examination scope.</p></div>
-<p><a href="./map/">Knowledge map →</a> · <a href="./graph/">Concept graph →</a> · <a href="./tracks/">Learning tracks →</a></p>
-<p><a href="./conventions/">Mathematical conventions</a> · <a href="./relationships/">Concept relationships</a></p>
 <nav class="math-taxonomy" aria-label="Mathematical categories">{category_links}</nav>
 <form class="math-filters" id="concept-filters" role="search"><label>Search concepts<input type="search" id="concept-search" placeholder="Try orthogonality, Bayes, or SAT" autocomplete="off"></label>
 <label>Category<select id="concept-category"><option value="all">All categories</option>{options}</select></label>

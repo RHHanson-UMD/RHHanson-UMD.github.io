@@ -113,7 +113,7 @@ class ConceptGraphTests(unittest.TestCase):
         self.assertIn(bg.INTRO,html)
 
     def test_links_into_the_graph(self):
-        self.assertIn('href="./graph/">Concept graph →</a>',(ROOT/'site/math/index.html').read_text(encoding='utf-8'))
+        self.assertIn('href="./graph/">Concept graph</a>',(ROOT/'site/math/index.html').read_text(encoding='utf-8'))
         self.assertIn('See every concept at once: <a href="../graph/">Concept graph</a>',(ROOT/'site/math/map/index.html').read_text(encoding='utf-8'))
         for slug in self.published:
             page=(ROOT/'site/math'/slug/'index.html').read_text(encoding='utf-8')
