@@ -81,7 +81,7 @@ class KnowledgeMapTests(unittest.TestCase):
         # Normalize depth, comparing the entire primary navigation markup.
         nav=lambda s:re.search(r'<nav class="site-nav".*?</nav>',s,re.S).group() if 'class="site-nav"' in s else re.search(r'<nav.*?</nav>',s,re.S).group()
         self.assertEqual(nav(self.html).replace('../../','./'),nav(directory).replace('../','./'))
-        self.assertIn('Knowledge map →',directory)
+        self.assertIn('href="./map/">Knowledge map</a>',directory)
     @unittest.skipUnless(shutil.which('node'),'Node missing: pure graph-function test skipped')
     def test_pure_javascript(self):
         # Import as a data module so Node package detection is irrelevant.
