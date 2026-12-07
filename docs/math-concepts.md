@@ -325,6 +325,12 @@ relationships and acyclic strict prerequisites; reciprocal related links and no
 orphans; current status values and nonfuture ISO verification dates; named tests
 for verified records; unique HTTPS references; unique aliases within and across the two alias fields of a record;
 known course tags; and exact concept-page coverage without stale pages.
+
+9. **Difficulty order:** strict and recommended prerequisites must have difficulty
+   no higher than the record that depends on them (introductory < intermediate < advanced).
+10. **No overlapping types:** a target cannot be both related and a strict or
+    recommended prerequisite of the same record.
+
 Shared aliases across records are reported for editorial review, not rejected.
 Related links are symmetric topic associations, never prerequisite assertions.
 Status sets describe this audited catalog and require an explicit editorial
