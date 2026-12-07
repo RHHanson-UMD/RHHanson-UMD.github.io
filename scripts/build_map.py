@@ -60,6 +60,7 @@ def build_map(catalog,page):
     category_options=''.join(f'<option value="category:{c["id"]}">{e(c["name"])}</option>' for c in data['categories'])
     field_options=''.join(f'<option value="discipline:{n["id"]}">{e(n["title"])}</option>' for n in data['nodes'] if n['kind']=='discipline')
     body=f'''<p><a href="../">Math Concepts</a> / Knowledge map</p><h1>Knowledge map</h1>
+<p>See every concept at once: <a href="../graph/">Concept graph</a></p>
 <p>Explore useful connections across mathematics and engineering. A connection is not an equivalence; prerequisites and applications have different meanings.</p>
 <p class="map-legend">Needs first · Helps to know first · Related · Used in</p>
 <p id="map-status" role="status">All connections are available in the list below. Interactive search is loading.</p>

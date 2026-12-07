@@ -121,7 +121,7 @@ def build_math(home):
     planned = ''.join(f'<li>{e(c["title"])} — Phase {e(c["phase"])}, planned</li>' for c in all_concepts.values() if c['publication_status'] == 'planned')
     body = f'''<div class="math-intro"><p class="section-label">MATHEMATICAL REFERENCE LIBRARY</p><h1>Math Concepts<span class="period">.</span></h1>
 <p>Follow the reasoning. Change an input. Check what holds.</p><p>Original explanations with assumptions, worked examples, counterexamples, and experiments. Course relevance is a general topic connection, not a claim about lecture coverage or examination scope.</p></div>
-<p><a href="./map/">Knowledge map →</a> · <a href="./tracks/">Learning tracks →</a></p>
+<p><a href="./map/">Knowledge map →</a> · <a href="./graph/">Concept graph →</a> · <a href="./tracks/">Learning tracks →</a></p>
 <p><a href="./conventions/">Mathematical conventions</a> · <a href="./relationships/">Concept relationships</a></p>
 <nav class="math-taxonomy" aria-label="Mathematical categories">{category_links}</nav>
 <form class="math-filters" id="concept-filters" role="search"><label>Search concepts<input type="search" id="concept-search" placeholder="Try orthogonality, Bayes, or SAT" autocomplete="off"></label>
@@ -165,7 +165,7 @@ def build_math(home):
 <section id="example"><h2>Worked example</h2><p>{e(c['example'])}</p><aside class="math-caution"><h3>Common mistake or counterexample</h3><p>{e(c['pitfall'])}</p></aside></section>{demo}
 <section id="check"><h2>Check your understanding</h2><p>{e(c['question'])}</p><details><summary>Show reasoning</summary><p>{e(c['answer'])}</p></details></section>
 <section id="verification"><h2>Mathematical verification</h2><p>{e(c['verification'])}</p><p>The derivation and examples on this page are independently authored. Automated checks cover the stated fixtures; they are not a formal proof of every possible input.</p></section>
-<section id="connections"><h2>Connections</h2>{f'<ul>{relationships}</ul>' if relationships else '<p>Explore more ideas in the category directory.</p>'}{course_section}</section>
+<section id="connections"><h2>Connections</h2>{f'<ul>{relationships}</ul>' if relationships else '<p>Explore more ideas in the category directory.</p>'}<p><a href="../graph/?concept={c['id']}">See it in the concept graph</a></p>{course_section}</section>
 <section id="references"><h2>References</h2><ul>{references}</ul></section></article>'''
         page(f'math/{c["id"]}/index.html', c['title'], c['summary'], body)
     conventions = (ROOT / 'content/math-conventions.html').read_text(encoding='utf-8')
@@ -176,3 +176,4 @@ def build_math(home):
     build_map(data, page)
     build_tracks(data, tracks, page)
     print(f'Built Math Concepts: {len(categories)} categories, {len(concepts)} implemented concepts, {len(all_concepts)-len(concepts)} planned.')
+    return page, data

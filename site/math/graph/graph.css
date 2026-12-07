@@ -1,0 +1,74 @@
+/* Math concept graph. Subject colours: 16 slots per theme, each at least 3:1 against the page
+   and the graph surface (WCAG 1.4.11 non-text contrast), checked by tests/test_concept_graph.py. */
+:root{--g0:#8be6d9;--g1:#f2c18c;--g2:#b6a5fa;--g3:#7fb8ff;--g4:#ff9fb0;--g5:#a8e07a;--g6:#ffd866;--g7:#6fd0f0;--g8:#ff9e6b;--g9:#d7a6f0;--g10:#9ad1a4;--g11:#f0a3c9;--g12:#c9c27a;--g13:#9fb3ff;--g14:#e3b98f;--g15:#7fe0b0}
+[data-theme="light"]{--g0:#13695d;--g1:#9a5414;--g2:#6453a4;--g3:#1f5fae;--g4:#b3264b;--g5:#3d7a1a;--g6:#7a6200;--g7:#0b6f8a;--g8:#b0471a;--g9:#8a3fa8;--g10:#2f6e45;--g11:#a33572;--g12:#5e5a12;--g13:#3f4fbf;--g14:#7a5230;--g15:#087a58}
+.s0{fill:var(--g0);--swatch:var(--g0)}.s1{fill:var(--g1);--swatch:var(--g1)}.s2{fill:var(--g2);--swatch:var(--g2)}.s3{fill:var(--g3);--swatch:var(--g3)}
+.s4{fill:var(--g4);--swatch:var(--g4)}.s5{fill:var(--g5);--swatch:var(--g5)}.s6{fill:var(--g6);--swatch:var(--g6)}.s7{fill:var(--g7);--swatch:var(--g7)}
+.s8{fill:var(--g8);--swatch:var(--g8)}.s9{fill:var(--g9);--swatch:var(--g9)}.s10{fill:var(--g10);--swatch:var(--g10)}.s11{fill:var(--g11);--swatch:var(--g11)}
+.s12{fill:var(--g12);--swatch:var(--g12)}.s13{fill:var(--g13);--swatch:var(--g13)}.s14{fill:var(--g14);--swatch:var(--g14)}.s15{fill:var(--g15);--swatch:var(--g15)}
+
+.graph-tools{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem 1.25rem;margin:1.5rem 0 1rem}
+.graph-tools label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.25rem}
+.graph-tools input,.graph-tools select,.graph-tools button,.graph-legend button,.graph-panel button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:.4rem;padding:.45rem .6rem;max-width:100%}
+.graph-tools button,.graph-legend button,.graph-panel button{cursor:pointer}
+.graph-tools button:hover,.graph-legend button:hover,.graph-panel button:hover{border-color:var(--mint)}
+.graph-search{position:relative;min-width:min(18rem,100%)}
+.graph-search input{width:100%}
+#graph-results{position:absolute;z-index:5;left:0;right:0;margin:.25rem 0 0;padding:.25rem;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:.4rem;max-height:18rem;overflow:auto}
+#graph-results li{padding:.4rem .5rem;border-radius:.3rem;cursor:pointer}
+#graph-results li span{color:var(--muted);font-size:.8rem;margin-left:.35rem}
+#graph-results li[aria-selected="true"],#graph-results li:hover{background:var(--surface2)}
+#graph-path-form{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem}
+.graph-zoom{display:flex;flex-wrap:wrap;gap:.4rem}
+
+.graph-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,22rem);gap:1.25rem;align-items:start}
+.graph-figure{position:relative;margin:0;min-width:0}
+#graph-svg{display:block;width:100%;height:auto;max-height:78vh;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;touch-action:none;user-select:none;-webkit-user-select:none}
+#graph-svg:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.edge{stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55}
+.edge-rel{stroke-dasharray:4 4;opacity:.45}
+#graph-arrow path{fill:var(--faint)}
+.vertex{stroke:var(--surface);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.vertex.is-selected{stroke:var(--ink);stroke-width:2.5}
+.vertex-label{fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none;display:none;font-family:inherit}
+.vertex-label.is-shown,.static-label{display:inline}
+.static-label{fill:var(--ink);font-size:18px;paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.is-hidden{display:none}
+#graph-svg.has-focus .vertex:not(.is-focus):not(.is-near),#graph-svg.has-focus .edge:not(.is-near),#graph-svg.has-focus .vertex-label:not(.is-focus):not(.is-near){opacity:.15}
+#graph-svg.has-path .vertex:not(.on-path),#graph-svg.has-path .edge:not(.on-path){opacity:.15}
+.edge.is-near,.edge.on-path{opacity:1;stroke:var(--ink)}
+.edge.on-path{stroke-width:2.5}
+.vertex.is-focus{stroke:var(--ink);stroke-width:2.5}
+#graph-tooltip{position:absolute;z-index:4;max-width:18rem;padding:.6rem .75rem;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;font-size:.85rem;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#graph-tooltip strong,#graph-tooltip span{display:block}
+#graph-tooltip span:first-of-type{color:var(--muted);margin-bottom:.25rem}
+
+.graph-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;padding:0;list-style:none}
+.graph-legend button{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;padding:.3rem .55rem}
+.graph-legend button::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:var(--swatch)}
+.graph-legend button[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
+.graph-legend button:disabled{cursor:default;opacity:1;text-decoration:none}
+.graph-key{color:var(--muted);font-size:.85rem;margin:.5rem 0 0}
+
+.graph-panel{background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;min-width:0;overflow-wrap:anywhere}
+.graph-panel h2{font-size:1.2rem;margin:0 0 .35rem}.graph-panel h3{font-size:.9rem;margin:1rem 0 .35rem;color:var(--muted)}
+.graph-panel ul,.graph-panel ol{margin:0;padding-left:1.1rem}.graph-panel li{margin:.25rem 0}
+.graph-panel button{padding:.15rem .45rem;font-size:.85rem;text-align:left}
+.graph-meta{color:var(--muted);font-size:.85rem}
+.graph-open{color:var(--mint);font-weight:600}
+.graph-status{min-height:1.4em;color:var(--muted);font-size:.9rem;margin:.5rem 0}
+
+#concepts-by-subject{margin-top:2.5rem}
+#concepts-by-subject details{border-bottom:1px solid var(--line);padding:.6rem 0}
+#concepts-by-subject summary{cursor:pointer;font-weight:600}
+#concepts-by-subject li{margin:.6rem 0;overflow-wrap:anywhere}
+#concepts-by-subject li p{margin:.15rem 0 0;font-size:.9rem;color:var(--muted)}
+#concepts-by-subject li p a{color:var(--ink)}
+
+@media(max-width:860px){
+ .graph-layout{grid-template-columns:minmax(0,1fr)}
+ #graph-svg{height:70vh;max-height:none}
+ .graph-tools{align-items:stretch}
+ .graph-tools>*{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){.graph-tools *,.graph-legend *{transition:none}}
