@@ -309,7 +309,7 @@
     {
       "id": "libretexts",
       "name": "LibreTexts",
-      "url": "https://libretexts.org/",
+      "url": "https://www.libretexts.org/",
       "kind": "catalog",
       "peer_reviewed": "no",
       "license": "varies",
@@ -553,7 +553,7 @@
     {
       "id": "grinstead-snell",
       "name": "Grinstead & Snell, Introduction to Probability",
-      "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+      "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
       "kind": "textbook",
       "peer_reviewed": "no",
       "license": "unverified",
@@ -732,7 +732,7 @@
     {
       "id": "matrix-cookbook",
       "name": "Petersen & Pedersen, The Matrix Cookbook",
-      "url": "https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf",
+      "url": "https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html",
       "kind": "reference",
       "peer_reviewed": "no",
       "license": "free-to-read",
@@ -1937,7 +1937,7 @@
     {
       "id": "ieee-ojcsys",
       "name": "IEEE Open Journal of Control Systems",
-      "url": "https://ieeecss.org/publication/ieee-open-journal-control-systems",
+      "url": "https://ieeecss.org/publication/open-journal-control-systems",
       "kind": "journal",
       "peer_reviewed": "yes",
       "license": "per-article",
@@ -2089,7 +2089,7 @@
     {
       "id": "filterpy",
       "name": "FilterPy",
-      "url": "https://filterpy.readthedocs.io/",
+      "url": "https://filterpy.readthedocs.io/en/latest/",
       "kind": "software",
       "peer_reviewed": "no",
       "license": "MIT",
@@ -2111,7 +2111,7 @@
     {
       "id": "python-control",
       "name": "Python Control Systems Library",
-      "url": "https://python-control.readthedocs.io/",
+      "url": "https://python-control.readthedocs.io/en/latest/",
       "kind": "software",
       "peer_reviewed": "no",
       "license": "BSD-3-Clause",
@@ -2197,7 +2197,7 @@
     {
       "id": "physionet-chbmit",
       "name": "CHB-MIT Scalp EEG Database",
-      "url": "https://physionet.org/content/chbmit/",
+      "url": "https://physionet.org/content/chbmit/1.0.0/",
       "kind": "dataset",
       "peer_reviewed": "no",
       "license": "ODC-By-1.0",
@@ -2219,7 +2219,7 @@
     {
       "id": "physionet-eegmmidb",
       "name": "EEG Motor Movement/Imagery Dataset",
-      "url": "https://physionet.org/content/eegmmidb/",
+      "url": "https://physionet.org/content/eegmmidb/1.0.0/",
       "kind": "dataset",
       "peer_reviewed": "no",
       "license": "ODC-By-1.0",
