@@ -1425,8 +1425,8 @@
           "role": "Schur complements, positive semidefinite matrices and quadratic minimization"
         },
         {
-          "title": "K. B. Petersen and M. S. Pedersen, The Matrix Cookbook (free PDF)",
-          "url": "https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf",
+          "title": "K. B. Petersen and M. S. Pedersen, The Matrix Cookbook (landing page)",
+          "url": "https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html",
           "role": "Independent check of the block-inverse and Woodbury identities"
         }
       ]
@@ -5639,7 +5639,7 @@
       "references": [
         {
           "title": "Introduction to Probability (free online text)",
-          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
           "role": "Free public further reading; original explanations and examples, no source content reproduced."
         }
       ],
@@ -5723,7 +5723,7 @@
       "references": [
         {
           "title": "Introduction to Probability (free online text)",
-          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
           "role": "Free public further reading; original explanations and examples, no source content reproduced."
         }
       ],
@@ -5799,7 +5799,7 @@
       "references": [
         {
           "title": "Introduction to Probability (free online text)",
-          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
           "role": "Free public further reading; original explanations and examples, no source content reproduced."
         }
       ],
@@ -5875,7 +5875,7 @@
       "references": [
         {
           "title": "Introduction to Probability (free online text)",
-          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
           "role": "Free public further reading; original explanations and examples, no source content reproduced."
         },
         {
@@ -6134,7 +6134,7 @@
       "references": [
         {
           "title": "Introduction to Probability (free online text)",
-          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf",
+          "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
           "role": "Free public further reading; original explanations and examples, no source content reproduced."
         },
         {
@@ -9429,7 +9429,7 @@
       "references": [
         {
           "title": "Feedback Systems (free online book)",
-          "url": "https://fbsbook.org/",
+          "url": "https://fbswiki.org/wiki/index.php/Main_Page",
           "role": "Free public further reading; original exposition and examples, no source material reproduced."
         }
       ],
@@ -9496,7 +9496,7 @@
       "references": [
         {
           "title": "Feedback Systems (free online book)",
-          "url": "https://fbsbook.org/",
+          "url": "https://fbswiki.org/wiki/index.php/Main_Page",
           "role": "Free public further reading; original exposition and examples, no source material reproduced."
         }
       ],
@@ -9560,7 +9560,7 @@
       "references": [
         {
           "title": "Feedback Systems (free online book)",
-          "url": "https://fbsbook.org/",
+          "url": "https://fbswiki.org/wiki/index.php/Main_Page",
           "role": "Free public further reading; original exposition and examples, no source material reproduced."
         }
       ],

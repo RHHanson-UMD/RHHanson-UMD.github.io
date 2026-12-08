@@ -160,6 +160,8 @@ def render(data: dict, topics: dict[str, str]) -> str:
       "`python scripts/build_open_sources.py`, `python scripts/build.py` (which lists every "
       "source on the Open Library page) and the tests.")
     w("")
+    w("Link open sources by their landing page, never by a direct PDF link; `tests/test_no_pdf_links.py` enforces this.")
+    w("")
     w("## Engineering areas")
     w("")
     w("Engineering applications of the course mathematics, with the key concepts to look for "
