@@ -73,6 +73,7 @@ math_count=sum(c.get('publication_status')!='planned' for c in catalog['concepts
 
 html=SITE.read_text(encoding='utf-8')
 html=replace_block(html,'COURSES','\n'.join(map(course_card,courses)))
+html=fill_count(html,'COURSE_COUNT',f'{len(courses):02d}')
 html=fill_count(html,'MATH_COUNT',math_count)
 html=fill_count(html,'LIBRARY_COUNT',len(library['sources']))
 SITE.write_text(html,encoding='utf-8',newline='\n')

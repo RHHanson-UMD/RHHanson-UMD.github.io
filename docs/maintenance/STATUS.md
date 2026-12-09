@@ -40,7 +40,7 @@ Last edited: **2026-11-17**. This is a dated coordination snapshot, **not** a li
 
 ## Ownership
 
-Main/shared chat owns `RHHanson-UMD.github.io`, `learning-core`, and `course-template`. Course-specific code and source verification stay in `ENEE-620`, `ENEE-630` and `ENEE-641` maintenance chats. Cross-repo requirements should be transferred with issue links.
+Main/shared chat owns `RHHanson-UMD.github.io`, `learning-core`, and `course-template`. Course-specific code and source verification stay in `ENEE-620`, `ENEE-630`, `ENEE-641` and `CMSC-828W` maintenance chats. Cross-repo requirements should be transferred with issue links.
 
 ## Verified in the 2026-11-17 launch cycle
 
