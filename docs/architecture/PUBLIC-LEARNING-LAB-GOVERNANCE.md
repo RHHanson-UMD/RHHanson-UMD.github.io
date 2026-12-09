@@ -47,6 +47,7 @@ Configure on each repository's `main`:
   - ENEE-620: `publication-guard`, `scan`, `math`;
   - ENEE-630: `publication-guard`, `scan`, `node`;
   - ENEE-641, `learning-core`, `course-template`: their equivalent guard, scan and test jobs.
+  - CMSC-828W: `publication-guard`, `scan`, `practice`, `browser`. Its `main` currently has no branch protection and no rulesets.
 - **Block force pushes and deletion** of `main`.
 
 Verify afterwards: a PR with a failing required check cannot be merged, and a direct push to `main` is rejected.

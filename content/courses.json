@@ -31,5 +31,16 @@
       "NP-completeness"
     ],
     "class": "mint"
+  },
+  {
+    "id": "CMSC-828W",
+    "name": "Foundations of Deep Learning",
+    "description": "Explore why deep networks optimize, generalize, and generate through interactive experiments.",
+    "features": [
+      "Deep learning theory",
+      "Generative models",
+      "Robustness"
+    ],
+    "class": "sky"
   }
 ]
