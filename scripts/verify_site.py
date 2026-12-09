@@ -75,6 +75,10 @@ def main():
     resources = json.loads((ROOT / "content/resources.json").read_text())
     courses = json.loads((ROOT / "content/courses.json").read_text())
     home = check_page("index.html")
+    shown = re.search(r"<!-- COURSE_COUNT -->(\d+)<!-- /COURSE_COUNT -->", home)
+    require(shown is not None, "index.html: missing the COURSE_COUNT metric")
+    require(shown.group(1) == f"{len(courses):02d}",
+            f"index.html: course metric shows {shown.group(1)} but content/courses.json lists {len(courses)} courses")
     quick = check_page("quick-reference.html")
     toolbox = check_page("resources.html")
     library_html = check_page("open-library.html")
